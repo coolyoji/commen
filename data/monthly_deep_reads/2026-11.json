@@ -77,6 +77,22 @@
       "zotero_attachment_key": "SOQFFAA7",
       "pdf_verified": true,
       "pdf_sha256": "883b9964d90c160275b19fb3a219bb6adb6701a04e82c12c1e6e8f70b52ee79021"
+    },
+    {
+      "date": "2026-11-24",
+      "paper_id": "arxiv:2303.14158",
+      "title": "BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects",
+      "publication_month": "2023-03",
+      "publication_month_conference": "2023-06",
+      "read_month": "2026-11",
+      "longform": "docs/md/longform/2026-11/bundlesdf.md",
+      "reader": "docs/md/longform/2026-11/bundlesdf-reader/paper.md",
+      "code": "https://github.com/NVlabs/BundleSDF",
+      "zotero_collection": "每日精读论文/2026/11",
+      "zotero_item_key": "1JXMKPPN",
+      "zotero_attachment_key": "1UDQITVY",
+      "pdf_verified": true,
+      "pdf_sha256": "de0d9c654955883e59c4942d606932445e988a13471d716a8e2e8cec4176aac3"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-24",
+  "deep_read": [
+    "arxiv:2303.14158"
+  ],
+  "browse": [
+    "arxiv:1712.02862",
+    "arxiv:1805.11122",
+    "arxiv:1907.02893",
+    "arxiv:1901.05103",
+    "arxiv:1810.07535"
+  ],
+  "status": "content_ready_zotero_verified_git_pending",
+  "files": [
+    "docs/md/2026-11-24.md",
+    "docs/html/2026-11-24.html",
+    "docs/md/longform/2026-11/bundlesdf.md",
+    "docs/md/longform/2026-11/bundlesdf-reader/paper.md",
+    "docs/md/longform/2026-11/bundlesdf-reader/source_map.json",
+    "docs/md/longform/2026-11/bundlesdf-reader/translation_notes.md",
+    "docs/md/longform/2026-11/bundlesdf-reader/assets/fig2-framework.png",
+    "docs/md/longform/2026-11/bundlesdf-reader/assets/fig4-qualitative.png",
+    "docs/md/longform/2026-11/bundlesdf-reader/assets/table1-ho3d.png",
+    "data/monthly_deep_reads/2026-11.json",
+    "data/daily_browse_notes.json",
+    "data/latest_papers.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/daily_batches/2026-11-24.json",
+    "research/selection-log/2026-11-24.json",
+    "research/aris/2026-11-24.json",
+    "research/audit/2026-11-24.json",
+    "docs/md/longform/2026-11/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/feed_history.json"
+  ]
+}

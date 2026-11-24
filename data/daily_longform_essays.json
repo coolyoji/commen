@@ -1,10 +1,10 @@
 {
-  "date": "2026-11-23",
+  "date": "2026-11-24",
   "essays": [
     {
-      "title": "PoinTr: Diverse Point Cloud Completion with Geometry-Aware Transformers",
-      "path": "docs/md/longform/2026-11/pointr.md",
-      "reader": "docs/md/longform/2026-11/pointr-reader/paper.md",
+      "title": "BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects",
+      "path": "docs/md/longform/2026-11/bundlesdf.md",
+      "reader": "docs/md/longform/2026-11/bundlesdf-reader/paper.md",
       "status": "source_grounded"
     }
   ]

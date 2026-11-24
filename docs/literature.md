@@ -1,3 +1,9 @@
+## 2026-11-24
+
+精读 **BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects**（原始出处 arXiv 2023-03，CVPR 2023-06）：[精读长文](md/longform/2026-11/bundlesdf.md)、[Nature Reader](md/longform/2026-11/bundlesdf-reader/paper.md)。PDF 已下载并导入 Zotero `每日精读论文/2026/11`，条目 `1JXMKPPN`、附件 `1UDQITVY`，下载/storage SHA-256 一致。
+
+泛读 **MoDL、Differentiable Particle Filters、Invariant Risk Minimization、DeepSDF、Virtual Wave Optics for NLOS**，依次覆盖 data consistency、multi-hypothesis filtering、遮挡因果捷径、连续 SDF prior 和物理测量边界。五篇不下载 PDF；[当天页面](md/2026-11-24.md) 与 [ARIS](../research/aris/2026-11-24.json) 逐篇给出具体 amodal 改造、必要条件、反例、最小实验和证据状态。
+
 ## 2026-11-23
 
 精读 **PoinTr: Diverse Point Cloud Completion with Geometry-Aware Transformers**（原始发表月份：2021-08，ICCV 2021-10）：[精读长文](md/longform/2026-11/pointr.md)、[Nature Reader](md/longform/2026-11/pointr-reader/paper.md)。PDF 已下载、导入 Zotero `每日精读论文/2026/11`，条目 `OMXAGO38`、附件 `SOQFFAA7`，下载/storage SHA-256 一致。

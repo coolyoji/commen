@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-24",
+  "policy": "docs/browse-transfer-policy.md",
+  "counts": {
+    "deep": 1,
+    "browse": 5
+  },
+  "target_gaps": [
+    "可撤销的多视角证据记忆",
+    "可见性一致性与先验分账",
+    "形状-位姿的多峰 posterior",
+    "遮挡机制的因果泛化",
+    "物理测量与纯先验的证据边界"
+  ],
+  "diversity": "五篇泛读覆盖医学逆问题（MoDL）、机器人 particle belief（DPF）、因果/分布外学习（IRM）、连续三维隐式表示（DeepSDF）和非视线计算光学（Virtual Wave Optics）。它们来自五类不同机制，未集中于同一 Transformer、同一 3D 生成器或同一视频骨干。",
+  "search_gaps": [
+    "本地 papers/ 与 literature/ 不存在可扫描 PDF；Zotero 用于精读导入核验。",
+    "arXiv API 返回 429，改以公开 arXiv landing pages、DOI/Crossref、Semantic Scholar（BundleSDF）和官方项目页核对元数据。",
+    "NLOS 方法需要 transient hardware；对普通 RGB/RGB-D 的模块级迁移证据不足，明确降为仅供启发。",
+    "全部 target 迁移实验未运行，未进行系统性 novelty check。"
+  ],
+  "duplicate_check": "按 arXiv ID 对 data/feed_history.json 机械去重；arxiv:2303.14158、1712.02862、1805.11122、1907.02893、1901.05103、1810.07535 均未出现。",
+  "deep": {
+    "id": "arxiv:2303.14158",
+    "title": "BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects",
+    "source_domain": "对象级动态 RGB-D 跟踪、在线神经场与多视角重建",
+    "method_family": "keyframe memory pool、在线 pose graph、hybrid SDF Neural Object Field",
+    "sources": [
+      "https://arxiv.org/abs/2303.14158",
+      "https://arxiv.org/pdf/2303.14158",
+      "https://bundlesdf.github.io/",
+      "https://github.com/NVlabs/BundleSDF",
+      "https://doi.org/10.1109/CVPR52729.2023.00066"
+    ],
+    "why": "把“旧帧的可见表面”当作可校正的证据记忆，而不是不可逆融合；hybrid SDF 明确区分可证空、近表面与因外部遮挡而不可靠的空间。",
+    "transferable_mechanism": "keyframe memory + pose graph 使历史测量可被校正；hybrid SDF 把硬空空间与遮挡导致的不可靠背景分离。",
+    "target_adaptation": "最小迁移：从 30 个刚体桌椅生成 8 帧 RGB-D 序列，设置自遮挡、接触挡板、完全遮挡后重显露三种机制。比较 (A) 仅把 mask 外都当 empty 的单场，(B) BundleSDF 式 hybrid evidence accounting，(C) B 加 2 个隐藏 SDF 候选并用第 6–8 帧重评分；固定 memory K、点采样、优化步数与参数。二维测 hidden mask IoU/visible violation，可见三维测实测表面误差与 pose，完整三维测 hidden F-score、候选 coverage、free-space intrusion 和重显露后错候选淘汰率。预算为先用解析投影和离线候选做 CPU 诊断，未启动训练。",
+    "necessary_conditions": "刚体或显式形变状态、可靠目标 identity、校准 RGB-D/相机、至少偶尔露出能区分候选的表面，以及训练或验证时完整实例真值。",
+    "counterexample": "两只外观相同的蓝色水壶在手后交替出现，首帧只标其中一只；重现后特征和深度仍能与历史帧高匹配，却属于另一实例。另一个反例是物体被手压弯：重投影一致的 SDF 会把真实非刚体变化归因于错误姿态或虚假表面。",
+    "minimum_experiment": "固定 30 个对象、8 帧、K=4 memory、两候选和解析重投影；比较单场、hybrid 分账、hybrid+候选更新，CPU 1–2 天。",
+    "evidence_status": "30 页可选文本 PDF；核验摘要、§1–5、Fig. 2–5、Eq. (1)–(13)、表 1–4 与附录实现边界；官方项目页及 NVlabs 代码入口已核验，未运行模型。",
+    "transfer_status": "研究假设，未运行，未完成系统查新"
+  },
+  "browse": [
+    {
+      "id": "arxiv:1712.02862",
+      "title": "MoDL: Model Based Deep Learning Architecture for Inverse Problems",
+      "source_domain": "医学成像逆问题",
+      "method_family": "unrolled model-based deep learning、共享 CNN prior、data consistency",
+      "sources": [
+        "https://arxiv.org/abs/1712.02862",
+        "https://doi.org/10.1109/TMI.2018.2865356"
+      ],
+      "why": "把学习到的形状先验与由成像算子定义的 data-consistency step 显式交替，适合把“可见证据”同“隐藏先验”分账。",
+      "transferable_mechanism": "unrolled data consistency 把被测值硬约束在生成先验之外。",
+      "target_adaptation": "对 40 个合成桌椅比较直接 3D prior、prior+错误二值 DC、prior+visibility-aware DC。固定网络/迭代次数，遮挡分随机删点、深度挡板、接触挡板。报告 visible depth error、hidden F-score、candidate coverage、free-space violation 与每步 residual；二维看 hidden mask，visible 3D 看 surface residual，complete 3D 看候选覆盖。",
+      "necessary_conditions": "正确可见性/相机模型、无泄漏的完整形状监督、候选与已测空间的独立指标。",
+      "counterexample": "两把椅子前视 RGB-D 完全相同而背部横梁不同；任何正确 DC 都无法选出真横梁。若模型把其中一个输出当确定真值，错误来自先验而非 DC。",
+      "minimum_experiment": "40 个网格、T=4、同参数和训练步数，CPU 先跑解析候选重投影。",
+      "evidence_status": "只读 arXiv 摘要/公开页面和 DOI 元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1805.11122",
+      "title": "Differentiable Particle Filters: End-to-End Learning with Algorithmic Priors",
+      "source_domain": "机器人状态估计与贝叶斯滤波",
+      "method_family": "learned proposal、particle belief、differentiable resampling",
+      "sources": [
+        "https://arxiv.org/abs/1805.11122",
+        "https://doi.org/10.15607/RSS.2018.XIV.001"
+      ],
+      "why": "particle belief 保留多种可解释当前观测的状态，而不是把不可辨识遮挡压成单一 latent。",
+      "transferable_mechanism": "粒子集和显式测量更新可表达 amodal 多解并对新证据重加权。",
+      "target_adaptation": "在 20 个双背部物体上以 K=1/2/4 形状候选比较 single latent、DPF、DPF 去 diversity gate。匹配参数与 renderer 调用次数，按可区分/无区分新视角分层，测 hidden F-score、coverage、effective sample size、visible violation 与错误收缩率；二维为 mask candidates，visible 3D 为 pose/point state，complete 3D 为 posterior modes。",
+      "necessary_conditions": "候选覆盖、可校准测量模型、可信身份/可见性、K 与计算预算匹配。",
+      "counterexample": "两种背面从所有拍摄帧都被同一挡板遮住；任何 measurement model 给出的权重只是先验偏好。把其中一个 particle 采样更多并不能制造区分力。",
+      "minimum_experiment": "20 个物体、8 帧、K∈{1,2,4}、固定解析 renderer，CPU 1 天。",
+      "evidence_status": "只读 arXiv 摘要/公开页面和 RSS DOI 元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1907.02893",
+      "title": "Invariant Risk Minimization",
+      "source_domain": "因果泛化与分布外学习",
+      "method_family": "invariant representation、multi-environment risk constraint",
+      "sources": [
+        "https://arxiv.org/abs/1907.02893"
+      ],
+      "why": "把不同遮挡者、背景和相机作为 environments，要求同一预测机制在各环境中仍可工作，从而抑制“遮挡纹理 → 隐藏形状”的捷径。",
+      "transferable_mechanism": "多环境不变性可降低遮挡者/背景作为形状捷径的影响。",
+      "target_adaptation": "用同一 40 个物体在四种环境渲染：随机 mask、深度挡板、接触挡板、同纹理遮挡者；在每环境保持目标类别/几何均衡。对比 ERM、IRM-style head、IRM 去掉 visibility token。固定 backbone、参数与训练步数，报告每环境 hidden IoU、最差环境、visible violation、candidate calibration，并以未见遮挡位置为测试。",
+      "necessary_conditions": "真实多样 environments、目标-遮挡解耦、每环境完整标签、环境含义可验证。",
+      "counterexample": "训练集中只有带横梁的椅子被手遮挡、无横梁椅子被盒子遮挡；横梁与手同时成为“稳定”的环境特征，IRM 无法区分其因果方向。",
+      "minimum_experiment": "40 个物体×4 环境，ERM/IRM/IRM-no-visibility，CPU 诊断后再训练。",
+      "evidence_status": "只读 arXiv 摘要/公开页面；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1901.05103",
+      "title": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation",
+      "source_domain": "连续三维形状表示与 shape completion",
+      "method_family": "auto-decoder latent code、continuous SDF、test-time latent optimization",
+      "sources": [
+        "https://arxiv.org/abs/1901.05103",
+        "https://doi.org/10.1109/CVPR.2019.00025",
+        "https://github.com/facebookresearch/DeepSDF"
+      ],
+      "why": "continuous SDF 把几何表示与采样密度分开，test-time latent fitting 天然暴露“测量约束 + shape prior”的界面。",
+      "transferable_mechanism": "continuous SDF + test-time latent optimization 分离 shape prior 与实际 partial geometry evidence。",
+      "target_adaptation": "取 30 个 ShapeNet/程序化桌椅，从四视角生成遮挡 RGB-D。比较 single-code DeepSDF、K-code multi-start、K-code 加 ray likelihood；匹配 decoder、总 latent optimization steps 和 sample count。报告 visible SDF residual、hidden F-score、candidate coverage、calibration、thin-part recall。二维由 SDF 投影完整 mask，visible 3D 保留测量点，complete 3D 评估候选与揭露视角。",
+      "necessary_conditions": "坐标尺度、可靠 SDF/ray 标签、训练形状覆盖、多候选初始化与未来观测评估。",
+      "counterexample": "两个椅子有相同可见座面与腿，但一个背面有开放洞、一个为封闭板；若训练集中洞稀少，所有 code 都可收敛到封闭板而观测 loss 相同。",
+      "minimum_experiment": "30 个物体、K=1/2/4、等总 latent steps，解析 SDF samples，CPU 1–2 天。",
+      "evidence_status": "只读 arXiv 摘要/公开页面、CVPR DOI 与官方代码入口；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1810.07535",
+      "title": "Virtual Wave Optics for Non-Line-of-Sight Imaging",
+      "source_domain": "非视线瞬态成像与计算光学",
+      "method_family": "phasor field、virtual wave optics、physics-based inverse propagation",
+      "sources": [
+        "https://arxiv.org/abs/1810.07535",
+        "https://doi.org/10.1038/s41586-019-1461-3"
+      ],
+      "why": "该领域把“看不见”转成有物理路径的间接测量，提醒 amodal 系统先区分真正的测量算子与纯粹形状先验。",
+      "transferable_mechanism": "以明确物理前向算子区分真正的隐藏区测量与学习先验。",
+      "target_adaptation": "先不训练：在小型渲染场景用两种隐藏椅背与同一直接 RGB-D，增加/删除合成 transient wall measurement。对比 (A) RGB-D prior，(B) RGB-D+正确 transient likelihood，(C) RGB-D+错标定 likelihood。匹配候选和采样预算，测 candidate coverage、真实后验淘汰、visible violation；二维只检验可投影轮廓，visible 3D 与 complete 3D 分别测实测面和 hidden shape。若没有 transient sensor，本实验不应被推广到部署。",
+      "necessary_conditions": "时间分辨硬件、几何/光学标定、可建模反射、足够 SNR；无此条件则只能迁移评价哲学。",
+      "counterexample": "墙面粗糙度或光源时间响应估错会让两种不同隐藏形状产生相似 phasor response；系统可能比 RGB prior 更自信地输出错误凹槽。",
+      "minimum_experiment": "合成 transient 与 RGB-D 的 20 个双候选场景，先做无训练 likelihood 诊断。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与 Nature DOI/Crossref 元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设；普通 RGB/RGB-D 不可直接迁移，未运行，未完成系统查新"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "paper": {
+    "title": "BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects",
+    "venue": "CVPR 2023",
+    "source_type": "pdf",
+    "language": "en",
+    "source_path": ".work-2026-11-24/download-cache/BundleSDF.pdf"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "type": "paragraph",
+      "order": 1,
+      "original_text": "We present a near real-time (10Hz) method for 6-DoF tracking of an unknown object...",
+      "translation": "近实时 RGB-D 跟踪与神经重建。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S001"
+    },
+    {
+      "id": "S002",
+      "page": 1,
+      "type": "paragraph",
+      "order": 2,
+      "original_text": "Prior efforts often consider these two problems separately...",
+      "translation": "既有 pose/reconstruction 假设限制。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S002"
+    },
+    {
+      "id": "S003",
+      "page": 2,
+      "type": "paragraph",
+      "order": 3,
+      "original_text": "We introduce a hybrid SDF representation to deal with uncertain free space...",
+      "translation": "hybrid SDF 处理分割与遮挡造成的不可靠空空间。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S003"
+    },
+    {
+      "id": "S004",
+      "page": 3,
+      "type": "paragraph",
+      "order": 4,
+      "original_text": "Instead, we introduce a keyframe memory pool P that stores the most informative historical observations.",
+      "translation": "memory pool 保存有信息量的历史观测。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S004"
+    },
+    {
+      "id": "S005",
+      "page": 4,
+      "type": "paragraph",
+      "order": 5,
+      "original_text": "The optimized pose corresponding to the new frame becomes its updated pose...",
+      "translation": "pose graph 可修改旧 pose。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S005"
+    },
+    {
+      "id": "S006",
+      "page": 5,
+      "type": "paragraph",
+      "order": 6,
+      "original_text": "We represent the object by two functions...",
+      "translation": "SDF geometry 与 appearance field。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S006"
+    },
+    {
+      "id": "S007",
+      "page": 5,
+      "type": "paragraph",
+      "order": 7,
+      "original_text": "Due to the imperfect segmentation and external occlusions, we propose a hybrid signed distance model.",
+      "translation": "三种证据空间。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S007"
+    },
+    {
+      "id": "S008",
+      "page": 7,
+      "type": "paragraph",
+      "order": 8,
+      "original_text": "Our method outperforms the comparison methods by a large margin...",
+      "translation": "HO3D/YCBInEOAT 结果。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S008"
+    },
+    {
+      "id": "S009",
+      "page": 8,
+      "type": "paragraph",
+      "order": 9,
+      "original_text": "Ours w/o memory achieves dramatically worse performance...",
+      "translation": "memory/NOF/hybrid SDF 消融。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S009"
+    },
+    {
+      "id": "S010",
+      "page": 8,
+      "type": "paragraph",
+      "order": 10,
+      "original_text": "Future work will be aimed at leveraging shape priors to reconstruct unseen parts.",
+      "translation": "未见部分列为 future work。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "insert_after": "S010"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S003"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S004",
+        "F001"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S005",
+        "E001",
+        "E002",
+        "E003",
+        "E004"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S006",
+        "S007"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "E005",
+        "E006",
+        "E007",
+        "E008"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S008",
+        "F002",
+        "T001"
+      ]
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "S009",
+        "S010"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 3,
+      "caption_id": "C001",
+      "image_path": "assets/fig2-framework.png",
+      "bbox": [
+        120,
+        125,
+        1420,
+        745
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S004",
+      "alt_text": "BundleSDF framework."
+    },
+    {
+      "id": "F002",
+      "page": 7,
+      "caption_id": "C002",
+      "image_path": "assets/fig4-qualitative.png",
+      "bbox": [
+        100,
+        120,
+        1490,
+        760
+      ],
+      "placement_hint": "near_results",
+      "placed_after": "S008",
+      "alt_text": "HO3D qualitative comparison."
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 7,
+      "caption_id": "C003",
+      "image_path": "assets/table1-ho3d.png",
+      "bbox": [
+        840,
+        1190,
+        1460,
+        1530
+      ],
+      "placement_hint": "near_results",
+      "placed_after": "S008",
+      "alt_text": "HO3D quantitative results."
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 4,
+      "equation_number": "1",
+      "latex": "L_{\\mathrm{pg}}=w_sL_s(t)+\\sum_{i\\in V,j\\in V,i\\ne j}[w_fL_f(i,j)+w_pL_p(i,j)]",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E002",
+      "page": 4,
+      "equation_number": "2",
+      "latex": "L_f(i,j)=\\sum_{(p_m,p_n)\\in C_{i,j}}\\rho(\\|\\xi_i^{-1}p_m-\\xi_j^{-1}p_n\\|_2)",
+      "bbox": null,
+      "confidence": "medium",
+      "image_path": null
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "equation_number": "3",
+      "latex": "L_p(i,j)=\\sum_{p\\in I_i}\\rho(|n_i(p)\\cdot(T_{ij}^{-1}\\pi^{-1}_{D_j}(\\pi_j(T_{ij}p))-p)|)",
+      "bbox": null,
+      "confidence": "medium",
+      "image_path": null
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "equation_number": "4",
+      "latex": "L_s(t)=\\sum_{p\\in I_t}\\rho(|\\Omega(\\xi_t^{-1}(\\pi_D^{-1}(p)))|)",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E005",
+      "page": 6,
+      "equation_number": "8",
+      "latex": "L_u=\\frac{1}{|X_u|}\\sum_{x\\in X_u}(\\Omega(x)-\\epsilon)^2",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E006",
+      "page": 6,
+      "equation_number": "9",
+      "latex": "L_e=\\frac{1}{|X_e|}\\sum_{x\\in X_e}|\\Omega(x)-\\lambda|",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E007",
+      "page": 6,
+      "equation_number": "10",
+      "latex": "L_{\\mathrm{surf}}=\\frac{1}{|X_{\\mathrm{surf}}|}\\sum_{x\\in X_{\\mathrm{surf}}}(\\Omega(x)+d_x-d_D)^2",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E008",
+      "page": 6,
+      "equation_number": "11",
+      "latex": "L=w_uL_u+w_eL_e+w_{\\mathrm{surf}}L_{\\mathrm{surf}}+w_cL_c+w_{\\mathrm{eik}}L_{\\mathrm{eik}}",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Neural Object Field",
+      "translation": "神经对象场",
+      "note": "per-video SDF/appearance field"
+    },
+    {
+      "term": "Hybrid SDF",
+      "translation": "混合 SDF",
+      "note": "uncertain/empty/near-surface evidence split"
+    },
+    {
+      "term": "Memory pool",
+      "translation": "关键帧记忆池",
+      "note": "posed historical observations"
+    }
+  ]
+}

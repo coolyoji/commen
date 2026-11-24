@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-24",
+  "actually_processed": "2026-11-24",
+  "repository": "D:\\CV-Literature\\commen",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "scope": "amodal completion, 3D reconstruction, 3D amodal completion",
+  "paperforge": {
+    "applied": true,
+    "twelve_part_notes": true,
+    "all_six_have_deep_diagnostic_card": true
+  },
+  "aris": {
+    "path": "research/aris/2026-11-24.json",
+    "entries": 6,
+    "ideas_per_entry": 3,
+    "gpu_started": false,
+    "status": "written_unrun"
+  },
+  "nature_reader": {
+    "path": "docs/md/longform/2026-11/bundlesdf-reader/paper.md",
+    "source_format": "pdf-text",
+    "source_map_parse": "verified: validate_reader_math.py --strict reports Ready: yes",
+    "formula_anchors": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008"
+    ],
+    "figure_assets": [
+      "F001",
+      "F002",
+      "T001"
+    ],
+    "missing_pages": [],
+    "low_confidence": "Eq. (2)–(3) 为可选文本重建并经 p.4 visual rendering 检查，标为 medium；其余列出的公式为 high。"
+  },
+  "zotero": {
+    "status": "verified",
+    "collection": "每日精读论文/2026/11",
+    "collection_id": 26,
+    "item_key": "1JXMKPPN",
+    "attachment_key": "1UDQITVY",
+    "top_level_item_id": 1803,
+    "attachment_id": 1804,
+    "sha256": "de0d9c654955883e59c4942d606932445e988a13471d716a8e2e8cec4176aac3",
+    "storage_sha256": "de0d9c654955883e59c4942d606932445e988a13471d716a8e2e8cec4176aac3",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\1UDQITVY\\Wen et al. - 2023 - BundleSDF.pdf",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-11-24\\backups\\zotero.sqlite.pre-bundlesdf.bak",
+    "backup_sha256": "17e7426c0a01c1a8f666eaa1477db9aa9e6be5eb0525565a70fd667c0a46e5fd",
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0,
+    "closed_before_backup_and_import": true
+  },
+  "files_written": [
+    "docs/md/2026-11-24.md",
+    "docs/html/2026-11-24.html",
+    "docs/md/longform/2026-11/bundlesdf.md",
+    "docs/md/longform/2026-11/bundlesdf-reader/paper.md",
+    "docs/md/longform/2026-11/bundlesdf-reader/source_map.json",
+    "docs/md/longform/2026-11/bundlesdf-reader/translation_notes.md",
+    "docs/md/longform/2026-11/bundlesdf-reader/assets/fig2-framework.png",
+    "docs/md/longform/2026-11/bundlesdf-reader/assets/fig4-qualitative.png",
+    "docs/md/longform/2026-11/bundlesdf-reader/assets/table1-ho3d.png",
+    "data/monthly_deep_reads/2026-11.json",
+    "data/daily_browse_notes.json",
+    "data/latest_papers.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/daily_batches/2026-11-24.json",
+    "research/selection-log/2026-11-24.json",
+    "research/aris/2026-11-24.json",
+    "research/audit/2026-11-24.json",
+    "docs/md/longform/2026-11/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/feed_history.json"
+  ],
+  "validation": {
+    "gpu_started": false,
+    "browse_pdfs_downloaded": 0,
+    "json_parse": "verified: all required daily JSON artifacts parsed",
+    "papers_exactly_six": "verified: 1 deep + 5 browse",
+    "ideas_exactly_eighteen": "verified: 6 papers x 3 unrun ideas",
+    "history_deduplication": "verified: each selected arXiv ID occurs exactly once in feed_history.json",
+    "markdown_nonempty": true,
+    "html_nonempty": true,
+    "daily_html_relative_links_verified": "verified: 7 local href targets exist",
+    "viewport_rendering": "unavailable: local browser use disabled in Work settings",
+    "zotero_hash_match": true,
+    "zotero_sqlite_quick_check": "ok",
+    "zotero_foreign_key_violations": 0
+  },
+  "git": {
+    "status": "pending_commit_push",
+    "remote": "https://github.com/coolyoji/commen.git"
+  }
+}

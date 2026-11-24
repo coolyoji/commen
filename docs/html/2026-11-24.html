@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-24 CV 文献更新</title><style>
+*{box-sizing:border-box}body{margin:0;color:#242424;background:#fff;font:17px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}main,nav{max-width:1060px;margin:auto;padding:20px 24px}nav{border-bottom:1px solid #bbb;font-size:15px}h1{font-size:29px;line-height:1.4}h2{font-size:24px;margin-top:2em;border-bottom:1px solid #ccc}h3{font-size:21px;margin-top:1.8em}a{color:#075c9b}code{font-size:.9em}ul{padding-left:1.3em}@media(max-width:600px){main,nav{padding:14px}body{font-size:16px}h1{font-size:25px}h2{font-size:22px}}</style></head><body><nav><a href="../index.html">CV 文献归档</a> · <a href="../md/2026-11-24.md">Markdown</a></nav><main><h1>2026-11-24 CV 文献更新</h1>
+<p>本批 1 篇精读、5 篇跨领域泛读。精读研究对象级动态 RGB-D 中如何把 keyframe memory、pose graph、hybrid SDF 和 neural object field 组成可撤销证据闭环。泛读刻意跨越医学逆问题、机器人贝叶斯滤波、因果泛化、连续 shape field 与计算光学，覆盖“可见性一致性、多解 posterior、遮挡捷径、连续几何先验、真实物理测量”五类能力缺口。所有 18 项 idea 均未运行，不启动 GPU；不将 plausible generation 写成 hidden-instance truth。</p>
+<p><a href="../md/longform/2026-11/bundlesdf.md">精读长文</a> · <a href="../md/longform/2026-11/bundlesdf-reader/paper.md">Nature Reader</a> · <a href="../../research/aris/2026-11-24.json">ARIS</a> · <a href="../../research/selection-log/2026-11-24.json">选文</a> · <a href="../../research/audit/2026-11-24.json">审计</a></p>
+<h2>精读：BundleSDF</h2>
+<p>BundleSDF 的关键迁移价值是 <strong>evidence accounting</strong>：历史 frame 不可视作不可撤销事实，遮挡者后的背景不应直接充当 empty-space supervision。原文在动态 RGB-D 的 pose/CD 上提供证据，但在结论中明确把 unseen parts reconstruction 留为 future work。因此本批将其作为“可见证据如何校正 history”的方法，不把它说成 complete 3D amodal 的已验证解。</p>
+<h2>泛读 1：MoDL: Model Based Deep Learning Architecture for Inverse Problems</h2>
+<p><strong>源领域与方法家族：</strong> 医学成像逆问题；unrolled model-based deep learning、共享 CNN prior、data consistency。</p>
+<p><strong>来源与边界。</strong> 只读 arXiv 摘要/公开页面和 DOI 元数据；不下载泛读 PDF。 原文事实只覆盖源任务；下面关于二维非模态、可见三维重建和完整三维 amodal 的设计均为未运行研究假设。</p>
+<h3>1. 问题和实际重要性</h3>
+<p>MRI 逆问题从欠采样测量恢复图像。直接根因是采样算子留下零空间；第二层根因是纯 CNN 会把测量冲突也解释成视觉纹理，而传统迭代正则化又缺少足够表达力。对于 amodal，RGB-D/多视角只约束可见射线，隐藏体积同样位于观测零空间。</p>
+<h3>2. 相关工作为何不够</h3>
+<p>单次端到端去伪影难以保证输出回投后仍满足测量；手写正则化能做一致性但不表示物体类别与部件结构。MoDL 将 CNN 去噪器与可解的 data-consistency 子问题循环，但源算子是线性 MRI，不是遮挡渲染。</p>
+<h3>3. 反向重建作者的思考路径</h3>
+<p>作者从变量分裂出发：让 CNN 只承担先验更新，让显式求解器只恢复与实际测量一致的部分，并跨 stage 共享参数控制规模。设计核心不是“更多网络层”，而是对两类信息使用不同更新规则。</p>
+<h3>4. 核心直觉</h3>
+<p>若把 visible RGB-D、silhouette 或射线看成 measurement operator，data consistency 能阻止生成器改写已见表面；prior step 只在未定区域提出候选。价值在于强制区分 evidence 与 prior，而非让先验自动知道背面。</p>
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>被桌板遮住的椅子 RGB-D、相机和可见 mask → differentiable renderer 计算可见射线残差 → data-consistency step 固定 measured depth/mask 与 first-hit free space → 3D CNN/SDF prior step 更新 unknown latent → 交替 T 次 → 输出锁定可见证据的 mask、visible mesh 与 K 个 complete-shape candidates。若遮挡 mask 被当成完整 silhouette，算子本身就错误，交替优化会更自信地错。</p>
+<h3>6. 公式、变量和优化行为</h3>
+<p>MoDL 可抽象为 $x^{k+1}=\mathrm{DC}(z^k;y,A)$、$z^{k+1}=D_\theta(x^{k+1})$，其中 $A$ 是测量算子、$y$ 是测量、$D_\theta$ 是共享 learned prior。迁移中 $A$ 应是带可见性/第一命中规则的渲染器，不能用“完整实例 mask”偷换。删除 DC 时可见区域可被先验篡改；删除 prior 时零空间没有形状约束。</p>
+<h3>7. 按“问题 → 实验设计 → 答案”解读实验</h3>
+<p>原文以 MRI 加速为问题，比较 model-based unrolling、深度去噪和传统方法，回答共享 CNN 加显式一致性能否降低重建误差。该实验不含遮挡、实例身份或新增视角；因此只支持“数据一致性与学习先验可分工”的机制，不支持 amodal 成功。</p>
+<h3>8. 论文真正留下的结论</h3>
+<p>源证据支持在已知前向算子下用 unrolled consistency+prior 重建欠采样图像。遮挡的可见性算子、遮挡者身份和未知背面分布需要在目标任务重新建立。</p>
+<h3>9. 最脆弱的隐含前提</h3>
+<p>目标的 measurement operator 必须正确：相机外参、深度尺度、射线 first-hit、目标/遮挡者分离都不能错。结构相关缺失不是独立噪声；错误 mask 会让 DC 把真实隐藏部件永久排除。</p>
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>40 个网格、T=4、同参数和训练步数，CPU 先跑解析候选重投影。</p>
+<h3>11. 最强反例</h3>
+<p>两把椅子前视 RGB-D 完全相同而背部横梁不同；任何正确 DC 都无法选出真横梁。若模型把其中一个输出当确定真值，错误来自先验而非 DC。</p>
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先试验。诊断卡：症状是输出更清晰却侵入测得空间；根因一是先验越过观测，根因二是遮挡算子被错误简化；作用点是 renderer-based DC；前提是可见性与身份正确；触发器是 mask 漏分和透明/反光；反证是保持可见测量不变、交换隐藏拓扑。二维适合锁定 visible pixels，visible 3D 适合射线一致，complete 3D 必须输出多候选。</p>
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>可见性一致性消融</strong>：步骤：把 renderer DC 改为二值 mask DC，再比较对真实挡板的隐藏误差。 假设：first-hit 与 unknown 分账比普通 mask 更关键。 最小实验：三遮挡机制、三模型、同迭代数。 阳性：接触挡板组仅 visibility-aware 改善。 阴性：二值 DC 同样好，说明算子细节不是瓶颈。 无信号：无差异则检查挡板是否覆盖分歧区。 贡献：检验算子错配。 风险：合成渲染与真实反射差异。 与原论文关系：拆解 MoDL 的 DC 模块。</p>
+<p>2. <strong>prior-only 的可见篡改诊断</strong>：步骤：固定生成器，向 visible depth 注入小冲突，测 prior 是否吞掉残差。 假设：正确 DC 应把错误定位为观测冲突而非改形状。 最小实验：20 个对象、固定 K 候选、比较 prior-only/DC/DC+robust loss。 阳性：DC 维持 visible error 上界且 hidden 多解保留。 阴性：DC 仍篡改已见面，检查 pose 与权重。 无信号：无冲突效应则增加有意义的测量偏差。 贡献：把稳定性转成可检验约束。 风险：鲁棒损失可能过度拒绝真新证据。 与原论文关系：挑战 learned prior 的证据服从性。</p>
+<p>3. <strong>后到视角的交替重评分</strong>：步骤：把第 6 帧作为只用于候选重评分的 held-out measurement。 假设：新增视角应只淘汰与该视角冲突的 candidate。 最小实验：单解、K 候选、K+DC 三组。 阳性：candidate coverage 保持且淘汰正确。 阴性：所有候选同减，说明算子/身份错。 无信号：不改变则确认第 6 帧有视差。 贡献：让 complete 3D 接受新证据。 风险：真解可能不在候选库。 与原论文关系：将 MoDL 从单解恢复改为 posterior filter。</p>
+<h2>泛读 2：Differentiable Particle Filters: End-to-End Learning with Algorithmic Priors</h2>
+<p><strong>源领域与方法家族：</strong> 机器人状态估计与贝叶斯滤波；learned proposal、particle belief、differentiable resampling。</p>
+<p><strong>来源与边界。</strong> 只读 arXiv 摘要/公开页面和 RSS DOI 元数据；不下载泛读 PDF。 原文事实只覆盖源任务；下面关于二维非模态、可见三维重建和完整三维 amodal 的设计均为未运行研究假设。</p>
+<h3>1. 问题和实际重要性</h3>
+<p>源任务在部分可知运动与观测模型下跟踪状态。直接根因是非线性、遮挡和多峰观测使高斯近似失效；第二层根因是粒子滤波的 proposal/resampling 若不可学习，有限粒子会浪费在低似然区域。Amodal 完整形状与位姿同样是随时间被部分观测更新的多峰 belief。</p>
+<h3>2. 相关工作为何不够</h3>
+<p>单个 RNN 可拟合轨迹但丢失 prediction/measurement/resampling 的解释；EKF 假设局部高斯；传统 PF 的固定 proposal 对复杂视觉观测样本效率低。DPF 保留算法骨架并学习各步骤，但不会解决没有新增可辨证据的形状多解。</p>
+<h3>3. 反向重建作者的思考路径</h3>
+<p>作者把 probabilistic state-estimation 的 prediction、observation likelihood、proposal 与 resampling 设计成可训练组件；这样观察模型可从数据学习，同时粒子仍能表达近似 posterior。</p>
+<h3>4. 核心直觉</h3>
+<p>在三维 amodal 中，一个 particle 可以是“完整 SDF 候选 + pose + 可见性 state”，权重只应由真实可见深度/mask/触碰更新。它比单一 mesh 更诚实，但有限 K 仍会发生 mode collapse。</p>
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>视频中杯柄先被挡住后重显露 → K 个 shape-pose particles 预测下一时刻 → renderer 在 observed pixels/depth 上计算 likelihood，遮挡者后方不计负似然 → resampling 保留高权重但强制多样性下限 → 输出二维边界候选、可见三维状态与 complete 3D posterior。若当前观测对两个杯柄候选无区分力，权重应保持接近而不是因 history length 自动塌缩。</p>
+<h3>6. 公式、变量和优化行为</h3>
+<p>贝叶斯递推为 $p(x_t|y_{1:t})\propto p(y_t|x_t)\int p(x_t|x_{t-1})p(x_{t-1}|y_{1:t-1})dx_{t-1}$。particle filter 用 $(x_t^k,w_t^k)$ 离散近似；可微 proposal、measurement model 和 soft/learned resampling 让梯度优化参数。迁移时 $y_t$ 必须仅包含有来源的可见证据，$x_t$ 不应只含一个 deterministic shape latent。</p>
+<h3>7. 按“问题 → 实验设计 → 答案”解读实验</h3>
+<p>源实验比较端到端粒子滤波、传统滤波和黑盒序列模型，回答在算法先验下学习 proposal/observation 是否提高状态估计。它不测完整 mesh、遮挡者归属或 posterior coverage；对目标任务的证据是机制类比。</p>
+<h3>8. 论文真正留下的结论</h3>
+<p>可学习粒子滤波支持多峰状态与测量更新。其高权粒子只是模型条件概率，不是隐藏表面的真实证明。</p>
+<h3>9. 最脆弱的隐含前提</h3>
+<p>particle state 必须包含能解释新观测的自由度；likelihood 需校准且不把 occluder、历史生成或错误 flow 当 measurement。K 太小、resampling 太早、候选初始化偏置都会把真 mode 丢掉。</p>
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>20 个物体、8 帧、K∈{1,2,4}、固定解析 renderer，CPU 1 天。</p>
+<h3>11. 最强反例</h3>
+<p>两种背面从所有拍摄帧都被同一挡板遮住；任何 measurement model 给出的权重只是先验偏好。把其中一个 particle 采样更多并不能制造区分力。</p>
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>有条件试验。诊断卡：症状是视频 belief 看似平滑却迅速只剩错候选；根因一是有限粒子退化；根因二是 likelihood 将无关时间或遮挡者写成证据；作用点是 proposal/resampling/measurement 分离；前提是候选涵盖真解；失败触发是长完全遮挡和同实例混淆；反证是无区分帧后 posterior 不应收缩。</p>
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>无区分帧后的 ESS 检验</strong>：步骤：将后续帧分为揭露/不揭露候选差异两组，记录 ESS 与后验熵。 假设：不揭露帧不应系统降低 posterior entropy。 最小实验：K=4，DPF/DPF 无 diversity/单解，固定总 renderer 次数。 阳性：仅揭露帧引起正确熵下降。 阴性：不揭露也塌缩，说明历史捷径。 无信号：无熵变则检查 likelihood 是否读到新测量。 贡献：检测不可观测多解。 风险：熵高可来自噪声而非有用多样性。 与原论文关系：检验 measurement update 的含义。</p>
+<p>2. <strong>遮挡者归属交换</strong>：步骤：在相同 depth/RGB 残差下交换挡板与目标的 instance label。 假设：没有归属门控的 likelihood 会把挡板当目标形状证据。 最小实验：20 条短序列，比较 raw residual、ID-gated residual、oracle ID。 阳性：ID gate 接近 oracle 且减少错误重采样。 阴性：raw residual 同样好，说明场景没有真正混淆。 无信号：无差异则提升遮挡比例与相似纹理。 贡献：把测量来源纳入 PF。 风险：真实 ID 也会漂移。 与原论文关系：挑战 observation model 只看像素残差。</p>
+<p>3. <strong>K-预算 Pareto</strong>：步骤：固定总网络调用，以小 K 多 refinement 和大 K 少 refinement 对比。 假设：存在覆盖与可见精度的预算拐点。 最小实验：K=1,2,4,8，等算力，报告 coverage、visible error、ESS。 阳性：出现稳定 Pareto。 阴性：更大 K 只增加同质粒子。 无信号：全平则初始化而非 K 为瓶颈。 贡献：将 compute 列为迁移条件。 风险：解析候选忽略真实训练成本。 与原论文关系：连接 source resampling 与目标系统约束。</p>
+<h2>泛读 3：Invariant Risk Minimization</h2>
+<p><strong>源领域与方法家族：</strong> 因果泛化与分布外学习；invariant representation、multi-environment risk constraint。</p>
+<p><strong>来源与边界。</strong> 只读 arXiv 摘要/公开页面；不下载泛读 PDF。 原文事实只覆盖源任务；下面关于二维非模态、可见三维重建和完整三维 amodal 的设计均为未运行研究假设。</p>
+<h3>1. 问题和实际重要性</h3>
+<p>源问题是训练与测试环境中相关但非因果的特征会变化。直接根因是 ERM 选择最易预测的相关性；第二层根因是训练环境不足或标签机制不变性假设不成立。Amodal 数据常把某类遮挡者、姿态和完整形状共现，模型可用挡板形状而非目标证据猜隐藏部件。</p>
+<h3>2. 相关工作为何不够</h3>
+<p>数据增广只模拟部分变化，ERM 仍会利用剩余捷径；单一 domain-generalization 分数可能隐藏某个 occluder domain 崩溃。IRM 通过寻找能让同一 classifier 在多个环境中最优的 representation 约束学习，但它不让缺失区域变得可观测。</p>
+<h3>3. 反向重建作者的思考路径</h3>
+<p>作者将环境间共享的稳定预测关系当作学习对象，而不是把所有相关特征都当信号。迁移时应把环境定义为可干预的遮挡机制，而非随机 shuffle 的 train split。</p>
+<h3>4. 核心直觉</h3>
+<p>若真实目标形状线索在多种挡板/背景下稳定，而遮挡者外观变化，IRM 风格约束可降低捷径依赖。它只能改善 prior 的选择偏差，不能解决同可见面异背面的物理多解。</p>
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>完整物体渲染成 RGB-D；环境 e 由挡板材质、接触位置、背景、相机共同定义 → encoder 输出 object evidence latent → shared amodal head 在所有 e 上用同一 predictor → penalty 抑制只在单个遮挡环境有效的特征 → 输出 hidden mask/occupancy prior；visible rays 和后续视角仍作为独立 evidence channel。若不同环境改变了目标类别比例，IRM 可能错误压制真正有用形状线索。</p>
+<h3>6. 公式、变量和优化行为</h3>
+<p>IRM 的目标可写作寻找 $\Phi$ 使同一个 $w$ 对每个环境风险 $R^e(w\circ\Phi)$ 都最优；实践中常以 ERM 加梯度 penalty 的近似实现。迁移中 $e$ 应来自遮挡机制干预，$w$ 不能看到将遮挡者身份泄漏为标签的 token。删掉 environment constraint 时模型可再次依赖背景；环境定义错误时 penalty 会压制因果特征。</p>
+<h3>7. 按“问题 → 实验设计 → 答案”解读实验</h3>
+<p>原文在合成与真实环境变化中研究 invariant predictors 的泛化行为，回答环境稳定关系能否优于 ERM。它没有评估像素级遮挡、三维 SDF 或多视角证据，所以不能把 IRM 的分布外结论等同为 hidden geometry 更准确。</p>
+<h3>8. 论文真正留下的结论</h3>
+<p>源证据支持在特定多环境因果设定下抑制某些相关捷径。对于 amodal，只有遮挡 environments 覆盖真实变化且标签机制稳定时才是高优先假设。</p>
+<h3>9. 最脆弱的隐含前提</h3>
+<p>每个环境需要足够的目标形状多样性；遮挡机制不能与真正的背面拓扑完全绑定。环境数量太少时，错误特征也可能看似 invariant；相机变化若改变可见几何本身，稳定性约束会把可辨证据误当 nuisance。</p>
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>40 个物体×4 环境，ERM/IRM/IRM-no-visibility，CPU 诊断后再训练。</p>
+<h3>11. 最强反例</h3>
+<p>训练集中只有带横梁的椅子被手遮挡、无横梁椅子被盒子遮挡；横梁与手同时成为“稳定”的环境特征，IRM 无法区分其因果方向。</p>
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先诊断，不应当作 completion 模块。诊断卡：症状是随机 mask 测试高分、真实接触遮挡崩溃；根因一是遮挡-目标共现；根因二是环境划分不足以识别因果方向；作用点是 prior encoder 的环境不变性；前提是环境干预独立于完整 shape；触发器是 label shift、相机几何变化；反证是保持目标不变只换遮挡者时输出仍改变。二维可检验 hidden mask prior，visible 3D 检验 pose/depth 稳定，complete 3D 仍需候选覆盖。</p>
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>遮挡环境正交化</strong>：步骤：在目标、挡板、相机三因子上做全因子随机化，再训练 ERM/IRM。 假设：只有正交化后 IRM 才能真正在抑制遮挡捷径。 最小实验：40 物体、4 环境，保持类别平衡。 阳性：最差环境 hidden IoU 提升而 visible 不降。 阴性：IRM 仍依赖挡板，说明环境不足。 无信号：无差异则 ERM 未用到捷径。 贡献：将数据机制作为因果变量。 风险：程序化环境覆盖不足。 与原论文关系：直接检验 IRM 的环境假设。</p>
+<p>2. <strong>挡板反事实互换</strong>：步骤：固定目标、相机和可见率，只交换挡板材质/位置。 假设：正确 object prior 对无关挡板变化应近似不变。 最小实验：比较 latent distance、hidden output distance 与 ray residual。 阳性：IRM 的输出变化更小且不牺牲新可见边界。 阴性：输出仍改变，表示 nuisance 泄漏。 无信号：全稳定则增加接触遮挡和相似纹理。 贡献：量化跨环境不变性。 风险：某些挡板位置真的改变可观测性。 与原论文关系：反事实压力测试。</p>
+<p>3. <strong>从 IRM 到候选而非单解</strong>：步骤：用 invariant encoder 只构造 shape prior，再把 posterior 候选交给可见性 likelihood。 假设：减少捷径不应被误解为降低真实多解。 最小实验：ERM/IRM 各接 K=2 candidates，比较 coverage 和 calibration。 阳性：IRM 降低错模板且多解仍存在。 阴性：coverage 下降，说明 invariant loss 过度压缩。 无信号：无差异则先验不是瓶颈。 贡献：分离选择偏差与不可观测性。 风险：K 候选实现会混淆效果。 与原论文关系：把因果 DG 接入 amodal posterior。</p>
+<h2>泛读 4：DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation</h2>
+<p><strong>源领域与方法家族：</strong> 连续三维形状表示与 shape completion；auto-decoder latent code、continuous SDF、test-time latent optimization。</p>
+<p><strong>来源与边界。</strong> 只读 arXiv 摘要/公开页面、CVPR DOI 与官方代码入口；不下载泛读 PDF。 原文事实只覆盖源任务；下面关于二维非模态、可见三维重建和完整三维 amodal 的设计均为未运行研究假设。</p>
+<h3>1. 问题和实际重要性</h3>
+<p>源任务以连续函数表示 shape 并从部分 SDF/点观测恢复 latent。直接根因是离散体素受分辨率限制；第二层根因是完整形状流形和部分观测需要在同一坐标连续对齐。Amodal 需要同样的连续查询，但不能把 latent prior 的零水平集误说成 unseen truth。</p>
+<h3>2. 相关工作为何不够</h3>
+<p>体素难扩展、点集缺少内外符号、mesh parameterization 受拓扑限制。DeepSDF 的 auto-decoder 学每个训练 shape 的 latent code 与共享 decoder；测试时从 partial samples 优化 code。其风险是 latent code 会把缺失区域投到常见类别原型。</p>
+<h3>3. 反向重建作者的思考路径</h3>
+<p>作者把网络看成可微形状生成器：训练时同时优化 codes 和 decoder，测试时固定 decoder 仅调整 code。这样 partial observation 的信息通过 SDF residual 进入 latent，而表面查询保持连续。</p>
+<h3>4. 核心直觉</h3>
+<p>迁移时应将 visible depth/ray first-hit 转成 partial SDF constraints，只用它们优化 posterior code；unknown 空间不加伪负标签。连续 field 可给二维投影、visible mesh 与 complete-shape candidates 共用一个几何接口。</p>
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>被柜门遮住的椅子 RGB-D、多视角 pose → 将已测表面、first-hit 前 free space 和遮挡后 unknown 编成 signed/unsigned SDF samples → frozen decoder $f_\theta(z,x)$ 以 K 个 code 初始化 → 只在证据样本上优化 z，并保留 K 个局部极值 → ray/rendering 检查 → 输出 candidate complete SDF。若训练类别没有真实背部拓扑，优化会收敛到漂亮但错误的 code。</p>
+<h3>6. 公式、变量和优化行为</h3>
+<p>DeepSDF 使用 $f_\theta(z,x)\approx s$ 表示 shape-conditioned signed distance；测试可最小化观测样本上的 $\sum_i \ell(f_\theta(z,x_i),s_i)+\lambda\|z\|^2$。迁移中 samples 必须区分 surface、reliably empty 与 unknown；把 unknown 设为正/负 SDF 会把可见性缺失伪造成几何事实。删除 latent regularizer 会过拟合噪声，删除 multi-start 会掩盖多峰。</p>
+<h3>7. 按“问题 → 实验设计 → 答案”解读实验</h3>
+<p>原文评估 continuous representation、shape completion 与 reconstruction，回答 auto-decoder SDF 能否表示和补全形状。源数据是完整 shape distribution；其 metric 不验证由真实外部遮挡造成的结构相关缺失，也不评估后到观测的候选淘汰。</p>
+<h3>8. 论文真正留下的结论</h3>
+<p>该机制支持连续几何查询和 partial-sample fitting；它不能给无法观测的背面提供证据，只能给出训练分布下的 plausible modes。</p>
+<h3>9. 最脆弱的隐含前提</h3>
+<p>目标实例必须在训练 latent manifold 附近，坐标/尺度需正确，surface/free-space labels 要可靠；薄部件和不在训练形状流形的内部结构会被 latent prior 吞掉。多初始值也不保证找到真 posterior modes。</p>
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>30 个物体、K=1/2/4、等总 latent steps，解析 SDF samples，CPU 1–2 天。</p>
+<h3>11. 最强反例</h3>
+<p>两个椅子有相同可见座面与腿，但一个背面有开放洞、一个为封闭板；若训练集中洞稀少，所有 code 都可收敛到封闭板而观测 loss 相同。</p>
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先、需多解审计。诊断卡：症状是连续 mesh 平滑但拓扑错；根因一是 latent manifold 覆盖不足；根因二是未知区域被错误标注或被 MAP 单解压缩；作用点是 evidence-aware code fitting 与 multi-start；前提是训练流形覆盖；触发器是长尾拓扑/薄部件/尺度错；反证是同观测异拓扑；二维只可靠输出投影候选，完整三维要 coverage 而非单 CD。</p>
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>unknown 不入 SDF 符号监督</strong>：步骤：比较将遮挡后体积标为空、跳过、或仅作为弱不确定区。 假设：错误符号监督比 prior 容量更易造成 hidden 删除。 最小实验：三种 ray 标签、K=2，固定 decoder/steps。 阳性：跳过 unknown 降低 free-space intrusion 且 coverage 不降。 阴性：空标签同样好，说明遮挡未覆盖分歧区。 无信号：无差异则增强接触遮挡。 贡献：检验 evidence bookkeeping。 风险：真实深度噪声改变 surface band。 与原论文关系：改造 test-time fitting 的样本集。</p>
+<p>2. <strong>multi-start 是否真多峰</strong>：步骤：将 K 个 code 结果按 chamfer/latent clustering 去重，再与 held-out view 比较。 假设：表面不同的 K 只有在揭露视角中有覆盖价值。 最小实验：K=1/2/4、等总步数。 阳性：coverage 提升且候选分歧对应真实拓扑。 阴性：K 增加但结果同质，说明 optimization basin 同一。 无信号：全无差异则初始化或 decoder 太强。 贡献：防止把采样数量当不确定性。 风险：真 mode 可能不在 latent flow。 与原论文关系：检验 posterior 多样性。</p>
+<p>3. <strong>visible residual 与 hidden truth 解耦</strong>：步骤：构造两个模型，visible residual 相近但候选覆盖不同。 假设：可见重建好不等于完整 shape 对。 最小实验：固定 visible loss 对齐，再测 held-out hidden F-score。 阳性：指标脱钩显著，支持新增 coverage metric。 阴性：两者一致，说明数据有泄漏。 无信号：无差异则降低可见信息。 贡献：揭露传统 CD 的盲区。 风险：合成对象可能过于规则。 与原论文关系：挑战 source completion 的评价外推。</p>
+<h2>泛读 5：Virtual Wave Optics for Non-Line-of-Sight Imaging</h2>
+<p><strong>源领域与方法家族：</strong> 非视线瞬态成像与计算光学；phasor field、virtual wave optics、physics-based inverse propagation。</p>
+<p><strong>来源与边界。</strong> 只读 arXiv 摘要/公开页面与 Nature DOI/Crossref 元数据；不下载泛读 PDF。 原文事实只覆盖源任务；下面关于二维非模态、可见三维重建和完整三维 amodal 的设计均为未运行研究假设。</p>
+<h3>1. 问题和实际重要性</h3>
+<p>NLOS 从墙面间接反射的瞬态光信号恢复视线外结构。直接根因是相机没有直接看到目标；第二层根因是每个时间 bin 混合大量光路，逆问题严重病态。Amodal 遮挡也看不见目标，但通常没有这些额外的 time-of-flight 测量，因此不能把 NLOS 的可恢复性直接搬到普通 RGB。</p>
+<h3>2. 相关工作为何不够</h3>
+<p>把间接光当几何纹理会丢失传播相位/路径结构，纯学习方法也可能用场景先验幻觉隐藏物。phasor-field 方法通过虚拟波场传播编码物理前向模型；但其硬件、墙面、时间分辨率和标定假设与日常视觉有巨大错配。</p>
+<h3>3. 反向重建作者的思考路径</h3>
+<p>作者以虚拟波光学重写 transient transport，使隐藏表面的传播/聚焦可按波传播规则计算，而不是让黑盒仅从墙面亮度猜测。它强调测量模型决定可辨识性。</p>
+<h3>4. 核心直觉</h3>
+<p>对 amodal 的可迁移思想不是调用 phasor field 网络，而是建立“证据通道等级”：直接 RGB-D first-hit 是强测量，已知反射/多径/触觉是条件测量，遮挡后普通像素没有测量。系统应只让有物理路径的信号收缩 hidden posterior。</p>
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>若机器人具备时间分辨传感器：墙面 transient histogram、光源/墙面/相机标定 → phasor field/传播 operator → 隐藏表面候选的时间响应 likelihood → 候选权重更新 → 输出可被物理观测支持的 2D contour、visible 3D 与 complete 3D posterior。普通单帧 RGB 没有该 operator，只能将该迁移标为不可直接使用；此时它只能指导证据/先验分离的评估设计。</p>
+<h3>6. 公式、变量和优化行为</h3>
+<p>源方法用已知传播算子把 transient signal 映射为虚拟波场并聚焦。概念上为 $y=\mathcal{T}(x)+\eta$，其中 $\mathcal{T}$ 包含多跳光路和时间响应；目标不是直接最小化像素差。迁移到视觉时，只有当传感器和几何标定确实给出 $\mathcal{T}$ 时才可用类似 likelihood。删掉物理算子后只剩先验拟合。</p>
+<h3>7. 按“问题 → 实验设计 → 答案”解读实验</h3>
+<p>原文研究不同 NLOS 几何和瞬态测量下的隐藏成像，回答 virtual wave propagation 是否能从间接光恢复结构。它不评估遮挡对象的 RGB amodal mask、一般三维类别先验或视频 identity。</p>
+<h3>8. 论文真正留下的结论</h3>
+<p>源证据支持在特定硬件与传输模型下从间接光获得额外测量。对于无瞬态设备的 RGB/RGB-D amodal，该论文主要提供可观测性分析与反例，不是可直接复用模块。</p>
+<h3>9. 最脆弱的隐含前提</h3>
+<p>需要纳秒/皮秒级时间分辨、可标定光源/墙面/相机、符合模型的反射与足够信噪比。多径、镜面/半透明材质、未知墙几何或时间校准误差会让重建产生伪结构。</p>
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>合成 transient 与 RGB-D 的 20 个双候选场景，先做无训练 likelihood 诊断。</p>
+<h3>11. 最强反例</h3>
+<p>墙面粗糙度或光源时间响应估错会让两种不同隐藏形状产生相似 phasor response；系统可能比 RGB prior 更自信地输出错误凹槽。</p>
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>仅供启发，除非目标系统拥有间接测量硬件。诊断卡：症状是模型把“看不到”都解释成可重建；根因一是缺少物理观测，根因二是把先验生成与测量反演混淆；作用点是 explicit forward likelihood；前提是传感器/标定；触发器是多径和材质；反证是去掉 transient data 后不应保留同等确定性。二维普通 RGB 无可靠直接迁移，visible 3D 只在标定传感器下条件可用，complete 3D 仍需 posterior 而非单 mesh。</p>
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>有无间接测量的可观测性对照</strong>：步骤：保持直接 RGB-D 不变，仅增加或删除合成 transient wall signal。 假设：正确间接测量才应提高候选淘汰率。 最小实验：20 个双候选场景，准确/缺失 transient 三组。 阳性：准确组提升 coverage-to-decision。 阴性：缺失组仍同样确定，说明 prior 泄漏。 无信号：无变化则信号不覆盖分歧形状。 贡献：区分测量价值与生成先验。 风险：仿真传输过理想。 与原论文关系：直接检验 source physical operator。</p>
+<p>2. <strong>错标定负对照</strong>：步骤：扫描墙面法线、光源时延和相机位置误差。 假设：正确系统应在 calibration error 增大时降低似然而非输出更自信。 最小实验：相同候选、固定噪声，测后验校准。 阳性：置信度随标定误差恶化而下降。 阴性：错误标定仍强化单解，说明 likelihood 未校准。 无信号：无灵敏度则 operator 未被真正使用。 贡献：暴露硬件假设。 风险：真实材质误差更复杂。 与原论文关系：最强反例驱动的可靠性试验。</p>
+<p>3. <strong>普通 RGB 的证据边界标签</strong>：步骤：在 RGB/RGB-D 数据中明确标注 direct/occluded/indirect-available 三类体素。 假设：显式 unknown 标签能减少把遮挡后像素当负证据。 最小实验：只训练小网格分类器，比较有/无 evidence-type token。 阳性：false empty 降且拒答更校准。 阴性：没有传感器仍强收缩，说明 token 被当语义捷径。 无信号：无差异则标签未进入网络。 贡献：把 NLOS 原理转成无硬件也可做的审计。 风险：标签需要可见性真值。 与原论文关系：用 source 作为证据分层启发，而非模块复制。</p></main></body></html>

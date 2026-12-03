@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "deep_read": [
+    "arxiv:2306.16329"
+  ],
+  "browse": [
+    "arxiv:2011.05288",
+    "arxiv:1703.04977",
+    "arxiv:1711.10561",
+    "arxiv:1806.01261",
+    "arxiv:2007.02084"
+  ],
+  "status": "content_ready_zotero_verified_git_pending",
+  "files": [
+    "docs/md/2026-12-03.md",
+    "docs/html/2026-12-03.html",
+    "docs/md/longform/2026-12/diffcomplete.md",
+    "docs/md/longform/2026-12/diffcomplete-reader/paper.md",
+    "research/aris/2026-12-03.json",
+    "research/selection-log/2026-12-03.json",
+    "research/audit/2026-12-03.json"
+  ]
+}

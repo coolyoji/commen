@@ -1,11 +1,12 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "essays": [
     {
-      "title": "BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects",
-      "path": "docs/md/longform/2026-11/bundlesdf.md",
-      "reader": "docs/md/longform/2026-11/bundlesdf-reader/paper.md",
-      "status": "source_grounded"
+      "slug": "diffcomplete",
+      "title": "DiffComplete: Diffusion-based Generative 3D Shape Completion",
+      "path": "docs/md/longform/2026-12/diffcomplete.md",
+      "reader": "docs/md/longform/2026-12/diffcomplete-reader/paper.md",
+      "status": "source_grounded_verified"
     }
   ]
 }

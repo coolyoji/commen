@@ -135,3 +135,10 @@
 ## 2026-09-24
 
 精读 UniAS；泛读 AusSmoke/MultiNatSmoke、Hyperspectral Smoke Segmentation、Open-World Semantic Segmentation with Sensitivity Modeling、HDMamba-YOLO、BRL。详见 [当天页面](md/2026-09-24.md) 和 [精读长文](md/longform/2026-09/2026-09-24-unias.md)。
+
+
+## 2026-12-03
+
+- 精读：DiffComplete: Diffusion-based Generative 3D Shape Completion（2023-06，NeurIPS 2023）
+- 泛读：Frontier Information Gain、Bayesian Vision Uncertainty、Physics Informed Deep Learning、Relational Inductive Biases、Multi-Sensor Next-Best-View。
+- 迁移主线：多候选后验、主动辨识、证据/先验分账与组合约束。

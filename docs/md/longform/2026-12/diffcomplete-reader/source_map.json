@@ -1,0 +1,74 @@
+{
+  "source": "https://arxiv.org/pdf/2306.16329",
+  "pages": 16,
+  "equations": [
+    {
+      "id": "E001",
+      "page": 3,
+      "confidence": "medium",
+      "latex": "q(x_t|x_0)=N(sqrt(alpha_bar_t)x_0,(1-alpha_bar_t)I)"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "confidence": "medium",
+      "latex": "E[||epsilon-epsilon_theta(x_t,t,c)||_2^2]"
+    },
+    {
+      "id": "E003",
+      "page": 5,
+      "confidence": "medium",
+      "latex": "f_fused=sum_i M_i f_i / (sum_i M_i + delta)"
+    }
+  ],
+  "entries": [
+    {
+      "id": "S001",
+      "page": 1,
+      "kind": "abstract",
+      "claim": "conditional diffusion for 3D range-scan shape completion"
+    },
+    {
+      "id": "S002",
+      "page": 1,
+      "kind": "introduction",
+      "claim": "hierarchical aggregation and occupancy-aware fusion"
+    },
+    {
+      "id": "E001",
+      "page": 3,
+      "kind": "equation",
+      "claim": "forward diffusion on volumetric TSDF/TUDF"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "kind": "equation",
+      "claim": "noise prediction objective"
+    },
+    {
+      "id": "E003",
+      "page": 5,
+      "kind": "method",
+      "claim": "occupancy-aware fusion"
+    },
+    {
+      "id": "R001",
+      "page": 7,
+      "kind": "table",
+      "claim": "3D-EPN l1 results"
+    },
+    {
+      "id": "R002",
+      "page": 8,
+      "kind": "table",
+      "claim": "unseen categories and multi-condition results"
+    },
+    {
+      "id": "F001",
+      "page": 1,
+      "kind": "figure",
+      "claim": "single/multiple partial shape examples"
+    }
+  ]
+}

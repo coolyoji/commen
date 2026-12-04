@@ -94,7 +94,12 @@
     "zotero_foreign_key_violations": 0
   },
   "git": {
-    "status": "local_commit_retained_remote_pending",
-    "remote": "https://github.com/coolyoji/commen.git"
+    "status": "local_commit_retained_remote_unreachable",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "content_commit": "d119808d02c9e3a8533994f107747915b6980476",
+    "push_attempt": "git -c http.version=HTTP/1.1 push origin main",
+    "push_result": "failed: could not connect to github.com:443",
+    "reachability_check": "remote unreachable",
+    "remote_main_hash": "unavailable: remote not reachable"
   }
 }

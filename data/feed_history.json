@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "days": [
     {
       "date": "2026-09-23",
@@ -462,6 +462,26 @@
       "html": "docs/html/2026-12-03.html",
       "aris": "research/aris/2026-12-03.json",
       "selection_log": "research/selection-log/2026-12-03.json"
+    },
+    {
+      "date": "2026-12-04",
+      "deep_read": [
+        "arxiv:2107.09584"
+      ],
+      "browse": [
+        "arxiv:2006.05301",
+        "arxiv:1706.03762",
+        "arxiv:1706.04599",
+        "arxiv:1806.07366",
+        "arxiv:1612.08498"
+      ],
+      "status": "content_ready_zotero_verified_git_pending",
+      "deep_count": 1,
+      "browse_count": 5,
+      "markdown": "docs/md/2026-12-04.md",
+      "html": "docs/html/2026-12-04.html",
+      "aris": "research/aris/2026-12-04.json",
+      "selection_log": "research/selection-log/2026-12-04.json"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "deep_read": [
+    "arxiv:2107.09584"
+  ],
+  "browse": [
+    "arxiv:2006.05301",
+    "arxiv:1706.03762",
+    "arxiv:1706.04599",
+    "arxiv:1806.07366",
+    "arxiv:1612.08498"
+  ],
+  "status": "content_ready_zotero_verified_git_pending",
+  "files": [
+    "docs/md/2026-12-04.md",
+    "docs/html/2026-12-04.html",
+    "docs/md/longform/2026-12/active-3d-vision-touch.md",
+    "docs/md/longform/2026-12/active-3d-vision-touch-reader/paper.md",
+    "research/aris/2026-12-04.json",
+    "research/selection-log/2026-12-04.json",
+    "research/audit/2026-12-04.json"
+  ]
+}

@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "essays": [
     {
-      "slug": "diffcomplete",
-      "title": "DiffComplete: Diffusion-based Generative 3D Shape Completion",
-      "path": "docs/md/longform/2026-12/diffcomplete.md",
-      "reader": "docs/md/longform/2026-12/diffcomplete-reader/paper.md",
+      "slug": "active-3d-vision-touch",
+      "title": "Active 3D Shape Reconstruction from Vision and Touch",
+      "path": "docs/md/longform/2026-12/active-3d-vision-touch.md",
+      "reader": "docs/md/longform/2026-12/active-3d-vision-touch-reader/paper.md",
       "status": "source_grounded_verified"
     }
   ]

@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-04",
+  "policy": "docs/browse-transfer-policy.md",
+  "counts": {
+    "deep": 1,
+    "browse": 5
+  },
+  "target_gaps": [
+    "主动获得新证据",
+    "缺失机制建模",
+    "跨视角证据路由",
+    "置信度与拒答",
+    "视频时序状态",
+    "旋转/视角等变"
+  ],
+  "diversity": "五篇泛读覆盖缺失数据生成模型、attention 路由、概率校准、连续时间状态和群等变表示，来自五个方法家族；精读另聚焦主动视觉触觉闭环。",
+  "search_gaps": [
+    "泛读只读取 arXiv 摘要/公开页面，未下载 PDF；所有迁移实验未运行。",
+    "精读证据主要来自仿真 CAD，真实触觉部署和遮挡实例身份仍待核验。",
+    "校准与等变论文提供机制原则，不直接提供隐藏几何真值。"
+  ],
+  "duplicate_check": "按历史 feed_history.json 对选定 arXiv ID 去重；本批 6 个 ID 均为新条目。",
+  "deep": {
+    "id": "arxiv:2107.09584",
+    "title": "Active 3D Shape Reconstruction from Vision and Touch",
+    "source_domain": "主动视觉触觉三维重建",
+    "method_family": "haptic simulator、mesh chart deformation、learned active-touch policies",
+    "sources": [
+      "https://arxiv.org/abs/2107.09584",
+      "https://arxiv.org/pdf/2107.09584",
+      "https://github.com/facebookresearch/Active-3D-Vision-and-Touch"
+    ],
+    "why": "它把“获取更多证据”本身纳入三维重建，而不是把视觉或触觉当成固定输入。对三维 amodal 的直接启发是：当隐藏表面无法由当前视角辨识时，系统应选择一次能最大减少候选形状歧义的触觉/视觉动作。",
+    "transferable_mechanism": "把观测动作作为 inference loop 的一部分，用当前 shape belief 选择下一次最有信息的触点/视角。",
+    "target_adaptation": "二维 amodal：把触觉动作改成主动补拍或移动遮挡者，输出完整 mask 候选并以 hidden-boundary coverage 选动作。可见三维：保留 mesh/TSDF，动作收益用新表面观测和跨视角重投影误差。完整三维 amodal：维护 K 个 shape candidates，每次用可微渲染预测候选分歧，选择能区分背面拓扑的 RGB-D/触觉动作；观测区域硬锁定，未知区保留多解。训练需要完整网格与可见性标注，推理增加动作成本、碰撞约束和 identity gate。",
+    "necessary_conditions": "可达动作集合、相机/触觉标定、对象身份和姿态跟踪、候选形状或 uncertainty 表示、隐藏真值评估、动作成本模型。",
+    "counterexample": "两把椅子在当前视角都显示相同座面和前腿，但一把背面是横梁、一把是整板。若所有可达触点都落在前表面，active policy 只能降低可见表面误差，不能从证据中判断真实背面。另一个反例是柔性或可动对象，触摸改变姿态，过去的 shape belief 失效。",
+    "minimum_experiment": "30 个双背面 CAD 物体，动作集合含 8 个相机视角与 8 个触点；比较 random、coverage、candidate-disagreement 和 oracle policy，固定 5 次动作与渲染预算。报告 visible surface error、hidden F-score、candidate coverage、动作成本和后续观测淘汰率。",
+    "evidence_status": "25 页可选文本 PDF；逐页抽取并渲染前 8 页核验；覆盖摘要、方法、实验、讨论、附录与公式；未运行模型。",
+    "transfer_status": "研究假设，未运行，未完成系统查新"
+  },
+  "browse": [
+    {
+      "id": "arxiv:2006.05301",
+      "title": "VAEs in the Presence of Missing Data",
+      "source_domain": "缺失数据建模与变分推断",
+      "method_family": "missingness-aware VAE、partial likelihood、importance weighting",
+      "sources": [
+        "https://arxiv.org/abs/2006.05301"
+      ],
+      "why": "它明确讨论生成模型在缺失数据下如何定义似然和推断，而非把缺失项当零值或普通随机 mask；这与遮挡导致的结构相关缺失同构。",
+      "transferable_mechanism": "partial likelihood 与 missingness-conditioned latent inference。",
+      "target_adaptation": "在二维 mask、visible 3D 和 complete 3D 三个任务中分别输出 q(z|x_obs,m)，decoder 只对 observed RGB/depth 和后续新视角计算 likelihood；unknown 只生成 K 个候选，并用 renderer residual 复核。",
+      "necessary_conditions": "可分的 visible/occluded/unknown 标签、完整或多视监督、missingness protocol。",
+      "counterexample": "两类物体的可见前半部完全相同但背面不同，VAE 只能表达先验混合；若训练中背面类别比例偏置，posterior 仍会高置信选错。",
+      "minimum_experiment": "40 个对象、随机删点/深度挡板/接触遮挡三组，比较 full-loss VAE、mask-aware VAE、oracle missingness。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1706.03762",
+      "title": "Attention Is All You Need",
+      "source_domain": "序列建模与注意力路由",
+      "method_family": "self-attention、cross-attention、multi-head routing",
+      "sources": [
+        "https://arxiv.org/abs/1706.03762"
+      ],
+      "why": "Transformer 的关键机制不是语言本身，而是让每个 query 直接选择与其相关的证据。非模态补全中的未知像素/体素 query 也需要从跨视角、遮挡者和部件 token 中路由证据。",
+      "transferable_mechanism": "query-conditioned long-range evidence routing。",
+      "target_adaptation": "二维 amodal 用 boundary queries 读取 visible/occluder tokens；visible 3D 用 voxel queries 读取多视点云；complete 3D 用 object-frame queries 读取 RGB-D/touch tokens，并把 observed occupancy 作为 hard constraint。",
+      "necessary_conditions": "可靠位置/身份 token、可见性 bias、跨视角对应和足够显存。",
+      "counterexample": "两件同类物体互相遮挡且位置编码不可靠时，attention 会把另一实例的背面作为当前目标证据。",
+      "minimum_experiment": "同一对象多视角与相似异实例混合，比较 CNN、无 mask Transformer、visibility-gated Transformer。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1706.04599",
+      "title": "On Calibration of Modern Neural Networks",
+      "source_domain": "概率预测与校准",
+      "method_family": "temperature scaling、ECE、reliability diagrams",
+      "sources": [
+        "https://arxiv.org/abs/1706.04599"
+      ],
+      "why": "非模态补全的核心风险是把合理生成当真实恢复；校准论文提供了检查置信度是否代表正确率的最小工具。",
+      "transferable_mechanism": "把 confidence 从排序分数变成可测的 correctness probability。",
+      "target_adaptation": "二维输出 hidden-boundary confidence，visible 3D 输出 surface-risk，complete 3D 输出 candidate coverage probability；calibrated threshold 决定输出、保留候选或请求新观测。",
+      "necessary_conditions": "隐藏真值或后续视角、独立校准集、多候选/风险标签。",
+      "counterexample": "训练集中每个类别只有一种背面拓扑，即使模型永远错，温度缩放也可能给出高置信；这是 coverage failure 而非 calibration failure。",
+      "minimum_experiment": "同可见面异背面、OOD 类别、传感器噪声三组；比较 raw score、temperature scaling、ensemble calibration。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1806.07366",
+      "title": "Neural Ordinary Differential Equations",
+      "source_domain": "连续时间状态估计与神经动力学",
+      "method_family": "continuous-depth models、latent ODE、adaptive solver",
+      "sources": [
+        "https://arxiv.org/abs/1806.07366"
+      ],
+      "why": "视频 amodal 补全需要在不规则帧率、长遮挡和重新出现之间维持 shape belief；Neural ODE 提供连续时间状态演化，而不是固定步长 RNN。",
+      "transferable_mechanism": "continuous-time prediction plus event-based observation update。",
+      "target_adaptation": "二维视频 mask 维护 boundary state；visible 3D 维护 pose/visible surface；complete 3D 维护 K 个 shape hypotheses，观测更新只收缩与当前视角一致的候选。",
+      "necessary_conditions": "可靠时间/身份、可微渲染观测模型、solver budget 和状态不确定性。",
+      "counterexample": "物体被拿走后换成同类新物体，连续 latent 会把旧物体形状错误传播到新身份。",
+      "minimum_experiment": "同一对象不规则帧率、短/长遮挡、身份交换三组；比较 GRU、latent ODE、ODE+reset。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1612.08498",
+      "title": "Steerable CNNs",
+      "source_domain": "对称性与等变表示",
+      "method_family": "steerable representations、group equivariance、typed feature fields",
+      "sources": [
+        "https://arxiv.org/abs/1612.08498"
+      ],
+      "why": "三维补全经常把视角变化误当成形状变化。Steerable CNNs 提供可检验的 group-equivariant 表示，使旋转/镜像变换在特征中按已知规则传播。",
+      "transferable_mechanism": "通过群作用约束表示的变换规律，稳定跨视角对应。",
+      "target_adaptation": "二维 amodal 用旋转等变 boundary encoder；visible 3D 用 SE(3)/SO(3) 近似的 voxel/point encoder；complete 3D 只对 observed evidence 做等变，不强迫 hidden geometry 对称。",
+      "necessary_conditions": "相机变换、适配的 group、方向/镜像风险审计和 object-frame supervision。",
+      "counterexample": "左右手套、带文字的箱子或非对称椅背若被施加镜像等变，模型会生成错误的对称背面。",
+      "minimum_experiment": "旋转、镜像、非对称纹理三组；比较普通 CNN+augmentation、steerable encoder、错误群 steerable encoder。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    }
+  ]
+}

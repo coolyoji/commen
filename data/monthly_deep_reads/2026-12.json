@@ -11,6 +11,17 @@
       "publication_month": "2023-06",
       "reading_month": "2026-12",
       "path": "docs/md/longform/2026-12/diffcomplete.md"
+    },
+    {
+      "date": "2026-12-04",
+      "id": "arxiv:2107.09584",
+      "title": "Active 3D Shape Reconstruction from Vision and Touch",
+      "slug": "active-3d-vision-touch",
+      "original_source": "https://arxiv.org/abs/2107.09584",
+      "publication_year": 2021,
+      "publication_month": "2021-07",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/active-3d-vision-touch.md"
     }
   ]
 }

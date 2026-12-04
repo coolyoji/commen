@@ -1,0 +1,288 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-04 CV 文献更新</title><style>body{max-width:1100px;margin:auto;padding:22px;color:#222;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:30px}h2{margin-top:2em;border-bottom:1px solid #ccc}h3{margin-top:1.5em}a{color:#075c9b}li{margin:.3em 0}</style></head><body><h1>2026-12-04 CV 文献更新</h1>
+
+<p>本批 1 篇精读、5 篇跨领域泛读。精读选择 <strong>Active 3D Shape Reconstruction from Vision and Touch</strong>，聚焦“把主动获得新证据纳入三维重建闭环”；泛读覆盖缺失数据 VAE、attention 证据路由、概率校准、连续时间状态和 steerable equivariance。全部 18 项 idea 均未运行，不启动 GPU，不把 plausible generation 写成隐藏实例真值。</p>
+
+<p><a href="../md/longform/2026-12/active-3d-vision-touch.md">精读长文</a> · <a href="../md/longform/2026-12/active-3d-vision-touch-reader/paper.md">Nature Reader</a> · <a href="../../research/aris/2026-12-04.json">ARIS</a> · <a href="../../research/selection-log/2026-12-04.json">选文</a> · <a href="../../research/audit/2026-12-04.json">审计</a></p>
+
+<h2>精读：Active 3D Shape Reconstruction from Vision and Touch</h2>
+
+<p><strong>来源与证据边界。</strong> 25 页可选文本 PDF；逐页抽取并渲染前 8 页核验；覆盖摘要、方法、实验、讨论、附录与公式；未运行模型。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
+
+<h3>1. 问题和实际重要性</h3>
+<p>源任务从有限的 vision/touch 观测恢复完整物体表面，并主动选择下一次抓取位置。第一层根因是静态数据集把观测动作当作外生变量，模型无法学习哪些触点最有信息；第二层根因是未知表面是结构相关缺失，均匀采样会浪费预算，且重建误差和动作价值没有进入同一闭环。</p>
+
+<h3>2. 相关工作为何不够</h3>
+<p>传统触觉探索依赖大量点接触并单独估计局部不确定性；静态视觉触觉重建能融合信号，却不能决定下一次触哪里。论文把仿真器、mesh reconstruction 和 data-driven policy 串成闭环，并比较 object-specific、dataset-specific 与 DDQN 策略。</p>
+
+<h3>3. 反向重建作者的思考路径</h3>
+<p>作者先用 PyBullet/Allegro hand 产生可控的多指触觉，再以 vision/touch charts 构成初始 mesh，经过 CNN、positional/mask embeddings 与 Zero-Neighbor GCN 变形，最后把当前预测形状编码给策略网络选择下一 grasp。策略目标直接是五次动作后的 Chamfer distance，而不是触点数量。</p>
+
+<h3>4. 核心直觉</h3>
+<p>如果当前 shape belief 能定位已看见和未看见的表面，策略可以避开相机已覆盖区域，把动作预算放到最可能降低误差的区域。论文中 vision+touch 设置的策略会更多选择相机不可见区域，这个行为与“主动获取 hidden evidence”同构；但源任务的目标是平均 Chamfer，不是 amodal posterior coverage。</p>
+
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>当前 RGB/深度与触觉 → mesh charts + visibility/mask embedding → reconstruction loss 与 shape-embedding policy → 预测下一 grasp/poke → 获得新触觉并更新 mesh → measured surface error 下降、隐藏区域被逐步观测；失败触发器是动作不可达、仿真接触与真实触觉错配、对象身份/姿态变化或 hidden topology 不在训练分布。</p>
+
+<h3>6. 公式、变量和优化行为</h3>
+<p>核心选择可写为 g* = argmin_{g1,...,gK} d(O, O_hat_K)，其中 g_k 是第 k 次 grasp，d 为 predicted-target surface distance。补全迁移时应把 d 拆成 observed consistency、hidden candidate coverage 与动作成本；若只优化 Chamfer，模型可能通过平滑或类别先验降低平均误差，却没有证明背面真实。</p>
+
+<h3>7. 按“问题→实验设计→答案”解读实验</h3>
+<p>论文使用 ABC CAD 数据集，过滤后 26,545 个约 500 顶点对象，分成 3 个 7,700 训练集、2,000 验证和 1,000 测试。静态重建表 1 中，touch-only TG 的一步 CD 从 9.016（先前方法）降到 8.220（本文），vision+touch V&amp;TG 从 2.637 降到 2.486。五次动作的表 2 以初始 CD 的百分比报告，V&amp;TG 的 Oracle/Random/Even/LEBA/NN/DDQN 等为 77.18/90.65/90.29/89.31/88.53/90.07；这些数字支持在仿真 CAD 协议下主动策略改善表面误差。作者还明确指出 mesh 外观质量、形状无关 grasp 参数和完全三维监督是限制。</p>
+
+<h3>8. 论文真正留下的结论</h3>
+<p>源证据支持：仿真触觉生成可训练 active policies；mesh reconstruction 与触觉融合有效；策略在固定动作预算下优于随机基线。源证据不支持真实机器人部署、真实遮挡者身份、候选后验 coverage、或从未显露的拓扑一定能被触觉策略恢复。</p>
+
+<h3>9. 最脆弱的隐含前提</h3>
+<p>最脆弱前提是 simulator 的接触、相机和对象分布能代表目标系统，且 complete mesh 可作为训练真值。若遮挡由形状决定，策略需要 visibility-aware belief；若触点只到达物体中心，细长物体会出现系统性采样偏差；若同一可见表面对应多个背面，降低 Chamfer 仍可能是错误的平均解。</p>
+
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>30 个双背面 CAD 物体，动作集合含 8 个相机视角与 8 个触点；比较 random、coverage、candidate-disagreement 和 oracle policy，固定 5 次动作与渲染预算。报告 visible surface error、hidden F-score、candidate coverage、动作成本和后续观测淘汰率。</p>
+
+<h3>11. 能挑战主张的最强反例</h3>
+<p>两把椅子在当前视角都显示相同座面和前腿，但一把背面是横梁、一把是整板。若所有可达触点都落在前表面，active policy 只能降低可见表面误差，不能从证据中判断真实背面。另一个反例是柔性或可动对象，触摸改变姿态，过去的 shape belief 失效。</p>
+
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先、但只推荐作为 complete 3D amodal 的主动观测骨架。它最值得迁移的是“belief → action → new evidence → update”的闭环与触觉/视觉互补，不是直接复用 Chamfer policy。对单帧二维任务只能借用动作选择和证据预算思想；对 visible 3D 可先做主动 NBV；对完整三维必须增加候选覆盖率、校准、撤销率和 no-information refusal。</p>
+
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>主动候选辨识策略</strong>：步骤=将 mesh belief 替换为 K 个 amodal occupancy/SDF candidates；用 candidate render disagreement 与动作成本训练 policy，观测后重评分 candidates。；假设=在同可见面异背面集合上，disagreement policy 比 coverage policy 更快提高 hidden candidate coverage。；最小实验=30 个双背面物体、16 个动作、5 次预算、K=1/4；比较 random、coverage、disagreement、oracle。；阳性=候选被后续真实视角淘汰且 visible consistency 不下降。; 阴性=K 增加只复制同一 mode，说明策略利用的是生成先验而不是辨识信息。; 无信号=所有候选在可达动作上观测相同，系统应保持 posterior 而不是强行收缩。; 贡献=把 active touch 的动作选择改成可证伪的 amodal posterior update。; 风险=候选库不含真解或 renderer 错误会高效区分错误模式。; 与原论文关系=延伸论文的 belief-conditioned active policy。。</p>
+<p>2. <strong>触觉/视觉互补证据门控</strong>：步骤=将 RGB-D 与触觉 chart 分成 observed、occluded、unknown 三态；只有能解释同一实例坐标的触觉更新 hidden candidates，视觉残差锁定 observed surface。；假设=互补传感器门控能降低遮挡边界和薄结构的错误平均。；最小实验=同一对象的视觉遮挡、触觉噪声、跨实例触点三组，比较无 gate、传感器拼接、evidence gate。；阳性=真实同实例触觉提高 hidden F-score，异实例触觉被拒绝。; 阴性=触觉增益仅来自更高采样密度而非门控，需等预算对照。; 无信号=无触点能区分候选时 posterior 不应改变。; 贡献=把多模态 fusion 从 feature concat 变成 evidence provenance。; 风险=触觉-视觉配准和身份估计成本高。; 与原论文关系=保留 vision/touch charts，改写其训练与推理约束。。</p>
+<p>3. <strong>仿真到真实的动作反事实审计</strong>：步骤=训练仍在 simulator，但测试加入接触滑移、柔性、标定偏差和物体运动；把 action gain 与真实后验变化分开报告。；假设=仿真训练可迁移的部分是相对动作排序，而不是绝对 Chamfer 预测。；最小实验=四种 simulator gap、相同 policy 与动作预算，比较 predicted gain、actual hidden coverage 和 reset/abstain。；阳性=排序在小偏差下保持且 calibration 可修正。; 阴性=动作排序跨域翻转，说明 simulator policy 不能直接部署。; 无信号=真实观测对候选没有新增区分力，系统应拒答。; 贡献=把论文明确的 simulator/complete-supervision 限制转成迁移验证。; 风险=需要真实触觉硬件或高保真仿真。; 与原论文关系=针对论文 Discussion 的三项限制。。</p>
+
+<h2>泛读迁移</h2>
+
+<h3>1. VAEs in the Presence of Missing Data</h3>
+
+<p><strong>源领域与方法家族：</strong> 缺失数据建模与变分推断；missingness-aware VAE、partial likelihood、importance weighting。</p>
+
+<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
+
+<h3>1. 问题和实际重要性</h3>
+<p>源任务从不完整样本学习 latent variable model。第一层根因是观测维度不同导致 reconstruction likelihood 不可直接比较；第二层根因是 missingness mechanism 会改变 posterior，忽略它会把“未测量”误当成“低值”。非模态中的 occluded/unknown 区域同样不应进入可见观测损失。</p>
+
+<h3>2. 相关工作为何不够</h3>
+<p>普通 VAE 用完整输入或简单 mask 训练，容易把缺失机制的偏差吸收进 latent prior。论文将 observed subset likelihood 和 missing-data inference 放入模型。</p>
+
+<h3>3. 反向重建作者的思考路径</h3>
+<p>将 observed pixel/voxel/ray 作为 partial likelihood，visibility mask 作为 inference condition；unknown 区只由 prior 产生候选，不把它当背景或负样本。</p>
+
+<h3>4. 核心直觉</h3>
+<p>缺失机制显式进入 posterior，能减少遮挡边界的错误监督；但源论文不解决结构相关 MNAR 的真实机制，也不保证 hidden candidate coverage。</p>
+
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>visible RGB-D + visibility mask → partial likelihood encoder → latent posterior over complete shape → observed consistency loss + masked generative decoder → unknown 区输出候选分布 → failure under wrong missingness model, same-observation multi-solution, cross-instance leakage.</p>
+
+<h3>6. 公式、变量和优化行为</h3>
+<p>迁移目标可写为 L_obs=-log p(y_obs|z,m)+KL(q(z|y_obs,m)||p(z|m))；删除 m 会让 occluded、background 和 sensor dropout 混在一起。</p>
+
+<h3>7. 按“问题→实验设计→答案”解读实验</h3>
+<p>论文提出针对缺失元素的 VAE 训练和推断处理，并在多个缺失设置中讨论 observed-data likelihood；对非模态的支持来自缺失结构类比，未验证图像遮挡或三维形状。</p>
+
+<h3>8. 论文真正留下的结论</h3>
+<p>支持“只在 observed subset 计算数据项、显式建模 missingness”的原则；不支持其 latent prior 会恢复真实隐藏实例。</p>
+
+<h3>9. 最脆弱的隐含前提</h3>
+<p>需要 visibility mask、可接受的 missingness model 和完整样本或弱监督；MNAR 遮挡、错误背景分割和不同实例混合是最危险错配。</p>
+
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>40 个对象、随机删点/深度挡板/接触遮挡三组，比较 full-loss VAE、mask-aware VAE、oracle missingness。</p>
+
+<h3>11. 能挑战主张的最强反例</h3>
+<p>两类物体的可见前半部完全相同但背面不同，VAE 只能表达先验混合；若训练中背面类别比例偏置，posterior 仍会高置信选错。</p>
+
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先作为 evidence/unknown 分账的训练基线；先做 masked likelihood 与 full-image loss 的最小对照。</p>
+
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>三态缺失 VAE</strong>：步骤=把 mask 分成 visible、occluded、sensor-missing 三态，分别设 likelihood 权重和 candidate temperature。；假设=显式三态比二态 mask 更能区分遮挡与传感器空洞。；最小实验=40 个对象×3 种缺失机制，固定 latent/decoder 参数。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=将缺失机制从输入标记提升为推断变量。; 风险=三态标签成本高。; 与原论文关系=直接扩展 missing-data VAE。。</p>
+<p>2. <strong>MNAR 反事实测试</strong>：步骤=保持可见区域不变，只改变遮挡形状与缺失概率，检查 posterior 是否随机制变化。；假设=结构相关缺失会导致与随机 mask 不同的后验。；最小实验=同可见输入下四种遮挡生成器。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=检验随机 mask 是否误导补全。; 风险=需要可控合成数据。; 与原论文关系=针对论文 missingness assumptions。。</p>
+<p>3. <strong>后续视角更新</strong>：步骤=用新视角 observed likelihood 更新旧 latent，而不是重置生成器。；假设=真实新证据能淘汰错误候选且不改写已测区域。；最小实验=两视角 leave-one-view-out，测 hidden coverage 与撤销率。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=把 latent completion 变成可撤销 belief。; 风险=跨视角配准错误。; 与原论文关系=连接 complete 3D amodal。。</p>
+
+<h3>2. Attention Is All You Need</h3>
+
+<p><strong>源领域与方法家族：</strong> 序列建模与注意力路由；self-attention、cross-attention、multi-head routing。</p>
+
+<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
+
+<h3>1. 问题和实际重要性</h3>
+<p>源任务的 RNN 长程依赖和并行性受限；第一层根因是信息只能沿序列传播，第二层根因是固定局部路径难以处理远距离对应。目标中跨视角同一部件和遮挡边界同样需要直接对应。</p>
+
+<h3>2. 相关工作为何不够</h3>
+<p>卷积局部传播容易把遮挡者纹理泄漏到目标，独立视角编码又无法决定哪个视角支持某个 hidden query。Attention 提供 query-key-value 的显式证据选择。</p>
+
+<h3>3. 反向重建作者的思考路径</h3>
+<p>将 unknown voxel/pixel/part 作为 query，visible observations、camera pose、occluder、touch chart 作为 keys/values；attention weight 受 visibility/identity mask 门控。</p>
+
+<h3>4. 核心直觉</h3>
+<p>跨视角和跨模态证据可以直接交互，减少固定邻域传播；但 attention 权重是相关性而非因果真实性，错误 token 会被高效放大。</p>
+
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>visible tokens + pose/visibility metadata → multi-head cross-attention → masked/reprojection/shape losses → unknown query 聚合跨视角证据 → hidden boundary or occupancy prediction → failure under wrong identity, token crowding and spurious texture correlation.</p>
+
+<h3>6. 公式、变量和优化行为</h3>
+<p>核心路由为 Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V；迁移需加入 visibility/identity bias，删除它会让遮挡者和目标共享同等路由。</p>
+
+<h3>7. 按“问题→实验设计→答案”解读实验</h3>
+<p>论文在机器翻译上展示纯 attention encoder-decoder 的质量与并行性优势；没有直接评测视觉遮挡、三维重建或隐藏几何。</p>
+
+<h3>8. 论文真正留下的结论</h3>
+<p>支持可学习的长程证据路由；不支持 attention map 等价于真实可见性或形状解释。</p>
+
+<h3>9. 最脆弱的隐含前提</h3>
+<p>需要 token 身份、相机/时间位置编码和可靠 mask；当多个相似对象共享纹理时 attention 可能发生错误匹配。</p>
+
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>同一对象多视角与相似异实例混合，比较 CNN、无 mask Transformer、visibility-gated Transformer。</p>
+
+<h3>11. 能挑战主张的最强反例</h3>
+<p>两件同类物体互相遮挡且位置编码不可靠时，attention 会把另一实例的背面作为当前目标证据。</p>
+
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先作为跨视角证据路由骨架，但必须配 identity gate、observed hard lock 和 attention ablation。</p>
+
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>unknown-query cross-view attention</strong>：步骤=只让 unknown queries 读取 visible evidence，observed tokens 走 residual hard lock。；假设=unknown-only routing 能减少可见区域被生成先验改写。；最小实验=30 个对象、3 视角、随机/接触遮挡。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=把 attention 路由与 evidence locking 结合。; 风险=query 数量和显存增长。; 与原论文关系=改造 Transformer decoder。。</p>
+<p>2. <strong>identity-gated heads</strong>：步骤=一组 head 只允许同 object-frame token 交互，另一组处理遮挡关系；翻转 identity mask 做反证。；假设=身份门控比增加 head 数更能防止跨实例混合。；最小实验=同类相邻物体和交换遮挡者测试。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=把 attention 的错误匹配变成可审计失败。; 风险=依赖实例跟踪。; 与原论文关系=延伸 multi-head routing。。</p>
+<p>3. <strong>attention-to-action</strong>：步骤=将候选视角下 query 的 attention disagreement 作为 NBV gain。；假设=证据路由分歧能指导下一次最有信息的观测。；最小实验=8 个动作、K=4 candidates、固定 3 步。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=连接注意力与主动辨识。; 风险=attention disagreement 可能只是模型噪声。; 与原论文关系=把源机制嵌入主动 amodal。。</p>
+
+<h3>3. On Calibration of Modern Neural Networks</h3>
+
+<p><strong>源领域与方法家族：</strong> 概率预测与校准；temperature scaling、ECE、reliability diagrams。</p>
+
+<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
+
+<h3>1. 问题和实际重要性</h3>
+<p>源任务发现现代网络的 softmax confidence 常与 correctness 不匹配。第一层根因是交叉熵鼓励排序而非概率准确；第二层根因是过参数化和训练策略让模型变得过度自信。非模态中单一完整 mesh 的高分同样可能掩盖 hidden error。</p>
+
+<h3>2. 相关工作为何不够</h3>
+<p>只报告 IoU/CD 会看不到高置信错误；temperature scaling 用独立校准集把 score 映射为可解释概率，但它不增加几何信息。</p>
+
+<h3>3. 反向重建作者的思考路径</h3>
+<p>对 hidden mask/occupancy candidate 计算 coverage、risk-coverage、ECE 和 selective prediction；只在校准后触发候选收缩、拒答或主动观测。</p>
+
+<h3>4. 核心直觉</h3>
+<p>校准把“相信多少”与“是否正确”分开，有助于 evidence/unknown 分账；但校准无法解决训练集没有真实背面模式的问题。</p>
+
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>candidate logits/energy + observed residual → temperature/Dirichlet calibration → calibrated hidden confidence → selective output or ask-for-view → lower high-confidence error rate → failure under distribution shift and multimodal label collapse.</p>
+
+<h3>6. 公式、变量和优化行为</h3>
+<p>temperature scaling 学习 p_i=softmax(z_i/T)；T 只重标定，不改变 top-1 candidate。删除校准会把视觉合理度当作真实度。</p>
+
+<h3>7. 按“问题→实验设计→答案”解读实验</h3>
+<p>论文在图像和文档分类上系统比较 temperature scaling 等后处理，并指出现代网络普遍 poorly calibrated；对 amodal 的具体阈值和覆盖保证仍需目标域实验。</p>
+
+<h3>8. 论文真正留下的结论</h3>
+<p>支持将 calibration 作为评估/决策层；不支持它能创造缺失的几何信息。</p>
+
+<h3>9. 最脆弱的隐含前提</h3>
+<p>需要独立校准集、与部署遮挡机制相近的风险标签和多候选输出；分布外类别会使温度失效。</p>
+
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>同可见面异背面、OOD 类别、传感器噪声三组；比较 raw score、temperature scaling、ensemble calibration。</p>
+
+<h3>11. 能挑战主张的最强反例</h3>
+<p>训练集中每个类别只有一种背面拓扑，即使模型永远错，温度缩放也可能给出高置信；这是 coverage failure 而非 calibration failure。</p>
+
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先作为所有 amodal 方法的评估护栏；先于复杂生成器做 calibration/abstention baseline。</p>
+
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>hidden-risk temperature scaling</strong>：步骤=用后续真实视角验证 hidden candidate，学习温度把 candidate score 映射为 coverage probability。；假设=校准后 risk-coverage 曲线更可信。；最小实验=40 个对象、leave-one-view-out calibration。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=将 plausible score 与 hidden correctness 分开。; 风险=需要额外视角真值。; 与原论文关系=直接迁移 temperature scaling。。</p>
+<p>2. <strong>校准驱动拒答</strong>：步骤=低 coverage 或高 ECE 时输出候选集/no-answer，不输出单 mesh。；假设=拒答可显著降低 high-confidence hidden error。；最小实验=固定 coverage target 比较 selective curves。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=把 calibration 接入产品决策。; 风险=拒答率可能过高。; 与原论文关系=扩展论文的 practical recipe。。</p>
+<p>3. <strong>校准失效反事实</strong>：步骤=校准集只含随机 mask，测试改为接触遮挡/MNAR，测温度漂移。；假设=missingness shift 会使 raw calibration 失效。；最小实验=三种 train/test mask mismatch。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=定位指标盲区与域错配。; 风险=需要足够遮挡样本。; 与原论文关系=将 calibration 与缺失机制连接。。</p>
+
+<h3>4. Neural Ordinary Differential Equations</h3>
+
+<p><strong>源领域与方法家族：</strong> 连续时间状态估计与神经动力学；continuous-depth models、latent ODE、adaptive solver。</p>
+
+<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
+
+<h3>1. 问题和实际重要性</h3>
+<p>源任务把深层网络写成连续动力系统。第一层根因是离散层数/时间步不能自然处理 irregular observations；第二层根因是视频遮挡期间状态应随时间预测并在新观测时更新，固定帧传播容易漂移。</p>
+
+<h3>2. 相关工作为何不够</h3>
+<p>RNN/GRU 对不规则采样和长时间间隔敏感；连续 solver 可按时间间隔推进，但 solver 轨迹不自动等价于真实物体动力学。</p>
+
+<h3>3. 反向重建作者的思考路径</h3>
+<p>将 latent state 设为 object pose、shape candidates 和 visibility belief；在帧间用 ODE 预测，观测到来时用 RGB-D/mask innovation 更新。</p>
+
+<h3>4. 核心直觉</h3>
+<p>连续状态能统一不同帧率和遮挡时长，且 solver tolerance 可换算为计算预算；但静态物体的未知背面不是由时间动力学决定的，ODE 只能传播先验。</p>
+
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>历史 visible evidence + time gaps → continuous latent shape/pose dynamics → observation update at frame arrival → temporally consistent amodal candidates → reappearance correction → failure under non-smooth deformation, identity switch, solver drift and unobservable topology.</p>
+
+<h3>6. 公式、变量和优化行为</h3>
+<p>迁移可写为 dz/dt=f_theta(z,t), z(t_{k+1})=ODESolve(z(t_k)); 删除连续状态会退化为独立帧或固定步长 RNN。</p>
+
+<h3>7. 按“问题→实验设计→答案”解读实验</h3>
+<p>论文展示 continuous-depth、latent variable models 和 continuous normalizing flows 的可训练性与自适应精度；没有直接验证视频 amodal completion。</p>
+
+<h3>8. 论文真正留下的结论</h3>
+<p>支持连续时间状态表示和自适应计算原则；不支持 ODE prior 能恢复未观测几何。</p>
+
+<h3>9. 最脆弱的隐含前提</h3>
+<p>需要身份、相机和时间对齐；非刚体突变、遮挡者交换和长时间完全不可见会使状态漂移。</p>
+
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>同一对象不规则帧率、短/长遮挡、身份交换三组；比较 GRU、latent ODE、ODE+reset。</p>
+
+<h3>11. 能挑战主张的最强反例</h3>
+<p>物体被拿走后换成同类新物体，连续 latent 会把旧物体形状错误传播到新身份。</p>
+
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>高优先用于视频 amodal 的时序骨架，必须配 identity reset、uncertainty growth 和 long-occlusion abstention。</p>
+
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>continuous amodal belief</strong>：步骤=用 ODE 推进 pose/shape belief，帧到来时以 visible reprojection 更新。；假设=不规则帧率下跨帧一致性优于固定步长 GRU。；最小实验=30 段合成视频、三种帧率与遮挡时长。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=把时间轴显式纳入 amodal 推断。; 风险=solver 误差和计算成本。; 与原论文关系=延伸 latent ODE。。</p>
+<p>2. <strong>不确定性随遮挡时间增长</strong>：步骤=让 hidden covariance 随 ODE 时间增长，重新出现时用 innovation 收缩。；假设=长遮挡应降低 confidence 而不是保持单峰。；最小实验=固定初始帧、遮挡长度 1/5/20。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=把 uncertainty dynamics 接入时序补全。; 风险=covariance 参数化不稳定。; 与原论文关系=连接 Bayesian vision uncertainty。。</p>
+<p>3. <strong>身份切换反证</strong>：步骤=在遮挡期间替换对象，比较无 reset、appearance reset、identity-gated reset。；假设=旧 belief 必须在身份证据冲突时被撤销。；最小实验=同类物体交换序列。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=验证时序记忆的最强失败触发器。; 风险=需要精确 identity labels。; 与原论文关系=针对 ODE state persistence 的限制。。</p>
+
+<h3>5. Steerable CNNs</h3>
+
+<p><strong>源领域与方法家族：</strong> 对称性与等变表示；steerable representations、group equivariance、typed feature fields。</p>
+
+<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
+
+<h3>1. 问题和实际重要性</h3>
+<p>源任务要让表示在图像变换下保持 equivariance。第一层根因是普通 CNN 只在有限平移上共享参数；第二层根因是数据增强只能近似覆盖旋转，而不会显式约束对应关系。目标中跨视角 shape evidence 需要更稳定的坐标变换。</p>
+
+<h3>2. 相关工作为何不够</h3>
+<p>普通 augmentation 可能学到旋转不变但丢方向；硬镜像先验又会把非对称物体错误复制。Steerable features 用表示类型和群作用约束特征变换。</p>
+
+<h3>3. 反向重建作者的思考路径</h3>
+<p>对 RGB-D、mask、point/voxel tokens 使用 camera rotation group 的等变 encoder；在 object frame 中将 observed/unknown geometry 分开，避免把不可见背面用镜像硬填。</p>
+
+<h3>4. 核心直觉</h3>
+<p>正确的等变性可减少跨视角对应误差和数据需求；但目标对象不一定具有镜像/旋转对称性，等变的是表示和观测变换，不是物体本身。</p>
+
+<h3>5. 真实输入走完整 pipeline</h3>
+<p>多视观测 + 相机变换 → steerable feature field → equivariant cross-view fusion → object-frame occupancy/SDF candidates → improved view consistency → failure under wrong group, reflections, articulated motion and symmetry-breaking details.</p>
+
+<h3>6. 公式、变量和优化行为</h3>
+<p>若群作用为 ρ_in(g), ρ_out(g)，卷积需满足 Φ(ρ_in(g)x)=ρ_out(g)Φ(x)；删除约束会让模型依赖 augmentation，错误群会系统性抹掉非对称细节。</p>
+
+<h3>7. 按“问题→实验设计→答案”解读实验</h3>
+<p>论文提出 steerable CNN 与 typed feature representations，并在 CIFAR 旋转设置中展示效果；没有直接评测 amodal 或三维 hidden geometry。</p>
+
+<h3>8. 论文真正留下的结论</h3>
+<p>支持几何变换的表示约束；不支持真实物体拥有同样对称性，或 equivariance 单独解决遮挡多解。</p>
+
+<h3>9. 最脆弱的隐含前提</h3>
+<p>需要知道相机群作用、标定和适合的局部对称；镜像、非刚体和带方向纹理是危险错配。</p>
+
+<h3>10. 一周内可运行的最小复现实验</h3>
+<p>旋转、镜像、非对称纹理三组；比较普通 CNN+augmentation、steerable encoder、错误群 steerable encoder。</p>
+
+<h3>11. 能挑战主张的最强反例</h3>
+<p>左右手套、带文字的箱子或非对称椅背若被施加镜像等变，模型会生成错误的对称背面。</p>
+
+<h3>12. 非增量后续方向与深层诊断卡</h3>
+<p>有条件试验，适合跨视角 visible 3D 和部件对应；完整三维 amodal 必须把 group prior 作为软表示偏置而非 hidden truth。</p>
+
+<p><strong>ARIS ideas（均未运行）：</strong></p>
+<p>1. <strong>visibility-gated equivariance</strong>：步骤=只对 visible evidence 使用等变 encoder，unknown decoder 保持多候选；测旋转后候选对应。；假设=表示等变提升跨视角一致性而不减少 hidden diversity。；最小实验=30 个旋转/非对称对象、4 视角。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=区分 equivariant representation 与 symmetric completion。; 风险=群选择和计算成本。; 与原论文关系=改造 steerable CNN。。</p>
+<p>2. <strong>错误群反事实</strong>：步骤=用镜像群处理带文字/左右结构对象，记录 hidden topology 和 visible residual。；假设=错误群会高置信地产生系统性错误，而非随机降级。；最小实验=左右手套、文字箱、非对称椅背。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=审计等变先验的最强失败。; 风险=需要细粒度非对称数据。; 与原论文关系=直接挑战 symmetry assumption。。</p>
+<p>3. <strong>跨视角候选对齐</strong>：步骤=对每个 candidate 在 object frame 中做 equivariant alignment，再用新视角重评分。；假设=对齐比单视角 augmentation 更能减少跨视角 shape drift。；最小实验=多视同实例/相似异实例对照。；阳性=目标指标改善且可见证据残差不恶化。; 阴性=删除关键机制后同样改善，说明迁移作用点并非该机制。; 无信号=无差异时检查目标输入是否真正包含该机制要解决的缺口。; 贡献=连接 representation 与 posterior update。; 风险=pose errors propagate。; 与原论文关系=将 group action 接入 amodal inference。。</p>
+</body></html>

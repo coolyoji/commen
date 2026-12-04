@@ -142,3 +142,10 @@
 - 精读：DiffComplete: Diffusion-based Generative 3D Shape Completion（2023-06，NeurIPS 2023）
 - 泛读：Frontier Information Gain、Bayesian Vision Uncertainty、Physics Informed Deep Learning、Relational Inductive Biases、Multi-Sensor Next-Best-View。
 - 迁移主线：多候选后验、主动辨识、证据/先验分账与组合约束。
+
+
+## 2026-12-04
+
+- 精读：Active 3D Shape Reconstruction from Vision and Touch（2021-07，NeurIPS 2021）
+- 泛读：VAEs in the Presence of Missing Data、Attention Is All You Need、On Calibration of Modern Neural Networks、Neural Ordinary Differential Equations、Steerable CNNs。
+- 迁移主线：主动证据获取、缺失机制分账、跨视角路由、置信度校准和时空/几何等变。

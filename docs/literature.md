@@ -149,3 +149,10 @@
 - 精读：Active 3D Shape Reconstruction from Vision and Touch（2021-07，NeurIPS 2021）
 - 泛读：VAEs in the Presence of Missing Data、Attention Is All You Need、On Calibration of Modern Neural Networks、Neural Ordinary Differential Equations、Steerable CNNs。
 - 迁移主线：主动证据获取、缺失机制分账、跨视角路由、置信度校准和时空/几何等变。
+
+
+## 2026-12-06
+
+- 精读：NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video（2021-04，CVPR 2021 Oral）
+- 泛读：Conformalized Quantile Regression、Sinkhorn Distances、Graph networks as learnable physics engines for inference and control、Deep Equilibrium Models、Learning to Reweight Examples for Robust Deep Learning。
+- 迁移主线：统一状态融合、覆盖率与拒答、跨视角对应、物理结构 veto、隐式收敛和伪标签证据加权。

@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-06",
+  "policy": "docs/browse-transfer-policy.md",
+  "counts": {
+    "deep": 1,
+    "browse": 5
+  },
+  "target_gaps": [
+    "跨视角统一状态",
+    "hidden geometry coverage",
+    "可校准拒答",
+    "点集/部件对应",
+    "物理结构约束",
+    "迭代收敛与伪标签可信度"
+  ],
+  "diversity": "五篇泛读覆盖统计覆盖与集合预测、最优传输、对象/关系物理图、隐式固定点和元梯度数据重加权五个方法家族；精读另聚焦单目视频的稀疏 TSDF 与 GRU 状态融合。",
+  "search_gaps": [
+    "泛读只读取 arXiv 摘要/公开页面与元数据，未下载 PDF；所有迁移实验未运行。",
+    "NeuralRecon 原文验证的是 ScanNet/7-Scenes 可见表面重建，未验证完整三维 amodal hidden topology。",
+    "CQR coverage、OT correspondence、物理 veto、DEQ residual 和 meta-weight 都需要目标域校准/真值，不能直接移植为成功结论。"
+  ],
+  "duplicate_check": "按 data/feed_history.json 的 arXiv ID 机械去重；本批 6 个 ID 均未出现。",
+  "deep": {
+    "id": "arxiv:2104.00681",
+    "title": "NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video",
+    "source_domain": "单目视频实时三维重建",
+    "method_family": "sparse TSDF、coarse-to-fine reconstruction、3D GRU fusion",
+    "sources": [
+      "https://arxiv.org/abs/2104.00681",
+      "https://arxiv.org/pdf/2104.00681",
+      "https://github.com/zju3dv/NeuralRecon",
+      "https://zju3dv.github.io/neuralrecon/"
+    ],
+    "why": "它把局部表面重建与历史片段融合放进同一个 view-independent TSDF state，而不是先独立预测每帧深度再做事后平均。对三维 amodal 的价值在于：跨视角证据应更新同一对象坐标中的 belief，不能让每个视角独立产生互相矛盾的几何。",
+    "transferable_mechanism": "在统一坐标系中把局部新证据与历史几何作为同一状态的 gated update，并用稀疏 coarse-to-fine 表示控制计算。",
+    "target_adaptation": "二维 amodal 只能条件性借用：将 boundary/part state 作为可见性分账的 recurrent state，observed mask hard-lock，unknown 输出多候选 mask；不能把 TSDF 的连续几何假设直接用于外观补全。visible 3D 可直接借用 world-frame sparse TSDF、coarse-to-fine 和 GRU fusion，加入 pose uncertainty 与 depth reprojection。complete 3D amodal 需把 hidden voxels 改为 K 个 occupancy/SDF candidates 或 latent distribution，当前新视角只淘汰不一致候选；训练增加 hidden candidate coverage、cross-view consistency 和 abstention loss，推理增加身份门控、候选记忆和重置成本。",
+    "necessary_conditions": "相机位姿或对象姿态、跨帧身份、可见性标签、可重投影的观测模型、隐藏区域多解表示、长序列重置策略和按 visible/hidden 分开的评估。",
+    "counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。",
+    "minimum_experiment": "30 个 CAD/ScanNet 风格场景，构造同可见面异背面、遮挡后换实例、位姿噪声和动态物体四组；固定 4 cm/12 cm 体素预算，比较 depth-then-fuse、NeuralRecon 单 TSDF、multi-candidate GRU 与删除 GRU 的同容量模型。报告 visible surface error、hidden candidate coverage、cross-view reprojection、身份切换错误率、显存/延迟和 no-information refusal。",
+    "evidence_status": "10 页可选文本 PDF；全页抽取并渲染前 3 页核验；覆盖摘要、引言、方法、损失、实验、消融、讨论与参考文献；未运行模型。",
+    "transfer_status": "研究假设，未运行，未完成系统查新"
+  },
+  "browse": [
+    {
+      "id": "arxiv:1905.03222",
+      "title": "Conformalized Quantile Regression",
+      "source_domain": "统计学习与概率预测",
+      "method_family": "conformal prediction + quantile regression",
+      "sources": [
+        "https://arxiv.org/abs/1905.03222"
+      ],
+      "why": "它把异方差回归的不确定性区间与有限样本 coverage guarantee 结合起来，适合检验补全系统何时应该输出多解或拒答。",
+      "transferable_mechanism": "把 confidence 从排序分数变成可审计的 risk set/coverage decision。",
+      "target_adaptation": "二维 amodal 输出隐藏边界带或 mask set；visible 3D 输出每个 voxel 的 SDF interval；complete 3D 输出候选 mesh set，并把 observed surface hard-lock。额外成本是校准集、候选渲染和集合后处理。",
+      "necessary_conditions": "隐藏真值或后续视角、独立校准样本、固定 coverage target、候选质量与集合大小指标。",
+      "counterexample": "同一正面可对应两种背面，而校准集只包含一种时，模型会给错误候选一个覆盖看似正常的概率；另一反例是大量候选无上限地扩大集合，coverage 上升但决策无用。",
+      "minimum_experiment": "40 个对象×随机删点/真实遮挡/接触遮挡，比较 raw score、temperature、CQR；报告 hidden coverage、set size、visible consistency、OOD coverage。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1306.0895",
+      "title": "Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances",
+      "source_domain": "最优传输与分布匹配",
+      "method_family": "entropic optimal transport / Sinkhorn-Knopp scaling",
+      "sources": [
+        "https://arxiv.org/abs/1306.0895"
+      ],
+      "why": "它提供一个把两组点/体素分布对齐的可计算机制，适合解决跨视角重建里“同一表面证据如何匹配”而非只比较逐点距离。",
+      "transferable_mechanism": "用熵正则 transport plan 表示不确定对应，并以可控成本替代硬最近邻。",
+      "target_adaptation": "二维 amodal 对齐边界/部件分布；visible 3D 用 view-to-world 点/voxel transport 替代纯 Chamfer；complete 3D 对候选表面做 masked OT，只对 observed support 施加硬匹配，hidden 仅做候选一致性。",
+      "necessary_conditions": "姿态/尺度、可见性权重、cost 设计、质量守恒与 OOD 结构的审计。",
+      "counterexample": "两张椅子的前腿点云很相似，OT 可能把左腿对应到另一实例右腿；若给 hidden 区过大质量，最小 transport cost 会偏好平滑平均形状。",
+      "minimum_experiment": "30 个多视角对象，比较 Chamfer、ICP、Sinkhorn、mask-aware Sinkhorn；固定点数、温度和迭代数，报告 visible alignment、hidden leakage、跨实例错误率和运行时间。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1806.01242",
+      "title": "Graph networks as learnable physics engines for inference and control",
+      "source_domain": "物理推断、图表示与可微规划",
+      "method_family": "object/relation-centric graph networks and differentiable rollout",
+      "sources": [
+        "https://arxiv.org/abs/1806.01242",
+        "https://github.com/google-deepmind/graph_nets"
+      ],
+      "why": "它把复杂场景拆成对象节点和关系边，并让模型通过可微 forward model 做预测和规划。非模态补全需要部件关系约束 hidden geometry，但必须区分物理可行与实例真实。",
+      "transferable_mechanism": "对象-关系图与可微前向模型，把结构约束落到候选的行为与几何可行性。",
+      "target_adaptation": "二维 amodal 可用部件图约束完整 mask 的连接/遮挡顺序；visible 3D 可用支撑/接触检查减少重建穿插；complete 3D 可对 K 个 shape candidates 做 differentiable rollout/raycast consistency，但保持 hidden posterior 多峰。",
+      "necessary_conditions": "可靠对象/部件分解、边界条件、接触观测、可微渲染或模拟器和分开报告 evidence/physics。",
+      "counterexample": "同样可见的两把椅子都满足重力与支撑约束，但背板拓扑不同；物理 loss 无法选择实例真解。若模型把软布当刚体，最物理的候选可能是错的。",
+      "minimum_experiment": "20 个铰链/支撑 CAD 场景，比较无物理、图网络、错误物理参数三组；报告 visible error、穿插率、支撑一致性、hidden coverage 和错误拒绝率。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1909.01377",
+      "title": "Deep Equilibrium Models",
+      "source_domain": "隐式层、固定点推断与内存高效优化",
+      "method_family": "implicit equilibrium layers / root finding / implicit differentiation",
+      "sources": [
+        "https://arxiv.org/abs/1909.01377",
+        "https://github.com/locuslab/deq"
+      ],
+      "why": "它把深层迭代网络的终点作为固定点直接求解，适合检查补全系统是否真正达到跨视角一致状态，而不是固定几步后带着未收敛的局部结果输出。",
+      "transferable_mechanism": "用 fixed-point residual 和自适应求解替代固定 refinement depth，并保留多根/拒答。",
+      "target_adaptation": "二维 amodal 可把 boundary refinement 变成 mask-conditioned equilibrium；visible 3D 可用 TSDF/feature fusion fixed point；complete 3D 维护多初值/多根候选，observed voxels hard-lock，长遮挡时提高不确定性。",
+      "necessary_conditions": "更新算子近似收缩、solver budget、初始化多样性、pose/identity 输入和 observed hard constraints。",
+      "counterexample": "两个候选背面对应两个稳定 fixed points，但单次 root finding 只返回其中一个；另一个反例是错误的相机姿态使 solver 很快收敛到自洽但错误的几何。",
+      "minimum_experiment": "固定 backbone/参数，比较 3/6/12 步 refinement、DEQ 单根、DEQ 多初始化；报告 visible reprojection、hidden coverage、residual、runtime、发散/拒答率。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    },
+    {
+      "id": "arxiv:1803.09050",
+      "title": "Learning to Reweight Examples for Robust Deep Learning",
+      "source_domain": "元学习、数据偏差与鲁棒训练",
+      "method_family": "meta-gradient example reweighting",
+      "sources": [
+        "https://arxiv.org/abs/1803.09050",
+        "https://github.com/uber-research/learning-to-reweight-examples"
+      ],
+      "why": "它学习哪些训练样本应被信任，而不是把所有伪标签/合成遮挡当成同等证据；这直接对应 amodal 数据中的结构偏差与伪标签自强化。",
+      "transferable_mechanism": "用 meta-gradient 选择训练证据的可信度，把伪标签自强化变成可审计的数据权重。",
+      "target_adaptation": "二维 amodal 以完整 mask/后续显露帧作为 clean validation；visible 3D 以多视重投影与深度一致性加权 fragment/voxel；complete 3D 对 hidden pseudo-label、检索先验和生成候选做 source-aware weights，observed measurements 固定高权重。",
+      "necessary_conditions": "独立 clean validation、来源/遮挡机制记录、匹配模型预算、按 visible/hidden 分开指标。",
+      "counterexample": "如果 clean validation 只含对称椅子，重加权会压低非对称椅背样本；若遮挡边界困难但真实，单纯按验证 loss 可能把有价值 hard cases 当噪声。",
+      "minimum_experiment": "40 个对象、三种伪标签来源、两个真实后续视角，比较 uniform、loss-based 和 meta-reweighted；报告 visible error、hidden coverage、稀有结构召回、权重与来源相关性。",
+      "evidence_status": "只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。",
+      "transfer_status": "研究假设，未运行，未完成系统查新"
+    }
+  ]
+}

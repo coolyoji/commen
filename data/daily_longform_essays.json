@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "essays": [
     {
-      "slug": "active-3d-vision-touch",
-      "title": "Active 3D Shape Reconstruction from Vision and Touch",
-      "path": "docs/md/longform/2026-12/active-3d-vision-touch.md",
-      "reader": "docs/md/longform/2026-12/active-3d-vision-touch-reader/paper.md",
+      "slug": "neuralrecon",
+      "title": "NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video",
+      "path": "docs/md/longform/2026-12/neuralrecon.md",
+      "reader": "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
       "status": "source_grounded_verified"
     }
   ]

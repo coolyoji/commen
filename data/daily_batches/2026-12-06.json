@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "deep_read": [
+    "arxiv:2104.00681"
+  ],
+  "browse": [
+    "arxiv:1905.03222",
+    "arxiv:1306.0895",
+    "arxiv:1806.01242",
+    "arxiv:1909.01377",
+    "arxiv:1803.09050"
+  ],
+  "status": "content_ready_zotero_verified_git_pending",
+  "files": [
+    "docs/md/2026-12-06.md",
+    "docs/html/2026-12-06.html",
+    "docs/md/longform/2026-12/neuralrecon.md",
+    "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
+    "research/aris/2026-12-06.json",
+    "research/selection-log/2026-12-06.json",
+    "research/audit/2026-12-06.json"
+  ]
+}

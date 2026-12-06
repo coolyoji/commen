@@ -22,6 +22,17 @@
       "publication_month": "2021-07",
       "reading_month": "2026-12",
       "path": "docs/md/longform/2026-12/active-3d-vision-touch.md"
+    },
+    {
+      "date": "2026-12-06",
+      "id": "arxiv:2104.00681",
+      "title": "NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video",
+      "slug": "neuralrecon",
+      "original_source": "https://arxiv.org/abs/2104.00681",
+      "publication_year": 2021,
+      "publication_month": "2021-04",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/neuralrecon.md"
     }
   ]
 }

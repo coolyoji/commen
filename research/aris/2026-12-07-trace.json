@@ -1,0 +1,858 @@
+{
+  "date": "2026-12-07",
+  "processed_at": "2026-12-08T00:02:56.321476+08:00",
+  "workflow": {
+    "effort": "balanced",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary-only synthesis",
+    "review_status": "secondary attempts unusable; independent review degraded",
+    "gpu_started": false,
+    "pilots": "all unrun"
+  },
+  "retrieval": {
+    "priority": "Zotero/local then official arXiv metadata/full HTML; only deep PDF downloaded",
+    "web_tool": "web.run retries returned empty payloads; official HTTPS snapshots retained and deep abstract rechecked with HTTP 200",
+    "semantic_scholar": "not used as final factual evidence",
+    "dedup_key": "canonical arXiv ID",
+    "search_snapshots": [
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\search-amodal-reconstruction.html",
+        "sha256": "95fdbcded3c083fb0b68151b18964d5bbcd9ba9521ade1cf5c47ed489ea5b4f8"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\search-amodal.html",
+        "sha256": "d0d571574ea868f98400978bcc7f0f6fb73d1e35317619137c801b4bbe620a8a"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\search-confidence-sequence-finite-population.html",
+        "sha256": "835788d2ef234d238f6dd6479f611e17e18543d022d54b2b92f5a47fd1ff05af"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\search-missing-not-at-random.html",
+        "sha256": "e857c6002185a42a604f5983059361b799e732aab55baeec331d52a3c47e8301"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\search-tactile-shape.html",
+        "sha256": "0d6294a7faaef1b504943cff796c71efc93773cdc1a125d4cb91efc45e7d3db7"
+      }
+    ]
+  },
+  "secondary_attempts": [
+    {
+      "task": "historical Dec7 source/idea shards",
+      "result": "unusable payloads; not claimed as independent review",
+      "runtime_model_timing": "not reconstructed"
+    }
+  ],
+  "evidence": "research/evidence/2026-12-07/primary-sources.json",
+  "retrieved_candidates": [
+    {
+      "id": "2610.29061",
+      "citation": {
+        "citation_title": [
+          "OccJEPA: Occlusion as Masking for Amodal Video Segmentation"
+        ],
+        "citation_author": [
+          "Zhang, Genpei",
+          "Jiang, Runmin",
+          "Zhan, Xingzu",
+          "Zhong, Yibo",
+          "Li, Ruien",
+          "Zhang, Zhou"
+        ],
+        "citation_date": [
+          "2026/10/21"
+        ],
+        "citation_online_date": [
+          "2026/11/09"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2610.29061"
+        ],
+        "citation_arxiv_id": [
+          "2610.29061"
+        ],
+        "citation_abstract": [
+          "Amodal video segmentation asks for the complete mask of an object in every frame, including the parts hidden behind other objects. The best current methods fine-tune video diffusion models to generate these masks; they need a depth network and tens of denoising steps, and their outputs vary from sample to sample. Self-supervised video world models of the JEPA family are pre-trained on a closely related task, predicting the representations of masked space-time regions from the visible ones, yet their predictor is usually discarded after pre-training. We reuse it by treating occlusion as masking. Tokens not covered by the object's visible mask are dropped, the V-JEPA 2.1 predictor is fine-tuned to fill them in, and a lightweight decoder turns all features into amodal masks. The resulting model, OccJEPA (Occlusion-as-masking JEPA), is deterministic and 32x faster per frame than Diffusion-VAS, the diffusion-based state of the art. It is also more accurate on SAIL-VOS (+3.70 occluded-region mIoU over all occluded frames), on TAO-Amodal (+4.00 AP50 on a held-out test split, +4.32 with SAM2-tracked masks) and on Kubric. Controlled experiments trace most of the gain to the predictor's pre-trained weights rather than its capacity, and the predictor helps at every encoder size tested (87M to 1.85B parameters)."
+        ]
+      },
+      "history": "Submission history From: Genpei Zhang [ view email ] [v1] Wed, 21 Oct 2026 01:40:59 UTC (25,171 KB) [v2] Mon, 9 Nov 2026 01:53:39 UTC (21,354 KB)",
+      "html_url": "https://arxiv.org/html/2610.29061v2",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2610.35904",
+      "citation": {
+        "citation_title": [
+          "ObjectTwin: Training-Free Asset Verification for Captured Scenes"
+        ],
+        "citation_author": [
+          "Guo, Zhenghe"
+        ],
+        "citation_date": [
+          "2026/09/30"
+        ],
+        "citation_online_date": [
+          "2026/11/23"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2610.35904"
+        ],
+        "citation_arxiv_id": [
+          "2610.35904"
+        ],
+        "citation_abstract": [
+          "An editable digital twin needs assets that faithfully represent the particular objects captured. Partial observations leave both unseen geometry and asset placement uncertain: several registrations can explain the available views while predicting different surfaces elsewhere. We introduce ObjectTwin, a training-free framework for capture-conditioned asset verification. It retains calibration-compatible alignments, checks observed surfaces and known free space, and carries the resulting range of evidence into acceptance, exclusion, or deferred inspection. Withheld observations evaluate each fixed decision. Across Replica and ScanNet, capture correspondence improves held-out asset selection over registered geometry, reducing mean IoU regret by 55% on shared candidate pairs. Across multiview reconstruction, amodal completion, and scene generation, surface-based selection identifies the best unseen-view candidate for 97.5% of shared test objects. Controlled edits verify sensitivity to visible errors and invariance to unobserved geometry. Compatible alignments also predict different unseen outcomes, while strong single-fit controls distinguish this sensitivity from gains in screening accuracy. Together, these experiments establish capture correspondence as a useful asset-selection signal and provide a reproducible framework for evaluating absolute quality and alignment-dependent decisions."
+        ]
+      },
+      "history": "Submission history From: Zhenghe Guo [ view email ] [v1] Wed, 30 Sep 2026 02:01:37 UTC (7,211 KB) [v2] Mon, 23 Nov 2026 06:44:20 UTC (30,126 KB)",
+      "html_url": "https://arxiv.org/html/2610.35904v2",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2611.09055",
+      "citation": {
+        "citation_title": [
+          "OmniLatent: Unified Latent for 3D Part Modeling"
+        ],
+        "citation_author": [
+          "Yang, Yunhan",
+          "Zhao, Yunfei",
+          "Lai, Zeqiang",
+          "Xu, Jiachen",
+          "Wang, Minxiu",
+          "Han, Xintong",
+          "Yue, Xiangyu",
+          "Liu, Xihui",
+          "Guo, Chunchao"
+        ],
+        "citation_date": [
+          "2026/11/06"
+        ],
+        "citation_online_date": [
+          "2026/11/06"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.09055"
+        ],
+        "citation_arxiv_id": [
+          "2611.09055"
+        ],
+        "citation_abstract": [
+          "3D part decomposition is a central capability for editable asset creation, yet existing workflows typically segment a completed mesh as a post-processing step, making the result sensitive to geometric artifacts, texture ambiguity, and limited part-level annotations. We present OmniLatent, a unified latent modeling framework for 3D part decomposition. Instead of predicting part labels in isolation, OmniLatent learns a shared latent space that jointly encodes geometry, deformation, appearance, and binary part IDs, allowing data-rich geometric and visual priors to support data-scarce part learning. Given a single input image, the base model generates geometry, deformation, texture, and surface part IDs in one pass, producing a part-aware 3D asset without a separate segmentation stage. We further tune the pretrained model for two extensions: a point-prompt adapter that maps arbitrary 3D point prompts with binary part IDs into latent tokens for full segmentation, refinement, and part subdivision, and an amodal part completion model that completes partial surface masks into a coherent full-object decomposition through dynamic per-part token allocation, cross-attention to the given geometry latent, and alternating part-local and global attention. Extensive experiments show that OmniLatent produces semantically meaningful part segmentations with precise boundaries, supports interactive part editing, and completes partial part observations while preserving global object consistency."
+        ]
+      },
+      "history": "Submission history From: Yunhan Yang [ view email ] [v1] Fri, 6 Nov 2026 06:31:14 UTC (25,849 KB)",
+      "html_url": "https://arxiv.org/html/2611.09055v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2611.36075",
+      "citation": {
+        "citation_title": [
+          "Underdraw: Curve-Space Completion for Amodal Image Vectorization"
+        ],
+        "citation_author": [
+          "Jiang, Mengnan",
+          "Heckert, Eva",
+          "Adesso, Michele Franco",
+          "Haas, Antonio",
+          "Zhang, Grace Li"
+        ],
+        "citation_date": [
+          "2026/11/26"
+        ],
+        "citation_online_date": [
+          "2026/11/26"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.36075"
+        ],
+        "citation_arxiv_id": [
+          "2611.36075"
+        ],
+        "citation_abstract": [
+          "Image vectorization converts raster images into editable vector graphics, yet conventional methods often reproduce only what is visible: shapes cut by a foreground layer stay cut, and the cut shows as soon as that layer is moved. Some recent approaches recover the hidden content by completing it in pixel space and converting the result back to vectors. We instead complete the occluded shapes in curve space. A large-scale census of published SVGs, whose layers retain what designers drew beneath foreground elements, shows that contour truncation and fragment separation dominate real occlusions, that the geometric heuristics we tested recover only a limited share of the hidden shapes, and that a sizable share of occlusion boundaries hide nothing, so forced completion does harm. We therefore build Underdraw around a small language model over SVG commands: conditioned on the visible curves, it predicts the curve segments that span each gap, or returns KEEP to leave the base reconstruction unchanged. To give the model geometric context of the kind it was trained on, a full-image anchor map, predicted in a single forward pass and supervised by designer-placed anchors and the junctions of the planarized visible geometry, provides global anchor cues; a layered fitter combines these cues with visible contours and estimated layer order to recover compact visible paths and the gap endpoints for completion; and constrained assembly integrates the predicted curves into the layered SVG. Generative inference is thus confined to the missing vector geometry, with no pixel-space synthesis and no subsequent raster-to-vector conversion. Experiments show that Underdraw recovers occluded shapes that visible-only vectorization leaves truncated while preserving the fidelity of the visible reconstruction, all within a lightweight raster-to-vector pipeline."
+        ]
+      },
+      "history": "Submission history From: Mengnan Jiang [ view email ] [v1] Thu, 26 Nov 2026 13:22:51 UTC (11,595 KB)",
+      "html_url": "https://arxiv.org/html/2611.36075v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2611.37846",
+      "citation": {
+        "citation_title": [
+          "Intrinsic Layers: Unifying Amodal Layering and Intrinsic Decomposition for Object Editing and Cross-Scene Reinsertion"
+        ],
+        "citation_author": [
+          "Chen, Rui",
+          "Gong, Yue",
+          "Li, Xiang",
+          "Shao, Dongliang",
+          "Zhang, Le",
+          "Huang, Jun",
+          "Qu, Xiaochao",
+          "Liu, Luoqi",
+          "Hu, Junlin",
+          "Liu, Ting"
+        ],
+        "citation_date": [
+          "2026/11/27"
+        ],
+        "citation_online_date": [
+          "2026/11/27"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.37846"
+        ],
+        "citation_arxiv_id": [
+          "2611.37846"
+        ],
+        "citation_abstract": [
+          "Extracting editable object assets from a single image requires completing occluded regions, disentangling intrinsic properties, and removing object-induced background effects. Existing layering methods retain environment-dependent appearance, while inverse rendering typically estimates visible-surface attributes without completing occluded object regions. To address these limitations, we introduce IntrinsicPairs, a Blender-rendered dataset pairing object-present and object-absent scenes with amodal intrinsic annotations. We propose IntrinsicLayers, a shared diffusion Transformer with material query conditioning that jointly recovers foreground, background, and complete intrinsic layers, including attributes of occluded object regions. The companion IntrinsicInsert model synthesizes edited assets in target backgrounds and is frozen to provide insertion-response supervision during extraction training. It handles transparent and emissive object interactions without explicit target-scene geometry or lighting, which conventional rendering of 2.5D assets typically requires. Experiments demonstrate physically plausible amodal foreground completion, object removal, and intrinsic decomposition for material editing and cross-scene reinsertion. Project page: https://cr-1201.github.io/IntrinsicLayers/"
+        ]
+      },
+      "history": "Submission history From: Yue Gong [ view email ] [v1] Fri, 27 Nov 2026 18:07:25 UTC (46,864 KB)",
+      "html_url": "https://arxiv.org/html/2611.37846v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2611.40571",
+      "citation": {
+        "citation_title": [
+          "Optimal Matrix Completion"
+        ],
+        "citation_author": [
+          "Hariri, Emaan"
+        ],
+        "citation_date": [
+          "2026/11/30"
+        ],
+        "citation_online_date": [
+          "2026/12/02"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.40571"
+        ],
+        "citation_arxiv_id": [
+          "2611.40571"
+        ],
+        "citation_abstract": [
+          "Convex relaxation achieves the information-theoretic sampling rate for exact matrix completion. Under standard incoherence and independent Bernoulli sampling, we prove that nuclear-norm minimization attains the minimax rate of $\\Theta(\\mu r n\\log n)$ expected observations for $n\\times n$ matrices of rank $r$ and incoherence at most $\\mu$ when $\\mu r\\log n=o(n)$. Our upper bound also applies to rectangular matrices. Nuclear-norm minimization exactly recovers any fixed real $n_1\\times n_2$ matrix of rank $r$ and incoherence at most $\\mu$ with high probability from $O(\\mu r\\max\\{n_1,n_2\\}\\log(n_1+n_2))$ expected observations. In the square case, this removes the extra $\\log(\\mu r)$ factor in Ding and Chen's guarantee. The proof uses trace moments on a single observation mask to control both the tangent-space sampling error and a finite polynomial certificate. For the lower bound, we adapt Cand\\`es and Tao's missed-row argument to give a matching bound for every randomized estimator. Both bounds are verified in Lean, with the proofs and audit scripts available on GitHub (https://github.com/ehariri/optimal-matrix-completion/tree/v1.0.0). The formalization and this paper were developed with assistance from GPT 6.2 Astra, Claude Fable 5.2, and Gemini 4 (Carbon and Neon)."
+        ]
+      },
+      "history": "Submission history From: Emaan Hariri [ view email ] [v1] Mon, 30 Nov 2026 06:54:49 UTC (20 KB) [v2] Wed, 2 Dec 2026 08:42:14 UTC (20 KB)",
+      "html_url": "https://arxiv.org/html/2611.40571v2",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2611.41181",
+      "citation": {
+        "citation_title": [
+          "Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs"
+        ],
+        "citation_author": [
+          "Wang, Ziming",
+          "Zhu, Jingmin",
+          "He, Yuheng",
+          "Yin, Qingyu",
+          "Li, Xiuyu"
+        ],
+        "citation_date": [
+          "2026/11/30"
+        ],
+        "citation_online_date": [
+          "2026/11/30"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.41181"
+        ],
+        "citation_arxiv_id": [
+          "2611.41181"
+        ],
+        "citation_abstract": [
+          "A program that improves itself works in rounds: it proposes a batch of edited copies of itself as candidates, scores them and the program it currently runs, the parent, on a fixed set of tasks, and keeps at most one candidate. Each score costs one execution of a program on a task, so scoring every candidate on every task makes a round expensive, and deciding from a small sample risks keeping the wrong program. We present BranchCert, a certificate that decides a round from part of its score table. It returns ACCEPT for a named candidate that meets the required improvement over the parent, NONE BETTER when no candidate does, or UNDECIDED when the budget runs out first. BranchCert reads every candidate and the shared parent along one random order of the tasks, so each parent score is paid for once and the tasks read so far form a uniform random sample. Confidence sequences for sampling without replacement then let the round stop as soon as it is decided, and they bound the error of both verdicts at any stopping time. A second form also reuses the scores that earlier rounds already paid for. Before the round starts it predicts the score difference of every candidate on every task, and it tests only what the prediction misses. Any prediction fixed in advance keeps the guarantee, and an accurate one lowers the cost. On public evaluation tables, recorded rounds of a running self-improvement loop and live re-executions, BranchCert decides each round from part of its table with fewer wrong verdicts than the stated level allows, and its mean cost falls as the loop accumulates paid scores. On six recorded loops in which Qwen3.5-9B rewrites its own system prompt, the second form decides every round after reading 19.4% of the score table on average, with no wrong verdict, against 39.9% when every unread score is bounded only by its lowest and highest value."
+        ]
+      },
+      "history": "Submission history From: Ziming Wang [ view email ] [v1] Mon, 30 Nov 2026 13:37:08 UTC (520 KB)",
+      "html_url": "https://arxiv.org/html/2611.41181v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.01731",
+      "citation": {
+        "citation_title": [
+          "Where and How Far: Geometry-Aware Completion for Amodal Segmentation"
+        ],
+        "citation_author": [
+          "Chen, Xinyue",
+          "Huang, Jiayuan",
+          "Wang, Chao",
+          "Che, Chengan",
+          "Tsoka, Sophia",
+          "Garcia-Peraza-Herrera, Luis C."
+        ],
+        "citation_date": [
+          "2026/12/01"
+        ],
+        "citation_online_date": [
+          "2026/12/01"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.01731"
+        ],
+        "citation_arxiv_id": [
+          "2612.01731"
+        ],
+        "citation_abstract": [
+          "Amodal segmentation, which aims to predict the complete object mask covering both visible and occluded regions, is important for understanding full object structure and spatial extent in complex scenes. Direct amodal prediction is under-constrained, since the visible observation is consistent with many complete shapes. Recent completion-first methods alleviate this ambiguity by synthesizing the whole-object appearance using generative priors, but provide little explicit geometry for where the object could continue and where completion could stop. We observe that occluded regions attach to specific segments of the visible contour and vary widely in extent, so neither uniform nor fixed-range expansion can recover them. This motivates identifying these segments and predicting the complete shape. Guided by this analysis, we propose GEODE, a GEOmetry-aware completion-first framework that makes geometry explicit during both object completion and mask DEcoding through a two-stage proposal-and-anchoring design. During object completion, GEODE generates the whole-object shape jointly with appearance to capture variable extents, and uses the shape to guide appearance synthesis. During mask decoding, it predicts a positive-boundary map marking the visible-contour segments where the object continues behind an occluder and conditions amodal mask prediction on it. Without COCO-A supervision, our completion-only model achieves state-of-the-art zero-shot performance, with the largest gain on KINS invisible mIoU (+14.75pp). Adapted to COCO-A alone, the full GEODE outperforms the previous state of the art on COCO-A and the unseen BSDS-A benchmark by 1.75pp and 2.81pp in invisible mIoU, respectively. Overall, GEODE shows that a generative whole-object proposal and an explicit positive-boundary map provide complementary evidence for recovering occluded objects."
+        ]
+      },
+      "history": "Submission history From: Xinyue Chen [ view email ] [v1] Tue, 1 Dec 2026 13:00:38 UTC (500 KB)",
+      "html_url": "https://arxiv.org/html/2612.01731v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.04970",
+      "citation": {
+        "citation_title": [
+          "Adapting SAM2 for Video Amodal Segmentation with Self-Guided Temporal Propagation"
+        ],
+        "citation_author": [
+          "Son, Eunjin",
+          "Lee, Sang Jun"
+        ],
+        "citation_date": [
+          "2026/12/03"
+        ],
+        "citation_online_date": [
+          "2026/12/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.04970"
+        ],
+        "citation_arxiv_id": [
+          "2612.04970"
+        ],
+        "citation_abstract": [
+          "Video amodal segmentation (VAS) predicts the complete shape of a target object, including occluded regions. This task is inherently challenging because amodal perception is ill-posed with multiple plausible solutions and under-constrained when observable cues are limited. Existing methods often rely on frame-wise additional inputs to supplement insufficient visual evidence. However, these requirements limit practicality by tying the model's inference process to these auxiliary inputs. In this paper, we propose SAMVAS, a SAM2-based VAS framework. By leveraging its tracking-based design, our method maintains the target across frames using only an initial prompt. To adapt SAM2 to amodal segmentation, we further introduce visibility-guided memory selection and self-prompt propagation strategies. By filtering unreliable memory features and adaptively updating target locations, our framework achieves self-guided temporal propagation across complex changes in position and shape. We evaluate SAMVAS on synthetic and real-world VAS datasets. Experimental results show that our approach consistently outperforms existing methods and demonstrates the effectiveness of adapting SAM2 to amodal perception."
+        ]
+      },
+      "history": "Submission history From: Eunjin Son [ view email ] [v1] Thu, 3 Dec 2026 04:40:37 UTC (4,878 KB)",
+      "html_url": "https://arxiv.org/html/2612.04970v1",
+      "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    {
+      "id": "2612.05625",
+      "citation": {
+        "citation_title": [
+          "Act with Sight, Verify by Touch: Adapting VLAs to Object Insertion via Tactile Memory Retrieval"
+        ],
+        "citation_author": [
+          "Tsukakoshi, Takuma",
+          "Lin, Yang-Sen",
+          "Fukushima, Toshihiko",
+          "Hamaya, Masashi",
+          "Nishimura, Mai"
+        ],
+        "citation_date": [
+          "2026/12/03"
+        ],
+        "citation_online_date": [
+          "2026/12/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.05625"
+        ],
+        "citation_arxiv_id": [
+          "2612.05625"
+        ],
+        "citation_abstract": [
+          "Vision-language-action (VLA) models remain brittle on contact-rich manipulation. Object insertion requires force and tactile feedback, which is absent from the image-action corpora that pretrain VLA models. We ask how to supply force and tactile modality to a pretrained VLA from tens of demonstrations. Fine-tuning the VLA alone is not sufficient: vision and language priors come from web-scale corpora, while each tactile sample requires a physical contact event on real hardware, so tens of demonstrations fall orders of magnitude short of what would shift the pretrained action distribution. The corrective motions within insertion settle in the tail of that distribution. To address this, we propose TACMI (TACtile Memory for Inspecting VLA Actions), a test-time verifier that supplies force and tactile feedback from outside the policy. TACMI stores tactile primitives from past demonstrations as force-tactile embeddings in a non-parametric memory, and re-ranks the candidate actions a policy generates by nearest-neighbor distance to the stored primitives under the current contact state. The policy never reads touch. On real-robot peg-in-hole insertion, we compare the fine-tuned VLA with and without the verifier. TACMI raises success from 65.6% to 84.4% on a demonstrated peg shape and from 18.8% to 75.0% on a shape absent from the memory. We believe that TACMI, a test-time verifier, is a promising route to equipping pretrained policies with modalities their pretraining never supplied."
+        ]
+      },
+      "history": "Submission history From: Mai Nishimura [ view email ] [v1] Thu, 3 Dec 2026 12:58:02 UTC (977 KB)",
+      "html_url": "https://arxiv.org/html/2612.05625v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.05887",
+      "citation": {
+        "citation_title": [
+          "What Does My Plan Change? Learning Plan-Conditioned Agent Responses from Matched Interventions"
+        ],
+        "citation_author": [
+          "Liu, Changjie",
+          "Liu, Zhuolin",
+          "Zhang, Haobo",
+          "Li, Nan",
+          "Chen, Hong"
+        ],
+        "citation_date": [
+          "2026/12/03"
+        ],
+        "citation_online_date": [
+          "2026/12/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.05887"
+        ],
+        "citation_arxiv_id": [
+          "2612.05887"
+        ],
+        "citation_abstract": [
+          "Interactive planners query motion predictors with candidate ego plans, yet these predictors are trained on driving logs in which each state is observed under a single ego plan. We show in simulation that, at a fixed training budget, such supervision leaves a plan-conditioned forecaster nearly blind to the plan. On held-out CARLA scenes, a pretrained forecaster with a plan pathway recovers at most 14% of the agents' response to an alternative plan, even when it is trained on the futures realized under both plans with the same budget as our model. We obtain the missing supervision through matched interventions, which execute two plans from the same simulator state. Each plan is executed twice so that spontaneous switches in the simulated traffic are not mistaken for responses. On these pairs, we train Action-Agent Relational Injection (AARI), a small module through which a frozen Motion Transformer (MTR) attends to the ego plan. We supervise the difference between the two forecasts both in the predicted distribution and in each candidate trajectory. Compared with a control trained on the same executions and budget but without the paired losses, AARI reduces the response error by 42-56% in unseen towns and recovers 43-58% of the response. Single-plan rollouts with random plans and 2.5 times as many executions recover 35%, and a rule based on the Intelligent Driver Model (IDM) recovers 33%. The benefit carries over to unseen plans and to matched interventions on nuPlan logs with IDM agents."
+        ]
+      },
+      "history": "Submission history From: Changjie Liu [ view email ] [v1] Thu, 3 Dec 2026 15:14:43 UTC (1,724 KB)",
+      "html_url": "https://arxiv.org/html/2612.05887v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2612.06004",
+      "citation": {
+        "citation_title": [
+          "LayersAsFrames: Image Layer Decomposition as Video Generation"
+        ],
+        "citation_author": [
+          "Gadde, Raghudeep",
+          "Vasu, Manushree",
+          "Jampani, Varun",
+          "Ghadiyaram, Deepti"
+        ],
+        "citation_date": [
+          "2026/12/03"
+        ],
+        "citation_online_date": [
+          "2026/12/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.06004"
+        ],
+        "citation_arxiv_id": [
+          "2612.06004"
+        ],
+        "citation_abstract": [
+          "Image layer decomposition unlocks fine-grained editability from flattened visuals by recovering an ordered stack of editable RGBA layers. Existing generative methods achieve this by heavily retrofitting image diffusion models with dedicated RGBA autoencoders, custom layer-axis modifications, and large proprietary datasets. Instead, we uncover a simpler, more natural foundation in pretrained image-to-video (I2V) diffusion models, whose innate priors for occlusion, amodal completion, and variable-length sequence generation align directly with layer decomposition. LayersAsFrames reformulates layer decomposition as I2V generation, treating the input composite as the first frame and its depth-ordered layers as subsequent frames. To preserve frozen RGB video autoencoders without modification, we render each RGBA layer over black and white backgrounds, recovering color and transparency analytically without training a dedicated RGBA autoencoder. We train using LoRA on only 19.3K public Crello designs across Wan2.2 and LTX-2.5 and achieve the best IoU@5 and lowest L1 on Crello (second only to proprietary LiWi at IoU@0), outperform all baselines in zero-shot IoU@0 on LICA and PrismLayersPro, and run 4.2-7.8x faster than Qwen-Image-Layered. On textile color separation, fine-tuning on only 150 artworks outperforms prior methods in L1 and PSNR."
+        ]
+      },
+      "history": "Submission history From: Manushree Vasu [ view email ] [v1] Thu, 3 Dec 2026 16:17:30 UTC (26,054 KB)",
+      "html_url": "https://arxiv.org/html/2612.06004v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2612.07577",
+      "citation": {
+        "citation_title": [
+          "PRISM: Rethinking the Imputation Pipeline for Irregular Multivariate Time Series Forecasting"
+        ],
+        "citation_author": [
+          "Qian, Longjun",
+          "Wang, Yulong",
+          "Paudel, Danda Pani",
+          "Wang, Kai"
+        ],
+        "citation_date": [
+          "2026/12/04"
+        ],
+        "citation_online_date": [
+          "2026/12/04"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.07577"
+        ],
+        "citation_arxiv_id": [
+          "2612.07577"
+        ],
+        "citation_abstract": [
+          "Irregular multivariate time series are characterized by observations at non-uniform intervals and pervasive variable-wise missingness, limiting the direct application of standard models that assume regularly sampled and fully observed inputs. Many imputation models are trained with heuristic masking strategies, often adopting random masks consistent with Missing Completely At Random (MCAR), which may inadequately capture structured real-world missingness. Moreover, they operate in value space, imposing a decode-then-re-encode pipeline on downstream models, which introduces a potential information bottleneck. To address these issues, we propose PRISM, a two-stage framework that combines learned observation-process modeling with direct latent state inference. First, a Temporal Point Process (TPP)-based Missingness Sampler treats each irregular observation as an event governed by learnable conditional intensity functions with cross-variable interactions, thereby generating structured training views that better match real-world observation patterns. Second, a Multi-Scale Latent-State Imputer aggregates irregular evidence at multiple temporal scales through locality-aware cross-attention with adaptive gating. Crucially, rather than decoding imputed values that downstream models must re-encode, PRISM directly outputs regular-grid latent states, bypassing the potential \\(d{\\to}V{\\to}d\\) information bottleneck. Dual-view consistency and temporal coherence constraints further regularize these latent representations to enhance robustness. Extensive experiments on four real-world datasets demonstrate that PRISM consistently improves downstream forecasting performance over the evaluated imputation methods."
+        ]
+      },
+      "history": "Submission history From: Yulong Wang [ view email ] [v1] Fri, 4 Dec 2026 14:45:12 UTC (689 KB)",
+      "html_url": "https://arxiv.org/html/2612.07577v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2612.07983",
+      "citation": {
+        "citation_title": [
+          "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction"
+        ],
+        "citation_author": [
+          "Kim, Jaehyeok",
+          "Xu, Dan"
+        ],
+        "citation_date": [
+          "2026/12/04"
+        ],
+        "citation_online_date": [
+          "2026/12/04"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.07983"
+        ],
+        "citation_arxiv_id": [
+          "2612.07983"
+        ],
+        "citation_abstract": [
+          "Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from pretrained 3D object generation and monocular geometry estimation models. Reciprocal Geometry Guidance (RGG) uses object-relative depth to optimize the image features of a frozen scene refiner, and the refined geometry guides object regeneration in its scene context. Token Routing for Image-Layer Coupling (TRIC) reduces geometric disagreement across same-view images with different occlusion configurations. It routes corresponding tokens within a frozen encoder according to surface persistence, followed by one scalar alignment per image. Homography-based Rectification with adaptive framing aligns scene crops with the pixel-aligned generator's object-centered camera and accommodates observed geometry within its generation volume. On 80 3D-FRONT scenes, ReGIC improves geometric accuracy and achieves 97.31% source-view IoU and 84.48% stability. Across three AI-generated scenes and two captured SPIn-NeRF scenes, ReGIC also achieves the highest mean source-view IoU and physical stability among the seven methods evaluated on each set."
+        ]
+      },
+      "history": "Submission history From: Jaehyeok Kim [ view email ] [v1] Fri, 4 Dec 2026 18:59:52 UTC (48,414 KB)",
+      "html_url": "https://arxiv.org/html/2612.07983v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    [
+      {
+        "id": "2611.09055",
+        "citation": {
+          "citation_title": [
+            "OmniLatent: Unified Latent for 3D Part Modeling"
+          ],
+          "citation_author": [
+            "Yang, Yunhan",
+            "Zhao, Yunfei",
+            "Lai, Zeqiang",
+            "Xu, Jiachen",
+            "Wang, Minxiu",
+            "Han, Xintong",
+            "Yue, Xiangyu",
+            "Liu, Xihui",
+            "Guo, Chunchao"
+          ],
+          "citation_date": [
+            "2026/11/06"
+          ],
+          "citation_online_date": [
+            "2026/11/06"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.09055"
+          ],
+          "citation_arxiv_id": [
+            "2611.09055"
+          ],
+          "citation_abstract": [
+            "3D part decomposition is a central capability for editable asset creation, yet existing workflows typically segment a completed mesh as a post-processing step, making the result sensitive to geometric artifacts, texture ambiguity, and limited part-level annotations. We present OmniLatent, a unified latent modeling framework for 3D part decomposition. Instead of predicting part labels in isolation, OmniLatent learns a shared latent space that jointly encodes geometry, deformation, appearance, and binary part IDs, allowing data-rich geometric and visual priors to support data-scarce part learning. Given a single input image, the base model generates geometry, deformation, texture, and surface part IDs in one pass, producing a part-aware 3D asset without a separate segmentation stage. We further tune the pretrained model for two extensions: a point-prompt adapter that maps arbitrary 3D point prompts with binary part IDs into latent tokens for full segmentation, refinement, and part subdivision, and an amodal part completion model that completes partial surface masks into a coherent full-object decomposition through dynamic per-part token allocation, cross-attention to the given geometry latent, and alternating part-local and global attention. Extensive experiments show that OmniLatent produces semantically meaningful part segmentations with precise boundaries, supports interactive part editing, and completes partial part observations while preserving global object consistency."
+          ]
+        },
+        "history": "Submission history From: Yunhan Yang [ view email ] [v1] Fri, 6 Nov 2026 06:31:14 UTC (25,849 KB)",
+        "html_url": "https://arxiv.org/html/2611.09055v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "id": "2612.07577",
+        "citation": {
+          "citation_title": [
+            "PRISM: Rethinking the Imputation Pipeline for Irregular Multivariate Time Series Forecasting"
+          ],
+          "citation_author": [
+            "Qian, Longjun",
+            "Wang, Yulong",
+            "Paudel, Danda Pani",
+            "Wang, Kai"
+          ],
+          "citation_date": [
+            "2026/12/04"
+          ],
+          "citation_online_date": [
+            "2026/12/04"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.07577"
+          ],
+          "citation_arxiv_id": [
+            "2612.07577"
+          ],
+          "citation_abstract": [
+            "Irregular multivariate time series are characterized by observations at non-uniform intervals and pervasive variable-wise missingness, limiting the direct application of standard models that assume regularly sampled and fully observed inputs. Many imputation models are trained with heuristic masking strategies, often adopting random masks consistent with Missing Completely At Random (MCAR), which may inadequately capture structured real-world missingness. Moreover, they operate in value space, imposing a decode-then-re-encode pipeline on downstream models, which introduces a potential information bottleneck. To address these issues, we propose PRISM, a two-stage framework that combines learned observation-process modeling with direct latent state inference. First, a Temporal Point Process (TPP)-based Missingness Sampler treats each irregular observation as an event governed by learnable conditional intensity functions with cross-variable interactions, thereby generating structured training views that better match real-world observation patterns. Second, a Multi-Scale Latent-State Imputer aggregates irregular evidence at multiple temporal scales through locality-aware cross-attention with adaptive gating. Crucially, rather than decoding imputed values that downstream models must re-encode, PRISM directly outputs regular-grid latent states, bypassing the potential \\(d{\\to}V{\\to}d\\) information bottleneck. Dual-view consistency and temporal coherence constraints further regularize these latent representations to enhance robustness. Extensive experiments on four real-world datasets demonstrate that PRISM consistently improves downstream forecasting performance over the evaluated imputation methods."
+          ]
+        },
+        "history": "Submission history From: Yulong Wang [ view email ] [v1] Fri, 4 Dec 2026 14:45:12 UTC (689 KB)",
+        "html_url": "https://arxiv.org/html/2612.07577v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "id": "2612.05625",
+        "citation": {
+          "citation_title": [
+            "Act with Sight, Verify by Touch: Adapting VLAs to Object Insertion via Tactile Memory Retrieval"
+          ],
+          "citation_author": [
+            "Tsukakoshi, Takuma",
+            "Lin, Yang-Sen",
+            "Fukushima, Toshihiko",
+            "Hamaya, Masashi",
+            "Nishimura, Mai"
+          ],
+          "citation_date": [
+            "2026/12/03"
+          ],
+          "citation_online_date": [
+            "2026/12/03"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.05625"
+          ],
+          "citation_arxiv_id": [
+            "2612.05625"
+          ],
+          "citation_abstract": [
+            "Vision-language-action (VLA) models remain brittle on contact-rich manipulation. Object insertion requires force and tactile feedback, which is absent from the image-action corpora that pretrain VLA models. We ask how to supply force and tactile modality to a pretrained VLA from tens of demonstrations. Fine-tuning the VLA alone is not sufficient: vision and language priors come from web-scale corpora, while each tactile sample requires a physical contact event on real hardware, so tens of demonstrations fall orders of magnitude short of what would shift the pretrained action distribution. The corrective motions within insertion settle in the tail of that distribution. To address this, we propose TACMI (TACtile Memory for Inspecting VLA Actions), a test-time verifier that supplies force and tactile feedback from outside the policy. TACMI stores tactile primitives from past demonstrations as force-tactile embeddings in a non-parametric memory, and re-ranks the candidate actions a policy generates by nearest-neighbor distance to the stored primitives under the current contact state. The policy never reads touch. On real-robot peg-in-hole insertion, we compare the fine-tuned VLA with and without the verifier. TACMI raises success from 65.6% to 84.4% on a demonstrated peg shape and from 18.8% to 75.0% on a shape absent from the memory. We believe that TACMI, a test-time verifier, is a promising route to equipping pretrained policies with modalities their pretraining never supplied."
+          ]
+        },
+        "history": "Submission history From: Mai Nishimura [ view email ] [v1] Thu, 3 Dec 2026 12:58:02 UTC (977 KB)",
+        "html_url": "https://arxiv.org/html/2612.05625v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      {
+        "id": "2612.05887",
+        "citation": {
+          "citation_title": [
+            "What Does My Plan Change? Learning Plan-Conditioned Agent Responses from Matched Interventions"
+          ],
+          "citation_author": [
+            "Liu, Changjie",
+            "Liu, Zhuolin",
+            "Zhang, Haobo",
+            "Li, Nan",
+            "Chen, Hong"
+          ],
+          "citation_date": [
+            "2026/12/03"
+          ],
+          "citation_online_date": [
+            "2026/12/03"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.05887"
+          ],
+          "citation_arxiv_id": [
+            "2612.05887"
+          ],
+          "citation_abstract": [
+            "Interactive planners query motion predictors with candidate ego plans, yet these predictors are trained on driving logs in which each state is observed under a single ego plan. We show in simulation that, at a fixed training budget, such supervision leaves a plan-conditioned forecaster nearly blind to the plan. On held-out CARLA scenes, a pretrained forecaster with a plan pathway recovers at most 14% of the agents' response to an alternative plan, even when it is trained on the futures realized under both plans with the same budget as our model. We obtain the missing supervision through matched interventions, which execute two plans from the same simulator state. Each plan is executed twice so that spontaneous switches in the simulated traffic are not mistaken for responses. On these pairs, we train Action-Agent Relational Injection (AARI), a small module through which a frozen Motion Transformer (MTR) attends to the ego plan. We supervise the difference between the two forecasts both in the predicted distribution and in each candidate trajectory. Compared with a control trained on the same executions and budget but without the paired losses, AARI reduces the response error by 42-56% in unseen towns and recovers 43-58% of the response. Single-plan rollouts with random plans and 2.5 times as many executions recover 35%, and a rule based on the Intelligent Driver Model (IDM) recovers 33%. The benefit carries over to unseen plans and to matched interventions on nuPlan logs with IDM agents."
+          ]
+        },
+        "history": "Submission history From: Changjie Liu [ view email ] [v1] Thu, 3 Dec 2026 15:14:43 UTC (1,724 KB)",
+        "html_url": "https://arxiv.org/html/2612.05887v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "id": "2611.41181",
+        "citation": {
+          "citation_title": [
+            "Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs"
+          ],
+          "citation_author": [
+            "Wang, Ziming",
+            "Zhu, Jingmin",
+            "He, Yuheng",
+            "Yin, Qingyu",
+            "Li, Xiuyu"
+          ],
+          "citation_date": [
+            "2026/11/30"
+          ],
+          "citation_online_date": [
+            "2026/11/30"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.41181"
+          ],
+          "citation_arxiv_id": [
+            "2611.41181"
+          ],
+          "citation_abstract": [
+            "A program that improves itself works in rounds: it proposes a batch of edited copies of itself as candidates, scores them and the program it currently runs, the parent, on a fixed set of tasks, and keeps at most one candidate. Each score costs one execution of a program on a task, so scoring every candidate on every task makes a round expensive, and deciding from a small sample risks keeping the wrong program. We present BranchCert, a certificate that decides a round from part of its score table. It returns ACCEPT for a named candidate that meets the required improvement over the parent, NONE BETTER when no candidate does, or UNDECIDED when the budget runs out first. BranchCert reads every candidate and the shared parent along one random order of the tasks, so each parent score is paid for once and the tasks read so far form a uniform random sample. Confidence sequences for sampling without replacement then let the round stop as soon as it is decided, and they bound the error of both verdicts at any stopping time. A second form also reuses the scores that earlier rounds already paid for. Before the round starts it predicts the score difference of every candidate on every task, and it tests only what the prediction misses. Any prediction fixed in advance keeps the guarantee, and an accurate one lowers the cost. On public evaluation tables, recorded rounds of a running self-improvement loop and live re-executions, BranchCert decides each round from part of its table with fewer wrong verdicts than the stated level allows, and its mean cost falls as the loop accumulates paid scores. On six recorded loops in which Qwen3.5-9B rewrites its own system prompt, the second form decides every round after reading 19.4% of the score table on average, with no wrong verdict, against 39.9% when every unread score is bounded only by its lowest and highest value."
+          ]
+        },
+        "history": "Submission history From: Ziming Wang [ view email ] [v1] Mon, 30 Nov 2026 13:37:08 UTC (520 KB)",
+        "html_url": "https://arxiv.org/html/2611.41181v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      {
+        "id": "2611.40571",
+        "citation": {
+          "citation_title": [
+            "Optimal Matrix Completion"
+          ],
+          "citation_author": [
+            "Hariri, Emaan"
+          ],
+          "citation_date": [
+            "2026/11/30"
+          ],
+          "citation_online_date": [
+            "2026/12/02"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.40571"
+          ],
+          "citation_arxiv_id": [
+            "2611.40571"
+          ],
+          "citation_abstract": [
+            "Convex relaxation achieves the information-theoretic sampling rate for exact matrix completion. Under standard incoherence and independent Bernoulli sampling, we prove that nuclear-norm minimization attains the minimax rate of $\\Theta(\\mu r n\\log n)$ expected observations for $n\\times n$ matrices of rank $r$ and incoherence at most $\\mu$ when $\\mu r\\log n=o(n)$. Our upper bound also applies to rectangular matrices. Nuclear-norm minimization exactly recovers any fixed real $n_1\\times n_2$ matrix of rank $r$ and incoherence at most $\\mu$ with high probability from $O(\\mu r\\max\\{n_1,n_2\\}\\log(n_1+n_2))$ expected observations. In the square case, this removes the extra $\\log(\\mu r)$ factor in Ding and Chen's guarantee. The proof uses trace moments on a single observation mask to control both the tangent-space sampling error and a finite polynomial certificate. For the lower bound, we adapt Cand\\`es and Tao's missed-row argument to give a matching bound for every randomized estimator. Both bounds are verified in Lean, with the proofs and audit scripts available on GitHub (https://github.com/ehariri/optimal-matrix-completion/tree/v1.0.0). The formalization and this paper were developed with assistance from GPT 6.2 Astra, Claude Fable 5.2, and Gemini 4 (Carbon and Neon)."
+          ]
+        },
+        "history": "Submission history From: Emaan Hariri [ view email ] [v1] Mon, 30 Nov 2026 06:54:49 UTC (20 KB) [v2] Wed, 2 Dec 2026 08:42:14 UTC (20 KB)",
+        "html_url": "https://arxiv.org/html/2611.40571v2",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      }
+    ]
+  ],
+  "candidates": [
+    {
+      "paper": "arxiv:2611.09055",
+      "dedup_key": "arxiv:2611.09055:1",
+      "title": "完整几何究竟贡献了多少补全答案？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.09055",
+      "dedup_key": "arxiv:2611.09055:2",
+      "title": "可见面积能代表隐藏容量吗？",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.09055",
+      "dedup_key": "arxiv:2611.09055:3",
+      "title": "能出生、能撤销的未知部件槽",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.07577",
+      "dedup_key": "arxiv:2612.07577:1",
+      "title": "拟合历史是否真的覆盖结构相关遮挡？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.07577",
+      "dedup_key": "arxiv:2612.07577:2",
+      "title": "分布对了、对应错了",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.07577",
+      "dedup_key": "arxiv:2612.07577:3",
+      "title": "来源保留的三维latent交接",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05625",
+      "dedup_key": "arxiv:2612.05625:1",
+      "title": "把采样覆盖和验证能力拆开",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05625",
+      "dedup_key": "arxiv:2612.05625:2",
+      "title": "保持几何、交换触觉域",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05625",
+      "dedup_key": "arxiv:2612.05625:3",
+      "title": "触点否定整个完整形状集合",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05887",
+      "dedup_key": "arxiv:2612.05887:1",
+      "title": "相机条件真的进入几何推断了吗",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05887",
+      "dedup_key": "arxiv:2612.05887:2",
+      "title": "观测变化还是物体变化",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05887",
+      "dedup_key": "arxiv:2612.05887:3",
+      "title": "新视角能推翻哪个隐藏候选",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.41181",
+      "dedup_key": "arxiv:2611.41181:1",
+      "title": "固定表与读序独立性审计",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.41181",
+      "dedup_key": "arxiv:2611.41181:2",
+      "title": "省评估还是省掉困难样本",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.41181",
+      "dedup_key": "arxiv:2611.41181:3",
+      "title": "带隐藏结构约束的离线选版环",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.40571",
+      "dedup_key": "arxiv:2611.40571:1",
+      "title": "同缺失率为什么不同可恢复",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.40571",
+      "dedup_key": "arxiv:2611.40571:2",
+      "title": "高观测率也可能完全不知一个部件",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.40571",
+      "dedup_key": "arxiv:2611.40571:3",
+      "title": "针对未约束方向获取新证据",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    }
+  ],
+  "candidate_count": 18,
+  "selected_count": 18,
+  "objective_gate": "No GPU pilot; mechanism proposals retained as hypotheses, not accepted research contributions"
+}

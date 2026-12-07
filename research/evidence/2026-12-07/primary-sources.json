@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-07",
+  "dedup_key": "canonical arXiv ID; versions merged",
+  "entries": [
+    {
+      "id": "arxiv:2611.09055",
+      "first_public_date": "2026-11-06",
+      "version": "v1",
+      "metadata": {
+        "id": "2611.09055",
+        "citation": {
+          "citation_title": [
+            "OmniLatent: Unified Latent for 3D Part Modeling"
+          ],
+          "citation_author": [
+            "Yang, Yunhan",
+            "Zhao, Yunfei",
+            "Lai, Zeqiang",
+            "Xu, Jiachen",
+            "Wang, Minxiu",
+            "Han, Xintong",
+            "Yue, Xiangyu",
+            "Liu, Xihui",
+            "Guo, Chunchao"
+          ],
+          "citation_date": [
+            "2026/11/06"
+          ],
+          "citation_online_date": [
+            "2026/11/06"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.09055"
+          ],
+          "citation_arxiv_id": [
+            "2611.09055"
+          ],
+          "citation_abstract": [
+            "3D part decomposition is a central capability for editable asset creation, yet existing workflows typically segment a completed mesh as a post-processing step, making the result sensitive to geometric artifacts, texture ambiguity, and limited part-level annotations. We present OmniLatent, a unified latent modeling framework for 3D part decomposition. Instead of predicting part labels in isolation, OmniLatent learns a shared latent space that jointly encodes geometry, deformation, appearance, and binary part IDs, allowing data-rich geometric and visual priors to support data-scarce part learning. Given a single input image, the base model generates geometry, deformation, texture, and surface part IDs in one pass, producing a part-aware 3D asset without a separate segmentation stage. We further tune the pretrained model for two extensions: a point-prompt adapter that maps arbitrary 3D point prompts with binary part IDs into latent tokens for full segmentation, refinement, and part subdivision, and an amodal part completion model that completes partial surface masks into a coherent full-object decomposition through dynamic per-part token allocation, cross-attention to the given geometry latent, and alternating part-local and global attention. Extensive experiments show that OmniLatent produces semantically meaningful part segmentations with precise boundaries, supports interactive part editing, and completes partial part observations while preserving global object consistency."
+          ]
+        },
+        "history": "Submission history From: Yunhan Yang [ view email ] [v1] Fri, 6 Nov 2026 06:31:14 UTC (25,849 KB)",
+        "html_url": "https://arxiv.org/html/2611.09055v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.09055",
+        "https://arxiv.org/html/2611.09055v1"
+      ],
+      "evidence_boundary": "原文完整HTML/PDF核验；给定完整生成几何的部件补全；代码/权重和外部日志未核，全部迁移未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.09055-abs.html",
+          "sha256": "da3a5ed056adf29a7fc255f2af660f8e097e3ce72ea4b2725ae023f018f5b690"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.09055.html",
+          "sha256": "3d7fc598d44e14c40aaadab13238d074c48516893348213bbdf1ab18116e14a5"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.09055-metadata.json",
+          "sha256": "e5450c6d8cd4f42803e036c3365c60e6c4308a41b49b07d8de0b7c631110b649"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.09055-extracted.json",
+          "sha256": "21163de3c8876809ef7b2986c1a9fd9d3977e301289404995e60590e6d04c978"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.09055.txt",
+          "sha256": "095a9e303197c641405478599648b7877e797134e9fa9bf80b1ceea910175595"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.07577",
+      "first_public_date": "2026-12-04",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.07577",
+        "citation": {
+          "citation_title": [
+            "PRISM: Rethinking the Imputation Pipeline for Irregular Multivariate Time Series Forecasting"
+          ],
+          "citation_author": [
+            "Qian, Longjun",
+            "Wang, Yulong",
+            "Paudel, Danda Pani",
+            "Wang, Kai"
+          ],
+          "citation_date": [
+            "2026/12/04"
+          ],
+          "citation_online_date": [
+            "2026/12/04"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.07577"
+          ],
+          "citation_arxiv_id": [
+            "2612.07577"
+          ],
+          "citation_abstract": [
+            "Irregular multivariate time series are characterized by observations at non-uniform intervals and pervasive variable-wise missingness, limiting the direct application of standard models that assume regularly sampled and fully observed inputs. Many imputation models are trained with heuristic masking strategies, often adopting random masks consistent with Missing Completely At Random (MCAR), which may inadequately capture structured real-world missingness. Moreover, they operate in value space, imposing a decode-then-re-encode pipeline on downstream models, which introduces a potential information bottleneck. To address these issues, we propose PRISM, a two-stage framework that combines learned observation-process modeling with direct latent state inference. First, a Temporal Point Process (TPP)-based Missingness Sampler treats each irregular observation as an event governed by learnable conditional intensity functions with cross-variable interactions, thereby generating structured training views that better match real-world observation patterns. Second, a Multi-Scale Latent-State Imputer aggregates irregular evidence at multiple temporal scales through locality-aware cross-attention with adaptive gating. Crucially, rather than decoding imputed values that downstream models must re-encode, PRISM directly outputs regular-grid latent states, bypassing the potential \\(d{\\to}V{\\to}d\\) information bottleneck. Dual-view consistency and temporal coherence constraints further regularize these latent representations to enhance robustness. Extensive experiments on four real-world datasets demonstrate that PRISM consistently improves downstream forecasting performance over the evaluated imputation methods."
+          ]
+        },
+        "history": "Submission history From: Yulong Wang [ view email ] [v1] Fri, 4 Dec 2026 14:45:12 UTC (689 KB)",
+        "html_url": "https://arxiv.org/html/2612.07577v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.07577",
+        "https://arxiv.org/html/2612.07577v1"
+      ],
+      "evidence_boundary": "四个时间序列数据集；未证明MNAR识别或不确定性校准；空间方案未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.07577-abs.html",
+          "sha256": "483a0fd5b6494090dab4be751e8e973ef0723728cdd59d8d584cc16158b02692"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.07577.html",
+          "sha256": "29649f58dd672935188cd97496deb6f051a39d84871db5af7d9cc3aeb3eabcfc"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.07577-metadata.json",
+          "sha256": "37195d8afb53894c606ae7c67779642635905e0385c69725e90bd998779341c8"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.07577-extracted.json",
+          "sha256": "a8dac819b89baa9ac9987a0bda98d4599f4ff88dc8934e70886f40822a931a6f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.07577.txt",
+          "sha256": "c3e4f3160e9f95f850ecb824fdc50c5ef6862880a52b128225e97c03dbea15d2"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.05625",
+      "first_public_date": "2026-12-03",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.05625",
+        "citation": {
+          "citation_title": [
+            "Act with Sight, Verify by Touch: Adapting VLAs to Object Insertion via Tactile Memory Retrieval"
+          ],
+          "citation_author": [
+            "Tsukakoshi, Takuma",
+            "Lin, Yang-Sen",
+            "Fukushima, Toshihiko",
+            "Hamaya, Masashi",
+            "Nishimura, Mai"
+          ],
+          "citation_date": [
+            "2026/12/03"
+          ],
+          "citation_online_date": [
+            "2026/12/03"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.05625"
+          ],
+          "citation_arxiv_id": [
+            "2612.05625"
+          ],
+          "citation_abstract": [
+            "Vision-language-action (VLA) models remain brittle on contact-rich manipulation. Object insertion requires force and tactile feedback, which is absent from the image-action corpora that pretrain VLA models. We ask how to supply force and tactile modality to a pretrained VLA from tens of demonstrations. Fine-tuning the VLA alone is not sufficient: vision and language priors come from web-scale corpora, while each tactile sample requires a physical contact event on real hardware, so tens of demonstrations fall orders of magnitude short of what would shift the pretrained action distribution. The corrective motions within insertion settle in the tail of that distribution. To address this, we propose TACMI (TACtile Memory for Inspecting VLA Actions), a test-time verifier that supplies force and tactile feedback from outside the policy. TACMI stores tactile primitives from past demonstrations as force-tactile embeddings in a non-parametric memory, and re-ranks the candidate actions a policy generates by nearest-neighbor distance to the stored primitives under the current contact state. The policy never reads touch. On real-robot peg-in-hole insertion, we compare the fine-tuned VLA with and without the verifier. TACMI raises success from 65.6% to 84.4% on a demonstrated peg shape and from 18.8% to 75.0% on a shape absent from the memory. We believe that TACMI, a test-time verifier, is a promising route to equipping pretrained policies with modalities their pretraining never supplied."
+          ]
+        },
+        "history": "Submission history From: Mai Nishimura [ view email ] [v1] Thu, 3 Dec 2026 12:58:02 UTC (977 KB)",
+        "html_url": "https://arxiv.org/html/2612.05625v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.05625",
+        "https://arxiv.org/html/2612.05625v1"
+      ],
+      "evidence_boundary": "真实插入五形状各32次；不预测未来触觉、不重建形状；主基线采样数不匹配；迁移未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05625-abs.html",
+          "sha256": "5d161b5e6c2f2e9661d85d384590e14d1abced5df80672df8cf65cda42f5d71c"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05625.html",
+          "sha256": "952b80031c8b49b4dbe70617fc35722c49f4b7c352f1eed054e6a76cc6346ba9"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05625-metadata.json",
+          "sha256": "064767854d1b7f536fcde31f1776e04e636a206fb1d08530bd530311b8459fc2"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05625-extracted.json",
+          "sha256": "31bbf4b6b935dcddbcab2408df56a2cb65030ff03b155e9eb3f1f0183c5a9da0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05625.txt",
+          "sha256": "4fd1acaa7eb6a84f58c830766bc1bd2ea5ff776ab47db7ae0ddc2b77a4800298"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.05887",
+      "first_public_date": "2026-12-03",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.05887",
+        "citation": {
+          "citation_title": [
+            "What Does My Plan Change? Learning Plan-Conditioned Agent Responses from Matched Interventions"
+          ],
+          "citation_author": [
+            "Liu, Changjie",
+            "Liu, Zhuolin",
+            "Zhang, Haobo",
+            "Li, Nan",
+            "Chen, Hong"
+          ],
+          "citation_date": [
+            "2026/12/03"
+          ],
+          "citation_online_date": [
+            "2026/12/03"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.05887"
+          ],
+          "citation_arxiv_id": [
+            "2612.05887"
+          ],
+          "citation_abstract": [
+            "Interactive planners query motion predictors with candidate ego plans, yet these predictors are trained on driving logs in which each state is observed under a single ego plan. We show in simulation that, at a fixed training budget, such supervision leaves a plan-conditioned forecaster nearly blind to the plan. On held-out CARLA scenes, a pretrained forecaster with a plan pathway recovers at most 14% of the agents' response to an alternative plan, even when it is trained on the futures realized under both plans with the same budget as our model. We obtain the missing supervision through matched interventions, which execute two plans from the same simulator state. Each plan is executed twice so that spontaneous switches in the simulated traffic are not mistaken for responses. On these pairs, we train Action-Agent Relational Injection (AARI), a small module through which a frozen Motion Transformer (MTR) attends to the ego plan. We supervise the difference between the two forecasts both in the predicted distribution and in each candidate trajectory. Compared with a control trained on the same executions and budget but without the paired losses, AARI reduces the response error by 42-56% in unseen towns and recovers 43-58% of the response. Single-plan rollouts with random plans and 2.5 times as many executions recover 35%, and a rule based on the Intelligent Driver Model (IDM) recovers 33%. The benefit carries over to unseen plans and to matched interventions on nuPlan logs with IDM agents."
+          ]
+        },
+        "history": "Submission history From: Changjie Liu [ view email ] [v1] Thu, 3 Dec 2026 15:14:43 UTC (1,724 KB)",
+        "html_url": "https://arxiv.org/html/2612.05887v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.05887",
+        "https://arxiv.org/html/2612.05887v1"
+      ],
+      "evidence_boundary": "CARLA/IDM作者报告；保守控制器出现负skill；非真实静态amodal实验；迁移未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05887-abs.html",
+          "sha256": "00f2da5b1269a9d88ad1575818ace742121113b60650e8dff3d2335adbcda15b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05887.html",
+          "sha256": "af43f8349a856c566d49c72a78e32363fb68de7f62a9a72916d582a0fabcf067"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05887-metadata.json",
+          "sha256": "fbb39bd6a004db8943dae862281b685d2539aebd70d764a96cccd475dec584f0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05887-extracted.json",
+          "sha256": "fb60e19ce061aa82449e20b90e50e5dc6a1b66df7c4b21513b6b6af37ec8827b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2612.05887.txt",
+          "sha256": "cc93949a5a8dc25f833b301f4788f61e106920544b762bcd2cc947099b462997"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.41181",
+      "first_public_date": "2026-11-30",
+      "version": "v1",
+      "metadata": {
+        "id": "2611.41181",
+        "citation": {
+          "citation_title": [
+            "Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs"
+          ],
+          "citation_author": [
+            "Wang, Ziming",
+            "Zhu, Jingmin",
+            "He, Yuheng",
+            "Yin, Qingyu",
+            "Li, Xiuyu"
+          ],
+          "citation_date": [
+            "2026/11/30"
+          ],
+          "citation_online_date": [
+            "2026/11/30"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.41181"
+          ],
+          "citation_arxiv_id": [
+            "2611.41181"
+          ],
+          "citation_abstract": [
+            "A program that improves itself works in rounds: it proposes a batch of edited copies of itself as candidates, scores them and the program it currently runs, the parent, on a fixed set of tasks, and keeps at most one candidate. Each score costs one execution of a program on a task, so scoring every candidate on every task makes a round expensive, and deciding from a small sample risks keeping the wrong program. We present BranchCert, a certificate that decides a round from part of its score table. It returns ACCEPT for a named candidate that meets the required improvement over the parent, NONE BETTER when no candidate does, or UNDECIDED when the budget runs out first. BranchCert reads every candidate and the shared parent along one random order of the tasks, so each parent score is paid for once and the tasks read so far form a uniform random sample. Confidence sequences for sampling without replacement then let the round stop as soon as it is decided, and they bound the error of both verdicts at any stopping time. A second form also reuses the scores that earlier rounds already paid for. Before the round starts it predicts the score difference of every candidate on every task, and it tests only what the prediction misses. Any prediction fixed in advance keeps the guarantee, and an accurate one lowers the cost. On public evaluation tables, recorded rounds of a running self-improvement loop and live re-executions, BranchCert decides each round from part of its table with fewer wrong verdicts than the stated level allows, and its mean cost falls as the loop accumulates paid scores. On six recorded loops in which Qwen3.5-9B rewrites its own system prompt, the second form decides every round after reading 19.4% of the score table on average, with no wrong verdict, against 39.9% when every unread score is bounded only by its lowest and highest value."
+          ]
+        },
+        "history": "Submission history From: Ziming Wang [ view email ] [v1] Mon, 30 Nov 2026 13:37:08 UTC (520 KB)",
+        "html_url": "https://arxiv.org/html/2611.41181v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.41181",
+        "https://arxiv.org/html/2611.41181v1"
+      ],
+      "evidence_boundary": "保证固定实现表判决；不保证OOD或隐藏形状真值；迁移未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.41181-abs.html",
+          "sha256": "19854164738250c28cccc7d7db9263cf4e90266102d1a19595d4bba65f2e85fe"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.41181.html",
+          "sha256": "3e5472c1c9a509e88ffaff27475791dabeb46f4517712759c040c1f9c52d5053"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.41181-metadata.json",
+          "sha256": "c78108d94f67b37faf99f8b6318ba3eb5113af2aedbb60784db5761f8adafc62"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.41181-extracted.json",
+          "sha256": "af9881b51826b96df36322eae12738b4ceb3bdc86b0d80c8f4ff725bc573e4aa"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.41181.txt",
+          "sha256": "a60e146574f09143b60df60b51ed926c9ab90faf1541bc263e9482645e83745f"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.40571",
+      "first_public_date": "2026-11-30",
+      "version": "v2",
+      "metadata": {
+        "id": "2611.40571",
+        "citation": {
+          "citation_title": [
+            "Optimal Matrix Completion"
+          ],
+          "citation_author": [
+            "Hariri, Emaan"
+          ],
+          "citation_date": [
+            "2026/11/30"
+          ],
+          "citation_online_date": [
+            "2026/12/02"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.40571"
+          ],
+          "citation_arxiv_id": [
+            "2611.40571"
+          ],
+          "citation_abstract": [
+            "Convex relaxation achieves the information-theoretic sampling rate for exact matrix completion. Under standard incoherence and independent Bernoulli sampling, we prove that nuclear-norm minimization attains the minimax rate of $\\Theta(\\mu r n\\log n)$ expected observations for $n\\times n$ matrices of rank $r$ and incoherence at most $\\mu$ when $\\mu r\\log n=o(n)$. Our upper bound also applies to rectangular matrices. Nuclear-norm minimization exactly recovers any fixed real $n_1\\times n_2$ matrix of rank $r$ and incoherence at most $\\mu$ with high probability from $O(\\mu r\\max\\{n_1,n_2\\}\\log(n_1+n_2))$ expected observations. In the square case, this removes the extra $\\log(\\mu r)$ factor in Ding and Chen's guarantee. The proof uses trace moments on a single observation mask to control both the tangent-space sampling error and a finite polynomial certificate. For the lower bound, we adapt Cand\\`es and Tao's missed-row argument to give a matching bound for every randomized estimator. Both bounds are verified in Lean, with the proofs and audit scripts available on GitHub (https://github.com/ehariri/optimal-matrix-completion/tree/v1.0.0). The formalization and this paper were developed with assistance from GPT 6.2 Astra, Claude Fable 5.2, and Gemini 4 (Carbon and Neon)."
+          ]
+        },
+        "history": "Submission history From: Emaan Hariri [ view email ] [v1] Mon, 30 Nov 2026 06:54:49 UTC (20 KB) [v2] Wed, 2 Dec 2026 08:42:14 UTC (20 KB)",
+        "html_url": "https://arxiv.org/html/2611.40571v2",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.40571",
+        "https://arxiv.org/html/2611.40571v2"
+      ],
+      "evidence_boundary": "作者理论与Lean声称；未独立形式化审计；巨大常数可能实用空泛；无amodal效果证据，迁移未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.40571-abs.html",
+          "sha256": "a02d287546dc5dfc4a7e65cb7a5c180400aeac8c7cade8cd77b6ef816bd62040"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.40571.html",
+          "sha256": "fa37aab475f072980f289d8f7e713c77af25f8db37e17285bc5b013e840717f6"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.40571-metadata.json",
+          "sha256": "db7f1a7b2ebab2234cab533ef3127eecf37877ad9f2298cceda879f7d26a73c3"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.40571-extracted.json",
+          "sha256": "d38c7ab03e85d12d3bf0982a09c1079cc4775298b6e5d9525613f591f8fa9239"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-07\\2611.40571.txt",
+          "sha256": "f9c20c0c6e65fd51a5139e1ff24fab5bf2502daab4fa827aa0beaf3be26ef1f4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "essays": [
     {
-      "slug": "observation-conditioned-latent-energy",
-      "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
-      "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
-      "reader": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
-      "html": "docs/html/longform/2026-12/observation-conditioned-latent-energy.html",
+      "slug": "omnilatent",
+      "title": "OmniLatent: Unified Latent for 3D Part Modeling",
+      "path": "docs/md/longform/2026-12/omnilatent.md",
+      "reader": "docs/md/longform/2026-12/omnilatent-reader/paper.md",
+      "html": "docs/html/longform/2026-12/omnilatent.html",
       "status": "source-grounded; transfer unrun; independent review degraded"
     }
   ]

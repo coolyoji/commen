@@ -1,0 +1,906 @@
+{
+  "date": "2026-12-07",
+  "processed_at": "2026-12-08T00:02:56.321476+08:00",
+  "repository": "D:\\CV-Literature\\commen",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "year_filter": {
+    "minimum": 2025,
+    "maximum": 2026,
+    "basis": "earliest verified arXiv",
+    "all_selected_pass": true
+  },
+  "paperforge": {
+    "applied": true,
+    "twelve_part_notes": true,
+    "all_six_have_deep_diagnostic_card": true
+  },
+  "aris": {
+    "path": "research/aris/2026-12-07.json",
+    "entries": 6,
+    "ideas_per_entry": 3,
+    "gpu_started": false,
+    "status": "primary-only synthesis; independent review degraded",
+    "novelty": "unconfirmed",
+    "trace": "research/aris/2026-12-07-trace.json"
+  },
+  "nature_reader": {
+    "path": "docs/md/longform/2026-12/omnilatent-reader/paper.md",
+    "html": "docs/html/longform/2026-12/omnilatent-reader.html",
+    "source_format": "pdf-text",
+    "pages": 16,
+    "aligned_blocks": 131,
+    "prose_caption_heading_pairs": 129,
+    "equations": 2,
+    "references": 99,
+    "figures": 13,
+    "tables": 8,
+    "missing_body_pages": [],
+    "license": "CC BY 4.0",
+    "math_validation": "validate_reader_math.py --strict passed",
+    "visual_audit": "21 crops contact sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked",
+    "limitations": "Low-confidence reference page mappings retained; no code, weights, hardware or external logs verified"
+  },
+  "zotero": {
+    "status": "verified",
+    "closed_before_backup_and_import": true,
+    "backup_method": "SQLite Connection.backup including committed WAL",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-07\\backups\\zotero.pre-2611.09055-20261207T145242Z.sqlite",
+    "backup_sha256": "ba26f68d05c11193bed946506e80dd3672e77aa5013b5c828c808f2dae8dbd03",
+    "collection": "每日精读论文/2026/12",
+    "collection_id": 27,
+    "top_level_item_id": 1814,
+    "item_key": "OSA3WX9V",
+    "attachment_id": 1815,
+    "attachment_key": "VXDE1C8Z",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\VXDE1C8Z\\Yang et al. - 2026 - OmniLatent.pdf",
+    "download_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
+    "storage_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
+    "independent_download_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
+    "http_etag": "a3cac230ed69a455a937956bc5601354d3e566567977e17c9ab503fd9f1f1c20",
+    "etag_status": "differs from local digest; semantics unverified, not used as checksum; two independent official downloads byte-identical and PDF readable",
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0,
+    "creators_source": "PDF p1; 10 authors, versus 9 in abstract metadata",
+    "creators": [
+      "Yang, Yunhan",
+      "Zhao, Yunfei",
+      "Lai, Zeqiang",
+      "Lin, Qingxiang",
+      "Xu, Jiachen",
+      "Wang, Minxiu",
+      "Han, Xintong",
+      "Yue, Xiangyu",
+      "Liu, Xihui",
+      "Guo, Chunchao"
+    ],
+    "abstract_metadata_creators": [
+      "Yang, Yunhan",
+      "Zhao, Yunfei",
+      "Lai, Zeqiang",
+      "Xu, Jiachen",
+      "Wang, Minxiu",
+      "Han, Xintong",
+      "Yue, Xiangyu",
+      "Liu, Xihui",
+      "Guo, Chunchao"
+    ],
+    "creator_correction_backup": "D:\\CV-Literature\\commen\\.work-2026-12-07\\backups\\zotero.pre-creator-correction-20261207T151012Z.sqlite",
+    "creator_correction_backup_sha256": "cbcf328b21f5f2e98b22500650933624a46f04b3d29939362b18eb78bdfc4ae3"
+  },
+  "source_content": "All six full primary HTML; deep 16-page PDF; fact/interpretation/transfer separated",
+  "evidence": "research/evidence/2026-12-07/primary-sources.json",
+  "code_evidence": {
+    "status": "unverified",
+    "limitation": "deep public-code priority not fully met"
+  },
+  "files_written": [
+    "docs/md/2026-12-07.md",
+    "docs/html/2026-12-07.html",
+    "docs/md/longform/2026-12/omnilatent.md",
+    "docs/html/longform/2026-12/omnilatent.html",
+    "docs/html/longform/2026-12/omnilatent-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-07.json",
+    "research/selection-log/2026-12-07.json",
+    "research/aris/2026-12-07.json",
+    "research/aris/2026-12-07-trace.json",
+    "research/audit/2026-12-07.json",
+    "research/evidence/2026-12-07/primary-sources.json",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F001.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F002.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F003.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F004.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F005.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F006.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F007.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F008.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F009.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F010.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F011.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F012.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F013.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T001.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T002.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T003.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T004.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T005.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T006.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T007.png",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T008.png",
+    "docs/md/longform/2026-12/omnilatent-reader/paper.md",
+    "docs/md/longform/2026-12/omnilatent-reader/source_map.json",
+    "docs/md/longform/2026-12/omnilatent-reader/translation_notes.md"
+  ],
+  "validation": {
+    "status": "passed",
+    "paper_count": 6,
+    "deep_count": 1,
+    "browse_count": 5,
+    "first_release_years": [
+      2026,
+      2026,
+      2026,
+      2026,
+      2026,
+      2026
+    ],
+    "official_metadata_rechecks": [
+      {
+        "id": "arxiv:2611.09055",
+        "http_status": 200,
+        "first_public_date": "2026-11-06",
+        "version_date": "2026-11-06",
+        "abstract_sha256_at_recheck": "da3a5ed056adf29a7fc255f2af660f8e097e3ce72ea4b2725ae023f018f5b690"
+      },
+      {
+        "id": "arxiv:2612.07577",
+        "http_status": 200,
+        "first_public_date": "2026-12-04",
+        "version_date": "2026-12-04",
+        "abstract_sha256_at_recheck": "483a0fd5b6494090dab4be751e8e973ef0723728cdd59d8d584cc16158b02692"
+      },
+      {
+        "id": "arxiv:2612.05625",
+        "http_status": 200,
+        "first_public_date": "2026-12-03",
+        "version_date": "2026-12-03",
+        "abstract_sha256_at_recheck": "5d161b5e6c2f2e9661d85d384590e14d1abced5df80672df8cf65cda42f5d71c"
+      },
+      {
+        "id": "arxiv:2612.05887",
+        "http_status": 200,
+        "first_public_date": "2026-12-03",
+        "version_date": "2026-12-03",
+        "abstract_sha256_at_recheck": "00f2da5b1269a9d88ad1575818ace742121113b60650e8dff3d2335adbcda15b"
+      },
+      {
+        "id": "arxiv:2611.41181",
+        "http_status": 200,
+        "first_public_date": "2026-11-30",
+        "version_date": "2026-11-30",
+        "abstract_sha256_at_recheck": "19854164738250c28cccc7d7db9263cf4e90266102d1a19595d4bba65f2e85fe"
+      },
+      {
+        "id": "arxiv:2611.40571",
+        "http_status": 200,
+        "first_public_date": "2026-11-30",
+        "version_date": "2026-12-02",
+        "abstract_sha256_at_recheck": "a02d287546dc5dfc4a7e65cb7a5c180400aeac8c7cade8cd77b6ef816bd62040"
+      }
+    ],
+    "ideas": 18,
+    "ideas_status": "all unrun",
+    "analysis_sections": 72,
+    "diagnostic_cards": 6,
+    "json_files_parsed": 14,
+    "local_html_links_checked": 109,
+    "html_tables": 30,
+    "archive_other_dates": "unchanged",
+    "selected_cross_day_duplicates": 0,
+    "zotero_parent_attachment_collection": "verified",
+    "zotero_pdf_authors": 10,
+    "download_storage_hash_match": true,
+    "pre_import_consistent_backup": "hash, integrity, foreign keys and absence of imported items verified",
+    "browse_pdfs_downloaded": 0,
+    "reader_math": "strict validator passed",
+    "reader_visuals": "21 crops inspected; corrected five rechecked",
+    "viewport_visual_check": "Daily, longform and bilingual reader checked at 1440px and 390px; no page overflow, missing images, MathJax errors or page errors. Screenshots inspected. Long formula scrolls locally.",
+    "review": "primary synthesis; independent review degraded; novelty unconfirmed",
+    "layout_checks": [
+      {
+        "name": "daily",
+        "width": 390,
+        "viewport": 390,
+        "documentWidth": 390,
+        "images": [
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 27,
+        "mathErrors": [],
+        "headings": 128,
+        "tables": 25,
+        "overflow": [
+          {
+            "tag": "MJX-MATH",
+            "text": "",
+            "width": 507.921875,
+            "right": 521.921875
+          },
+          {
+            "tag": "MJX-MSUB",
+            "text": "",
+            "width": 36.078125,
+            "right": 419.3125
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 13.296875,
+            "right": 396.53125
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 13.296875,
+            "right": 396.53125
+          },
+          {
+            "tag": "MJX-SCRIPT",
+            "text": "",
+            "width": 22.78125,
+            "right": 419.3125
+          },
+          {
+            "tag": "MJX-TEXATOM",
+            "text": "",
+            "width": 21.171875,
+            "right": 418.34375
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 7.296875,
+            "right": 404.46875
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 7.296875,
+            "right": 404.46875
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 6.9375,
+            "right": 411.40625
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 6.9375,
+            "right": 411.40625
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 6.9375,
+            "right": 418.34375
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 6.9375,
+            "right": 418.34375
+          },
+          {
+            "tag": "MJX-MO",
+            "text": "",
+            "width": 15.1875,
+            "right": 438.828125
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 15.1875,
+            "right": 438.828125
+          },
+          {
+            "tag": "MJX-MSUB",
+            "text": "",
+            "width": 38.421875,
+            "right": 481.578125
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "name": "longform",
+        "width": 390,
+        "viewport": 390,
+        "documentWidth": 390,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 6,
+        "mathErrors": [],
+        "headings": 23,
+        "tables": 4,
+        "overflow": [
+          {
+            "tag": "MJX-MATH",
+            "text": "",
+            "width": 490.21875,
+            "right": 504.21875
+          },
+          {
+            "tag": "MJX-MSUB",
+            "text": "",
+            "width": 34.46875,
+            "right": 404.828125
+          },
+          {
+            "tag": "MJX-SCRIPT",
+            "text": "",
+            "width": 21.171875,
+            "right": 404.828125
+          },
+          {
+            "tag": "MJX-TEXATOM",
+            "text": "",
+            "width": 21.171875,
+            "right": 404.828125
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 6.9375,
+            "right": 397.890625
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 6.9375,
+            "right": 397.890625
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 6.9375,
+            "right": 404.828125
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 6.9375,
+            "right": 404.828125
+          },
+          {
+            "tag": "MJX-MO",
+            "text": "",
+            "width": 15.1875,
+            "right": 424.34375
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 15.1875,
+            "right": 424.34375
+          },
+          {
+            "tag": "MJX-MSUB",
+            "text": "",
+            "width": 36.8125,
+            "right": 465.484375
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 11.375,
+            "right": 440.046875
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 11.375,
+            "right": 440.046875
+          },
+          {
+            "tag": "MJX-SCRIPT",
+            "text": "",
+            "width": 25.4375,
+            "right": 465.484375
+          },
+          {
+            "tag": "MJX-TEXATOM",
+            "text": "",
+            "width": 25.4375,
+            "right": 465.484375
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "name": "reader",
+        "width": 390,
+        "viewport": 390,
+        "documentWidth": 390,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F009.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F011.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F012.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 102,
+        "mathErrors": [],
+        "headings": 83,
+        "tables": 1,
+        "overflow": [
+          {
+            "tag": "MJX-MATH",
+            "text": "",
+            "width": 513.640625,
+            "right": 527.640625
+          },
+          {
+            "tag": "MJX-MSUB",
+            "text": "",
+            "width": 36.25,
+            "right": 419.4375
+          },
+          {
+            "tag": "MJX-TEXATOM",
+            "text": "",
+            "width": 13.46875,
+            "right": 396.65625
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 13.46875,
+            "right": 396.65625
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 13.46875,
+            "right": 396.65625
+          },
+          {
+            "tag": "MJX-SCRIPT",
+            "text": "",
+            "width": 22.78125,
+            "right": 419.4375
+          },
+          {
+            "tag": "MJX-TEXATOM",
+            "text": "",
+            "width": 21.171875,
+            "right": 418.46875
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 7.296875,
+            "right": 404.59375
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 7.296875,
+            "right": 404.59375
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 6.9375,
+            "right": 411.53125
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 6.9375,
+            "right": 411.53125
+          },
+          {
+            "tag": "MJX-MI",
+            "text": "",
+            "width": 6.9375,
+            "right": 418.46875
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 6.9375,
+            "right": 418.46875
+          },
+          {
+            "tag": "MJX-MO",
+            "text": "",
+            "width": 15.1875,
+            "right": 438.953125
+          },
+          {
+            "tag": "MJX-C",
+            "text": "",
+            "width": 15.1875,
+            "right": 438.953125
+          }
+        ],
+        "pageErrors": []
+      },
+      {
+        "name": "daily",
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "images": [
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 27,
+        "mathErrors": [],
+        "headings": 128,
+        "tables": 25,
+        "overflow": [],
+        "pageErrors": []
+      },
+      {
+        "name": "longform",
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 6,
+        "mathErrors": [],
+        "headings": 23,
+        "tables": 4,
+        "overflow": [],
+        "pageErrors": []
+      },
+      {
+        "name": "reader",
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F009.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F011.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F012.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 102,
+        "mathErrors": [],
+        "headings": 83,
+        "tables": 1,
+        "overflow": [],
+        "pageErrors": []
+      }
+    ],
+    "git_diff_check": "passed",
+    "checked_at": "2026-12-08T00:05:16.011949+08:00"
+  },
+  "git": {
+    "status": "validated_pending_commit_and_push",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "branch": "main",
+    "base_commit": "94c36700aea2b521d88dd65123962ebe4e565111",
+    "connectivity": "Direct HTTPS failed; existing Windows system HTTP proxy at 127.0.0.1:10808 successfully reached origin/main; per-command only, no Git configuration changed"
+  },
+  "completion_status": "validated_pending_commit_and_push",
+  "automation_policy": "Repository policy and cv automation prompt verified: all six earliest public versions require >=2025; classics background only.",
+  "artifact_sha256": {
+    "docs/md/2026-12-07.md": "4b373a00b436230116cd72bcb132c4162217a06f2b09818c7555e01a2e3d445e",
+    "docs/html/2026-12-07.html": "028f402b1fca36fe5410f64e093a549a255aa0258b40a81ed83dba0ed775e1ec",
+    "docs/md/longform/2026-12/omnilatent.md": "d26ada3c101b4cf8a321ce16c33b2f9e249c385926fc3a31e289fe3ed0c52c99",
+    "docs/html/longform/2026-12/omnilatent.html": "dea05012405786d1d7a614adb99dfcd43fea4d9faf539d70a6763c6fee03deae",
+    "docs/html/longform/2026-12/omnilatent-reader.html": "66d78f5f4c725f8ec0557738cbf382e133b894e51d32b164b52772223999cd57",
+    "docs/md/longform/2026-12/index.md": "bb05a3e283ead5aa6778303907a9a9ade642d589b1d8f735f7b1391ab7259a0d",
+    "docs/index.html": "47aaa3f798db79c1339fb79e013cd280461ce6e9823d6c47b4924bd603e96ad6",
+    "docs/literature.md": "f0b84fa62b79a65a476fefbd0f738232a4ad6944f442249380de0696de30dc61",
+    "data/monthly_deep_reads/2026-12.json": "a7506caa8a33344949f4a13fe60c8094014c42c42673be24b7491f0261d57dfd",
+    "data/daily_browse_notes.json": "adb6f4a54815fd3b1ce4ec80602b1601bdf7c82aff16d9fa155412249cd2dcfd",
+    "data/daily_deep_read.json": "8203d8cc80ed849bc6c792446d65da8aea12bd4f8ab78e10e80433c4cef56a8e",
+    "data/daily_longform_essays.json": "137aeff57869f8f9cde78e01194339a0173ba697959edca5be5862343d666c47",
+    "data/daily_paper_notes.json": "d708a2b85d33462fb185d75cc6a758d0797b59e2f3dcc5e6f72a7d3c4299a901",
+    "data/latest_papers.json": "198aad15209428eabc1621229638d4bf92c1e4f5cae9dd922855a4aced86716e",
+    "data/feed_history.json": "5f7bb3ba3a7dc6f080c8c0cb82766caaf9b6febb2a31ef1c178b10f6b1a43c26",
+    "data/daily_batches/2026-12-07.json": "2df4224c56f934d2627cda6ecdc95267105df8f12e4df24955f069db53821d05",
+    "research/selection-log/2026-12-07.json": "ddcaba065b8cae96676210e58d2822d1b699fbf4cab14e86d1f46939d2d2e112",
+    "research/aris/2026-12-07.json": "b9c3176a4dc5b9666174c1e76aadd31eaea918cd76ef4d2289d5aa1f87e8f787",
+    "research/aris/2026-12-07-trace.json": "1b841c9fa367b89097069e07caa0814d75924352ab8b2254e7811bf28ea8e814",
+    "research/evidence/2026-12-07/primary-sources.json": "f1b1e1c3ba941542e610e6a1e9ae0318d5b355c9bd6fb2e708dfad4142e8eb30",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F001.png": "013f4838e559b4372fadd62980e8e1cf2cb1107d9b5e09a58fdfa2eeaf9adf67",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F002.png": "1ca5f72a58fdbd8d13371fafbddcc03d109fab832c13992a7f3647d147bec3ee",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F003.png": "c929be46ebe7944ee6135b4cb98a656b9dfa49d3f8eeb1344b64a54756814b13",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F004.png": "662d8029c5f61723dc8a2647588c7e71e6d5678f8e7151f5eb8272c93fad4057",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F005.png": "8109ef4bc4e6f2fa969f59d2c894785ed475fa573712da2b95efe39598efbf13",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F006.png": "71ee4a36ab12b8f5d54e0159273286927c1837b042cf838307ba905fd83a7aa2",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F007.png": "e7568eb36ea6523128330c6c57c66eb06e3c37c3a9ceb1da1e4a9c794b51030d",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F008.png": "b6410591696cf42ac968e89de90078c2b3a326548e98c2d26147038e9d10e1e6",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F009.png": "d783d60c7a3482f27ab4aaa92e75e0356de02cbc2ea56218d3dbb4a93246324d",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F010.png": "0a2a489cf2046d32a4778d86a86ab9a72d3aade66a264b3554ad3a9874141fc2",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F011.png": "c5c2b06ee0d69d156f155abc9d263ee844aecb9686bfa44ca23230e76b9d9065",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F012.png": "143fdfcc9e535e2c9b9aa1a2f8c012f5fdbc161930661b28e2e53f56361dd5dc",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/F013.png": "671f239fdc1872d80633f5d27b2a416c9b9e6909db720b90a7f0a7f23753f647",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T001.png": "d1aacd77a115e85672cccaf1bc67c45ecc6bcf0f7c0c0cc7684080c319d30ca6",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T002.png": "98f7595746084eab4b68108731de26e5041ca49978aa2dde369d870441efa171",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T003.png": "460f34ca033b8170a784fd7db5dbce622be447cfdc609c44c343b4055f04bc49",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T004.png": "d80731fe123c5343322606df8143194c2e828a33924a601e3325cfb3f96e8ec3",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T005.png": "8164e40f3c16ca135629bf431848cc0d2feb361535658f27533606857f6be2b2",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T006.png": "4af153fa6e74200f835f0c29577eb0b6c38831f1737dbccc190ff6f0a6f9bf4e",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T007.png": "0d56c21dd6a7c0bf55054dda7e6a087924a1fb5ffb0dfebaf96619763e6db254",
+    "docs/md/longform/2026-12/omnilatent-reader/assets/T008.png": "62534967e677ebcc772bcf10a30c412cb9ce12f309ced52bb41639d6106dd990",
+    "docs/md/longform/2026-12/omnilatent-reader/paper.md": "8d309473e09ee6b19026aa2748bda6b0d9f0b5f13f3ba8851fef1e352af87c5c",
+    "docs/md/longform/2026-12/omnilatent-reader/source_map.json": "89f88ae60569ac8952f51427bde1928da16c3b19fb6813b22af7292d75e6be89",
+    "docs/md/longform/2026-12/omnilatent-reader/translation_notes.md": "e04867b9c3deee8292cbb8d2d5e344ce10ddce07eaf092822dc39e696da645d3"
+  },
+  "last_audit_update": "2026-12-08T00:05:16.011949+08:00"
+}

@@ -3,3 +3,4 @@
 - [DiffComplete: Diffusion-based Generative 3D Shape Completion](diffcomplete.md)｜阅读 2026-12-03，原始首发 2023-06
 - [Active 3D Shape Reconstruction from Vision and Touch](active-3d-vision-touch.md)｜阅读 2026-12-04，原始首发 2021-07
 - [Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion](observation-conditioned-latent-energy.md)｜阅读 2026-12-06，原始首发 2026-09
+- [OmniLatent: Unified Latent for 3D Part Modeling](omnilatent.md)｜阅读 2026-12-07，原始首发 2026-11

@@ -35,6 +35,19 @@
       "reading_month": "2026-12",
       "date": "2026-12-06",
       "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md"
+    },
+    {
+      "id": "arxiv:2611.09055",
+      "title": "OmniLatent: Unified Latent for 3D Part Modeling",
+      "slug": "omnilatent",
+      "original_source": "https://arxiv.org/abs/2611.09055",
+      "first_public_date": "2026-11-06",
+      "publication_year": 2026,
+      "publication_month": "2026-11",
+      "venue_date": null,
+      "reading_month": "2026-12",
+      "date": "2026-12-07",
+      "path": "docs/md/longform/2026-12/omnilatent.md"
     }
   ]
 }

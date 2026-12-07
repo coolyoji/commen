@@ -1,3 +1,9 @@
+## 2026-12-07
+
+精读 **OmniLatent**（首发2026-11-06）：[长文](md/longform/2026-12/omnilatent.md)、[Nature Reader](html/longform/2026-12/omnilatent-reader.html)。PDF已导入Zotero月份集合，下载/storage哈希一致；代码/权重未核验。部件补全依赖完整生成几何，不作真实隐藏结构恢复证据。
+
+五篇泛读：PRISM、Tacmi、AARI、BranchCert、Optimal Matrix Completion，首发均为2026-11/12；覆盖观测过程、模态记忆、匹配干预、序贯验收和低秩可辨识性。[六篇分析与18个未运行idea](md/2026-12-07.md) · [网页](html/2026-12-07.html) · [ARIS](../research/aris/2026-12-07.json)。独立审阅降级，新颖性未确认。
+
 ## 2026-11-24
 
 精读 **BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects**（原始出处 arXiv 2023-03，CVPR 2023-06）：[精读长文](md/longform/2026-11/bundlesdf.md)、[Nature Reader](md/longform/2026-11/bundlesdf-reader/paper.md)。PDF 已下载并导入 Zotero `每日精读论文/2026/11`，条目 `1JXMKPPN`、附件 `1UDQITVY`，下载/storage SHA-256 一致。

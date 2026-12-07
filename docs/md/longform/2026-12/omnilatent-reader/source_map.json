@@ -1,0 +1,4034 @@
+{
+  "paper": {
+    "title": "OmniLatent: Unified Latent for 3D Part Modeling",
+    "authors": [
+      "Yang, Yunhan",
+      "Zhao, Yunfei",
+      "Lai, Zeqiang",
+      "Lin, Qingxiang",
+      "Xu, Jiachen",
+      "Wang, Minxiu",
+      "Han, Xintong",
+      "Yue, Xiangyu",
+      "Liu, Xihui",
+      "Guo, Chunchao"
+    ],
+    "abstract_metadata_authors": [
+      "Yang, Yunhan",
+      "Zhao, Yunfei",
+      "Lai, Zeqiang",
+      "Xu, Jiachen",
+      "Wang, Minxiu",
+      "Han, Xintong",
+      "Yue, Xiangyu",
+      "Liu, Xihui",
+      "Guo, Chunchao"
+    ],
+    "author_discrepancy": "PDF p1 lists Qingxiang Lin after Zeqiang Lai; arXiv abstract metadata omits this name. Bibliography uses PDF author list; source-specific lists preserved.",
+    "venue": null,
+    "source_type": "pdf",
+    "language": "en",
+    "source_path": "https://arxiv.org/pdf/2611.09055v1",
+    "first_public_date": "2026-11-06",
+    "version": "v1",
+    "pages": 16,
+    "license": "CC BY 4.0",
+    "sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "order": 1,
+      "original_text": "OmniLatent: Unified Latent for 3D Part Modeling",
+      "translation": "OmniLatent：用于三维部件建模的统一潜在表示",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B001",
+      "html_id": null
+    },
+    {
+      "id": "C001",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "caption",
+      "order": 2,
+      "original_text": "Figure 1. OmniLatent generates geometry, deformation, appearance, and coherent surface part IDs from a single image in a unified latent space.",
+      "translation": "图1。OmniLatent在统一潜在空间中，根据单张图像生成几何、形变、外观以及相互协调的表面部件ID。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F001"
+      ],
+      "extraction_id": "B002",
+      "html_id": "S0.F1"
+    },
+    {
+      "id": "S003",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "order": 3,
+      "original_text": "3D part decomposition is a central capability for editable asset creation, yet existing workflows typically segment a completed mesh as a post-processing step, making the result sensitive to geometric artifacts, texture ambiguity, and limited part-level annotations. We present OmniLatent, a unified latent modeling framework for 3D part decomposition. Instead of predicting part labels in isolation, OmniLatent learns a shared latent space that jointly encodes geometry, deformation, appearance, and binary part IDs, allowing data-rich geometric and visual priors to support data-scarce part learning. Given a single input image, the base model generates geometry, deformation, texture, and surface part IDs in one pass, producing a part-aware 3D asset without a separate segmentation stage. We further tune the pretrained model for two extensions: a point-prompt adapter that maps arbitrary 3D point prompts with binary part IDs into latent tokens for full segmentation, refinement, and part subdivision, and an amodal part completion model that completes partial surface masks into a coherent full-object decomposition through dynamic per-part token allocation, cross-attention to the given geometry latent, and alternating part-local and global attention. Extensive experiments show that OmniLatent produces semantically meaningful part segmentations with precise boundaries, supports interactive part editing, and completes partial part observations while preserving global object consistency.",
+      "translation": "三维部件分解是创建可编辑资产的核心能力，但现有流程通常把分割完整网格作为后处理，因而容易受几何伪影、纹理歧义和部件标注不足影响。我们提出用于三维部件分解的统一潜在建模框架OmniLatent。它不孤立预测部件标签，而在共享空间联合编码几何、形变、外观和二进制部件ID，使数据丰富的几何与视觉先验支持标注稀缺的部件学习。基础模型输入单张图像，一次生成几何、形变、纹理和表面部件ID，无需独立分割阶段即可得到具有部件结构的三维资产。我们进一步微调预训练模型，支持两种扩展：点提示适配器将附有二进制部件ID的任意三维点提示映射为潜在token，用于完整分割、细化和部件细分；非模态部件补全模型通过动态分配每个部件的token、对给定几何潜变量进行交叉注意力，以及交替执行部件内部与全局注意力，把局部表面mask补为协调的完整物体分解。广泛实验显示，OmniLatent可生成语义有意义、边界精确的部件分割，支持交互编辑，并在保持物体全局一致性的同时补全局部部件观测。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B003",
+      "html_id": "abstract1.1"
+    },
+    {
+      "id": "S004",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "heading",
+      "order": 4,
+      "original_text": "1. Introduction",
+      "translation": "1. 引言",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B004",
+      "html_id": "S1"
+    },
+    {
+      "id": "S005",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 5,
+      "original_text": "The creation of structured, editable 3D assets is a cornerstone of modern visual computing, supporting applications from game production and cinematic content creation to digital twins, robotic simulation, and interactive design. Recent image-conditioned 3D generative models ( Zhao et al., 2025c ; Hunyuan3D et al., 2025 ; Lei et al., 2025 ; Zhang et al., 2024 ; Li et al., 2025a ) can synthesize increasingly detailed geometry and appearance from a single image. However, their outputs are still mostly monolithic surfaces: the object may look plausible, but its semantic components are not explicitly separated. This missing part structure limits downstream editing, material assignment, animation, physical fabrication, and analysis, all of which require an object to be decomposed into coherent, addressable parts.",
+      "translation": "结构化、可编辑三维资产的创建，是现代视觉计算的基础，服务于游戏与电影内容制作、数字孪生、机器人仿真及交互设计。近期图像条件三维生成模型能够根据单张图像合成越来越精细的几何与外观，但输出仍大多是整体式表面：物体看起来合理，语义组成部分却未显式分离。部件结构的缺失限制了后续编辑、材质分配、动画、实体制造和分析；这些应用都要求将物体分解为协调且可单独寻址的部件。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B005",
+      "html_id": "S1.p1.1"
+    },
+    {
+      "id": "S006",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 6,
+      "original_text": "A common solution is to first generate or reconstruct a full 3D asset and then run a separate part segmentation model ( Ma et al., 2025a ; Yang et al., 2024 ; Liu et al., 2025b ) . This post-hoc paradigm is convenient, but it decouples part reasoning from the generative representation that produced the asset. As a result, segmentation quality depends heavily on the input mesh quality and often degrades near thin structures, sharp boundaries, or texture-defined semantic transitions. It also makes part granularity difficult to control: a post-hoc segmenter may split visually coherent components, merge distinct functional parts, or produce boundaries that do not match the generated surface. For part-aware asset creation, the central problem is therefore not only to synthesize a plausible 3D object, but to generate a surface whose semantic part layout is coherent, editable, and aligned with geometry and appearance.",
+      "translation": "常见办法是先生成或重建完整三维资产，再运行独立部件分割模型。这种后处理范式很方便，却把部件推理与生成资产的表示分离。分割质量因而高度依赖输入网格，在细结构、锐边或由纹理定义的语义过渡处容易下降，也难控制粒度：可能拆散视觉上完整的组件、合并功能不同的部件，或产生与表面不一致的边界。因此，具有部件结构的资产创建，不仅要合成合理三维物体，还要生成语义布局协调、可编辑且与几何和外观对齐的表面。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B006",
+      "html_id": "S1.p2.1"
+    },
+    {
+      "id": "S007",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 7,
+      "original_text": "Part decomposition poses an additional data challenge. Holistic geometry and texture data are relatively abundant, while high-quality 3D part annotations are much scarcer. Learning part segmentation directly from part labels alone therefore underuses the strong geometric and visual priors available in larger 3D asset collections ( Li et al., 2026 ) . Practical part cues are also often incomplete: single-view masks or sparse user interactions may only cover visible surface regions, while downstream editing and animation require complete object-level parts. Although 2D foundation models ( Zhao et al., 2025a ; Le et al., 2025 ) can provide useful masks or prompts, directly transferring their predictions to 3D remains ambiguous due to occlusion, viewpoint bias, and imperfect correspondence between image regions and 3D surfaces.",
+      "translation": "部件分解还有数据困难：整体几何和纹理数据相对丰富，高质量三维部件标注稀少。仅从部件标签直接学习，会浪费大规模资产库中的几何与视觉先验。实际线索也常不完整：单视图mask或稀疏用户交互只覆盖可见表面，而编辑和动画需要完整物体级部件。二维基础模型可以提供mask或提示，但将其直接投射到三维，仍受遮挡、视角偏差和图像区域与三维表面不精确对应的影响。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B007",
+      "html_id": "S1.p3.1"
+    },
+    {
+      "id": "S008",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 8,
+      "original_text": "These limitations suggest that 3D part decomposition should not be treated as an isolated labeling problem. Instead, it should be grounded in a representation that already understands the object’s geometry and appearance. This motivates our core question: Can a unified latent space provide the geometric, visual, and semantic context needed for robust 3D part decomposition? Prior unified 3D representations have mainly focused on representation formats or holistic asset generation. For example, TRELLIS ( Xiang et al., 2024 ) unifies different 3D output formats, UniLat3D ( Wu et al., 2025a ) simplifies textured mesh generation, and UniPart ( He et al., 2025a ) explores geometry-part integration. In contrast, our goal is to use unified latent modeling as the foundation for 3D part decomposition, covering surface part segmentation and amodal part completion. Geometry, deformation, and appearance are generated together with part IDs because they provide the structural and visual evidence needed for reliable part boundaries.",
+      "translation": "这些限制说明，三维部件分解不应被视为孤立标签任务，而应依托已经理解几何与外观的表示。核心问题是：统一潜在空间能否提供稳健部件分解所需的几何、视觉和语义上下文？以往统一表示主要关注表示格式或整体生成，例如TRELLIS统一不同三维输出格式，UniLat3D简化带纹理网格生成，UniPart探索几何与部件整合。本文则以统一潜在建模支撑表面部件分割及非模态部件补全。几何、形变、外观与部件ID一起生成，因为它们为可靠的部件边界提供结构和视觉证据。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B008",
+      "html_id": "S1.p4.1"
+    },
+    {
+      "id": "S009",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 9,
+      "original_text": "We present OmniLatent, a unified latent modeling framework for 3D part decomposition. As illustrated in Figure 1 , OmniLatent builds upon a voxel-query-based representation ( Lai et al., 2025a ) that encodes geometry, deformation, appearance, and binary part IDs into a shared OmniLatent space . The key design principle is to let data-rich modalities, especially geometry and appearance, shape a strong latent prior that can be transferred to data-scarce part decomposition. We first train a unified VAE that compresses heterogeneous surface-aligned fields into the same latent token space with a shared encoder and attribute-specific decoders. We then train an MM-DiT latent generator with rectified flow to synthesize this latent representation from a single image.",
+      "translation": "我们提出OmniLatent。如图1，框架建立在体素查询表示之上，将几何、形变、外观与二进制部件ID编码到共享空间。关键原则是让数据丰富的模态，尤其几何和外观，塑造可迁移到数据稀缺部件任务的强先验。首先训练统一VAE，用共享编码器和属性专用解码头，将异构但表面对齐的场压缩到同一token空间；再用rectified flow训练MM-DiT潜在生成器，从单图合成这种表示。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B009",
+      "html_id": "S1.p5.1"
+    },
+    {
+      "id": "S010",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 10,
+      "original_text": "The base OmniLatent model is trained progressively. Large-scale geometry data first establishes a structural latent space, textured assets then align appearance with geometry, and a smaller set of part-aware assets finally teaches the latent space to decode coherent part IDs. This curriculum allows part learning to benefit from geometric and visual priors without requiring part annotations at the same scale as geometry or texture. At inference, the base model takes a single image and generates geometry, deformation, texture, and surface part IDs in one pass. When 2D segmentation masks are available, they can optionally guide the desired part granularity; when they are absent, the same model still produces autonomous surface part segmentation from the single image.",
+      "translation": "基础模型分阶段训练：先用大规模几何建立结构潜在空间，再用带纹理资产对齐外观与几何，最后用较少部件标注资产学习协调的ID。部件学习由此利用几何和视觉先验，无需同等规模的部件标注。推理时，单图输入一次生成几何、形变、纹理和表面部件ID。有二维mask时可以引导粒度；没有时，同一模型仍从单图自主进行表面部件分割。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B010",
+      "html_id": "S1.p6.1"
+    },
+    {
+      "id": "S011",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 11,
+      "original_text": "Beyond fully automatic segmentation, practical part editing requires interactive control ( Tsui et al., 2026 ) . We therefore tune the pretrained model with a point-prompted latent adaptation that represents each prompt as a 3D coordinate with a 6-bit binary part ID. A lightweight MLP maps an arbitrary number of such prompts into latent tokens, which are appended to the denoising sequence. This design avoids a positive-negative prompt formulation: different part IDs directly define distinct semantic groups, enabling full segmentation from sparse prompts, refinement of an existing segmentation, and subdivision of a coarse region into finer parts. Because the adapter is initialized from the pretrained latent generator, it reuses the same geometry, appearance, and part priors instead of learning an interactive segmentation model from scratch.",
+      "translation": "实际编辑还需要交互控制。因此，我们用点提示潜在适配微调预训练模型，把提示表示为三维坐标及6位二进制部件ID。轻量MLP将任意数量提示映射成token，附加到去噪序列中。该设计不用正负提示，而让不同ID直接定义不同语义组，支持从稀疏提示完成全部分割、修改已有分割和将粗区域细分。适配器从预训练生成器初始化，复用同一几何、外观和部件先验，无需重新学习独立交互分割模型。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B011",
+      "html_id": "S1.p7.1"
+    },
+    {
+      "id": "S012",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 12,
+      "original_text": "We further extend OmniLatent to amodal part completion : given full object geometry and partial surface masks for all parts, the model completes them into a coherent full-object decomposition. The completion model allocates latent tokens dynamically according to the number of visible voxels assigned to each part, allowing larger parts to receive more representational capacity. For each part, RoPE-anchored tokens preserve observed surface evidence, while additional no-RoPE tokens flexibly represent unobserved regions. A geometry latent encoded by the VAE is injected through cross-attention, and alternating part-local and global attention layers balance fine-grained part completion with full-object consistency.",
+      "translation": "我们进一步将OmniLatent扩展为非模态部件补全：输入完整物体几何和所有部件的局部表面mask，补为协调的完整物体分解。模型依据每个部件的可见体素数量动态分配token，使大部件获得更多容量。各部件中，具有RoPE位置锚定的token保留已观察表面，额外不带RoPE的token灵活表示未观察区域。VAE编码的几何潜变量经交叉注意力注入，交替的部件内部与全局注意力兼顾局部细节和全物体一致性。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B012",
+      "html_id": "S1.p8.1"
+    },
+    {
+      "id": "S013",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 13,
+      "original_text": "Our main contributions are summarized as follows:",
+      "translation": "主要贡献概括如下：",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B013",
+      "html_id": "S1.p9.1"
+    },
+    {
+      "id": "S014",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 14,
+      "original_text": "We propose OmniLatent, a unified latent modeling framework that generates geometry, deformation, texture, and surface part IDs from a single image in one pass, allowing geometric and visual priors to support 3D part decomposition with or without 2D segmentation mask guidance.",
+      "translation": "提出统一潜在框架OmniLatent，从单图一次生成几何、形变、纹理和表面部件ID，使几何与视觉先验支持有或无二维mask引导的部件分解。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B014",
+      "html_id": "S1.I1.i1.p1.1"
+    },
+    {
+      "id": "S015",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 15,
+      "original_text": "We tune the pretrained model for flexible part control, including point-prompted full segmentation, segmentation refinement, and part subdivision with arbitrary 3D point prompts encoded by binary part IDs.",
+      "translation": "通过微调支持灵活部件控制，包括将任意三维点提示编码为二进制ID，实现点提示完整分割、分割细化与部件细分。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B015",
+      "html_id": "S1.I1.i2.p1.1"
+    },
+    {
+      "id": "S016",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 16,
+      "original_text": "We further adapt the pretrained latent model to amodal part completion with dynamic per-part token allocation and a RoPE/no-RoPE token design, preserving observed surface evidence while flexibly completing unobserved regions into coherent parts.",
+      "translation": "进一步适配预训练潜在模型，利用逐部件动态token分配及RoPE/无RoPE设计执行非模态部件补全，在保留观测表面的同时灵活补齐未观察区域。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B016",
+      "html_id": "S1.I1.i3.p1.1"
+    },
+    {
+      "id": "S017",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 17,
+      "original_text": "Extensive experiments validate OmniLatent across single-image generation, controllable segmentation, prompt-based editing, and full-object part completion, demonstrating accurate part boundaries, effective user control, globally consistent completion, and competitive supporting geometry and appearance quality.",
+      "translation": "实验覆盖单图生成、可控分割、提示编辑和完整物体部件补全，验证精确部件边界、有效用户控制、全局协调的补全以及具有竞争力的辅助几何与外观质量。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B017",
+      "html_id": "S1.I1.i4.p1.1"
+    },
+    {
+      "id": "S018",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "order": 18,
+      "original_text": "2. Related Work",
+      "translation": "2. 相关工作",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B018",
+      "html_id": "S2"
+    },
+    {
+      "id": "S019",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "order": 19,
+      "original_text": "2.1. 3D Shape Generation",
+      "translation": "2.1. 三维形状生成",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B019",
+      "html_id": "S2.SS1"
+    },
+    {
+      "id": "S020",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 20,
+      "original_text": "The field of 3D shape generation has evolved from lifting 2D diffusion priors to modeling native 3D distributions directly. Early influential works, such as DreamFusion ( Poole et al., 2023 ) , leverage Score Distillation Sampling (SDS) to optimize 3D representations using feedback from 2D diffusion models ( Rombach et al., 2022 ) . Zero-1-to-3 ( Liu et al., 2023 ) pioneered image-conditioned novel view synthesis, providing a critical foundation for multi-view pipelines ( Liu et al., 2024d ; Long et al., 2024 ; Shi et al., 2023 ; Liu et al., 2024c ; Zou et al., 2024 ) , which focus on generating consistent image sets to reconstruct geometry. To achieve more robust synthesis, recent research has gravitated toward native 3D latent diffusion. This paradigm utilizes Variational Autoencoders (VAEs) ( Dai et al., 2017 ; Wu et al., 2024 ; Zhao et al., 2024 ; Zhang et al., 2024 ; Li et al., 2024 ; Lan et al., 2025 ; Zhang et al., 2025a ; Hui et al., 2022 ; Koo et al., 2023 ; Chou et al., 2023 ; Shim et al., 2023 ; Li et al., 2023 ; Li et al., 2025a ; Huang et al., 2025a ) to compress complex 3D shapes into compact, geometry-aware latent spaces for effective generation. Notable examples include 3DShape2VecSet ( Zhang et al., 2023 ) for set-structured data, CLAY ( Zhang et al., 2024 ) for large-scale hierarchical modeling, TRELLIS ( Xiang et al., 2024 ) for unified representation formats, and 3DTopia-XL ( Chen et al., 2025c ) for primitive-based high-quality asset generation. Complementary to diffusion, autoregressive models like MeshGPT ( Siddiqui et al., 2024 ) and its successors ( Chen et al., 2024b ; Chen et al., 2025b ; Chen et al., 2024c ; Hao et al., 2024 ; Weng et al., 2024 ; Tang et al., 2025a ; Liu et al., 2025a ; Wang et al., 2025 ; Zhao et al., 2025b ) treat mesh generation as a sequential prediction task. While these methods have achieved high fidelity in holistic shape synthesis, they often struggle to model continuous multi-attribute details, such as precise geometric sharp edges, fine-grained textures, or parts, which remains an open challenge that we aim to address.",
+      "translation": "三维形状生成已从提升二维扩散先验，发展到直接建模原生三维分布。早期DreamFusion利用Score Distillation Sampling（SDS），以二维扩散反馈优化三维表示。Zero-1-to-3开拓图像条件新视图合成，为生成一致多视图并重建几何的流程奠定基础。为提高稳健性，近期研究趋向原生三维潜在扩散：用VAE把复杂形状压缩为紧凑的几何感知空间。代表包括处理集合结构的3DShape2VecSet、大规模分层建模的CLAY、统一表示格式的TRELLIS，以及基于图元生成高质量资产的3DTopia-XL。另一方向是MeshGPT及其后续自回归模型，将网格生成作为序列预测。虽然整体合成保真度已较高，这些方法仍难连续建模精确锐边、细纹理和部件等多属性细节，本文希望应对这一开放问题。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B020",
+      "html_id": "S2.SS1.p1.1"
+    },
+    {
+      "id": "S021",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "order": 21,
+      "original_text": "2.2. 3D Texture Generation",
+      "translation": "2.2. 三维纹理生成",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B021",
+      "html_id": "S2.SS2"
+    },
+    {
+      "id": "S022",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 22,
+      "original_text": "3D texture synthesis has evolved through three primary paradigms: optimization-based distillation, projection-based multi-view synthesis, and native 3D generation. Early influential works ( Chen et al., 2023 ; Lin et al., 2023 ; Qian et al., 2024 ; Wang et al., 2023 ) utilize Score Distillation Sampling (SDS) ( Poole et al., 2023 ) to iteratively optimize 3D appearance from 2D diffusion priors. While capable of producing detailed textures, these optimization-based methods are computationally expensive and frequently suffer from the “Janus problem”. To address efficiency, another line of research ( Huang et al., 2025b ; He et al., 2025b ; Zeng et al., 2024 ; Zhao et al., 2025c ; Zhang et al., 2024 ) employs a projection-based paradigm, where consistent multi-view images are generated and then “painted” back onto the 3D surface. Related refinement pipelines further enhance low-quality 3D inputs through coupled texture and geometry updates ( Ryu et al., 2025 ) . Although Multi-view Diffusion models ( Liu et al., 2024d ; Long et al., 2024 ) improve global consistency by conditioning on geometric maps, the inherent limitations of the painting process often lead to visible seams and misalignments with fine-grained geometric features. To overcome these artifacts, native 3D texture generation seeks to synthesize appearance directly within 3D space. While recent native 3D texture generation frameworks ( Lai et al., 2025b ; Chen et al., 2025a ; Liu et al., 2024b ; Yu et al., 2023 ; Yu et al., 2024 ; Yuan et al., 2025 ) have explored predicting colors for points or UV maps by conditioning on fixed geometry, such decoupled generation often struggles to maintain strict coherence between the synthesized texture and the underlying structure.",
+      "translation": "三维纹理合成主要有三类：基于优化的蒸馏、基于投影的多视图合成和原生三维生成。早期方法使用SDS从二维扩散先验迭代优化三维外观，虽有细节，但计算昂贵且常有Janus问题。为提升效率，另一类方法生成一致多视图，再将其绘制回三维表面；相关细化流程还联合更新纹理和几何以改善低质量输入。多视图扩散通过几何图条件改善全局一致性，但绘制本身的限制仍造成可见接缝和与细几何不对齐。原生三维纹理生成试图直接在三维空间合成外观。近期方法在固定几何上预测点颜色或UV图，但解耦生成往往难保持纹理与底层结构的严格协调。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B022",
+      "html_id": "S2.SS2.p1.1"
+    },
+    {
+      "id": "S023",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "order": 23,
+      "original_text": "2.3. 3D Part Decomposition and Generation",
+      "translation": "2.3. 三维部件分解与生成",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B023",
+      "html_id": "S2.SS3"
+    },
+    {
+      "id": "S024",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 24,
+      "original_text": "Beyond global shape synthesis, recent research has increasingly prioritized part-aware 3D assets to achieve fine-grained control and structural editability ( Zhao et al., 2026b ; Zhu et al., 2026 ; Su et al., 2026 ) . One major direction partitions existing 3D surfaces into semantic parts ( Ma et al., 2025a ; Yang et al., 2024 ; Liu et al., 2025b ; Deng et al., 2025 ; Zhu et al., 2025 ; Paul et al., 2025 ) . These methods are effective for organizing completed meshes ( Hadgi et al., 2026 ; Jin et al., 2026 ) , but their outputs are inherently tied to the quality of the input surface and the available segmentation cues. Complex boundaries, thin structures, and texture-dependent semantic transitions remain difficult when part prediction is decoupled from the representation that models geometry and appearance.",
+      "translation": "除整体形状合成，研究越来越重视支持精细控制和结构编辑的部件化资产。一条主线把现有三维表面划分为语义部件。这能组织完整网格，但输出天然受输入表面质量及可用分割线索制约。当部件预测与几何外观表示分离时，复杂边界、细结构和纹理依赖的语义过渡仍困难。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B024",
+      "html_id": "S2.SS3.p1.1"
+    },
+    {
+      "id": "S025",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 25,
+      "original_text": "Another line of research focuses on the direct synthesis of part-aware 3D assets ( Yan et al., 2025 ; Li et al., 2025b ; Yang et al., 2025c ; Lin et al., 2025 ; Tang et al., 2025b ; Dong et al., 2025 ; Ding et al., 2025 ; He et al., 2025a ; Yang et al., 2025a ; Zhang et al., 2025b ) . Early attempts in this category utilized 2D part-mask supervision to guide multi-view reconstruction ( Liu et al., 2024a ; Chen et al., 2024a ) , though they frequently inherited the view-inconsistency issues of their underlying 2D priors. More recent methods introduce structured latent frameworks or part-specific representations to improve controllability and coherence ( Jin et al., 2025 ; Zhao et al., 2026a ; Gu et al., 2026 ; Lin et al., 2026 ) . In contrast, OmniLatent focuses on surface part segmentation within a unified latent space that also models geometry, deformation, and appearance. This allows part prediction, prompt-based refinement, and amodal part completion to reuse the same aligned geometric and visual priors rather than treating parts as isolated clusters or post-hoc labels.",
+      "translation": "另一主线直接合成部件化资产。早期工作借二维部件mask监督多视图重建，常继承二维先验的视图不一致。更新方法引入结构化潜在框架或逐部件表示来增强控制和协调。相比之下，OmniLatent聚焦共享空间中的表面部件分割，同时建模几何、形变和外观，使预测、提示细化和非模态补全复用同一组对齐先验，而非把部件当作孤立聚类或后处理标签。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B025",
+      "html_id": "S2.SS3.p2.1"
+    },
+    {
+      "id": "C002",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "caption",
+      "order": 26,
+      "original_text": "Figure 2. Unified Latent Modeling and Pretraining . OmniLatent performs 3D part decomposition through unified latent modeling. Geometry, deformation, appearance, and binary part IDs are encoded into a shared OmniLatent space, then generated by an MM-DiT backbone from an input image with optional 2D mask conditions. The aligned latent space allows geometric and visual priors to support surface part segmentation, and the pretrained model can further be adapted for point-prompted control and amodal part completion. The left branch shows the cascaded VAE decoder: SDF reconstruction defines the surface, whose vertices subsequently query deformation, appearance, and Part IDs from the same latent tokens.",
+      "translation": "图2。统一潜在建模与预训练。几何、形变、外观及二进制部件ID编码到共享OmniLatent空间，再由MM-DiT根据输入图像和可选二维mask条件生成。对齐空间让几何视觉先验支持表面分割，预训练模型还可适配点提示控制和非模态部件补全。左侧为级联VAE解码器：SDF重建先定义表面，其顶点随后从同一组token查询形变、外观与部件ID。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ],
+      "extraction_id": "B026",
+      "html_id": "S2.F2"
+    },
+    {
+      "id": "S027",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "order": 27,
+      "original_text": "3. Unified Latent Modeling for 3D Part Decomposition",
+      "translation": "3. 用于三维部件分解的统一潜在建模",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B027",
+      "html_id": "S3"
+    },
+    {
+      "id": "S028",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 28,
+      "original_text": "As shown in Figure 2 , OmniLatent casts 3D part decomposition as a unified latent modeling problem. Rather than learning part labels independently from geometry and appearance, we encode geometry, deformation, appearance, and part IDs into a shared OmniLatent space. This design has two goals. First, part predictions should be spatially aligned with the generated surface and appearance, so that boundaries can follow geometric and visual evidence. Second, scarce part annotations should benefit from the stronger priors learned from large-scale geometry and texture data. We first define a surface-aligned multi-attribute representation ( Section 3.1 ), then introduce the unified VAE ( Section 3.2 ), the image- and mask-conditioned latent generator ( Section 3.3 ), point-prompted segmentation and refinement ( Section 3.4 ), and amodal part completion ( Section 3.5 ). The base generator handles single-image part-aware asset generation with optional 2D mask guidance, while the point-prompted and completion models are adapted from the pretrained model and reuse the same OmniLatent representation.",
+      "translation": "如图2，我们将部件分解表述为统一潜在建模，而非脱离几何与外观独立学习标签。四类属性编码到共享空间，有两个目标：预测与生成表面和外观空间对齐，使边界遵循几何视觉证据；稀缺部件标注能利用大规模几何纹理先验。下文依次介绍表面对齐多属性表示（3.1）、统一VAE（3.2）、图像与mask条件生成器（3.3）、点提示分割细化（3.4）及非模态部件补全（3.5）。基础生成器支持单图和可选mask；提示和补全模型从其适配，复用相同表示。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B028",
+      "html_id": "S3.p1.1"
+    },
+    {
+      "id": "S029",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "order": 29,
+      "original_text": "3.1. Surface-Aligned Multi-Attribute Representation",
+      "translation": "3.1. 表面对齐的多属性表示",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B029",
+      "html_id": "S3.SS1"
+    },
+    {
+      "id": "S030",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 30,
+      "original_text": "OmniLatent builds upon VoxSet ( Lai et al., 2025a ) architecture and representation, which inherits the set-structured cross-attention mechanism of 3DShape2VecSet ( Zhang et al., 2023 ) . Voxel queries provide an ordered spatial scaffold that can be evaluated at different resolutions, making them suitable for aligning surface attributes with latent tokens. Here, “ordered” refers to the spatial order induced by the voxel-query scaffold: each token corresponds to a spatial query location, while its sequence index has no independent semantic meaning. Our extension turns this scaffold into a multi-attribute representation where geometry, deformation, appearance, and part IDs are defined over the same object surface and compressed into a shared latent space.",
+      "translation": "OmniLatent建立在VoxSet架构和表示上，继承3DShape2VecSet的集合式交叉注意力。体素查询提供可在不同分辨率求值的有序空间支架，适于将表面属性与token对齐。这里的有序指体素查询诱导的空间次序：每个token对应空间查询位置，序列索引没有独立语义。我们将其扩展为多属性表示，在同一物体表面定义并压缩几何、形变、外观和部件ID。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B030",
+      "html_id": "S3.SS1.p1.1"
+    },
+    {
+      "id": "S031",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 31,
+      "original_text": "For a 3D object, we construct a VAE input point set $\\mathbf{X}\\in\\mathbb{R}^{N\\times 16}$ , where each point contains three aligned fields: a geometric field $\\mathbf{P}\\in\\mathbb{R}^{N\\times 7}$ , an appearance field $\\mathbf{C}\\in\\mathbb{R}^{N\\times 3}$ , and a part field $\\mathbf{Q}\\in\\{0,1\\}^{N\\times 6}$ . The concatenated field is written as $\\mathbf{X}=[\\mathbf{P},\\mathbf{C},\\mathbf{Q}]$ .",
+      "translation": "对三维物体，构建VAE输入点集$\\mathbf{X}\\in\\mathbb{R}^{N\\times16}$；每点含三类对齐字段：几何$\\mathbf{P}\\in\\mathbb{R}^{N\\times7}$、外观$\\mathbf{C}\\in\\mathbb{R}^{N\\times3}$和部件$\\mathbf{Q}\\in\\{0,1\\}^{N\\times6}$，拼接为$\\mathbf{X}=[\\mathbf{P},\\mathbf{C},\\mathbf{Q}]$。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B031",
+      "html_id": "S3.SS1.p2.1"
+    },
+    {
+      "id": "S032",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "order": 32,
+      "original_text": "Geometry field",
+      "translation": "几何场",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B032",
+      "html_id": "S3.SS1.SSS0.Px1"
+    },
+    {
+      "id": "S033",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 33,
+      "original_text": "The geometric foundation of the asset is represented by $\\mathbf{P}$ , which contains 3D coordinates, surface normals, and a binary sharpness indicator. These samples supervise an SDF decoder used for surface extraction with Marching Cubes ( Lorensen and Cline, 1998 ) . Following recent high-quality 3D asset generation practice ( Zhao et al., 2025c ) , we combine uniform surface sampling with additional samples near sharp edges, so that the latent space observes both global shape and high-frequency structural cues.",
+      "translation": "几何基础由$\\mathbf{P}$表示，包含三维坐标、表面法向和二值锐度指示器。这些样本监督SDF解码器，并通过Marching Cubes提取表面。沿用近期资产生成实践，把均匀表面采样与锐边附近额外采样结合，使潜在空间同时看到全局形状和高频结构线索。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B033",
+      "html_id": "S3.SS1.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "S034",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "order": 34,
+      "original_text": "Appearance field",
+      "translation": "外观场",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B034",
+      "html_id": "S3.SS1.SSS0.Px2"
+    },
+    {
+      "id": "S035",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 35,
+      "original_text": "The appearance field $\\mathbf{C}$ stores RGB values sampled on the object surface. During watertight mesh processing, we preserve original face colors whenever possible; for adjusted faces, we assign colors through nearest-neighbor interpolation from the original surface. Since the processed faces are small, this strategy keeps texture supervision aligned with the reconstructed surface without introducing strong color noise.",
+      "translation": "外观场$\\mathbf{C}$存储表面采样RGB。处理水密网格时尽量保留原面颜色；对调整后的面，从原表面最近邻插值赋色。处理后的面较小，因此能保持纹理监督与重建表面对齐，而不引入强颜色噪声。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B035",
+      "html_id": "S3.SS1.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "S036",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "order": 36,
+      "original_text": "Part field",
+      "translation": "部件场",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B036",
+      "html_id": "S3.SS1.SSS0.Px3"
+    },
+    {
+      "id": "S037",
+      "page": 4,
+      "pages": [
+        4,
+        5
+      ],
+      "type": "paragraph",
+      "order": 37,
+      "original_text": "The part field $\\mathbf{Q}$ stores a 6-bit binary encoding of surface part IDs. This representation supports up to $2^{6}=64$ parts, which is sufficient for the fine-grained objects used in our part-aware training set. The codes are object-local rather than members of a global semantic taxonomy: during training, we randomly assign every part of each object a distinct 6-bit ID, so no cross-object correspondence between numerical IDs is required. Compared with RGB-coded part masks, binary part IDs are more stable under denoising: small continuous color deviations in RGB space can split one semantic part into multiple inconsistent IDs, while bitwise decoding preserves categorical precision.",
+      "translation": "部件场$\\mathbf{Q}$以6位二进制存储表面部件ID，支持最多$2^6=64$个部件，足够覆盖训练集细粒度物体。编码是物体局部的，并非全局语义分类：训练时为每个物体的每个部件随机分配互异6位ID，不要求跨物体数字ID对应。相比RGB部件mask，二进制ID在去噪中更稳定；RGB的小连续颜色偏差可能把一个部件拆成多个不一致ID，而逐位解码保持类别精确性。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B037",
+      "html_id": "S3.SS1.SSS0.Px3.p1.1"
+    },
+    {
+      "id": "S038",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "order": 38,
+      "original_text": "Deformation field",
+      "translation": "形变场",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B038",
+      "html_id": "S3.SS1.SSS0.Px4"
+    },
+    {
+      "id": "S039",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 39,
+      "original_text": "We include a lightweight deformation head as part of the geometric output. It is decoded after SDF reconstruction and Marching Cubes, and predicts small vertex offsets that sharpen local surface structures. Its supervision is derived from the same geometric field $\\mathbf{P}$ , whose positions, normals, and sharpness cues identify vertex-to-surface displacements near edges and corners. This field improves geometric presentation quality, while the part capability itself is learned through the unified latent part field.",
+      "translation": "几何输出还包含轻量形变头，在SDF重建与Marching Cubes后解码，预测小幅顶点偏移以锐化局部结构。监督来自同一几何场$\\mathbf{P}$，用位置、法向和锐度线索确定边角附近顶点到表面的位移。该场改善几何呈现，部件能力本身由统一潜在部件场学习。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B039",
+      "html_id": "S3.SS1.SSS0.Px4.p1.1"
+    },
+    {
+      "id": "S040",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "order": 40,
+      "original_text": "3.2. OmniLatent Autoencoding",
+      "translation": "3.2. OmniLatent自动编码",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B040",
+      "html_id": "S3.SS2"
+    },
+    {
+      "id": "S041",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 41,
+      "original_text": "Given the concatenated multi-attribute input $\\mathbf{X}$ , we train a VAE that maps it into the OmniLatent space $\\mathcal{Z}$ . A shared encoder $E$ compresses $\\mathbf{X}$ into an ordered set of latent tokens $\\mathbf{z}\\in\\mathbb{R}^{L\\times D}$ via cross-attention. The decoder uses a shared transformer backbone followed by attribute-specific heads $\\{G_{sdf},G_{def},G_{app},G_{part}\\}$ for SDF, deformation, appearance, and part IDs.",
+      "translation": "给定多属性输入$\\mathbf{X}$，训练VAE映射到空间$\\mathcal{Z}$。共享编码器$E$通过交叉注意力压缩为有序token集$\\mathbf{z}\\in\\mathbb{R}^{L\\times D}$；解码器由共享Transformer和SDF、形变、外观、部件ID专用头$\\{G_{sdf},G_{def},G_{app},G_{part}\\}$构成。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B041",
+      "html_id": "S3.SS2.p1.1"
+    },
+    {
+      "id": "S042",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 42,
+      "original_text": "Decoding follows a cascaded surface-query strategy, as visualized in the left branch of Figure 2 . We first reconstruct the SDF and extract the surface; the resulting surface vertices are then used to query deformation, appearance, and part ID fields from the same latent tokens. This shared query path is important for part segmentation: the part field is decoded on the same surface that defines geometry and appearance, reducing the mismatch between part boundaries and object structure. Decoded surface labels are converted to per-face masks; therefore, the Part-ID output contains no overlapping internal interfaces. Complete internal or occluded part geometry is recovered only by the subsequent amodal completion model.",
+      "translation": "解码按图2左侧的级联表面查询执行：先重建SDF并提取表面，再用所得顶点从相同token查询形变、外观和部件ID。部件场与定义几何外观的表面完全共用查询路径，减少边界与结构错配。解码标签转为逐面mask，因此基础Part-ID输出没有相互重叠的内部界面；完整内部或被遮挡部件几何，只有后续非模态补全模型才恢复。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B042",
+      "html_id": "S3.SS2.p2.1"
+    },
+    {
+      "id": "S043",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 43,
+      "original_text": "The VAE is trained with a multi-task objective,",
+      "translation": "VAE采用以下多任务目标训练：",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B043",
+      "html_id": "S3.SS2.p3.1"
+    },
+    {
+      "id": "E001",
+      "page": 5,
+      "type": "equation",
+      "order": 44,
+      "equation_number": null,
+      "latex": "\\mathcal{L}_{vae}=\\lambda_{kl}\\mathcal{L}_{KL}+\\lambda_{sdf}\\mathcal{L}_{sdf}+\\lambda_{def}\\mathcal{L}_{def}+\\lambda_{app}\\mathcal{L}_{app}+\\lambda_{part}\\mathcal{L}_{part},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B044",
+      "verification": "arXiv LaTeX against rendered PDF p5; printed equation has no number"
+    },
+    {
+      "id": "S045",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 45,
+      "original_text": "where $\\lambda_{i}$ are balancing coefficients. Specifically, $\\mathcal{L}_{KL}$ regularizes the posterior latent distribution toward the unit Gaussian prior; $\\mathcal{L}_{sdf}$ supervises reconstructed signed-distance values at spatial queries; $\\mathcal{L}_{def}$ regresses the target offsets of extracted surface vertices; $\\mathcal{L}_{app}$ reconstructs surface RGB values; and $\\mathcal{L}_{part}$ supervises the six binary Part-ID channels on the object surface. We use a progressive supervision schedule: SDF training first establishes a stable geometric latent space, and deformation, appearance, and part heads are then added with surface-near supervision. This schedule encourages the part decoder to learn on top of an already aligned geometric and visual latent representation.",
+      "translation": "$\\lambda_i$为平衡系数。$\\mathcal{L}_{KL}$把潜在后验正则到单位高斯先验；$\\mathcal{L}_{sdf}$监督空间查询的带符号距离；$\\mathcal{L}_{def}$回归表面顶点偏移；$\\mathcal{L}_{app}$重建表面RGB；$\\mathcal{L}_{part}$监督表面六个二进制ID通道。先用SDF建立稳定几何空间，再加入形变、外观和部件的近表面监督，使部件解码器依托已对齐的几何视觉表示。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B045",
+      "html_id": "S3.SS2.p3.2"
+    },
+    {
+      "id": "C003",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "caption",
+      "order": 46,
+      "original_text": "Figure 3. Unified part segmentation and refinement using images, 2D masks, and point prompts. We adopt an MM-DiT architecture that integrates multiple control signals: interactive regions and geometric conditions are injected via channel concatenation with the noisy latent, while other conditions are incorporated through sequence concatenation.",
+      "translation": "图3。利用图像、二维mask和点提示的统一部件分割与细化。MM-DiT整合多种控制：交互区域和几何条件沿通道与带噪潜变量拼接，其余条件沿序列拼接。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F003"
+      ],
+      "extraction_id": "B046",
+      "html_id": "S3.F3"
+    },
+    {
+      "id": "S047",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "order": 47,
+      "original_text": "3.3. Image- and Mask-Conditioned Latent Generation",
+      "translation": "3.3. 图像和mask条件潜在生成",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B047",
+      "html_id": "S3.SS3"
+    },
+    {
+      "id": "S048",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 48,
+      "original_text": "We train an MM-DiT ( Esser et al., 2024 ) with rectified flow to generate latent tokens in the OmniLatent space. Let $z_{1}\\in\\mathcal{Z}$ denote a target latent sample and $z_{0}\\sim\\mathcal{N}(0,\\mathbf{I})$ denote noise. The interpolation path is $z_{t}=tz_{1}+(1-t)z_{0}$ , and the model $v_{\\theta}$ is trained with",
+      "translation": "用rectified flow训练MM-DiT生成OmniLatent token。目标潜变量为$z_1\\in\\mathcal{Z}$，噪声为$z_0\\sim\\mathcal{N}(0,\\mathbf I)$，插值路径为$z_t=tz_1+(1-t)z_0$，模型$v_\\theta$按下式训练：",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B048",
+      "html_id": "S3.SS3.p1.1"
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "type": "equation",
+      "order": 49,
+      "equation_number": null,
+      "latex": "\\mathcal{L}_{flow}=\\mathbb{E}_{t,z_{0},z_{1}}\\|v_{\\theta}(z_{t},t,\\mathbf{c})-(z_{1}-z_{0})\\|^{2},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B049",
+      "verification": "arXiv LaTeX against rendered PDF p5; printed equation has no number"
+    },
+    {
+      "id": "S050",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 50,
+      "original_text": "where $\\mathbf{c}$ is a sequence of condition tokens. For the base generator, $\\mathbf{c}$ always includes the input RGB image and can additionally include a 2D segmentation mask that specifies the desired part granularity. The generated latent tokens are decoded into geometry, deformation, appearance, and part IDs together, so surface part segmentation is learned as part of the same conditional generation process rather than as a separate post-processing step. In the mask-free setting, the model produces autonomous surface part segmentation from the RGB image alone; in the mask-guided setting, the 2D segmentation mask provides controllable part layout cues.",
+      "translation": "$\\mathbf c$是一列条件token。基础生成器始终输入RGB，还可加入指定部件粒度的二维mask。生成的潜变量共同解码几何、形变、外观和ID，分割因此属于同一条件生成过程，而不是后处理。无mask时根据RGB自主分割；有mask时由其提供可控部件布局线索。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B050",
+      "html_id": "S3.SS3.p1.2"
+    },
+    {
+      "id": "S051",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 51,
+      "original_text": "Data heterogeneity is a central challenge: geometry is abundant, textured assets are less abundant, and part-aware 3D objects are much scarcer. We therefore use progressive training. The model first learns large-scale geometry and deformation priors, then incorporates textured assets to align appearance with geometry, and finally fine-tunes on part-aware objects. For samples without appearance or part annotations, the missing fields are zeroed before encoding so that the latent space remains compatible across training stages. In the final stage, the model learns to decode binary part IDs from a latent space already shaped by geometry and appearance.",
+      "translation": "数据异构是主要难点：几何丰富，纹理资产较少，部件标注更少。因此先学习大规模几何和形变，再用纹理对齐外观，最后在部件资产上微调。没有外观或部件标注的样本，在编码前将缺少字段置零，以保持各阶段兼容。最后阶段在已由几何外观塑造的空间中学习解码二进制ID。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B051",
+      "html_id": "S3.SS3.p2.1"
+    },
+    {
+      "id": "S052",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 52,
+      "original_text": "To handle variable conditions, we use Condition-Aware 3D Rotary Position Embedding (CA-RoPE) ( Su et al., 2024 ) . For image-like conditions, the first RoPE dimension indexes the condition type, while the remaining two dimensions encode spatial height and width. In practice, RGB images, optional 2D segmentation masks, and other image-space conditions are concatenated as condition tokens, while their condition-type indices keep them distinguishable from each other and from 3D latent tokens. During part-aware training, 2D segmentation mask conditions are randomly dropped, enabling the base model to operate both with mask-guided granularity control and in the mask-free setting where it generates geometry, deformation, appearance, and surface part IDs from the RGB image alone.",
+      "translation": "为处理可变条件，使用Condition-Aware 3D Rotary Position Embedding（CA-RoPE）。对图像条件，第一个RoPE维度索引条件类型，其余两个维度表示高宽。RGB、可选mask及其他图像条件拼成token序列，用类型索引彼此区分并区别于三维token。部件训练中随机丢弃mask条件，使基础模型同时支持mask粒度控制和单RGB自主生成。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B052",
+      "html_id": "S3.SS3.p3.1"
+    },
+    {
+      "id": "S053",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 53,
+      "original_text": "We also apply mask-condition augmentation to bridge the gap between 2D cues and 3D part layouts. Since 2D segmentation masks may be incomplete, view-dependent, or inconsistent with occluded 3D structures, we augment them through random dropping, merging, splitting, component decomposition, internal noise, and erosion. These augmentations encourage the model to treat 2D masks as granularity guidance while still aligning final part boundaries with the generated 3D geometry and appearance.",
+      "translation": "还通过mask条件增强缩小二维线索与三维布局的差距。二维mask可能缺损、依赖视角或与遮挡结构不一致，因此随机丢弃、合并、拆分、分解连通分量、注入内部噪声及腐蚀。增强促使模型把二维mask当作粒度引导，同时让最终边界服从生成的三维几何与外观。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B053",
+      "html_id": "S3.SS3.p4.1"
+    },
+    {
+      "id": "S054",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "order": 54,
+      "original_text": "3.4. Point-Prompted Segmentation and Refinement",
+      "translation": "3.4. 点提示分割与细化",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B054",
+      "html_id": "S3.SS4"
+    },
+    {
+      "id": "S055",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 55,
+      "original_text": "As summarized in Figure 3 , OmniLatent supports interactive part control through point prompts. A prompt set is written as $\\mathcal{P}=\\{(\\mathbf{x}_{i},\\mathbf{b}_{i})\\}_{i=1}^{n}$ , where $\\mathbf{x}_{i}\\in\\mathbb{R}^{3}$ is a prompted 3D surface point and $\\mathbf{b}_{i}\\in\\{0,1\\}^{6}$ is the binary part ID assigned to that point. We concatenate each coordinate and part code, then map it through a lightweight MLP into the latent token dimension. The resulting $n$ prompt tokens are appended to the denoising sequence and participate in all transformer layers.",
+      "translation": "如图3，提示集为$\\mathcal P=\\{(\\mathbf x_i,\\mathbf b_i)\\}_{i=1}^n$，其中$\\mathbf x_i\\in\\mathbb R^3$为表面点，$\\mathbf b_i\\in\\{0,1\\}^6$为指定ID。拼接坐标和编码，用轻量MLP映射到潜在维度；所得$n$个token附加到去噪序列，参与所有Transformer层。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B055",
+      "html_id": "S3.SS4.p1.1"
+    },
+    {
+      "id": "S056",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "paragraph",
+      "order": 56,
+      "original_text": "This formulation supports any number of prompts and avoids a positive-negative prompt design. Whereas positive-negative clicks specify foreground and background for a single target, our multi-ID prompts distinguish several parts within one prompt set and support full segmentation, refinement, and subdivision in one pass. Different part IDs directly define different groups, so the model can infer a full surface segmentation by propagating these sparse semantic anchors through the geometry-aware latent space. The point-prompted model is fine-tuned from the fully trained single-image generator by sampling point-ID pairs from ground-truth part segmentations, allowing the prompt behavior to reuse the pretrained geometry, appearance, and part priors. During tuning, full-segmentation examples sample 1–10 prompt points per part; for refinement, we randomly merge 2–4 parts and again sample 1–10 points on each original part inside the merged region, training the model to recover finer part boundaries from coarse initial regions.",
+      "translation": "该方式接受任意数量提示，无需正负点击。正负点击只指定单一目标前景背景，多ID提示则在同一组中区分多个部件，一次支持分割、细化与细分。不同ID定义不同组，经几何感知空间传播稀疏语义锚点。模型从完整单图生成器微调，从真值部件采样点-ID对，复用先验。完整分割训练每部件采1–10点；细化训练随机合并2–4部件，再从合并区域中各原部件采1–10点，学习从粗区域恢复细边界。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B056",
+      "html_id": "S3.SS4.p2.1"
+    },
+    {
+      "id": "S057",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "paragraph",
+      "order": 57,
+      "original_text": "The same point-prompted model is trained to refine existing segmentations. In this setting, an initial full segmentation is encoded together with geometry by the unified VAE, and the encoded feature is concatenated with the noisy latent tokens as a geometry-aware condition. We additionally provide a binary region indicator: the part selected for refinement or subdivision is marked white, and the remaining context is marked black. This indicator is a soft condition rather than a hard constraint. The model is therefore allowed to adjust boundaries and nearby assignments when the prompts and geometry suggest a more coherent assignment.",
+      "translation": "同一模型还用于细化已有分割：先把初始完整分割与几何一起经统一VAE编码，再沿通道与带噪token拼接，作为几何感知条件。另外输入二值区域指示器，待细化或细分部件标白，其余上下文标黑。这是软条件而非硬约束；若提示和几何支持更协调的分配，模型可调整边界及附近标签。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B057",
+      "html_id": "S3.SS4.p3.1"
+    },
+    {
+      "id": "C004",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "caption",
+      "order": 58,
+      "original_text": "Figure 4. Amodal part completion. Given full geometry and partial surface masks for all parts, OmniLatent allocates tokens dynamically according to visible part size. RoPE-anchored tokens preserve observed surface evidence, while no-RoPE completion tokens represent unobserved regions. A geometry latent enters through cross-attention, and alternating part-local and global attention layers complete all parts into a consistent full-object part layout.",
+      "translation": "图4。非模态部件补全。输入完整几何和所有部件的局部表面mask，按可见部件大小动态分配token。RoPE锚定token保留可见证据，无RoPE补全token表示未观察区域。几何潜变量通过交叉注意力输入；部件内部与全局注意力交替，使完整部件布局保持一致。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F004"
+      ],
+      "extraction_id": "B058",
+      "html_id": "S3.F4"
+    },
+    {
+      "id": "S059",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "heading",
+      "order": 59,
+      "original_text": "3.5. Amodal Part Completion",
+      "translation": "3.5. 非模态部件补全",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B059",
+      "html_id": "S3.SS5"
+    },
+    {
+      "id": "S060",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "paragraph",
+      "order": 60,
+      "original_text": "As shown in Figure 4 , we define amodal part completion as completing full object-level parts from partial surface masks on a given geometry. Following the task terminology of HoloPart ( Yang et al., 2025b ) , the goal is to recover complete part structures, including unobserved or internal regions, from a holistic mesh and partial surface masks. We adapt the pretrained unified latent model to this task. The input consists of the complete object geometry and partial surface masks for all parts. This geometry is generated by the base OmniLatent model rather than taken from ground truth. The output is a complete part layout over the entire object surface, including both visible and unobserved regions of every part.",
+      "translation": "如图4，任务是在给定几何上从局部表面mask补全物体级部件。沿用HoloPart术语，从整体网格和局部mask恢复包括未观察或内部区域在内的完整部件结构。我们为此适配预训练统一模型。输入为完整物体几何及所有部件的局部表面mask；几何由基础OmniLatent生成，不取自真值。输出覆盖整个物体表面的完整布局，包含各部件可见与未观察区域。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B060",
+      "html_id": "S3.SS5.p1.1"
+    },
+    {
+      "id": "S061",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "paragraph",
+      "order": 61,
+      "original_text": "The main difficulty is that different parts occupy very different amounts of surface area. Using a fixed number of tokens per part either wastes capacity on small parts or under-represents large parts. We therefore select surface voxels on the given geometry and allocate tokens to each part according to its visible voxel count, with a bounded range around the average per-part token budget to avoid extreme allocations. Specifically, each part token count is clamped to $[0.5,1.5]$ times the average per-part token budget. Larger visible parts receive more tokens, while small parts keep a compact representation. This dynamic token allocation makes the completion model scale with part size without requiring a fixed part count or fixed per-part length.",
+      "translation": "部件表面积差异很大。固定token数会浪费小部件容量或不足以表达大部件。因此在给定几何上选择表面体素，按可见体素数量分配，并限制在平均逐部件预算的$[0.5,1.5]$倍，避免极端分配。可见大部件获更多token，小部件维持紧凑表示，无需固定部件数或逐部件长度。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B061",
+      "html_id": "S3.SS5.p2.1"
+    },
+    {
+      "id": "S062",
+      "page": 6,
+      "pages": [
+        6,
+        7
+      ],
+      "type": "paragraph",
+      "order": 62,
+      "original_text": "For each part, we split its tokens into two groups. The first group is anchored to observed surface regions with RoPE, preserving the spatial identity of the visible mask. The second group contains no-RoPE completion tokens. Since these tokens are not tied to fixed observed positions, they add flexible completion capacity without overwriting the observed evidence, allowing the model to infer the complete extent of the part. To expose the model to all available part identity embeddings, we randomly remap each training part to an ID in $[0,63]$ and inject the corresponding learned part embedding into all tokens of that part. The no-RoPE completion-token ratio is randomly sampled from 20% to 40% during training and fixed to 30% during inference. During training, we know which tokens correspond to observed surface regions and which tokens correspond to regions that must be completed. We therefore upweight the loss on completion tokens by 5, because these unobserved-region tokens are fewer and converge more slowly than visible surface tokens. We also filter training objects in which four or more parts require more than 60% completion, which avoids highly ambiguous supervision and improves optimization stability.",
+      "translation": "每部件token分两组：第一组通过RoPE锚定观测表面，保留可见mask的空间身份；第二组无RoPE，不绑定固定可见位置，提供不覆盖可见证据的灵活补全容量。训练时将每部件随机重映射为0–63的ID，并将对应可学习ID嵌入注入其全部token。无RoPE补全比例训练时随机20%–40%，推理时30%。已知哪些token属于观测或待补区域，故将补全token损失放大5倍，弥补其数量少、收敛慢。还过滤至少四个部件均需补全超过60%的训练物体，以减少高度歧义监督并稳定优化。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B062",
+      "html_id": "S3.SS5.p3.1"
+    },
+    {
+      "id": "S063",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 63,
+      "original_text": "To keep completion consistent with the entire object, we encode the full geometry with the unified VAE and inject the geometry latent through cross-attention. We also alternate two attention patterns in the completion transformer: part-local attention, where tokens interact within the same part to recover fine-grained structure, and global full attention, where all part tokens interact to maintain full-object consistency. This combination allows each part to be completed independently enough to preserve local detail, while still coordinating with neighboring parts and the overall object shape.",
+      "translation": "为保持与整个物体一致，用统一VAE编码完整几何，通过交叉注意力注入。补全Transformer交替执行部件局部注意力和全局全注意力：前者只在同部件内交互以恢复细节，后者让所有部件token交互，协调邻接部件及整体形状。在保留局部细节的同时形成一致物体。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B063",
+      "html_id": "S3.SS5.p4.1"
+    },
+    {
+      "id": "S064",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "heading",
+      "order": 64,
+      "original_text": "4. Experiments",
+      "translation": "4. 实验",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B064",
+      "html_id": "S4"
+    },
+    {
+      "id": "S065",
+      "page": 7,
+      "pages": [
+        7,
+        8
+      ],
+      "type": "paragraph",
+      "order": 65,
+      "original_text": "We evaluate OmniLatent as a unified latent framework for 3D part decomposition. Our experiments focus on four part-centered capabilities: single-image joint generation of geometry, deformation, appearance, and surface part IDs; mask-guided controllable segmentation; point-prompted segmentation, refinement, and subdivision after tuning; and amodal part completion after tuning. We additionally report geometry and appearance generation results as supporting evidence that the shared OmniLatent space preserves the quality of the auxiliary modalities used to guide part learning. Figures 5 and 10 show representative single-image generation and mask-guided segmentation results where the same generated latent sample decodes geometry, appearance, and surface part segmentation.",
+      "translation": "实验考察四种部件能力：单图联合生成几何、形变、外观和表面ID；mask可控分割；微调后的点提示分割、细化和细分；微调后的非模态补全。另报告几何外观生成，以支持共享空间保持辅助模态质量的结论。图5与图10展示同一潜在样本解码几何、外观及表面分割的单图和mask引导结果。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B065",
+      "html_id": "S4.p1.1"
+    },
+    {
+      "id": "C005",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "caption",
+      "order": 66,
+      "original_text": "Figure 5. Surface part segmentation and amodal completion results. For each example, OmniLatent produces complete surface part segmentation and further completes partial surface masks into complete object-level parts, preserving global structure while recovering missing components.",
+      "translation": "图5。表面分割与非模态补全结果。每个例子先生成完整表面分割，再把局部表面mask补为完整物体级部件，在恢复缺失组件时保留全局结构。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F005"
+      ],
+      "extraction_id": "B066",
+      "html_id": "S4.F5"
+    },
+    {
+      "id": "C006",
+      "page": 9,
+      "pages": [
+        9
+      ],
+      "type": "caption",
+      "order": 67,
+      "original_text": "Figure 6. Qualitative comparison of surface part segmentation on PartObjaverse-Tiny-wt. OmniLatent produces semantically coherent regions and cleaner boundaries by decoding part IDs from a latent space aligned with geometry and appearance.",
+      "translation": "图6。在PartObjaverse-Tiny-wt上的表面分割定性比较。OmniLatent从与几何外观对齐的空间解码ID，产生语义协调区域与更清楚的边界。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F006"
+      ],
+      "extraction_id": "B067",
+      "html_id": "S4.F6"
+    },
+    {
+      "id": "S068",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "heading",
+      "order": 68,
+      "original_text": "4.1. Implementation Details",
+      "translation": "4.1. 实现细节",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B068",
+      "html_id": "S4.SS1"
+    },
+    {
+      "id": "S069",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "heading",
+      "order": 69,
+      "original_text": "Data preparation",
+      "translation": "数据准备",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B069",
+      "html_id": "S4.SS1.SSS0.Px1"
+    },
+    {
+      "id": "S070",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 70,
+      "original_text": "For geometry and deformation, we curate 900K high-quality meshes primarily sourced from Objaverse ( Deitke et al., 2023a ) . For appearance modeling, we use 300K assets that contain both geometry and texture information, targeting albedo to encourage the model to learn lighting-robust appearance. We render conditioning images under diverse illumination by randomly selecting point lights, area lights, and HDRI maps. For part-level modeling, we use 20K part-aware 3D objects. These objects are selected from Objaverse, filtered for meaningful part decomposition, and manually annotated with semantic Part IDs. These assets are processed to ensure consistent geometry and appearance, and the number of semantic parts per object typically ranges from 5 to 30 with an emphasis on semantic rationality and symmetry. We render both RGB conditioning images and corresponding 2D segmentation masks in Blender.",
+      "translation": "几何和形变训练采用主要来自Objaverse的90万高质量网格。外观训练用30万同时有几何纹理的资产，以反照率为目标学习对光照稳健的外观。条件图像随机使用点光源、面光源和HDRI渲染。部件训练用2万三维物体，从Objaverse筛选具有合理分解的物体，人工标注语义部件ID，并处理以确保几何外观一致。每物体通常5–30个部件，强调语义合理性和对称性。RGB条件图与对应二维分割mask均在Blender渲染。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B070",
+      "html_id": "S4.SS1.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "S071",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "heading",
+      "order": 71,
+      "original_text": "Training and inference",
+      "translation": "训练与推理",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B071",
+      "html_id": "S4.SS1.SSS0.Px2"
+    },
+    {
+      "id": "S072",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 72,
+      "original_text": "During unified VAE training, we first optimize the SDF field with a learning rate of $10^{-4}$ . We initially train with a token length of 2048 before transitioning to 6144, which improves stability and allows extrapolation to longer sequences during inference. We use random token sampling during VAE training to improve robustness across voxel densities. Once the SDF space is stabilized, we introduce joint supervision for deformation, appearance, and part fields. The loss weights are $\\lambda_{kl}=10^{-6}$ , $\\lambda_{sdf}=1$ , $\\lambda_{app}=1$ , $\\lambda_{part}=1$ , and $\\lambda_{def}=0.1$ ; the smaller deformation weight prevents structural offsets from dominating the multi-task objective.",
+      "translation": "统一VAE先以学习率$10^{-4}$优化SDF，token长度从2048升到6144以稳定训练并支持更长推理序列。随机token采样提高对体素密度变化的稳健性。SDF稳定后联合监督其他属性；权重为$\\lambda_{kl}=10^{-6}$、$\\lambda_{sdf}=1$、$\\lambda_{app}=1$、$\\lambda_{part}=1$、$\\lambda_{def}=0.1$。较小形变权重避免顶点偏移主导多任务目标。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B072",
+      "html_id": "S4.SS1.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "S073",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 73,
+      "original_text": "Our generative backbone is a 1.9B-parameter MM-DiT trained with a constant learning rate of $5\\times 10^{-5}$ and a linear warm-up phase. The DiT is trained with a sequence length of 12,248 tokens. To support classifier-free guidance for RGB image and 2D segmentation mask conditions, we randomly replace conditioning embeddings with zero embeddings at a 10% probability during training, and use a unified CFG scale of 5 at inference. Both the point-prompt and amodal-completion adapters are fully fine-tuned from the pretrained base model on the same 20K part-aware objects for 30K steps with a learning rate of $5\\times 10^{-5}$ . VAE training takes approximately 3 days, while the main DiT training takes approximately 7 days. At inference time, the base OmniLatent model generates geometry, deformation, appearance, and part IDs from a single image in approximately 30 seconds with 8192 latent tokens.",
+      "translation": "生成骨干为19亿参数MM-DiT，固定学习率$5\\times10^{-5}$并线性预热，训练序列12248 token。为支持RGB和mask的classifier-free guidance，训练时以10%概率用零嵌入替换条件，推理统一CFG尺度5。点提示及补全适配模型均从基础模型全量微调，在同一2万部件物体上训练3万步，学习率$5\\times10^{-5}$。VAE约训练3天，DiT约7天。基础模型推理使用8192 token时，单图联合生成约30秒。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B073",
+      "html_id": "S4.SS1.SSS0.Px2.p2.1"
+    },
+    {
+      "id": "S074",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "heading",
+      "order": 74,
+      "original_text": "4.2. Surface Part Segmentation",
+      "translation": "4.2. 表面部件分割",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B074",
+      "html_id": "S4.SS2"
+    },
+    {
+      "id": "S075",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "heading",
+      "order": 75,
+      "original_text": "Settings and metrics",
+      "translation": "设置与指标",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B075",
+      "html_id": "S4.SS2.SSS0.Px1"
+    },
+    {
+      "id": "S076",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "order": 76,
+      "original_text": "We evaluate surface part segmentation on PartObjaverse-Tiny ( Yang et al., 2024 ) , a curated subset of Objaverse ( Deitke et al., 2023b ) with over 3,000 fine-grained part annotations across 200 shapes. Following the evaluation protocol of $\\text{P}^{3}$ -SAM ( Ma et al., 2025a ) , we use the watertight version of the benchmark and report mean Intersection over Union (mIoU). Because OmniLatent decodes part IDs on the generated watertight surface, we assign ground-truth part IDs to the predicted surface by nearest-neighbor transfer. For each ground-truth part, we match the closest predicted part region and compute IoU; the mIoU is averaged over ground-truth parts for each shape and then over all test shapes. Thus, the evaluated part count is determined by the ground-truth annotation rather than by extra predicted fragments.",
+      "translation": "在PartObjaverse-Tiny上评价：该Objaverse子集有200个形状、3000多份细粒度部件标注。沿用$\\text{P}^3$-SAM协议，使用水密版本并报告mIoU。OmniLatent在生成水密表面解码ID，因此先将真值ID最近邻转移到预测表面。对每个真值部件匹配最近预测区域计算IoU，再在部件、形状上平均。评价部件数由真值标注决定，额外预测碎片不决定分母。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B076",
+      "html_id": "S4.SS2.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "S077",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "order": 77,
+      "original_text": "We consider two segmentation modes. In the autonomous setting, the base model receives only the input image and directly generates geometry, deformation, appearance, and surface part IDs without a 2D segmentation mask. In the controllable setting, a 2D segmentation mask condition is additionally provided to indicate the desired part granularity. The same base model supports both settings because 2D segmentation mask conditions are randomly dropped during training. Unless explicitly stated otherwise, the OmniLatent result of 74.18 mIoU in Table 1 uses mask guidance.",
+      "translation": "设置有两种：自主模式仅输入图像，直接联合生成，无二维mask；可控模式再输入指定粒度的mask。训练中随机丢mask，使同一基础模型支持两者。除特别说明外，表1的74.18 mIoU使用mask引导。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B077",
+      "html_id": "S4.SS2.SSS0.Px1.p2.1"
+    },
+    {
+      "id": "S078",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "heading",
+      "order": 78,
+      "original_text": "Baselines",
+      "translation": "基线",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B078",
+      "html_id": "S4.SS2.SSS0.Px2"
+    },
+    {
+      "id": "S079",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "order": 79,
+      "original_text": "We compare with representative surface segmentation methods, including Find3D ( Ma et al., 2025b ) , SAMPart3D ( Yang et al., 2024 ) , PartField ( Liu et al., 2025b ) , and $\\text{P}^{3}$ -SAM ( Ma et al., 2025a ) . These methods operate on existing 3D surfaces and differ in how they control segmentation granularity. Find3D uses predefined label sets to regulate segmentation scale through semantic prompts, while SAMPart3D and PartField provide multi-granularity segmentations through learned features. Following their official configurations, we evaluate SAMPart3D and PartField across multiple granularities and report the best IoU.",
+      "translation": "比较Find3D、SAMPart3D、PartField及$\\text{P}^3$-SAM。这些方法在现有表面运行，粒度控制不同：Find3D用预定义标签集和语义提示，SAMPart3D与PartField用学习特征提供多粒度分割。依照官方配置，对后二者尝试多种粒度并报告最佳IoU。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B079",
+      "html_id": "S4.SS2.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "C007",
+      "page": 9,
+      "pages": [
+        9
+      ],
+      "type": "caption",
+      "order": 80,
+      "original_text": "Table 1. Surface part segmentation on PartObjaverse-Tiny-wt, reported in mIoU (%). OmniLatent is evaluated in the mask-guided setting.",
+      "translation": "表1。PartObjaverse-Tiny-wt表面分割mIoU（%）；OmniLatent采用mask引导。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "extraction_id": "B080",
+      "html_id": "S4.T1"
+    },
+    {
+      "id": "C008",
+      "page": 10,
+      "pages": [
+        10
+      ],
+      "type": "caption",
+      "order": 81,
+      "original_text": "Table 2. Additional surface part segmentation comparisons in mIoU (%). The same-surface setting evaluates every method on meshes generated by OmniLatent. We also evaluate OmniLatent on the ground-truth watertight surface with and without 2D mask guidance.",
+      "translation": "表2。额外表面分割比较，mIoU（%）。同表面设置使所有方法使用OmniLatent生成网格；另在真值水密表面评价OmniLatent的有mask和无mask模式。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T002"
+      ],
+      "extraction_id": "B081",
+      "html_id": "S4.T2"
+    },
+    {
+      "id": "S082",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "heading",
+      "order": 82,
+      "original_text": "Results",
+      "translation": "结果",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B082",
+      "html_id": "S4.SS2.SSS0.Px3"
+    },
+    {
+      "id": "S083",
+      "page": 8,
+      "pages": [
+        8,
+        9
+      ],
+      "type": "paragraph",
+      "order": 83,
+      "original_text": "As shown in Table 1 , OmniLatent achieves higher part segmentation accuracy than the compared baselines. Because the standard comparison evaluates baselines on the ground-truth watertight mesh but OmniLatent on its generated mesh, we additionally evaluate every method on the same OmniLatent-generated surfaces in Table 2 . OmniLatent remains best at 74.18 mIoU, compared with 56.01 for the strongest baseline. On the ground-truth watertight surface, OmniLatent reaches 62.42 mIoU without mask guidance and 76.53 with mask guidance. Ground-truth masks are transferred to generated surfaces by nearest-neighbor assignment, so geometric deviations can lower our generated-surface score. Qualitatively, the unified latent formulation produces coherent part regions with clean boundaries, especially on objects where part transitions are supported by both geometry and appearance. Figure 6 compares OmniLatent with surface segmentation baselines on PartObjaverse-Tiny-wt, while Figure 5 shows complete surface part segmentation results produced by OmniLatent on diverse assets. Unlike post-hoc segmentation pipelines, OmniLatent predicts part IDs from the same latent representation that also decodes the surface and appearance, allowing the segmentation to remain aligned with generated geometry.",
+      "translation": "表1中OmniLatent优于比较基线。标准比较的基线输入真值网格，而本方法使用生成网格，因此表2额外统一到OmniLatent生成表面，仍得74.18，最强基线56.01。真值水密表面上，无mask为62.42，有mask为76.53。真值mask通过最近邻转到生成表面，因此几何偏差可能降低本方法得分。定性上统一表示产生协调区域和清晰边界，尤其当几何与外观共同支持部件过渡时。图6比较基线，图5展示多样资产的完整分割。部件ID与几何外观共用潜变量，因此与生成几何保持对齐。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B083",
+      "html_id": "S4.SS2.SSS0.Px3.p1.1"
+    },
+    {
+      "id": "S084",
+      "page": 9,
+      "pages": [
+        9
+      ],
+      "type": "heading",
+      "order": 84,
+      "original_text": "4.3. Point-Prompted Segmentation, Refinement, and Subdivision",
+      "translation": "4.3. 点提示分割、细化与细分",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B084",
+      "html_id": "S4.SS3"
+    },
+    {
+      "id": "C009",
+      "page": 10,
+      "pages": [
+        10
+      ],
+      "type": "caption",
+      "order": 85,
+      "original_text": "Figure 7. Point-prompted part control. OmniLatent supports three prompt-driven editing modes: (a) Full segmentation from sparse point prompts, (b) Part refine for correcting an initialized segmentation, and (c) Part subdivision for splitting a coarse part into finer components.",
+      "translation": "图7。点提示部件控制。（a）稀疏点提示生成完整分割；（b）修正初始分割；（c）将粗部件细分。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F007"
+      ],
+      "extraction_id": "B085",
+      "html_id": "S4.F7"
+    },
+    {
+      "id": "S086",
+      "page": 9,
+      "pages": [
+        9
+      ],
+      "type": "paragraph",
+      "order": 86,
+      "original_text": "We evaluate the prompt-adapted model through sparse-prompt control and refinement. For prompt-driven segmentation from scratch, we provide sparse 3D point prompts with binary part IDs and ask the model to infer the full object segmentation. The model accepts any number of prompts, and different part IDs serve as semantic anchors for different regions. For refinement and subdivision, we provide an initialized full segmentation together with point prompts and a binary region indicator that marks the part selected for editing. The indicator is used as conditioning rather than a hard mask, so the model can adjust boundaries when the local geometry or prompt evidence suggests a better assignment. The prompt-adapted model is trained on both sampled full-segmentation prompts and synthetic coarse-to-fine refinement cases, so the same interface covers part creation and correction. For quantitative comparison, we follow the $\\text{P}^{3}$ -SAM protocol and use 10 prompts for every method. As reported in Table 3 , OmniLatent achieves 67.32 mIoU for full segmentation and 55.75 mIoU for interactive segmentation, outperforming Point-SAM and $\\text{P}^{3}$ -SAM.",
+      "translation": "从头分割时，输入带二进制ID的稀疏三维点，要求推断全物体分割；任意数量的提示及不同ID分别锚定区域。细化和细分时，另输入初始完整分割及待编辑区域的二值指示器。该指示器作为条件而非硬mask，允许按局部几何或提示调整边界。训练同时含完整分割提示及合成粗到细案例。定量比较沿用$\\text{P}^3$-SAM协议，每法10点。表3中OmniLatent完整分割67.32、交互分割55.75 mIoU，优于Point-SAM及$\\text{P}^3$-SAM。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B086",
+      "html_id": "S4.SS3.p1.1"
+    },
+    {
+      "id": "C010",
+      "page": 10,
+      "pages": [
+        10
+      ],
+      "type": "caption",
+      "order": 87,
+      "original_text": "Table 3. Point-prompted surface part segmentation using 10 prompts, reported in mIoU (%). “Full Seg.” evaluates complete segmentation from prompts, while “Interactive Seg.” evaluates prompt-guided editing.",
+      "translation": "表3。10点提示的表面分割mIoU（%）。“Full Seg.”评价由提示生成完整分割，“Interactive Seg.”评价提示引导编辑。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T003"
+      ],
+      "extraction_id": "B087",
+      "html_id": "S4.T3"
+    },
+    {
+      "id": "S088",
+      "page": 9,
+      "pages": [
+        9,
+        10
+      ],
+      "type": "paragraph",
+      "order": 88,
+      "original_text": "As shown in Figure 7 , this prompt interface supports three practical behaviors: (a) Full segmentation from sparse prompts, (b) Part refine for correcting an existing segmentation, and (c) Part subdivision for splitting a coarse region into finer parts. These results demonstrate that the point-prompt adapter turns the pretrained generator into an interactive part editor without changing the underlying OmniLatent space. Since the prompt tokens are appended directly to the denoising sequence, the model can reuse the pretrained geometry, appearance, and part priors while responding to sparse user input.",
+      "translation": "图7显示同一接口可完成稀疏点完整分割、已有分割细化和粗部件细分。点提示适配器无需更换底层空间即可把预训练生成器变为交互部件编辑器。提示token直接附加到去噪序列，模型响应稀疏输入并复用先验。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B088",
+      "html_id": "S4.SS3.p2.1"
+    },
+    {
+      "id": "S089",
+      "page": 10,
+      "pages": [
+        10
+      ],
+      "type": "heading",
+      "order": 89,
+      "original_text": "4.4. Amodal Part Completion",
+      "translation": "4.4. 非模态部件补全",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B089",
+      "html_id": "S4.SS4"
+    },
+    {
+      "id": "C011",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "caption",
+      "order": 90,
+      "original_text": "Figure 8. Qualitative comparison on amodal part completion. Given full geometry and partial surface masks, OmniLatent preserves visible part evidence and completes coherent full-object parts, producing cleaner part geometry and more consistent object structure than X-Part, HoloPart, PartPacker, and OmniPart.",
+      "translation": "图8。非模态部件补全定性比较。给定完整几何与局部表面mask，OmniLatent保留可见部件证据并补出协调完整部件，相比X-Part、HoloPart、PartPacker、OmniPart具有更清楚的部件几何及更一致结构。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F008"
+      ],
+      "extraction_id": "B090",
+      "html_id": "S4.F8"
+    },
+    {
+      "id": "S091",
+      "page": 10,
+      "pages": [
+        10
+      ],
+      "type": "paragraph",
+      "order": 91,
+      "original_text": "We evaluate amodal part completion from partial surface masks. Given the full object geometry and incomplete masks for all parts, OmniLatent predicts a complete full-object decomposition. The full geometry supplied to the completion adapter is generated by the base OmniLatent model rather than taken from ground truth. This setting is different from visible-surface segmentation: the model must preserve observed part evidence while inferring missing surface regions in a globally consistent way.",
+      "translation": "评价从局部表面mask执行非模态部件补全。给定完整物体几何和所有部件的不完整mask，预测完整分解。补全适配器使用的完整几何由基础模型生成，不是真值。不同于可见表面分割，模型须保留观测部件证据，并全局一致地推断缺失表面区域。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B091",
+      "html_id": "S4.SS4.p1.1"
+    },
+    {
+      "id": "S092",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "heading",
+      "order": 92,
+      "original_text": "Evaluation protocol",
+      "translation": "评价协议",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B092",
+      "html_id": "S4.SS4.SSS0.Px1"
+    },
+    {
+      "id": "S093",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "paragraph",
+      "order": 93,
+      "original_text": "Following X-Part ( Yan et al., 2025 ) , we evaluate on 200 samples from ObjaversePart-Tiny, each containing rendered images and ground-truth part geometries. All methods start from the full object geometry and partial surface masks, and produce completed full-object parts. Before metric computation, each object is normalized to $[-1,1]$ . To make the evaluation robust to pose ambiguity, we rotate each prediction by $0^{\\circ}$ , $90^{\\circ}$ , $180^{\\circ}$ , and $270^{\\circ}$ , and report the best score among these orientations. We report Chamfer Distance (CD) and F-scores at distance thresholds 0.1 and 0.05. The scores are averaged over all test shapes.",
+      "translation": "沿用X-Part，在ObjaversePart-Tiny的200例上评价，每例有渲染图及真值部件几何。所有方法从完整物体几何与局部表面mask出发，生成完整部件。物体先归一化到$[-1,1]$；为稳健处理姿态歧义，将每个预测绕偏航分别旋转$0^\\circ$、$90^\\circ$、$180^\\circ$、$270^\\circ$，取最好分数。报告CD及距离阈值0.1、0.05的F-score，再在测试形状上平均。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B093",
+      "html_id": "S4.SS4.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "S094",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "paragraph",
+      "order": 94,
+      "original_text": "We use two complementary views of the same outputs. The holistic metric evaluates the union of all completed parts and measures overall object-level geometric quality. The part-level metric evaluates each completed part against its corresponding ground-truth part geometry, then averages over parts and shapes. This separation is important because some baselines do not provide the same part-control interface as our input surface masks; for those methods, holistic quality remains comparable, while part-level evaluation is reported for controllable part-generation or part-decomposition methods whose outputs can be aligned with the provided 2D or 3D mask controls.",
+      "translation": "以两种互补方式评价同一输出：整体指标比较所有补全部件的并集，衡量物体几何；部件指标比较各补全部件与对应真值，再在部件、形状上平均。有些基线没有相同部件控制接口，因此整体质量仍可比，而部件级仅报告能与给定二维或三维mask控制对齐的可控生成或分解方法。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B094",
+      "html_id": "S4.SS4.SSS0.Px1.p2.1"
+    },
+    {
+      "id": "S095",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "heading",
+      "order": 95,
+      "original_text": "Baselines",
+      "translation": "基线",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B095",
+      "html_id": "S4.SS4.SSS0.Px2"
+    },
+    {
+      "id": "S096",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "paragraph",
+      "order": 96,
+      "original_text": "For holistic evaluation, we include Part123 ( Liu et al., 2024a ) , HoloPart ( Yang et al., 2025b ) , PartCrafter ( Lin et al., 2025 ) , PartPacker ( Tang et al., 2025b ) , OmniPart ( Yang et al., 2025c ) , and X-Part ( Yan et al., 2025 ) . The part-level comparison uses controllable methods: SAMPart3D ( Yang et al., 2024 ) , PartField ( Liu et al., 2025b ) , HoloPart, OmniPart, and X-Part. SAMPart3D and PartField assign part labels on existing surfaces, while HoloPart, OmniPart, X-Part, and OmniLatent recover complete part structures. This comparison tests whether the method can both respect the provided surface evidence and complete missing part geometry.",
+      "translation": "整体比较Part123、HoloPart、PartCrafter、PartPacker、OmniPart和X-Part；部件级比较SAMPart3D、PartField、HoloPart、OmniPart和X-Part。前两者在已有表面赋标签，后四者及OmniLatent恢复完整部件结构。这一比较检验方法能否同时遵守表面证据并补全缺失部件几何。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B096",
+      "html_id": "S4.SS4.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "C012",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "caption",
+      "order": 97,
+      "original_text": "Table 4. Holistic geometric evaluation for amodal part completion. Given full geometry and partial surface masks, we evaluate the union of completed parts with Chamfer Distance (CD) and F-scores following X-Part.",
+      "translation": "表4。非模态部件补全整体几何评价：给定完整几何与局部表面mask，按X-Part协议用CD和F-score评价部件并集。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T004"
+      ],
+      "extraction_id": "B097",
+      "html_id": "S4.T4"
+    },
+    {
+      "id": "C013",
+      "page": 11,
+      "pages": [
+        11
+      ],
+      "type": "caption",
+      "order": 98,
+      "original_text": "Table 5. Part-level evaluation for amodal part completion. Given full geometry and partial surface masks, we evaluate completed parts against ground-truth part geometries with Chamfer Distance (CD) and F-scores following X-Part.",
+      "translation": "表5。非模态部件补全部件级评价：给定完整几何与局部表面mask，按X-Part协议对照真值部件，用CD和F-score评价补全部件。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T005"
+      ],
+      "extraction_id": "B098",
+      "html_id": "S4.T5"
+    },
+    {
+      "id": "S099",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "order": 99,
+      "original_text": "Results",
+      "translation": "结果",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B099",
+      "html_id": "S4.SS4.SSS0.Px3"
+    },
+    {
+      "id": "S100",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "order": 100,
+      "original_text": "Table 4 shows that OmniLatent achieves the best holistic geometric quality, reducing CD to 0.03 and improving F-score at both thresholds. Table 5 further shows that OmniLatent achieves the best part-level completion quality. Compared with X-Part, OmniLatent reduces CD from 0.11 to 0.08 and improves F-score-0.05 from 0.71 to 0.78. The two ablations confirm the importance of the completion-specific design. Removing surface RoPE weakens the anchoring of visible mask evidence, increasing CD from 0.08 to 0.15 and reducing F-score-0.05 from 0.78 to 0.64. Removing full attention limits cross-part communication, increasing CD to 0.13 and reducing F-score-0.05 to 0.68. Qualitatively, Figure 8 shows that OmniLatent preserves visible part evidence while completing missing regions into coherent full-object parts.",
+      "translation": "表4中OmniLatent整体CD为0.03，两种阈值F-score均改善。表5部件质量也最佳，相比X-Part，CD从0.11降到0.08，F-score-0.05从0.71升到0.78。去掉表面RoPE，CD升到0.15，F-score降到0.64；去掉全注意力，CD升到0.13，F-score降到0.68。前者削弱可见mask锚定，后者限制跨部件沟通。图8定性显示保持可见证据并补成协调完整部件。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B100",
+      "html_id": "S4.SS4.SSS0.Px3.p1.1"
+    },
+    {
+      "id": "S101",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "order": 101,
+      "original_text": "The completion model benefits from three design choices. Dynamic token allocation gives larger visible parts more capacity. No-RoPE completion tokens allow the model to infer unobserved part regions without forcing them to occupy preassigned visible positions. Alternating part-local and global attention lets the model complete fine details within each part while maintaining consistency across neighboring parts and the overall shape.",
+      "translation": "补全受益于三项设计：动态token分配使可见大部件获得更多容量；无RoPE补全token不强制占据预定可见位置，便于推断未观察区域；交替局部与全局注意力在补全细节时协调邻接部件与整体形状。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B101",
+      "html_id": "S4.SS4.SSS0.Px3.p2.1"
+    },
+    {
+      "id": "S102",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "order": 102,
+      "original_text": "4.5. Supporting Generation Quality",
+      "translation": "4.5. 辅助生成质量",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B102",
+      "html_id": "S4.SS5"
+    },
+    {
+      "id": "C014",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "caption",
+      "order": 103,
+      "original_text": "Figure 9. Visual comparison of geometry generation . Despite its unified design, our method still produces high-quality generations, providing strong geometric understanding that benefits part decomposition.",
+      "translation": "图9。几何生成视觉比较。尽管统一多属性，方法仍能生成高质量几何，为部件分解提供结构理解。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F009"
+      ],
+      "extraction_id": "B103",
+      "html_id": "S4.F9"
+    },
+    {
+      "id": "C015",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "caption",
+      "order": 104,
+      "original_text": "Figure 10. Unified generation and mask-guided surface part segmentation. OmniLatent jointly generates geometry, deformation, appearance, and surface part IDs from a single image, and can use 2D segmentation masks as controllable guidance for part granularity.",
+      "translation": "图10。统一生成及mask引导表面分割。从单图联合生成几何、形变、外观和表面ID，并可使用二维mask控制粒度。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F010"
+      ],
+      "extraction_id": "B104",
+      "html_id": "S4.F10"
+    },
+    {
+      "id": "S105",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "order": 105,
+      "original_text": "Although the main goal of OmniLatent is part decomposition, geometry and appearance quality remain important because they provide the structural and visual context used by the part decoder. As shown in Figures 9 and 10 , the same generated OmniLatent sample provides geometry, appearance, and surface part IDs, while optional 2D masks can control the desired part granularity. We therefore report supporting evaluations for geometry and appearance generation, and analyze test-time token scaling inherited from the voxel-query representation.",
+      "translation": "主目标虽是部件分解，几何与外观仍为解码提供结构视觉上下文。图9、10中同一潜在样本提供几何、外观和部件ID，可选mask控制粒度。因此报告几何外观辅助评价，并分析体素查询表示继承的测试token扩展性。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B105",
+      "html_id": "S4.SS5.p1.1"
+    },
+    {
+      "id": "S106",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "order": 106,
+      "original_text": "Geometry",
+      "translation": "几何",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B106",
+      "html_id": "S4.SS5.SSS0.Px1"
+    },
+    {
+      "id": "S107",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "order": 107,
+      "original_text": "We compare against Michelangelo ( Zhao et al., 2024 ) , Craftman 1.5 ( Li et al., 2024 ) , TRELLIS ( Xiang et al., 2024 ) , TRELLIS-2 ( Xiang et al., 2025 ) , Hunyuan3D-2 ( Zhao et al., 2025c ) , Hi3DGen ( Ye et al., 2025 ) , and Direct3D-s2 ( Wu et al., 2025b ) . These baselines cover representative vecset-based, voxel-based, and image-conditioned 3D generation paradigms. Following the evaluation protocol in Hunyuan3D-2, we construct a benchmark of 450 challenging and highly detailed assets and use ULIP ( Xue et al., 2023 ) and Uni3D ( Zhou et al., 2023 ) to measure text-mesh and image-mesh similarities. The results in Table 6 show that OmniLatent maintains competitive geometry generation while jointly modeling part IDs. As shown in Figure 9 , the generated surfaces preserve coherent global structure and local details.",
+      "translation": "比较Michelangelo、Craftman 1.5、TRELLIS、TRELLIS-2、Hunyuan3D-2、Hi3DGen和Direct3D-s2，涵盖vecset、体素与图像条件生成。沿Hunyuan3D-2协议，构建450个复杂精细资产的基准，以ULIP和Uni3D衡量文本-网格及图像-网格相似度。表6显示联合建模ID时几何仍具竞争力；图9显示协调全局结构与局部细节。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B107",
+      "html_id": "S4.SS5.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "S108",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "order": 108,
+      "original_text": "Appearance",
+      "translation": "外观",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B108",
+      "html_id": "S4.SS5.SSS0.Px2"
+    },
+    {
+      "id": "S109",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "order": 109,
+      "original_text": "We evaluate image-conditioned appearance generation on the MaterialMVP test set, which contains 268 images with ground-truth geometries. We compare with Paint3D ( Zeng et al., 2024 ) , TexGen ( Yu et al., 2024 ) , Hunyuan3D-2 ( Zhao et al., 2025c ) , RomanTex ( Feng et al., 2025 ) , and MaterialMVP ( He et al., 2025b ) . Since these baselines perform texturing on provided geometries, we use the existing geometries as the source for our voxel queries to maintain a consistent evaluation setting. We report c-FID, LPIPS, CMMD, and CLIP-I in Table 7 . The results indicate that the OmniLatent space preserves appearance fidelity while providing aligned visual cues for part decomposition.",
+      "translation": "在MaterialMVP测试集评价图像条件外观，共268张图及真值几何。比较Paint3D、TexGen、Hunyuan3D-2、RomanTex和MaterialMVP。基线在给定几何上贴纹理，因此本方法也用已有几何生成体素查询，以统一设置。表7报告c-FID、LPIPS、CMMD和CLIP-I，结果表明共享空间保持外观保真并提供对齐的视觉线索。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B109",
+      "html_id": "S4.SS5.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "C016",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "caption",
+      "order": 110,
+      "original_text": "Table 6. Quantitative comparison of geometry generation.",
+      "translation": "表6。几何生成定量比较。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T006"
+      ],
+      "extraction_id": "B110",
+      "html_id": "S4.T6"
+    },
+    {
+      "id": "C017",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "caption",
+      "order": 111,
+      "original_text": "Table 7. Quantitative comparison of appearance generation.",
+      "translation": "表7。外观生成定量比较。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T007"
+      ],
+      "extraction_id": "B111",
+      "html_id": "S4.T7"
+    },
+    {
+      "id": "S112",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "order": 112,
+      "original_text": "Test-time token scaling",
+      "translation": "测试时token扩展",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B112",
+      "html_id": "S4.SS5.SSS0.Px3"
+    },
+    {
+      "id": "S113",
+      "page": 12,
+      "pages": [
+        12,
+        13
+      ],
+      "type": "paragraph",
+      "order": 113,
+      "original_text": "We evaluate the behavior of OmniLatent across different inference token counts. The generated geometry becomes progressively more detailed as the number of inference tokens increases from 3,072 to 20,480, even though the VAE and DiT are trained with maximum sequence lengths of 6,144 and 12,248 tokens, respectively. This extrapolation behavior comes from the ordered voxel-query representation and random token sampling during training, which allow the model to learn both global structure and local details under varying token densities.",
+      "translation": "推理token从3072增加到20480时，生成几何逐渐精细，虽然VAE与DiT最大训练长度分别只有6144和12248。外推来自有序体素查询表示与训练时随机token采样，使模型在不同密度下学习全局结构和局部细节。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B113",
+      "html_id": "S4.SS5.SSS0.Px3.p1.1"
+    },
+    {
+      "id": "S114",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "order": 114,
+      "original_text": "4.6. Ablation Analysis",
+      "translation": "4.6. 消融分析",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B114",
+      "html_id": "S4.SS6"
+    },
+    {
+      "id": "S115",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "order": 115,
+      "original_text": "Binary part ID",
+      "translation": "二进制部件ID",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B115",
+      "html_id": "S4.SS6.SSS0.Px1"
+    },
+    {
+      "id": "S116",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "order": 116,
+      "original_text": "We adopt a 6-bit binary representation for part IDs. As illustrated in Figure 11 , binary IDs produce cleaner and more stable part assignments than RGB-coded masks. RGB encodings can introduce small color deviations during denoising, causing a single part to fragment into multiple inconsistent IDs.",
+      "translation": "采用6位二进制ID。图11显示其分配比RGB编码mask更干净稳定。RGB在去噪中细微颜色漂移，会把单个部件拆成多个不一致ID。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B116",
+      "html_id": "S4.SS6.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "C018",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "caption",
+      "order": 117,
+      "original_text": "Figure 11. Ablation study on Part ID representation and pretraining.",
+      "translation": "图11。部件ID表示与预训练消融。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F011"
+      ],
+      "extraction_id": "B117",
+      "html_id": "S4.F11"
+    },
+    {
+      "id": "C019",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "caption",
+      "order": 118,
+      "original_text": "Figure 12. Ablation study on Condition-Aware 3D Rotary Position Embedding.",
+      "translation": "图12。条件感知三维旋转位置嵌入消融。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F012"
+      ],
+      "extraction_id": "B118",
+      "html_id": "S4.F12"
+    },
+    {
+      "id": "S119",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "order": 119,
+      "original_text": "Geometry and appearance pretraining",
+      "translation": "几何与外观预训练",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B119",
+      "html_id": "S4.SS6.SSS0.Px2"
+    },
+    {
+      "id": "S120",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "order": 120,
+      "original_text": "We evaluate the importance of the progressive training strategy by comparing the full model with variants trained without geometry and appearance pretraining. As shown in Figure 11 , removing these priors leads to noisier part regions and less stable boundaries. This supports our central design: geometry and appearance are not separate headline tasks, but provide the latent context that makes part decomposition more reliable.",
+      "translation": "将完整模型与不做几何外观预训练的变体比较。图11中去掉这些先验会使部件区域更嘈杂、边界不稳，支持几何外观潜在上下文可改善分解的核心设计，而非将它们作为独立主要任务。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B120",
+      "html_id": "S4.SS6.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "S121",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "order": 121,
+      "original_text": "Condition-Aware RoPE",
+      "translation": "条件感知RoPE",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B121",
+      "html_id": "S4.SS6.SSS0.Px3"
+    },
+    {
+      "id": "S122",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "order": 122,
+      "original_text": "We ablate CA-RoPE in Table 8 and Figure 12 . Without condition-aware positional indexing, image and segmentation mask conditions are less consistently aligned with the 3D latent tokens, which weakens the transfer of spatial cues to generated geometry and part boundaries. Removing CA-RoPE reduces the average mIoU from 74.18 to 69.20, confirming its importance for both mask-guided segmentation and mask-free single-image generation.",
+      "translation": "表8与图12消融CA-RoPE。不用条件感知位置索引，图像与mask条件同三维token对齐较差，弱化空间线索向几何和边界的传递；平均mIoU从74.18降至69.20，作者据此认为该设计对有mask分割及无mask单图生成都有作用。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B122",
+      "html_id": "S4.SS6.SSS0.Px3.p1.1"
+    },
+    {
+      "id": "S123",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "order": 123,
+      "original_text": "Unified latent modeling",
+      "translation": "统一潜在建模",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B123",
+      "html_id": "S4.SS6.SSS0.Px4"
+    },
+    {
+      "id": "S124",
+      "page": 13,
+      "pages": [
+        13,
+        14
+      ],
+      "type": "paragraph",
+      "order": 124,
+      "original_text": "To isolate the benefit of the shared latent space, we compare OmniLatent with a Part ID-only Latent baseline that learns part IDs without the unified geometry and appearance latent priors. Table 8 shows a clear improvement from 67.69 to 74.18 average mIoU, indicating that the data-rich geometry and appearance modalities provide useful structural and visual priors for data-scarce part decomposition. Figure 12 also visualizes how joint geometry-appearance latent modeling improves the coherence between synthesized texture and generated structure.",
+      "translation": "为隔离共享空间收益，与不含统一几何外观先验的Part ID-only Latent比较。表8的平均mIoU从67.69提高到74.18，表明数据丰富模态提供有用结构视觉先验。图12还可视化联合建模对纹理与结构协调的改善。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B124",
+      "html_id": "S4.SS6.SSS0.Px4.p1.1"
+    },
+    {
+      "id": "C020",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "caption",
+      "order": 125,
+      "original_text": "Table 8. Ablation study on unified latent modeling and CA-RoPE for surface part segmentation on PartObjaverse-Tiny-wt, reported in mIoU (%).",
+      "translation": "表8。PartObjaverse-Tiny-wt上统一潜在建模与CA-RoPE消融，单位mIoU（%）。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "T008"
+      ],
+      "extraction_id": "B125",
+      "html_id": "S4.T8"
+    },
+    {
+      "id": "S126",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "heading",
+      "order": 126,
+      "original_text": "4.7. Computational Complexity",
+      "translation": "4.7. 计算复杂度",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B126",
+      "html_id": "S4.SS7"
+    },
+    {
+      "id": "S127",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "paragraph",
+      "order": 127,
+      "original_text": "OmniLatent generates geometry, deformation, appearance, and part IDs from a single image in approximately 30 seconds with 8192 latent tokens. For comparison, a representative separate pipeline requires approximately 30 seconds for geometry generation, 30 seconds for texture generation, and 20 seconds for Part-ID segmentation, totaling about 80 seconds. This is substantially more efficient than running separate geometry, texture, and post-hoc part segmentation stages, and it avoids cross-stage error accumulation by decoding all attributes from the same latent sample.",
+      "translation": "8192 token时，单图生成几何、形变、外观和ID约30秒。比较的一种分离流程，几何约30秒、纹理30秒、ID分割20秒，共约80秒。作者认为统一解码显著提高效率，并避免分阶段误差积累。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B127",
+      "html_id": "S4.SS7.p1.1"
+    },
+    {
+      "id": "S128",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "heading",
+      "order": 128,
+      "original_text": "5. Conclusion and Limitations",
+      "translation": "5. 结论与局限",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B128",
+      "html_id": "S5"
+    },
+    {
+      "id": "S129",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "paragraph",
+      "order": 129,
+      "original_text": "We introduced OmniLatent, a unified latent modeling framework for 3D part decomposition. By encoding geometry, deformation, appearance, and binary part IDs into the same OmniLatent space, OmniLatent transfers geometric and visual priors from data-rich modalities to data-scarce part learning. The resulting base model generates geometry, deformation, texture, and surface part IDs from a single image in one pass, supports optional mask guidance, and can be tuned for point-prompted full segmentation, segmentation refinement, part subdivision, and amodal part completion.",
+      "translation": "OmniLatent在同一空间编码几何、形变、外观和二进制ID，将数据丰富模态先验迁移到数据稀缺部件学习。基础模型从单图一次生成各属性，支持可选mask引导，并可微调用于点提示完整分割、细化、细分和非模态部件补全。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B129",
+      "html_id": "S5.p1.1"
+    },
+    {
+      "id": "C021",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "caption",
+      "order": 130,
+      "original_text": "Figure 13. Limitations. OmniLatent can still produce asymmetric part layouts on symmetric structures and may mistakenly merge semantically distinct regions into a single part.",
+      "translation": "图13。局限：对称结构仍可能出现不对称部件布局，也可能把语义不同区域误合并为一个部件。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [
+        "F013"
+      ],
+      "extraction_id": "B130",
+      "html_id": "S5.F13"
+    },
+    {
+      "id": "S131",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "paragraph",
+      "order": 131,
+      "original_text": "OmniLatent also exposes several directions for future work. The quality of autonomous segmentation still depends on the diversity and semantic consistency of available part-level 3D data. As shown in Figure 13 , one limitation is symmetry consistency: for objects with repeated or bilateral structures, the model may occasionally assign different part layouts to geometrically corresponding regions. Another limitation is erroneous merging, where two components that share similar geometry, appearance, or spatial context may be grouped into the same part even though they should remain separate for editing. A third limitation arises from view-dependent mask guidance: a 2D mask can induce back-side errors by splitting surface regions that should remain connected in 3D. These cases suggest that future work could incorporate stronger symmetry-aware priors, connectivity constraints, or interactive correction mechanisms. Extending the same unified latent formulation to additional production attributes, such as materials, UVs, or articulation, is another promising direction for building more editable 3D assets.",
+      "translation": "自主分割质量仍依赖三维部件数据的多样性与语义一致性。图13的一类错误是对称不一致：重复或双侧结构的几何对应区域可能得到不同布局；另一类是误合并：几何、外观或空间上下文相似但编辑时需分开的组件被归为同一部件；第三类来自视角相关mask：二维mask可能让背面本应连通的区域错误拆分。未来可加入更强对称先验、连通约束或交互修正。将统一表示扩展到材质、UV或关节等生产属性，也有助于构造更可编辑资产。",
+      "bbox": null,
+      "confidence": "high",
+      "refs": [],
+      "extraction_id": "B131",
+      "html_id": "S5.p2.1"
+    },
+    {
+      "id": "R001",
+      "page": 14,
+      "type": "note",
+      "order": 132,
+      "original_text": "Chen et al. (2025a) C. Chen, Z. Zou, Y. Cao, Z. Yuan, G. Luo, X. Qi, D. Liang, S. Zhang, and Y. Guo LaFiTe: a generative latent field for 3d native texturing . arXiv preprint arXiv:2512.04786 . Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 94
+    },
+    {
+      "id": "R002",
+      "page": 14,
+      "type": "note",
+      "order": 133,
+      "original_text": "Chen et al. (2024a) M. Chen, R. Shapovalov, I. Laina, T. Monnier, J. Wang, D. Novotny, and A. Vedaldi PartGen: part-level 3d generation and reconstruction with multi-view diffusion models . arXiv preprint arXiv:2412.18608 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 147
+    },
+    {
+      "id": "R003",
+      "page": 14,
+      "type": "note",
+      "order": 134,
+      "original_text": "Chen et al. (2023) R. Chen, Y. Chen, N. Jiao, and K. Jia Fantasia3d: disentangling geometry and appearance for high-quality text-to-3d content creation . In ICCV , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 82
+    },
+    {
+      "id": "R004",
+      "page": 14,
+      "type": "note",
+      "order": 135,
+      "original_text": "Chen et al. (2024b) S. Chen, X. Chen, A. Pang, X. Zeng, W. Cheng, Y. Fu, F. Yin, B. Wang, J. Yu, G. Yu, et al. Meshxl: neural coordinate field for generative 3d foundation models . In NeurIPS , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 69
+    },
+    {
+      "id": "R005",
+      "page": 14,
+      "type": "note",
+      "order": 136,
+      "original_text": "Chen et al. (2025b) Y. Chen, T. He, D. Huang, W. Ye, S. Chen, J. Tang, X. Chen, Z. Cai, L. Yang, G. Yu, et al. Meshanything: artist-created mesh generation with autoregressive transformers . In ICLR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 91
+    },
+    {
+      "id": "R006",
+      "page": 14,
+      "type": "note",
+      "order": 137,
+      "original_text": "Chen et al. (2024c) Y. Chen, Y. Wang, Y. Luo, Z. Wang, Z. Chen, J. Zhu, C. Zhang, and G. Lin Meshanything v2: artist-created mesh generation with adjacent mesh tokenization . arXiv preprint arXiv:2408.02555 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 158
+    },
+    {
+      "id": "R007",
+      "page": 14,
+      "type": "note",
+      "order": 138,
+      "original_text": "Chen et al. (2025c) Z. Chen, J. Tang, Y. Dong, Z. Cao, F. Hong, Y. Lan, T. Wang, H. Xie, T. Wu, S. Saito, et al. 3dtopia-xl: scaling high-quality 3d asset generation via primitive diffusion . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 100
+    },
+    {
+      "id": "R008",
+      "page": 14,
+      "type": "note",
+      "order": 139,
+      "original_text": "Chou et al. (2023) G. Chou, Y. Bahat, and F. Heide Diffusion-sdf: conditional generative modeling of signed distance functions . In ICCV , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 75
+    },
+    {
+      "id": "R009",
+      "page": 15,
+      "type": "note",
+      "order": 140,
+      "original_text": "Dai et al. (2017) A. Dai, C. Ruizhongtai Qi, and M. Nießner Shape completion using 3d-encoder-predictor cnns and shape synthesis . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 62
+    },
+    {
+      "id": "R010",
+      "page": 15,
+      "type": "note",
+      "order": 141,
+      "original_text": "Deitke et al. (2023a) M. Deitke, D. Schwenk, J. Salvador, L. Weihs, O. Michel, E. VanderBilt, L. Schmidt, K. Ehsani, A. Kembhavi, and A. Farhadi Objaverse: a universe of annotated 3d objects . In CVPR , Cited by: §4.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 30
+    },
+    {
+      "id": "R011",
+      "page": 15,
+      "type": "note",
+      "order": 142,
+      "original_text": "Deitke et al. (2023b) M. Deitke, D. Schwenk, J. Salvador, L. Weihs, O. Michel, E. VanderBilt, L. Schmidt, K. Ehsani, A. Kembhavi, and A. Farhadi Objaverse: a universe of annotated 3d objects . In CVPR , Cited by: §4.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 30
+    },
+    {
+      "id": "R012",
+      "page": 15,
+      "type": "note",
+      "order": 143,
+      "original_text": "Deng et al. (2025) K. Deng, Y. Yang, J. Sun, X. Liu, Y. Liu, D. Liang, and Y. Cao GeoSAM2: unleashing the power of sam2 for 3d part segmentation . arXiv preprint arXiv:2508.14036 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 87
+    },
+    {
+      "id": "R013",
+      "page": 15,
+      "type": "note",
+      "order": 144,
+      "original_text": "Ding et al. (2025) L. Ding, S. Dong, Y. Li, C. Gao, X. Chen, R. Han, Y. Kuang, H. Zhang, B. Huang, Z. Huang, et al. FullPart: generating each 3d part at full resolution . arXiv preprint arXiv:2510.26140 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 96
+    },
+    {
+      "id": "R014",
+      "page": 15,
+      "type": "note",
+      "order": 145,
+      "original_text": "Dong et al. (2025) S. Dong, L. Ding, X. Chen, Y. Li, Y. Wang, Y. Wang, Q. Wang, J. Kim, C. Gao, Z. Huang, et al. From one to more: contextual part latents for 3d generation . In ICCV , Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 66
+    },
+    {
+      "id": "R015",
+      "page": 15,
+      "type": "note",
+      "order": 146,
+      "original_text": "Esser et al. (2024) P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, H. Saini, Y. Levi, D. Lorenz, A. Sauer, F. Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis . In Forty-first international conference on machine learning , Cited by: §3.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 155
+    },
+    {
+      "id": "R016",
+      "page": 15,
+      "type": "note",
+      "order": 147,
+      "original_text": "Feng et al. (2025) Y. Feng, M. Yang, S. Yang, S. Zhang, J. Yu, Z. Zhao, Y. Liu, J. Jiang, and C. Guo Romantex: decoupling 3d-aware rotary positional embedded multi-attention network for texture synthesis . In ICCV , Cited by: §4.5 , Table 7 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 126
+    },
+    {
+      "id": "R017",
+      "page": 15,
+      "type": "note",
+      "order": 148,
+      "original_text": "Gu et al. (2026) Q. Gu, X. Zhou, X. Chen, Z. Zhu, Z. Zhang, and J. Zhao A unified framework for image-to-3d part generation via variable granularity . arXiv preprint arXiv:2610.31671 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 136
+    },
+    {
+      "id": "R018",
+      "page": 15,
+      "type": "note",
+      "order": 149,
+      "original_text": "Hadgi et al. (2026) S. Hadgi, B. Gong, R. Sundararaman, E. Pierson, L. Li, P. Wonka, and M. Ovsjanikov Patchalign3d: local feature alignment for dense 3d shape understanding . arXiv preprint arXiv:2601.02457 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 109
+    },
+    {
+      "id": "R019",
+      "page": 15,
+      "type": "note",
+      "order": 150,
+      "original_text": "Hao et al. (2024) Z. Hao, D. W. Romero, T. Lin, and M. Liu Meshtron: high-fidelity, artist-like 3d mesh generation at scale . arXiv preprint arXiv:2412.09548 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 90
+    },
+    {
+      "id": "R020",
+      "page": 15,
+      "type": "note",
+      "order": 151,
+      "original_text": "He et al. (2025a) X. He, Y. Wu, X. Guo, C. Ye, J. Zhou, T. Hu, X. Han, and D. Du UniPart: part-level 3d generation with unified 3d geom-seg latents . arXiv preprint arXiv:2512.09435 . Cited by: §1 , §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 121
+    },
+    {
+      "id": "R021",
+      "page": 15,
+      "type": "note",
+      "order": 152,
+      "original_text": "He et al. (2025b) Z. He, M. Yang, S. Yang, Y. Tang, T. Wang, K. Zhang, G. Chen, Y. Liu, J. Jiang, C. Guo, et al. MaterialMVP: illumination-invariant material generation via multi-view pbr diffusion . arXiv preprint arXiv:2503.10289 . Cited by: §2.2 , §4.5 , Table 7 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 115
+    },
+    {
+      "id": "R022",
+      "page": 15,
+      "type": "note",
+      "order": 153,
+      "original_text": "Huang et al. (2025a) Z. Huang, Y. Guo, X. An, Y. Yang, Y. Li, Z. Zou, D. Liang, X. Liu, Y. Cao, and L. Sheng Midi: multi-instance diffusion for single image to 3d scene generation . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 63
+    },
+    {
+      "id": "R023",
+      "page": 15,
+      "type": "note",
+      "order": 154,
+      "original_text": "Huang et al. (2025b) Z. Huang, Y. Guo, H. Wang, R. Yi, L. Ma, Y. Cao, and L. Sheng Mv-adapter: multi-view consistent image generation made easy . In ICCV , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 67
+    },
+    {
+      "id": "R024",
+      "page": 15,
+      "type": "note",
+      "order": 155,
+      "original_text": "Hui et al. (2022) K. Hui, R. Li, J. Hu, and C. Fu Neural wavelet-domain diffusion for 3d shape generation . In SIGGRAPH Asia , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 66
+    },
+    {
+      "id": "R025",
+      "page": 15,
+      "type": "note",
+      "order": 156,
+      "original_text": "Hunyuan3D et al. (2025) T. Hunyuan3D, S. Yang, M. Yang, Y. Feng, X. Huang, S. Zhang, Z. He, D. Luo, H. Liu, Y. Zhao, et al. Hunyuan3D 2.1: from images to high-fidelity 3d assets with production-ready pbr material . arXiv preprint arXiv:2506.15442 . Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 131
+    },
+    {
+      "id": "R026",
+      "page": 15,
+      "type": "note",
+      "order": 157,
+      "original_text": "Jin et al. (2025) B. Jin, W. Li, S. Gu, Y. Zheng, Y. Zheng, Z. Zhou, and Y. Yao UniArt: unified 3d representation for generating 3d articulated objects with open-set articulation . arXiv preprint arXiv:2511.21887 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 152
+    },
+    {
+      "id": "R027",
+      "page": 15,
+      "type": "note",
+      "order": 158,
+      "original_text": "Jin et al. (2026) L. Jin, W. Chen, Y. Wang, Y. Yin, Z. Hu, R. Zhang, K. Luo, S. Qian, X. Wang, and X. Qin CoSMo3D: open-world promptable 3d semantic part segmentation through llm-guided canonical spatial modeling . arXiv preprint arXiv:2603.01205 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 163
+    },
+    {
+      "id": "R028",
+      "page": 15,
+      "type": "note",
+      "order": 159,
+      "original_text": "Koo et al. (2023) J. Koo, S. Yoo, M. H. Nguyen, and M. Sung Salad: part-level latent diffusion for 3d shape generation and manipulation . In ICCV , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 97
+    },
+    {
+      "id": "R029",
+      "page": 15,
+      "type": "note",
+      "order": 160,
+      "original_text": "Lai et al. (2025a) Z. Lai, Y. Zhao, Z. Zhao, H. Liu, Q. Lin, J. Huang, C. Guo, and X. Yue LATTICE: democratize high-fidelity 3d generation at scale . arXiv preprint arXiv:2512.03052 . Cited by: §1 , §3.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 103
+    },
+    {
+      "id": "R030",
+      "page": 15,
+      "type": "note",
+      "order": 161,
+      "original_text": "Lai et al. (2025b) Z. Lai, Y. Zhao, Z. Zhao, X. Yang, X. Huang, J. Huang, X. Yue, and C. Guo NaTex: seamless texture generation as latent color diffusion . arXiv preprint arXiv:2511.16317 . Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 111
+    },
+    {
+      "id": "R031",
+      "page": 15,
+      "type": "note",
+      "order": 162,
+      "original_text": "Lan et al. (2025) Y. Lan, F. Hong, S. Yang, S. Zhou, X. Meng, B. Dai, X. Pan, and C. C. Loy Ln3diff: scalable latent neural fields diffusion for speedy 3d generation . In ECCV , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 68
+    },
+    {
+      "id": "R032",
+      "page": 15,
+      "type": "note",
+      "order": 163,
+      "original_text": "Le et al. (2025) D. H. Le, T. Pham, S. Lee, C. Clark, A. Kembhavi, S. Mandt, R. Krishna, and J. Lu One diffusion to generate them all . In CVPR , Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 23
+    },
+    {
+      "id": "R033",
+      "page": 15,
+      "type": "note",
+      "order": 164,
+      "original_text": "Lei et al. (2025) B. Lei, Y. Li, X. Liu, S. Yang, L. Xu, J. Huang, R. Tang, H. Weng, J. Liu, J. Xu, et al. Hunyuan3d studio: end-to-end ai pipeline for game-ready 3d asset generation . arXiv preprint arXiv:2509.12815 . Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 113
+    },
+    {
+      "id": "R034",
+      "page": 15,
+      "type": "note",
+      "order": 165,
+      "original_text": "Li et al. (2026) L. Li, H. Feng, Z. Huang, H. Chen, W. Nie, S. Hou, K. Fan, P. Hu, S. Wang, B. Li, et al. SegviGen: repurposing 3d generative model for part segmentation . ACM Transactions on Graphics (TOG) 45 ( 4 ), pp. 1–12 . Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 114
+    },
+    {
+      "id": "R035",
+      "page": 15,
+      "type": "note",
+      "order": 166,
+      "original_text": "Li et al. (2023) M. Li, Y. Duan, J. Zhou, and J. Lu Diffusion-sdf: text-to-shape via voxelized diffusion . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 32
+    },
+    {
+      "id": "R036",
+      "page": 15,
+      "type": "note",
+      "order": 167,
+      "original_text": "Li et al. (2024) W. Li, J. Liu, R. Chen, Y. Liang, X. Chen, P. Tan, and X. Long CraftsMan: high-fidelity mesh generation with 3d native generation and interactive geometry refiner . arXiv preprint arXiv:2405.14979 . Cited by: §2.1 , §4.5 , Table 6 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 151
+    },
+    {
+      "id": "R037",
+      "page": 15,
+      "type": "note",
+      "order": 168,
+      "original_text": "Li et al. (2025a) Y. Li, Z. Zou, Z. Liu, D. Wang, Y. Liang, Z. Yu, X. Liu, Y. Guo, D. Liang, W. Ouyang, et al. TripoSG: high-fidelity 3d shape synthesis using large-scale rectified flow models . arXiv preprint arXiv:2502.06608 . Cited by: §1 , §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 137
+    },
+    {
+      "id": "R038",
+      "page": 15,
+      "type": "note",
+      "order": 169,
+      "original_text": "Li et al. (2025b) Z. Li, W. Li, T. Wang, Z. Wang, J. Wu, H. Wang, Y. Yang, Z. Huang, Y. Li, P. Liu, et al. MoCA: mixture-of-components attention for scalable compositional 3d generation . arXiv preprint arXiv:2512.07628 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 127
+    },
+    {
+      "id": "R039",
+      "page": 15,
+      "type": "note",
+      "order": 170,
+      "original_text": "Lin et al. (2023) C. Lin, J. Gao, L. Tang, T. Takikawa, X. Zeng, X. Huang, K. Kreis, S. Fidler, M. Liu, and T. Lin Magic3d: high-resolution text-to-3d content creation . In CVPR , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 33
+    },
+    {
+      "id": "R040",
+      "page": 15,
+      "type": "note",
+      "order": 171,
+      "original_text": "Lin et al. (2026) J. Lin, M. Chen, Y. Xu, C. Fu, L. Wu, H. Chen, Y. Li, and Y. Chen Seg3DParts: segmentation-grounded controllable part-level 3d generation . arXiv preprint arXiv:2609.36918 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 123
+    },
+    {
+      "id": "R041",
+      "page": 15,
+      "type": "note",
+      "order": 172,
+      "original_text": "Lin et al. (2025) Y. Lin, C. Lin, P. Pan, H. Yan, Y. Feng, Y. Mu, and K. Fragkiadaki PartCrafter: structured 3d mesh generation via compositional latent diffusion transformers . arXiv preprint arXiv:2506.05573 . Cited by: §2.3 , §4.4 , Table 4 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 129
+    },
+    {
+      "id": "R042",
+      "page": 15,
+      "type": "note",
+      "order": 173,
+      "original_text": "Liu et al. (2024a) A. Liu, C. Lin, Y. Liu, X. Long, Z. Dou, H. Guo, P. Luo, and W. Wang Part123: part-aware 3d reconstruction from a single-view image . In ACM SIGGRAPH , Cited by: §2.3 , §4.4 , Table 4 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 88
+    },
+    {
+      "id": "R043",
+      "page": 15,
+      "type": "note",
+      "order": 174,
+      "original_text": "Liu et al. (2024b) J. Liu, C. Wu, X. Liu, X. Liu, J. Wu, H. Peng, C. Zhao, H. Feng, J. Liu, and E. Ding Texoct: generating textures of 3d models with octree-based diffusion . In CVPR , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 60
+    },
+    {
+      "id": "R044",
+      "page": 15,
+      "type": "note",
+      "order": 175,
+      "original_text": "Liu et al. (2025a) J. Liu, H. Weng, B. Lei, X. Yang, Z. Zhao, Z. Chen, S. Guo, T. Han, and C. Guo FreeMesh: boosting mesh generation with coordinates merging . arXiv preprint arXiv:2505.13573 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 84
+    },
+    {
+      "id": "R045",
+      "page": 15,
+      "type": "note",
+      "order": 176,
+      "original_text": "Liu et al. (2024c) M. Liu, R. Shi, L. Chen, Z. Zhang, C. Xu, X. Wei, H. Chen, C. Zeng, J. Gu, and H. Su One-2-3-45++: fast single image to 3d objects with consistent multi-view generation and 3d diffusion . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 142
+    },
+    {
+      "id": "R046",
+      "page": 15,
+      "type": "note",
+      "order": 177,
+      "original_text": "Liu et al. (2025b) M. Liu, M. A. Uy, D. Xiang, H. Su, S. Fidler, N. Sharp, and J. Gao PARTFIELD: learning 3d feature fields for part segmentation and beyond . arXiv preprint arXiv:2504.11451 . Cited by: §1 , §2.3 , §4.2 , §4.4 , Table 1 , Table 2 , Table 5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 103
+    },
+    {
+      "id": "R047",
+      "page": 15,
+      "type": "note",
+      "order": 178,
+      "original_text": "Liu et al. (2023) R. Liu, R. Wu, B. Van Hoorick, P. Tokmakov, S. Zakharov, and C. Vondrick Zero-1-to-3: zero-shot one image to 3d object . In ICCV , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 39
+    },
+    {
+      "id": "R048",
+      "page": 15,
+      "type": "note",
+      "order": 179,
+      "original_text": "Liu et al. (2024d) Y. Liu, C. Lin, Z. Zeng, X. Long, L. Liu, T. Komura, and W. Wang SyncDreamer: learning to generate multiview-consistent images from a single-view image . In ICLR , Cited by: §2.1 , §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 92
+    },
+    {
+      "id": "R049",
+      "page": 15,
+      "type": "note",
+      "order": 180,
+      "original_text": "Long et al. (2024) X. Long, Y. Guo, C. Lin, Y. Liu, Z. Dou, L. Liu, Y. Ma, S. Zhang, M. Habermann, C. Theobalt, et al. Wonder3d: single image to 3d using cross-domain diffusion . In CVPR , Cited by: §2.1 , §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 54
+    },
+    {
+      "id": "R050",
+      "page": 15,
+      "type": "note",
+      "order": 181,
+      "original_text": "Lorensen and Cline (1998) W. E. Lorensen and H. E. Cline Marching cubes: a high resolution 3d surface construction algorithm . In Seminal graphics: pioneering efforts that shaped the field , Cited by: §3.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 161
+    },
+    {
+      "id": "R051",
+      "page": 15,
+      "type": "note",
+      "order": 182,
+      "original_text": "Ma et al. (2025a) C. Ma, Y. Li, X. Yan, J. Xu, Y. Yang, C. Wang, Z. Zhao, Y. Guo, Z. Chen, and C. Guo P3-sam: native 3d part segmentation . arXiv preprint arXiv:2509.06784 . Cited by: §1 , §2.3 , §4.2 , §4.2 , Table 1 , Table 2 , Table 3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 76
+    },
+    {
+      "id": "R052",
+      "page": 14,
+      "type": "note",
+      "order": 183,
+      "original_text": "Ma et al. (2025b) Z. Ma, Y. Yue, and G. Gkioxari Find any part in 3d . In ICCV , Cited by: §4.2 , Table 1 , Table 2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 0
+    },
+    {
+      "id": "R053",
+      "page": 15,
+      "type": "note",
+      "order": 184,
+      "original_text": "Paul et al. (2025) S. Paul, P. Kaushik, A. Vaidya, A. Bhattad, and A. Yuille Name that part: 3d part segmentation and naming . arXiv preprint arXiv:2512.18003 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 93
+    },
+    {
+      "id": "R054",
+      "page": 15,
+      "type": "note",
+      "order": 185,
+      "original_text": "Poole et al. (2023) B. Poole, A. Jain, J. T. Barron, and B. Mildenhall DreamFusion: text-to-3d using 2d diffusion . In ICLR , Cited by: §2.1 , §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 24
+    },
+    {
+      "id": "R055",
+      "page": 15,
+      "type": "note",
+      "order": 186,
+      "original_text": "Qian et al. (2024) G. Qian, J. Mai, A. Hamdi, J. Ren, A. Siarohin, B. Li, H. Lee, I. Skorokhodov, P. Wonka, S. Tulyakov, et al. Magic123: one image to high-quality 3d object generation using both 2d and 3d diffusion priors . In ICLR , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 113
+    },
+    {
+      "id": "R056",
+      "page": 15,
+      "type": "note",
+      "order": 187,
+      "original_text": "Rombach et al. (2022) R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer High-resolution image synthesis with latent diffusion models . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 74
+    },
+    {
+      "id": "R057",
+      "page": 15,
+      "type": "note",
+      "order": 188,
+      "original_text": "Ryu et al. (2025) N. Ryu, J. Won, J. Son, M. Gong, J. Lee, and S. Cho Elevating 3d models: high-quality texture and geometry refinement from a low-quality model . In Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Conference Papers , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 271
+    },
+    {
+      "id": "R058",
+      "page": 15,
+      "type": "note",
+      "order": 189,
+      "original_text": "Shi et al. (2023) R. Shi, H. Chen, Z. Zhang, M. Liu, C. Xu, X. Wei, L. Chen, C. Zeng, and H. Su Zero123++: a single image to consistent multi-view diffusion base model . arXiv preprint arXiv:2310.15110 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 130
+    },
+    {
+      "id": "R059",
+      "page": 16,
+      "type": "note",
+      "order": 190,
+      "original_text": "Shim et al. (2023) J. Shim, C. Kang, and K. Joo Diffusion-based signed distance fields for 3d shape generation . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 58
+    },
+    {
+      "id": "R060",
+      "page": 16,
+      "type": "note",
+      "order": 191,
+      "original_text": "Siddiqui et al. (2024) Y. Siddiqui, A. Alliegro, A. Artemov, T. Tommasi, D. Sirigatti, V. Rosov, A. Dai, and M. Nießner Meshgpt: generating triangle meshes with decoder-only transformers . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 41
+    },
+    {
+      "id": "R061",
+      "page": 16,
+      "type": "note",
+      "order": 192,
+      "original_text": "Su et al. (2026) H. Su, T. Huang, Z. Wan, X. Wu, and W. Zuo S ${}^{2}$ AM3D: scale-controllable part segmentation of 3d point clouds . In CVPR , Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 93
+    },
+    {
+      "id": "R062",
+      "page": 16,
+      "type": "note",
+      "order": 193,
+      "original_text": "Su et al. (2024) J. Su, M. Ahmed, Y. Lu, S. Pan, W. Bo, and Y. Liu Roformer: enhanced transformer with rotary position embedding . Neurocomputing 568 , pp. 127063 . Cited by: §3.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 46
+    },
+    {
+      "id": "R063",
+      "page": 16,
+      "type": "note",
+      "order": 194,
+      "original_text": "Tang et al. (2025a) J. Tang, Z. Li, Z. Hao, X. Liu, G. Zeng, M. Liu, and Q. Zhang Edgerunner: auto-regressive auto-encoder for artistic mesh generation . In ICLR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 67
+    },
+    {
+      "id": "R064",
+      "page": 16,
+      "type": "note",
+      "order": 195,
+      "original_text": "Tang et al. (2025b) J. Tang, R. Lu, Z. Li, Z. Hao, X. Li, F. Wei, S. Song, G. Zeng, M. Liu, and T. Lin Efficient part-level 3d object generation via dual volume packing . arXiv preprint arXiv:2506.09980 . Cited by: §2.3 , §4.4 , Table 4 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 100
+    },
+    {
+      "id": "R065",
+      "page": 16,
+      "type": "note",
+      "order": 196,
+      "original_text": "Tsui et al. (2026) H. Tsui, Y. Tuan, X. Ma, N. Ugrinovic, T. Shiratori, and K. Kitani Point2Part: unified 3d partitioning from point prompts . arXiv preprint arXiv:2609.38180 . Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 71
+    },
+    {
+      "id": "R066",
+      "page": 16,
+      "type": "note",
+      "order": 197,
+      "original_text": "Wang et al. (2025) Y. Wang, X. Yi, H. Weng, Q. Xu, X. Wei, X. Yang, C. Guo, L. Chen, and H. Zhang Nautilus: locality-aware autoencoder for scalable mesh generation . arXiv preprint arXiv:2501.14317 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 114
+    },
+    {
+      "id": "R067",
+      "page": 16,
+      "type": "note",
+      "order": 198,
+      "original_text": "Wang et al. (2023) Z. Wang, C. Lu, Y. Wang, F. Bao, C. Li, H. Su, and J. Zhu Prolificdreamer: high-fidelity and diverse text-to-3d generation with variational score distillation . In NeurIPS , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 103
+    },
+    {
+      "id": "R068",
+      "page": 16,
+      "type": "note",
+      "order": 199,
+      "original_text": "Weng et al. (2024) H. Weng, Z. Zhao, B. Lei, X. Yang, J. Liu, Z. Lai, Z. Chen, Y. Liu, J. Jiang, C. Guo, et al. Scaling mesh generation via compressive tokenization . arXiv preprint arXiv:2411.07025 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 90
+    },
+    {
+      "id": "R069",
+      "page": 16,
+      "type": "note",
+      "order": 200,
+      "original_text": "Wu et al. (2025a) G. Wu, J. Fang, C. Yang, S. Li, T. Yi, J. Lu, Z. Zhou, J. Cen, L. Xie, X. Zhang, et al. Unilat3d: geometry-appearance unified latents for single-stage 3d generation . arXiv preprint arXiv:2509.25079 . Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 109
+    },
+    {
+      "id": "R070",
+      "page": 16,
+      "type": "note",
+      "order": 201,
+      "original_text": "Wu et al. (2024) S. Wu, Y. Lin, F. Zhang, Y. Zeng, J. Xu, P. Torr, X. Cao, and Y. Yao Direct3D: scalable image-to-3d generation via 3d latent diffusion transformer . In NeurIPS , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 93
+    },
+    {
+      "id": "R071",
+      "page": 16,
+      "type": "note",
+      "order": 202,
+      "original_text": "Wu et al. (2025b) S. Wu, Y. Lin, F. Zhang, Y. Zeng, Y. Yang, Y. Bao, J. Qian, S. Zhu, X. Cao, P. Torr, et al. Direct3d-s2: gigascale 3d generation made easy with spatial sparse attention . arXiv preprint arXiv:2505.17412 . Cited by: §4.5 , Table 6 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 141
+    },
+    {
+      "id": "R072",
+      "page": 16,
+      "type": "note",
+      "order": 203,
+      "original_text": "Xiang et al. (2025) J. Xiang, X. Chen, S. Xu, R. Wang, Z. Lv, Y. Deng, H. Zhu, Y. Dong, H. Zhao, N. J. Yuan, et al. Native and compact structured latents for 3d generation . arXiv preprint arXiv:2512.14692 . Cited by: §4.5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 107
+    },
+    {
+      "id": "R073",
+      "page": 16,
+      "type": "note",
+      "order": 204,
+      "original_text": "Xiang et al. (2024) J. Xiang, Z. Lv, S. Xu, Y. Deng, R. Wang, B. Zhang, D. Chen, X. Tong, and J. Yang Structured 3d latents for scalable and versatile 3d generation . arXiv preprint arXiv:2412.01506 . Cited by: §1 , §2.1 , §4.5 , Table 6 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 103
+    },
+    {
+      "id": "R074",
+      "page": 16,
+      "type": "note",
+      "order": 205,
+      "original_text": "Xue et al. (2023) L. Xue, M. Gao, C. Xing, R. Martín-Martín, J. Wu, C. Xiong, R. Xu, J. C. Niebles, and S. Savarese Ulip: learning a unified representation of language, images, and point clouds for 3d understanding . In CVPR , Cited by: §4.5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 138
+    },
+    {
+      "id": "R075",
+      "page": 16,
+      "type": "note",
+      "order": 206,
+      "original_text": "Yan et al. (2025) X. Yan, J. Xu, Y. Li, C. Ma, Y. Yang, C. Wang, Z. Zhao, Z. Lai, Y. Zhao, Z. Chen, et al. X-part: high fidelity and structure coherent shape decomposition . arXiv preprint arXiv:2509.08643 . Cited by: §2.3 , §4.4 , §4.4 , Table 4 , Table 5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 119
+    },
+    {
+      "id": "R076",
+      "page": 16,
+      "type": "note",
+      "order": 207,
+      "original_text": "Yang et al. (2025a) Y. Yang, H. Li, H. Zhu, L. Yang, G. Lei, S. Xu, and B. Zhang PartDiffuser: part-wise 3d mesh generation via discrete diffusion . arXiv preprint arXiv:2511.18801 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 110
+    },
+    {
+      "id": "R077",
+      "page": 16,
+      "type": "note",
+      "order": 208,
+      "original_text": "Yang et al. (2025b) Y. Yang, Y. Guo, Y. Huang, Z. Zou, Z. Yu, Y. Li, Y. Cao, and X. Liu HoloPart: generative 3d part amodal segmentation . arXiv preprint arXiv:2504.07943 . Cited by: §3.5 , §4.4 , Table 4 , Table 5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 82
+    },
+    {
+      "id": "R078",
+      "page": 16,
+      "type": "note",
+      "order": 209,
+      "original_text": "Yang et al. (2024) Y. Yang, Y. Huang, Y. Guo, L. Lu, X. Wu, E. Y. Lam, Y. Cao, and X. Liu Sampart3d: segment any part in 3d objects . arXiv preprint arXiv:2411.07184 . Cited by: §1 , §2.3 , §4.2 , §4.2 , §4.4 , Table 1 , Table 2 , Table 5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 54
+    },
+    {
+      "id": "R079",
+      "page": 16,
+      "type": "note",
+      "order": 210,
+      "original_text": "Yang et al. (2025c) Y. Yang, Y. Zhou, Y. Guo, Z. Zou, Y. Huang, Y. Liu, H. Xu, D. Liang, Y. Cao, and X. Liu Omnipart: part-aware 3d generation with semantic decoupling and structural cohesion . In Proceedings of the SIGGRAPH Asia 2025 Conference Papers , pp. 1–12 . Cited by: §2.3 , §4.4 , Table 4 , Table 5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 183
+    },
+    {
+      "id": "R080",
+      "page": 16,
+      "type": "note",
+      "order": 211,
+      "original_text": "Ye et al. (2025) C. Ye, Y. Wu, Z. Lu, J. Chang, X. Guo, J. Zhou, H. Zhao, and X. Han Hi3dgen: high-fidelity 3d geometry generation from images via normal bridging . arXiv preprint arXiv:2503.22236 . Cited by: §4.5 , Table 6 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 140
+    },
+    {
+      "id": "R081",
+      "page": 16,
+      "type": "note",
+      "order": 212,
+      "original_text": "Yu et al. (2023) X. Yu, P. Dai, W. Li, L. Ma, Z. Liu, and X. Qi Texture generation on 3d meshes with point-uv diffusion . In ICCV , Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 57
+    },
+    {
+      "id": "R082",
+      "page": 16,
+      "type": "note",
+      "order": 213,
+      "original_text": "Yu et al. (2024) X. Yu, Z. Yuan, Y. Guo, Y. Liu, J. Liu, Y. Li, Y. Cao, D. Liang, and X. Qi Texgen: a generative diffusion model for mesh textures . ACM Transactions on Graphics (TOG) 43 ( 6 ), pp. 1–14 . Cited by: §2.2 , §4.5 , Table 7 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 103
+    },
+    {
+      "id": "R083",
+      "page": 16,
+      "type": "note",
+      "order": 214,
+      "original_text": "Yuan et al. (2025) Z. Yuan, X. Yu, Y. Sun, Y. Guo, Y. Cao, D. Liang, and X. Qi SeqTex: generate mesh textures in video sequence . In Proceedings of the SIGGRAPH Asia 2025 Conference Papers , pp. 1–12 . Cited by: §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 92
+    },
+    {
+      "id": "R084",
+      "page": 16,
+      "type": "note",
+      "order": 215,
+      "original_text": "Zeng et al. (2024) X. Zeng, X. Chen, Z. Qi, W. Liu, Z. Zhao, Z. Wang, B. Fu, Y. Liu, and G. Yu Paint3d: paint anything 3d with lighting-less texture diffusion models . In CVPR , Cited by: §2.2 , §4.5 , Table 7 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 69
+    },
+    {
+      "id": "R085",
+      "page": 16,
+      "type": "note",
+      "order": 216,
+      "original_text": "Zhang et al. (2023) B. Zhang, J. Tang, M. Niessner, and P. Wonka 3dshape2vecset: a 3d shape representation for neural fields and generative diffusion models . ACM Transactions On Graphics (TOG) 42 ( 4 ), pp. 1–16 . Cited by: §2.1 , §3.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 150
+    },
+    {
+      "id": "R086",
+      "page": 16,
+      "type": "note",
+      "order": 217,
+      "original_text": "Zhang et al. (2025a) B. Zhang, T. Yang, Y. Li, L. Zhang, and X. Zhao Compress3D: a compressed latent space for 3d generation from a single image . In ECCV , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 93
+    },
+    {
+      "id": "R087",
+      "page": 16,
+      "type": "note",
+      "order": 218,
+      "original_text": "Zhang et al. (2024) L. Zhang, Z. Wang, Q. Zhang, Q. Qiu, A. Pang, H. Jiang, W. Yang, L. Xu, and J. Yu CLAY: a controllable large-scale generative model for creating high-quality 3d assets . ACM Transactions on Graphics (TOG) 43 ( 4 ), pp. 1–20 . Cited by: §1 , §2.1 , §2.2 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 165
+    },
+    {
+      "id": "R088",
+      "page": 16,
+      "type": "note",
+      "order": 219,
+      "original_text": "Zhang et al. (2025b) L. Zhang, Q. Zhang, H. Jiang, Y. Bai, W. Yang, L. Xu, and J. Yu BANG: dividing 3d assets via generative exploded dynamics . ACM Trans. Graph. 44 ( 4 ). External Links: ISSN 0730-0301 , Link , Document Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 76
+    },
+    {
+      "id": "R089",
+      "page": 16,
+      "type": "note",
+      "order": 220,
+      "original_text": "Zhao et al. (2025a) C. Zhao, Y. Sun, M. Liu, H. Zheng, M. Zhu, Z. Zhao, H. Chen, T. He, and C. Shen Diception: a generalist diffusion model for visual perceptual tasks . arXiv preprint arXiv:2502.17157 . Cited by: §1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 105
+    },
+    {
+      "id": "R090",
+      "page": 16,
+      "type": "note",
+      "order": 221,
+      "original_text": "Zhao et al. (2025b) R. Zhao, J. Ye, Z. Wang, G. Liu, Y. Chen, Y. Wang, and J. Zhu DeepMesh: auto-regressive artist-mesh creation with reinforcement learning . arXiv preprint arXiv:2503.15265 . Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 126
+    },
+    {
+      "id": "R091",
+      "page": 16,
+      "type": "note",
+      "order": 222,
+      "original_text": "Zhao et al. (2026a) Y. Zhao, B. Huang, H. Duan, Z. Zhao, and S. Gao Seeing both the forest and the trees: reusing holistic 3d priors for part-decomposed generation . arXiv preprint arXiv:2610.21850 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 165
+    },
+    {
+      "id": "R092",
+      "page": 16,
+      "type": "note",
+      "order": 223,
+      "original_text": "Zhao et al. (2026b) Y. Zhao, J. Xu, Y. Zhi, Y. Zhao, Z. Zhao, X. Han, C. Guo, and S. Gao FlexPart: text-controlled semantics-aware 3d part segmentation at flexible granularity . arXiv preprint arXiv:2610.23659 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 155
+    },
+    {
+      "id": "R093",
+      "page": 16,
+      "type": "note",
+      "order": 224,
+      "original_text": "Zhao et al. (2025c) Z. Zhao, Z. Lai, Q. Lin, Y. Zhao, H. Liu, S. Yang, Y. Feng, M. Yang, S. Zhang, X. Yang, et al. Hunyuan3d 2.0: scaling diffusion models for high resolution textured 3d assets generation . arXiv preprint arXiv:2501.12202 . Cited by: §1 , §2.2 , §3.1 , §4.5 , §4.5 , Table 6 , Table 7 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 143
+    },
+    {
+      "id": "R094",
+      "page": 16,
+      "type": "note",
+      "order": 225,
+      "original_text": "Zhao et al. (2024) Z. Zhao, W. Liu, X. Chen, X. Zeng, R. Wang, P. Cheng, B. Fu, T. Chen, G. Yu, and S. Gao Michelangelo: conditional 3d shape generation based on shape-image-text aligned latent representation . In NeurIPS , Cited by: §2.1 , §4.5 , Table 6 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 95
+    },
+    {
+      "id": "R095",
+      "page": 16,
+      "type": "note",
+      "order": 226,
+      "original_text": "Zhou et al. (2023) J. Zhou, J. Wang, B. Ma, Y. Liu, T. Huang, and X. Wang Uni3d: exploring unified 3d representation at scale . arXiv preprint arXiv:2310.06773 . Cited by: §4.5 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 78
+    },
+    {
+      "id": "R096",
+      "page": 16,
+      "type": "note",
+      "order": 227,
+      "original_text": "Zhou et al. (2024) Y. Zhou, J. Gu, T. Y. Chiang, F. Xiang, and H. Su Point-sam: promptable 3d segmentation model for point clouds . arXiv preprint arXiv:2406.17741 . Cited by: Table 3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 102
+    },
+    {
+      "id": "R097",
+      "page": 16,
+      "type": "note",
+      "order": 228,
+      "original_text": "Zhu et al. (2025) Z. Zhu, L. Wan, R. Xu, Y. Zhang, H. Chen, Z. Dou, C. Lin, Y. Liu, and M. Wei PartSAM: a scalable promptable part segmentation model trained on native 3d data . arXiv preprint arXiv:2509.21965 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 130
+    },
+    {
+      "id": "R098",
+      "page": 16,
+      "type": "note",
+      "order": 229,
+      "original_text": "Zhu et al. (2026) Z. Zhu, Y. Zhang, P. Li, Z. Zhao, H. Chen, Y. Zhang, L. Wan, Z. Dou, C. Lin, Y. Liu, et al. PartLLM: a unified multimodal foundation for 3d part segmentation . arXiv preprint arXiv:2609.25832 . Cited by: §2.3 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 107
+    },
+    {
+      "id": "R099",
+      "page": 16,
+      "type": "note",
+      "order": 230,
+      "original_text": "Zou et al. (2024) Z. Zou, Z. Yu, Y. Guo, Y. Li, D. Liang, Y. Cao, and S. Zhang Triplane meets gaussian splatting: fast and generalizable single-view 3d reconstruction with transformers . In CVPR , Cited by: §2.1 .",
+      "translation": "书目专名按原文保留。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 123
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "C001",
+        "S003"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008",
+        "S009",
+        "S010",
+        "S011",
+        "S012",
+        "S013",
+        "S014"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S015",
+        "S016",
+        "S017",
+        "S018",
+        "S019",
+        "S020",
+        "S021",
+        "S022",
+        "S023",
+        "S024",
+        "S025"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "C002",
+        "S027",
+        "S028",
+        "S029",
+        "S030",
+        "S031",
+        "S032",
+        "S033",
+        "S034",
+        "S035",
+        "S036",
+        "S037"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S037",
+        "S038",
+        "S039",
+        "S040",
+        "S041",
+        "S042",
+        "S043",
+        "E001",
+        "S045",
+        "S047",
+        "S048",
+        "E002",
+        "S050",
+        "S051",
+        "S052",
+        "S053",
+        "S054",
+        "S055"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "C003",
+        "S056",
+        "S057",
+        "S059",
+        "S060",
+        "S061",
+        "S062"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "C004",
+        "S062",
+        "S063",
+        "S064",
+        "S065",
+        "S068",
+        "S069",
+        "S070",
+        "S071",
+        "S072",
+        "S073"
+      ]
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "S065",
+        "C005",
+        "S074",
+        "S075",
+        "S076",
+        "S077",
+        "S078",
+        "S079",
+        "S082",
+        "S083"
+      ]
+    },
+    {
+      "page": 9,
+      "block_ids": [
+        "C006",
+        "C007",
+        "S083",
+        "S084",
+        "S086",
+        "S088"
+      ]
+    },
+    {
+      "page": 10,
+      "block_ids": [
+        "C008",
+        "C009",
+        "C010",
+        "S088",
+        "S089",
+        "S091"
+      ]
+    },
+    {
+      "page": 11,
+      "block_ids": [
+        "C011",
+        "S092",
+        "S093",
+        "S094",
+        "S095",
+        "S096",
+        "C012",
+        "C013"
+      ]
+    },
+    {
+      "page": 12,
+      "block_ids": [
+        "S099",
+        "S100",
+        "S101",
+        "S102",
+        "C014",
+        "S105",
+        "S106",
+        "S107",
+        "S108",
+        "S109",
+        "C016",
+        "C017",
+        "S112",
+        "S113"
+      ]
+    },
+    {
+      "page": 13,
+      "block_ids": [
+        "C015",
+        "S113",
+        "S114",
+        "S115",
+        "S116",
+        "C018",
+        "S119",
+        "S120",
+        "S121",
+        "S122",
+        "S123",
+        "S124"
+      ]
+    },
+    {
+      "page": 14,
+      "block_ids": [
+        "C019",
+        "S124",
+        "C020",
+        "S126",
+        "S127",
+        "S128",
+        "S129",
+        "C021",
+        "S131",
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R052"
+      ]
+    },
+    {
+      "page": 15,
+      "block_ids": [
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016",
+        "R017",
+        "R018",
+        "R019",
+        "R020",
+        "R021",
+        "R022",
+        "R023",
+        "R024",
+        "R025",
+        "R026",
+        "R027",
+        "R028",
+        "R029",
+        "R030",
+        "R031",
+        "R032",
+        "R033",
+        "R034",
+        "R035",
+        "R036",
+        "R037",
+        "R038",
+        "R039",
+        "R040",
+        "R041",
+        "R042",
+        "R043",
+        "R044",
+        "R045",
+        "R046",
+        "R047",
+        "R048",
+        "R049",
+        "R050",
+        "R051",
+        "R053",
+        "R054",
+        "R055",
+        "R056",
+        "R057",
+        "R058"
+      ]
+    },
+    {
+      "page": 16,
+      "block_ids": [
+        "R059",
+        "R060",
+        "R061",
+        "R062",
+        "R063",
+        "R064",
+        "R065",
+        "R066",
+        "R067",
+        "R068",
+        "R069",
+        "R070",
+        "R071",
+        "R072",
+        "R073",
+        "R074",
+        "R075",
+        "R076",
+        "R077",
+        "R078",
+        "R079",
+        "R080",
+        "R081",
+        "R082",
+        "R083",
+        "R084",
+        "R085",
+        "R086",
+        "R087",
+        "R088",
+        "R089",
+        "R090",
+        "R091",
+        "R092",
+        "R093",
+        "R094",
+        "R095",
+        "R096",
+        "R097",
+        "R098",
+        "R099"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 1,
+      "caption_id": "C001",
+      "image_path": "assets/F001.png",
+      "bbox": [
+        50,
+        258,
+        562,
+        462
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S003",
+      "alt_text": "单图统一生成",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F002",
+      "page": 4,
+      "caption_id": "C002",
+      "image_path": "assets/F002.png",
+      "bbox": [
+        50,
+        76,
+        562,
+        283
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S028",
+      "alt_text": "统一表示与分阶段训练",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F003",
+      "page": 6,
+      "caption_id": "C003",
+      "image_path": "assets/F003.png",
+      "bbox": [
+        50,
+        76,
+        562,
+        304
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S055",
+      "alt_text": "图像、mask与点提示",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F004",
+      "page": 7,
+      "caption_id": "C004",
+      "image_path": "assets/F004.png",
+      "bbox": [
+        38,
+        76,
+        298,
+        343
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S060",
+      "alt_text": "给定完整几何的部件补全",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F005",
+      "page": 8,
+      "caption_id": "C005",
+      "image_path": "assets/F005.png",
+      "bbox": [
+        50,
+        76,
+        562,
+        362
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S065",
+      "alt_text": "表面分割与部件补全示例",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F006",
+      "page": 9,
+      "caption_id": "C006",
+      "image_path": "assets/F006.png",
+      "bbox": [
+        50,
+        76,
+        562,
+        399
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S083",
+      "alt_text": "表面部件分割比较",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F007",
+      "page": 10,
+      "caption_id": "C009",
+      "image_path": "assets/F007.png",
+      "bbox": [
+        50,
+        76,
+        562,
+        418
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S086",
+      "alt_text": "点提示控制",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F008",
+      "page": 11,
+      "caption_id": "C011",
+      "image_path": "assets/F008.png",
+      "bbox": [
+        50,
+        76,
+        572,
+        296
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S091",
+      "alt_text": "完整几何条件的补全比较",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F009",
+      "page": 12,
+      "caption_id": "C014",
+      "image_path": "assets/F009.png",
+      "bbox": [
+        50,
+        76,
+        296,
+        336
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S107",
+      "alt_text": "几何生成",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F010",
+      "page": 13,
+      "caption_id": "C015",
+      "image_path": "assets/F010.png",
+      "bbox": [
+        50,
+        74,
+        562,
+        293
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S105",
+      "alt_text": "统一生成和mask粒度",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F011",
+      "page": 13,
+      "caption_id": "C018",
+      "image_path": "assets/F011.png",
+      "bbox": [
+        316,
+        337,
+        562,
+        615
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S116",
+      "alt_text": "ID与预训练消融",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F012",
+      "page": 14,
+      "caption_id": "C019",
+      "image_path": "assets/F012.png",
+      "bbox": [
+        50,
+        76,
+        296,
+        252
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S122",
+      "alt_text": "条件感知RoPE消融",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "F013",
+      "page": 14,
+      "caption_id": "C021",
+      "image_path": "assets/F013.png",
+      "bbox": [
+        316,
+        76,
+        562,
+        219
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S131",
+      "alt_text": "局限示例",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 9,
+      "caption_id": "C007",
+      "image_path": "assets/T001.png",
+      "bbox": [
+        68,
+        461,
+        544,
+        529
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S083",
+      "alt_text": "表面分割mIoU",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T002",
+      "page": 10,
+      "caption_id": "C008",
+      "image_path": "assets/T002.png",
+      "bbox": [
+        58,
+        510,
+        288,
+        619
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S083",
+      "alt_text": "同表面与GT表面对照",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T003",
+      "page": 10,
+      "caption_id": "C010",
+      "image_path": "assets/T003.png",
+      "bbox": [
+        322,
+        501,
+        556,
+        557
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S086",
+      "alt_text": "十点提示",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T004",
+      "page": 11,
+      "caption_id": "C012",
+      "image_path": "assets/T004.png",
+      "bbox": [
+        323,
+        388,
+        555,
+        480
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S100",
+      "alt_text": "整体几何补全指标",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T005",
+      "page": 11,
+      "caption_id": "C013",
+      "image_path": "assets/T005.png",
+      "bbox": [
+        321,
+        545,
+        558,
+        650
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S100",
+      "alt_text": "逐部件指标与消融",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T006",
+      "page": 12,
+      "caption_id": "C016",
+      "image_path": "assets/T006.png",
+      "bbox": [
+        320,
+        99,
+        559,
+        179
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S107",
+      "alt_text": "几何生成对比",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T007",
+      "page": 12,
+      "caption_id": "C017",
+      "image_path": "assets/T007.png",
+      "bbox": [
+        320,
+        210,
+        559,
+        287
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S109",
+      "alt_text": "外观生成对比",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    },
+    {
+      "id": "T008",
+      "page": 14,
+      "caption_id": "C020",
+      "image_path": "assets/T008.png",
+      "bbox": [
+        54,
+        319,
+        292,
+        413
+      ],
+      "placement_hint": "semantic proximity; float may precede prose",
+      "placed_after": "S124",
+      "alt_text": "统一潜在与CA-RoPE",
+      "crop_status": "PDF-point crop; contact-sheet inspected; F001/F005/F010/F012/F013 corrected and rechecked"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 5,
+      "type": "equation",
+      "order": 44,
+      "equation_number": null,
+      "latex": "\\mathcal{L}_{vae}=\\lambda_{kl}\\mathcal{L}_{KL}+\\lambda_{sdf}\\mathcal{L}_{sdf}+\\lambda_{def}\\mathcal{L}_{def}+\\lambda_{app}\\mathcal{L}_{app}+\\lambda_{part}\\mathcal{L}_{part},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B044",
+      "verification": "arXiv LaTeX against rendered PDF p5; printed equation has no number"
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "type": "equation",
+      "order": 49,
+      "equation_number": null,
+      "latex": "\\mathcal{L}_{flow}=\\mathbb{E}_{t,z_{0},z_{1}}\\|v_{\\theta}(z_{t},t,\\mathbf{c})-(z_{1}-z_{0})\\|^{2},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B049",
+      "verification": "arXiv LaTeX against rendered PDF p5; printed equation has no number"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "OmniLatent",
+      "translation": "统一潜在表示",
+      "note": "几何、形变、RGB与部件ID共同编码。解决孤立标签缺少结构上下文；删去共享训练退为仅ID模型；薄结构与稀缺标注仍易失败。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "surface-query cascade",
+      "translation": "表面查询级联",
+      "note": "先SDF提表面，再在相同表面查询属性。减少边界错位；几何漏部件时后续属性头无法补救。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "binary part ID",
+      "translation": "二进制部件ID",
+      "note": "6位、最多64组；ID在物体内随机化。避免RGB微扰改变类别，删去后颜色漂移；不是跨实例语义词表。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "SDF",
+      "translation": "带符号距离场",
+      "note": "零水平集定义表面；损失约束查询处几何，无法消除未观测拓扑多解。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "VAE",
+      "translation": "变分自动编码器",
+      "note": "压缩多属性场并以KL正则组织潜在空间；重建损失保留细节。低容量可能把决定隐藏结构的细线索丢掉。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "rectified flow",
+      "translation": "整流流",
+      "note": "学习噪声到目标潜在表示的速度；监督为两端差值。去掉生成训练仅有编码解码；输出合理不等于实例真值。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "CA-RoPE",
+      "translation": "条件感知三维旋转位置编码",
+      "note": "条件类型索引加位置索引，防止图像/mask条件混淆；删除有消融下降，不能保证跨视角对应正确。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "completion tokens",
+      "translation": "补全token",
+      "note": "不带预设位置的token允许补出未知区域；解决复制可见坐标的限制。无证据时可能输出常见先验。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "part-local/global attention",
+      "translation": "部件局部与全局注意力",
+      "note": "局部保细节、全局协调邻接；去全局会出现冲突。错误完整几何会使协调后的结果仍整体错误。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "mIoU",
+      "translation": "平均交并比",
+      "note": "衡量分割重叠；最近邻标签和真值部件平均可能遮蔽碎片、额外部件与几何错误。",
+      "variants": [],
+      "decision": "use source canonical form"
+    },
+    {
+      "term": "Chamfer distance",
+      "translation": "倒角距离",
+      "note": "双向最近点距离；细小额外结构或拓扑可能被平均稀释。与观测/隐藏区分开报告。",
+      "variants": [],
+      "decision": "use source canonical form"
+    }
+  ]
+}

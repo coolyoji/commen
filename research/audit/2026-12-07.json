@@ -848,13 +848,17 @@
     "checked_at": "2026-12-08T00:05:16.011949+08:00"
   },
   "git": {
-    "status": "validated_pending_commit_and_push",
+    "status": "content_commit_push_verified",
     "remote": "https://github.com/coolyoji/commen.git",
     "branch": "main",
     "base_commit": "94c36700aea2b521d88dd65123962ebe4e565111",
-    "connectivity": "Direct HTTPS failed; existing Windows system HTTP proxy at 127.0.0.1:10808 successfully reached origin/main; per-command only, no Git configuration changed"
+    "connectivity": "Direct HTTPS failed; existing Windows system HTTP proxy at 127.0.0.1:10808 successfully reached origin/main; per-command only, no Git configuration changed",
+    "content_commit": "20f7b31f6db05973c34898aba37fc07d654cfe1f",
+    "observed_remote_main": "20f7b31f6db05973c34898aba37fc07d654cfe1f",
+    "verified_at": "2026-12-08T00:07:19.833381+08:00",
+    "scope": "Content commit verified on origin/main. This audit is committed separately; final audit commit equality checked read-only in the task."
   },
-  "completion_status": "validated_pending_commit_and_push",
+  "completion_status": "completed_with_unverified_code_and_degraded_independent_review",
   "automation_policy": "Repository policy and cv automation prompt verified: all six earliest public versions require >=2025; classics background only.",
   "artifact_sha256": {
     "docs/md/2026-12-07.md": "4b373a00b436230116cd72bcb132c4162217a06f2b09818c7555e01a2e3d445e",
@@ -902,5 +906,5 @@
     "docs/md/longform/2026-12/omnilatent-reader/source_map.json": "89f88ae60569ac8952f51427bde1928da16c3b19fb6813b22af7292d75e6be89",
     "docs/md/longform/2026-12/omnilatent-reader/translation_notes.md": "e04867b9c3deee8292cbb8d2d5e344ce10ddce07eaf092822dc39e696da645d3"
   },
-  "last_audit_update": "2026-12-08T00:05:16.011949+08:00"
+  "last_audit_update": "2026-12-08T00:07:19.833381+08:00"
 }

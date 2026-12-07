@@ -1,189 +1,1260 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-06 CV 文献更新</title><style>body{max-width:1100px;margin:auto;padding:22px;color:#222;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:30px}h2{margin-top:2em;border-bottom:1px solid #ccc}h3{margin-top:1.5em}a{color:#075c9b}li{margin:.3em 0}</style></head><body><h1>2026-12-06 CV 文献更新</h1>
-<p>本批 1 篇精读、5 篇跨领域泛读。精读选择 <strong>NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video</strong>，聚焦“把跨视角几何证据写入统一的稀疏状态并选择性融合”；泛读覆盖概率覆盖、最优传输、物理关系图、隐式固定点和元梯度重加权。全部 18 项 idea 均未运行，不启动 GPU，不把 plausible generation 写成隐藏实例真值。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-06 CV 文献更新</title><style>body{max-width:1080px;margin:auto;padding:24px;color:#222;background:#fff;font:16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:28px}h2{font-size:24px;margin-top:2em}h3{font-size:21px;margin-top:1.8em}h4{font-size:18px}table{border-collapse:collapse;display:block;overflow-x:auto;width:100%}td,th{border:1px solid #bbb;padding:8px;text-align:left}a{color:#075c9b}img{max-width:100%;height:auto}p{margin:1em 0}@media(max-width:600px){body{padding:16px}h1{font-size:25px}}</style><script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><h1>2026-12-06 CV 文献更新</h1>
+<p>阅读批次为 2026-12-06，2026-12-07 修订核验。每天配额保持 1 精读 + 5 泛读；相关工作仅作机制比较。精读源于 2021-04，经典选文用于补足状态融合机制，不标成新发表论文。五篇泛读覆盖统计校准、最优传输、关系动力学、隐式数值求解、元梯度数据重加权五类。全部 18 个推荐 idea 为未运行研究假设，未启动 GPU。</p>
 <p><a href="../md/longform/2026-12/neuralrecon.md">精读长文</a> · <a href="../md/longform/2026-12/neuralrecon-reader/paper.md">Nature Reader</a> · <a href="../../research/aris/2026-12-06.json">ARIS</a> · <a href="../../research/selection-log/2026-12-06.json">选文</a> · <a href="../../research/audit/2026-12-06.json">审计</a></p>
 <h2>精读：NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video</h2>
-<p><strong>来源与证据边界。</strong> 10 页可选文本 PDF；全页抽取并渲染前 3 页核验；覆盖摘要、引言、方法、损失、实验、消融、讨论与参考文献；未运行模型。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
-<h3>1. 问题和实际重要性</h3>
-<p>源任务从单目视频和已估计相机位姿恢复实时、连贯的场景表面。第一层根因是逐关键帧深度估计彼此独立，尺度和表面位置会漂移；第二层根因是重复估计同一表面后再做线性 TSDF 融合，缺少能根据历史与当前证据选择性更新的状态表示。目标三维 amodal 中，遮挡区和重新出现的表面也要求同一 object/world frame 中的可撤销证据累积。</p>
-<h3>2. 相关工作为何不够</h3>
-<p>深度后融合把 temporal smoothness 与 multi-view consistency 放在后处理，不能直接学习局部表面先验，也不能在每个体素上判断历史和当前片段谁更可信。NeuralRecon 用稀疏体积、coarse-to-fine 和 3D GRU 把重建、融合和状态记忆耦合起来。</p>
-<h3>3. 反向重建作者的思考路径</h3>
-<p>作者先把局部多帧图像特征沿相机射线反投影到 fragment bounding volume，得到 view-independent 3D feature volume；再用 sparse convolution 逐级预测 occupancy 与 SDF，最后用 global hidden state 的局部裁剪和当前 feature 通过 3D GRU 更新历史。这个设计让网络在统一世界坐标中决定保留、忘记或写入哪一部分几何。</p>
+<p><strong>原始出处：</strong> <a href="https://arxiv.org/abs/2104.00681">arxiv:2104.00681</a>；CVPR 2021 Oral；原始发表 2021-04-01，发表年份 2021，发表月份 2021-04；阅读归档 2026-12。</p>
+<p><strong>源领域 / 方法家族：</strong> 单目视频实时三维重建 / sparse TSDF、coarse-to-fine reconstruction、3D GRU fusion</p>
+<p><strong>为何选择：</strong> 它把局部表面重建与历史片段融合放进同一个 view-independent TSDF state，而不是先独立预测每帧深度再做事后平均。对三维 amodal 的价值在于：跨视角证据应更新同一对象坐标中的 belief，不能让每个视角独立产生互相矛盾的几何。</p>
+<p><strong>证据状态：</strong> PDF正文38段+摘要逐段中英对照；5图5表裁剪核验；57条书目保留；官方损失代码核验；无模型运行。</p>
+<h3>1. 问题、重要性与两层根因</h3>
+<p>【论文事实】从单目视频与外部提供的相机位姿增量重建场景表面。【解释】第一层根因：各关键帧深度独立估计，使同一表面的尺度和深度不一致；第二层根因：视角相关的中间表示重复估计同一几何，线性后融合没有直接利用历史特征决定当前表面。缺口是连贯表面与实时预算的共同约束，不是解决不可见背面的唯一性。</p>
+<h3>2. 既有工作为何不够</h3>
+<p>逐帧深度与线性融合在尺度/重复计算上存在根本耦合，原文§2比较MVS、Atlas和循环对象重建。全局离线聚合也可能混入无关视图。</p>
+<h3>3. 重建作者可能的思考路径</h3>
+<p>【基于背景的重建，非作者自述】若同一墙面在多关键帧反复估计，先问是否必须以逐视角深度为中间量；若每次从头预测，应让当前预测读取历史；若整个场景代价太大，则限制局部计算并保留共享全局状态。</p>
 <h3>4. 核心直觉</h3>
-<p>TSDF 的零交叉直接表示表面，coarse-to-fine 先约束大结构再恢复细节，GRU gate 让当前证据只在与历史一致或更可靠时写入全局状态。迁移到 amodal 时，最重要的同构是“历史观测状态 + 当前观测 + 观测可见性”；但 GRU 本身没有 posterior 多峰，可能把不可辨识的背面强行压成一个平均结构。</p>
-<h3>5. 真实输入走完整 pipeline</h3>
-<p>单目帧序列 + 相机位姿 + 可见性/身份标记 → object/world-frame sparse feature volume → occupancy BCE 与 log-SDF L1 在多尺度监督 → GRU 根据历史/当前证据门控更新 TSDF belief → Marching Cubes 输出连贯表面 → 目标结果是跨视角几何一致与低延迟；失效触发器是位姿漂移、遮挡者身份混淆、长时间完全不可见、动态物体和先验把未知区写成单一平均解。</p>
-<h3>6. 公式、变量和优化行为</h3>
-<p>每级体素同时预测 occupancy $o$ 与 SDF $x$；训练可写为 $\mathcal{L}=\mathcal{L}_{occ}(o,o^*)+\lambda_s\|\log(|x|+\epsilon)-\log(|x^*|+\epsilon)\|_1$。GRU 更新为 $z_t=\sigma(Conv([H_{t-1},G_t]))$, $r_t=\sigma(Conv([H_{t-1},G_t]))$, $\widetilde H_t=\tanh(Conv([r_t\odot H_{t-1},G_t]))$, $H_t=(1-z_t)\odot H_{t-1}+z_t\odot\widetilde H_t$。迁移时应把 observed voxels hard-lock，把 unknown voxels 维护为候选集合或分布，而不是把单一 TSDF 当作隐藏真值。</p>
-<h3>7. 按“问题→实验设计→答案”解读实验</h3>
-<p>论文在 ScanNet 与 7-Scenes 上报告 3D geometry 和 2D depth 指标；最后一级体素为 4 cm，TSDF truncation distance 为 12 cm，作者报告约 33 key frames/s，并在表 5 中比较 average fusion 与 GRU fusion。消融支持 feature fusion、GRU 与 fragment bounding volume 的组合有效；这些证据验证的是可见/可融合场景表面，不是从未观测背面的实例真值。</p>
-<h3>8. 论文真正留下的结论</h3>
-<p>源证据支持：在给定相机位姿和训练分布上，直接预测稀疏 TSDF 并用 GRU 融合能提高 ScanNet/7-Scenes 的连贯性与速度。源证据不支持：GRU state 是校准的后验、隐藏拓扑一定可恢复、动态对象可安全记忆，或单目视频能解决同可见面异背面的不可观测多解。</p>
-<h3>9. 最脆弱的隐含前提</h3>
-<p>最脆弱前提是相机位姿、片段坐标和对象身份可靠，且训练数据的表面先验覆盖测试场景。若遮挡造成结构相关缺失，GRU 会把“暂时没看见”与“历史证据否定”混在一起；若位姿有小偏差，持续写入会把同一表面复制成双层。对完整三维 amodal，单峰 TSDF 还会把多个候选背面平均成不存在的薄壳。</p>
-<h3>10. 一周内可运行的最小复现实验</h3>
-<p>30 个 CAD/ScanNet 风格场景，构造同可见面异背面、遮挡后换实例、位姿噪声和动态物体四组；固定 4 cm/12 cm 体素预算，比较 depth-then-fuse、NeuralRecon 单 TSDF、multi-candidate GRU 与删除 GRU 的同容量模型。报告 visible surface error、hidden candidate coverage、cross-view reprojection、身份切换错误率、显存/延迟和 no-information refusal。</p>
-<h3>11. 能挑战主张的最强反例</h3>
+<p>TSDF以零交叉表示表面，多视图特征在共同坐标联合预测，GRU让当前预测读取历史并学习更新比例，coarse-to-fine控制体积开销。这里没有显式证据可靠性保证；训练损失不能阻止身份错配和位姿偏差的错误传播。向amodal迁移时，观测来源分账与多解状态是待检验的改造。</p>
+<h3>5. 具体输入走源方法 pipeline</h3>
+<p>取实际室内椅子/墙面视频。输入单目关键帧与 SLAM 位姿→构建 FBV→MnasNet/FPN 提取三级图像特征→相机反投影与多视图平均→稀疏三维卷积产生几何特征→裁出全局历史隐状态并经 GRU 更新→MLP 预测截断带 occupancy 与 SDF→稀疏化、上采样到细级→最后局部 TSDF 直接替换全局对应体素→Marching Cubes 网格。训练在各级用 occupancy BCE 与 log-transform 后 SDF L1。源输入是单目 RGB，不能写成源方法自带 RGB-D 或真实遮挡标签。</p>
+<h3>6. 公式、变量与优化行为</h3>
+<p>【论文事实，p.4】GRU 的更新/重置门融合历史与当前特征，原式见 Reader E001。【代码事实】$g(x)=\operatorname{sign}(x)\log(1+|x|)$；在有效 mask 中计算 occupancy 的带正类权重 BCE，只对真值截断带内体素计算 $|g(x)-g(x^*)|$ 的均值，各级加权相加。原文 p.5 只文字说明 log-transform，没有给该完整编号公式。符号保留表面内外，log 压缩较远距离梯度，不能用无符号 log 替代。</p>
+<h3>7. 问题→实验设计→答案</h3>
+<p>问题→联合表示是否提高几何？设计→ScanNet 两种划分，分别匹配单/双层网格；答案→Atlas 划分下单层 F-score 0.562，双层 0.516，但 recall/completeness 有劣势。问题→GRU 是否优于平均？设计→表 5(ii)/(iii)；答案→recall 0.535→0.572，F-score 0.478→0.488；并非所有指标同时改善。问题→片段越长越好吗？设计→5/7/9/11 视图；答案→9 视图 F-score 0.516，11 视图降至 0.474。问题→速度如何？设计→RTX2080Ti 等特定口径下关键帧推理；答案→表 4 总计29.56ms，未含独立 SLAM，深度基线计时不含其 TSDF 融合，且部分基线引用他文。</p>
+<h3>8. 论文留下的结论及证据边界</h3>
+<p>共同坐标的特征状态与稀疏表面预测可在所测室内序列取得连贯性与速度收益；GRU消融支持特征融合，但未验证从未见背面的真实性。</p>
+<p>ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。</p>
+<h3>9. 最脆弱前提和失效根因</h3>
+<p>位姿、片段坐标、实例身份和静态场景假设支撑历史融合。位姿偏差可造成重复表面，身份切换可污染新实例；学习式GRU没有显式的证据可靠性保证。单TSDF不能显式保留互斥背面，可能猜错或过平滑，但不能断言原方法必然计算多模态均值。</p>
+<h3>10. 一周内最小判别实验</h3>
+<p>【一周计划，未运行】30个独立CAD测试对象，训练/调参另用已有不重叠对象；同可见面异背面、遮挡后换实例、姿态扰动、无新增视角四组。源忠实移植：单GRU状态+4个解码候选；目标改造：4个窄状态+三态证据；删机制：同通道同运算但三态标签打乱，另做平均融合。固定总通道、稀疏体素、4候选、9帧、训练函数调用预算与解码次数，报实际延迟/内存。主指标为遮挡期间历史表面误删率，配合可见误差、hidden topology coverage、同一新视角纠错率。阳性：保留无新证据的多解且新显露时正确撤销；阴性：只是惯性锁死错误形状；无信号：源GRU已能分辨该缺失模式。</p>
+<h3>11. 最强反例</h3>
 <p>两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。</p>
-<h3>12. 非增量后续方向与深层诊断卡</h3>
+<h3>12. 机制迁移与非增量方向</h3>
 <p>对 visible 3D reconstruction 属于高优先迁移骨架；对视频二维 amodal 属于有条件试验；对完整三维 amodal 只能迁移“证据状态更新”和“跨视角一致性”，必须替换单一 TSDF 为多解 belief。最先应测 hidden candidate coverage、可见区域不被改写、长遮挡后的撤销率和 pose/identity shift 下的拒答，而不是只报告全局 Chamfer 或 IoU。</p>
-<p><strong>ARIS ideas（均未运行）：</strong></p>
-<p>1. <strong>多候选 TSDF 记忆</strong>：步骤=将单一 global hidden state 改为 K 个带权 sparse TSDF candidates；当前 fragment 只对可见体素做 hard observation update，对 hidden 体素按新视角渲染残差重评分。；假设=在同可见面异背面数据上，多候选记忆比单 TSDF 更能保持 hidden coverage 且不损伤 visible consistency。；最小实验=30 个双背面物体、4 个视角、K=1/4/8，固定稀疏体素和网络参数，对比 depth-fuse、单状态 GRU、多候选 GRU。；阳性=新视角能淘汰错误候选，visible error 不升高，候选覆盖率随证据增加而上升。；阴性=K 增加只复制同一 mode，说明状态多样性来自噪声而非结构后验。；无信号=所有可达视角都无法区分候选时，系统保持多解且校准置信度不收缩。；贡献=把 NeuralRecon 的状态融合改成可撤销的 amodal belief update。；风险=候选库不含真解、渲染器错配或显存线性增长。；与原论文关系=直接延伸 sparse TSDF + GRU fusion，替换单峰状态。。</p>
-<p>2. <strong>可见性门控与姿态不确定性</strong>：步骤=在 GRU gate 输入加入 observed/occluded/unknown 三态和 pose covariance；仅在几何证据足够时写入，位姿不确定时扩大候选而不是平均更新。；假设=显式证据来源能降低遮挡边界双层和位姿漂移造成的错误记忆。；最小实验=加入 0/1/3 度旋转与 0/2/5 cm 平移噪声，比较原 GRU、visibility-gated GRU 和 oracle pose。；阳性=误写入率和跨视角重复层下降，unknown 区置信度随噪声增大而下降。；阴性=门控无效但增加容量有效，说明收益来自容量而非证据分账。；无信号=观测没有新增可辨识表面时状态不应变化。；贡献=将位姿/可见性纳入 fusion 的因果证据接口。；风险=需要可靠的 visibility 与 pose uncertainty 标注。；与原论文关系=改造论文的 GRU selective attention。。</p>
-<p>3. <strong>重建状态的反事实审计</strong>：步骤=保持同一可见轨迹，交换隐藏拓扑、遮挡时长和遮挡后实例；比较单 TSDF、候选 TSDF 与主动请求新视角。；假设=若模型把合理先验当真值，反事实会产生高置信但不可被后续观测撤销的错误。；最小实验=四类反事实×三种状态模型，测 hidden error、confidence、rollback rate 与拒答率。；阳性=候选模型在无区分证据时保持多解，在新证据出现时可撤销。；阴性=所有模型都高置信收缩，说明数据/损失没有提供可识别性。；无信号=动作与新观测对候选无区分力，系统应报告 no-information。；贡献=把实时重建的 coherence 主张与 amodal truth/uncertainty 分开。；风险=需要完整隐藏真值和严格对象身份控制。；与原论文关系=针对 NeuralRecon 单峰 TSDF 与数据分布假设。。</p>
-<h2>泛读迁移</h2>
-<h3>1. Conformalized Quantile Regression</h3>
-<p><strong>源领域与方法家族：</strong> 统计学习与概率预测；conformal prediction + quantile regression。</p>
-<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
-<h3>1. 问题和实际重要性</h3>
-<p>源任务的问题不是均方误差，而是预测区间在不同输入难度下宽度不合适。第一层根因是固定宽度区间忽略 heteroscedasticity；第二层根因是点预测损失不会告诉系统哪些样本不可辨识。非模态的隐藏几何正是随遮挡形状、视角和部件类别而变的风险。</p>
-<h3>2. 相关工作为何不够</h3>
-<p>普通置信分数或全局 IoU 只提供排序，不能给出目标 coverage；传统 conformal interval 又可能过宽，浪费候选和计算。CQR 用上下分位数刻画输入相关尺度，再用校准残差修正。</p>
-<h3>3. 反向重建作者的思考路径</h3>
-<p>给定可见 RGB-D、遮挡 mask、姿态和候选特征，先预测 hidden occupancy/SDF 的上下分位数，再用独立校准集的 conformity score 扩大区间；推理时根据覆盖目标输出集合、候选或请求新视角。</p>
+<p>【未运行方向，新颖性未确认】从静态形状输出转为可撤销的证据状态协议：每次几何改变必须关联新测量或明确先验来源；输出同观测等价的完整形状类，并以新增视角是否能排错作为主评价。脆弱前提是跨片段同一实例与观测负证据可靠。</p>
+<p><strong>必要条件：</strong> 可靠相机/对象坐标、跨帧身份、实测占据/自由/未知分账、传感器容差、隐藏多解表示与分区域评价。</p>
+<p><strong>目标完整流程（研究假设，未运行）：</strong> 【未运行假设】输入被桌子遮住椅背的 9 帧 RGB-D、相机位姿和椅子 ID。插入点是 GRU 前：构建 measured occupied / ray-confirmed free / unobserved 三态及 pose covariance；只把经传感器容差验证的测量约束写入对象坐标状态，不能把视锥内等同真实无遮挡。单状态改成固定总通道预算下 K=4 状态，输出4个完整 occupancy/SDF 候选及来源 mask。监督：可见测量/自由空间一致、独立完整 CAD 的隐藏 BCE/SDF、下一视图重投影；全未见区域只能先验生成，不能贴真恢复标签。新视角仅根据实测残差淘汰候选。额外成本为可见性/身份估计、4次候选解码与持久状态维护；相同总状态内存下每候选宽度相应缩小。</p>
+<p><strong>源变量→目标变量：</strong></p>
+<table>
+<thead>
+<tr>
+<th>源变量</th>
+<th>目标结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图像/位姿 I_t,xi_t</td>
+<td>目标可见 RGB(-D)、对象姿态及可见性来源</td>
+</tr>
+<tr>
+<td>世界坐标全局特征 H_t^g</td>
+<td>同一实例的持久证据状态；动态物体需对象坐标</td>
+</tr>
+<tr>
+<td>截断带 occupancy o 与 SDF x</td>
+<td>测量表面状态与隐藏候选分开，o 不是实体内部概率</td>
+</tr>
+<tr>
+<td>当前片段 G_t</td>
+<td>可重投影的新证据，不包括臆造背面测量</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分模块因果链：</strong></p>
+<ul>
+<li>
+<p>RGB+位姿→射线对齐体积→多级 occupancy/SDF 监督→同体素联合预测→局部连贯；位姿漂移或真实遮挡特征混入时错位。</p>
+</li>
+<li>
+<p>当前几何特征+历史状态→GRU门控状态→端到端表面损失→选择性更新→跨片段连贯；身份切换、形变或缺失被误当自由空间时错误传播。</p>
+</li>
+<li>
+<p>粗级截断带→稀疏细级→多尺度监督→只细化保留体素→节省计算；粗级删去薄结构时后级无法恢复。</p>
+</li>
+</ul>
+<p><strong>三个方向的适用性：</strong></p>
+<ul>
+<li>
+<p>2D_amodal：条件性迁移视频mask状态，不能直接恢复隐藏外观。</p>
+</li>
+<li>
+<p>visible_3D：最贴近原任务，优先复用坐标统一与融合。</p>
+</li>
+<li>
+<p>complete_3D_amodal：需独立多解表示和真隐藏评价；原文无此保证。</p>
+</li>
+</ul>
+<p><strong>术语：直觉 / 作用 / 删除 / 失败：</strong></p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>机制解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSDF</td>
+<td>到表面的截断带符号距离；统一表面/融合；删符号失内外，薄结构易失败。</td>
+</tr>
+<tr>
+<td>FBV</td>
+<td>限制片段处理并保留边界上下文；删掉改变计算与融合范围；姿态误差导致盒错位。</td>
+</tr>
+<tr>
+<td>GRU fusion</td>
+<td>依数据更新历史；换平均失选择性；身份/动态变化会传播错误。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>近年相关研究与查新边界：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/abs/2501.12387">Continuous 3D Perception Model with Persistent State (CUT3R)</a>（2025）：循环状态在共同坐标生成pointmaps，也可查询未观测视图；说明持久状态已发展，虚拟视图仍是先验预测。 核验范围：原始摘要已核。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2312.14132">DUSt3R: Geometric 3D Vision Made Easy</a>（2024）：点图回归和全局对齐减少预先给定位姿依赖，不代表消除隐藏多解。 核验范围：v1发表于2023-12，CVPR2024；原始摘要已核。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2606.27575">Perceptual 3D Simulation With Physical World Modeling</a>（2026）：已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。 核验范围：二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+</ul>
+<h3>ARIS ideas：文献调研后生成，均未运行</h3>
+<h4>Idea 1：重建状态的反事实审计</h4>
+<p><strong>方法步骤：</strong> 固定椅子正面与相机轨迹，只交换真实背面、遮挡时长或遮挡后实例；先比较无区分证据时的候选承诺，再给一帧显露背面的视图，检查撤销与身份重置。</p>
+<p><strong>假设：</strong> 连贯的循环状态可能只是稳定复述形状先验；若它代表受证据约束的状态，同观测异真值时应保留歧义，有新增区分证据后才改变候选。</p>
+<p><strong>最小实验（未运行）：</strong> 30个独立测试对象，含同正面异背面对；源GRU、三态证据GRU、打乱三态标签GRU，共享9帧、4候选、总状态通道、训练数据和总计算；所有组获得相同揭示视图，主动选视角另作扩展。测遮挡期误删、实例交换后污染、新视角纠错率及hidden拓扑覆盖。</p>
+<p><strong>监督与成本：</strong> 需完整CAD、真实相机/身份与控制渲染；训练/调参对象另拆分。计入射线标签和四候选解码开销，尚无实测时间。</p>
+<p><strong>阳性解释：</strong> 只在有区分视图时排除错误背面，且实例更换不会继承旧几何，支持证据分账机制。</p>
+<p><strong>阴性解释：</strong> 无证据就自信单解，或新证据无法纠错，说明状态锁死或先验主导；单有更低平均误差不足以反驳。</p>
+<p><strong>无信号解释：</strong> 观测完全相同且所有模型表现一致，只能确认测试未区分机制；歧义本身不构成方法收益。</p>
+<p><strong>贡献与源文关系：</strong> 给出状态更新的可反驳诊断，而非新的隐藏真值恢复定理。；直接检验NeuralRecon从历史融合走向完整实例推断时新增的前提。</p>
+<p><strong>风险与最强反例：</strong> 合成反例可能过于容易；须报告自然遮挡对照与真实对应错误。；两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Synthetic ambiguity alone may expose an obvious limitation without establishing a useful reconstruction mechanism.</p>
+<p><strong>选择依据：</strong> Assumption: coherent memory reflects justified geometry. Counterfactual: identical visible trajectories with swapped backsides or instances. Bridge: test revision and unsupported commitment in complete-object reconstruction.；新颖性未确认。</p>
+<h4>Idea 2：区分自由空间与遮挡，检验记忆是否被误删</h4>
+<p><strong>方法步骤：</strong> RGB-D和相机产生实测占据、射线确认自由、未观测三态；在GRU前加入等预算证据通道，只让已确认自由空间提供否定证据；跟踪曾见椅腿在临时遮挡时是否被保留，并在真正显露为空时允许删除。</p>
+<p><strong>假设：</strong> 若误删来自把缺失当否定，显式三态应减少遮挡期破坏，同时保留有新证据时的纠错能力。</p>
+<p><strong>最小实验（未运行）：</strong> 源方法移植为标准GRU加公共可见性输入；改造为三态与允许更新mask；删除机制为同参数同运算但在可见性分层内打乱三态。匹配体素、9帧、4解码、参数和总训练计算；主指标为历史表面误删率，必须同时测新增自由证据下的正确删除率。</p>
+<p><strong>监督与成本：</strong> 三态来自合成深度和相机，不另增人工几何标签；真实输入需可靠深度与容差。射线渲染、姿态处理和训练均计成本，未运行。</p>
+<p><strong>阳性解释：</strong> 遮挡时误删下降，真正否定证据来临时仍及时更新，支持缺失与负证据分离。</p>
+<p><strong>阴性解释：</strong> 只是冻结所有历史，或位姿扰动下真表面被自由空间误删，说明门控阻碍纠错或约束错配。</p>
+<p><strong>无信号解释：</strong> 原GRU已能区分所测缺失类型，等预算差异不显著，不支持增加该模块。</p>
+<p><strong>贡献与源文关系：</strong> 定位循环记忆中证据类型的因果作用。；增加源论文未显式建模的观测三态，效果仅为迁移假设。</p>
+<p><strong>风险与最强反例：</strong> 位姿/深度误差会把自由空间否决变成错误的硬约束。；细椅腿的轻微投影偏移把真实表面判成自由；再严格的更新规则也会删除真解。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Pose errors can turn free-space vetoes into destructive updates. P3Sim already includes geometry-consistency memory updates, so differentiation requires a controlled evidence-type result. (<a href="https://arxiv.org/abs/2606.27575">arxiv.org</a>)</p>
+<p><strong>选择依据：</strong> Assumption: missing observations differ from negative evidence. Counterfactual: vary occluder duration while holding geometry fixed. Bridge: protect hidden surfaces without blocking genuine free-space corrections.；新颖性未确认。</p>
+<h4>Idea 3：固定记忆预算下保留多个连贯背面</h4>
+<p><strong>方法步骤：</strong> 把总循环通道拆成4个对象几何状态；同一片段分别更新，权重仅由实际观测射线的一致性评分；给出区分视图后检测错误背面是否退出而真实候选保留。</p>
+<p><strong>假设：</strong> 单状态可能混合互斥结构；多个窄状态只有在等总容量下保存不同可撤销解释时才有价值。</p>
+<p><strong>最小实验（未运行）：</strong> 源为一个宽GRU状态加4个候选解码；改造为4个四分之一宽状态各解码一次；删除为每步平均或随机重派状态身份。固定总通道、4候选、帧数、数据和实际计算；主测显露前两种拓扑覆盖、显露后正确候选保留，同时报可见误差。</p>
+<p><strong>监督与成本：</strong> 完整合成形状和控制揭示视图；冻结公共解码器，计入4次解码、循环状态、训练函数调用。固定通道不等于已匹配全部算力，需实测。</p>
+<p><strong>阳性解释：</strong> 相同资源下保留互斥而连贯结构，新增测量能够有选择地淘汰错误候选。</p>
+<p><strong>阴性解释：</strong> 各状态复制同一背面，或因每态太窄而同时变差；不支持状态拆分。</p>
+<p><strong>无信号解释：</strong> 单宽状态的4样本已等效，多状态没有独立收益。</p>
+<p><strong>贡献与源文关系：</strong> 检验状态容量分配与多解保持的关系。；把源GRU的单状态融合改造成候选维护；候选权重未经校准，不能称后验。</p>
+<p><strong>风险与最强反例：</strong> 窄状态能力不足、候选库不含真解及身份重派造成假多样性。；四个状态分别失去关键细节，而一个宽状态已经能解码两个正确背面。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Dividing fixed memory among hypotheses may sacrifice capacity; distinct states need not represent meaningful modes.</p>
+<p><strong>选择依据：</strong> Assumption: recurrent averaging destroys alternatives. Counterfactual: informative versus repeated uninformative views. Bridge: evaluate hidden-mode retention under equal total memory and four decoder calls.；新颖性未确认。</p>
+<h3>深层诊断卡</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>多视图分层、历史表面误删或隐藏几何过早收缩。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>逐帧独立预测与错误状态更新。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>坐标/身份对应失效及未知和负证据混淆；单状态未表达不可观测多解。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>统一稀疏体积、coarse-to-fine与GRU特征融合。</td>
+</tr>
+<tr>
+<td>隐含前提</td>
+<td>位姿可靠、场景近静态、训练表面先验覆盖。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>同类换实例、位姿偏差、未见细结构。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>对象坐标、三态证据、传感器容差、多候选、独立隐藏真值。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>同观测交换背面，之后给区分视图；测无证据时是否自信单解、有证据时能否改错。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>去重来源与核验范围：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/abs/2104.00681">https://arxiv.org/abs/2104.00681</a>：原始元数据：v1 2021-04-01</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/html/2104.00681v1">https://arxiv.org/html/2104.00681v1</a>：正文全部 38 段、摘要、5 图、5 表与 57 条书目；与 PDF 页码交叉核验</p>
+</li>
+<li>
+<p><a href="https://github.com/zju3dv/NeuralRecon">https://github.com/zju3dv/NeuralRecon</a>：官方公开代码；utils.py 与 models/neucon_network.py 损失实现核验，未运行</p>
+</li>
+</ul>
+<h2>跨领域泛读</h2>
+<h2>泛读 1：Conformalized Quantile Regression</h2>
+<p><strong>原始出处：</strong> <a href="https://arxiv.org/abs/1905.03222">arxiv:1905.03222</a>；NeurIPS 2019；原始发表 2019-05-08，发表年份 2019，发表月份 2019-05；阅读归档 2026-12。</p>
+<p><strong>源领域 / 方法家族：</strong> 统计学习与概率预测 / conformal prediction + quantile regression</p>
+<p><strong>为何选择：</strong> 它把异方差回归的不确定性区间与有限样本 coverage guarantee 结合起来，适合检验补全系统何时应该输出多解或拒答。</p>
+<p><strong>证据状态：</strong> 原始全文HTML的方法/实验核验；精读另有PDF逐段/图表核验。来源范围逐条记录；未运行模型或迁移。</p>
+<h3>1. 问题、重要性与两层根因</h3>
+<p>【源事实】异方差回归需要随输入难度变化且覆盖可靠的预测区间。【解释】第一层根因：全局残差阈值给难易样本相似宽度；第二层根因：条件分位数拟合与有限样本覆盖认证是不同统计任务，低训练损失不提供后者。</p>
+<h3>2. 既有工作为何不够</h3>
+<p>原文比较标准与局部自适应conformal，以及未校准分位数回归；前者宽度效率差，后者覆盖未经有限样本认证。</p>
+<h3>3. 重建作者可能的思考路径</h3>
+<p>【解释】先承认残差尺度随输入变化，故拟合上下分位数；再承认拟合误差未知，故保留独立数据校正区间。这条思路不需要先假设隐藏形状能被辨识。</p>
 <h3>4. 核心直觉</h3>
-<p>源方法的 finite-sample marginal coverage 能约束“保留真实值的比例”，因此可能阻止模型把 plausible generation 当作 certainty；但 coverage 不是 instance-wise guarantee，也不能创造训练集没有的背面拓扑。</p>
-<h3>5. 真实输入走完整 pipeline</h3>
-<p>目标输入证据 → quantile/candidate risk representation → calibration residual loss → 输出宽度随遮挡难度变化并触发 abstention → hidden coverage 更可测；若校准缺失机制与部署不匹配，区间仍会失效。</p>
-<h3>6. 公式、变量和优化行为</h3>
-<p>区间可写为 $[\hat q_{\alpha/2}(x),\hat q_{1-\alpha/2}(x)]$，再用校准残差调整上下界。迁移到多候选几何时，应把 conformity 定义在 hidden surface error、candidate set coverage 或 SDF sign disagreement 上，而不是把像素置信度直接当几何概率。</p>
-<h3>7. 按“问题→实验设计→答案”解读实验</h3>
-<p>论文在回归数据集上证明自适应区间具有有效 coverage，并展示比恒定宽度 conformal 方法更短的区间。它提供的是统计决策机制，不是视觉/三维补全实验。</p>
-<h3>8. 论文真正留下的结论</h3>
-<p>源证据支持“用独立校准残差控制集合覆盖”；不支持 coverage 自动适用于结构相关缺失、跨实例 OOD 或多峰后验。</p>
-<h3>9. 最脆弱的隐含前提</h3>
-<p>需要独立校准集、与部署遮挡机制相近的风险标签和可排序的候选/区间输出。若训练中每类物体只有一种背面，校准只能准确地校准错误先验。</p>
-<h3>10. 一周内可运行的最小复现实验</h3>
-<p>40 个对象×随机删点/真实遮挡/接触遮挡，比较 raw score、temperature、CQR；报告 hidden coverage、set size、visible consistency、OOD coverage。</p>
-<h3>11. 能挑战主张的最强反例</h3>
-<p>同一正面可对应两种背面，而校准集只包含一种时，模型会给错误候选一个覆盖看似正常的概率；另一反例是大量候选无上限地扩大集合，coverage 上升但决策无用。</p>
-<h3>12. 非增量后续方向与深层诊断卡</h3>
-<p>推荐作为高优先评估护栏和拒答 baseline；先做 leave-one-view-out 校准，再检验遮挡机制 shift。不能把 conformal coverage 写成完整三维真实恢复证明。</p>
-<p><strong>ARIS ideas（均未运行）：</strong></p>
-<p>1. <strong>hidden-surface CQR</strong>：步骤=用后续视角验证 hidden SDF 误差，训练上下分位数并做 conformal residual 校准。；假设=覆盖目标固定时，难遮挡样本会得到更宽但更诚实的集合。；最小实验=同可见面异背面、三种遮挡协议、固定 backbone。；阳性=coverage 接近目标且集合大小随不可辨识度增长。；阴性=删除校准仍同样覆盖，说明收益来自分位数而非 conformal。；无信号=没有后续真值或候选不含真解时不能声称 coverage。；贡献=把 amodal 输出改成有覆盖目标的候选集。；风险=marginal coverage 掩盖 instance-level failure。；与原论文关系=直接迁移 CQR 的分位数+校准。。</p>
-<p>2. <strong>遮挡机制 shift 校准</strong>：步骤=校准集用随机 mask，测试用接触/结构相关遮挡，测 coverage drift 并按机制分层再校准。；假设=missingness shift 会破坏单一 conformal 阈值。；最小实验=三种 train/test mismatch，匹配候选数与参数。；阳性=机制分层校准恢复覆盖，统一阈值失败。；阴性=所有阈值都失败，说明候选表达不足。；无信号=遮挡对候选无新增区分时保持宽集合。；贡献=把 coverage 与缺失机制显式连接。；风险=需要足够的真实机制标签。；与原论文关系=针对 CQR 的 exchangeability 前提。。</p>
-<p>3. <strong>coverage 驱动主动观测</strong>：步骤=当校准后的 hidden coverage 低于阈值时请求新视角/触觉；否则保留候选集。；假设=与固定动作预算相比，coverage trigger 更少浪费无信息动作。；最小实验=8 个视角、K=4 候选、固定动作成本。；阳性=相同 hidden coverage 下动作数更少。；阴性=动作选择无差异，说明 calibration 没有转化为信息增益。；无信号=所有动作都无法区分候选，系统拒答。；贡献=将统计覆盖转成 active amodal policy。；风险=coverage 只能是边际而非因果信息增益。；与原论文关系=连接 conformal 与主动感知。。</p>
-<h3>2. Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances</h3>
-<p><strong>源领域与方法家族：</strong> 最优传输与分布匹配；entropic optimal transport / Sinkhorn-Knopp scaling。</p>
-<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
-<h3>1. 问题和实际重要性</h3>
-<p>源任务的直接困难是经典 optimal transport 的线性规划成本高。第一层根因是点集对应未知，第二层根因是欧氏逐点损失把质量搬运和结构匹配混为一谈。非模态中，跨视角点云、候选表面和部件 token 的对应同样未知且存在多对多关系。</p>
-<h3>2. 相关工作为何不够</h3>
-<p>Chamfer/ICP 常把最近邻当作唯一匹配，容易把遮挡边界、重复部件或相似实例错误对齐；Sinkhorn 用熵正则把匹配变成平滑的 transport plan，并可用矩阵缩放高效计算。</p>
-<h3>3. 反向重建作者的思考路径</h3>
-<p>源点云/voxel mass + 相机变换 + visibility mask → cost matrix/transport plan → entropic OT loss 与 observed hard constraints → 软匹配跨视角证据、减少错误复制 → 一致表面/候选重排；若质量分布或 cost metric 错，软匹配会把不该对应的部分平均起来。</p>
+<p>在校准与测试对象可交换、预测事件预先固定时，用独立分数分位数校正区间，可审计覆盖与宽度。它不提供逐实例条件保证，不能凭区间中心认定真实背面；有限查询事件也不自动覆盖整张mesh。</p>
+<h3>5. 具体输入走源方法 pipeline</h3>
+<p>输入训练回归对(X,Y)→proper-training拟合上下分位数→独立校准集计算有符号区间越界分数→取有限样本修正分位数→新输入输出自适应区间。训练是pinball loss；校准不是再次优化测试真值。</p>
+<h3>6. 公式、变量与优化行为</h3>
+<p>【源事实】$\rho_\tau(r)=\max(\tau r,(\tau-1)r)$。校准分数 $E_i=\max(\hat q_{lo}(X_i)-Y_i,Y_i-\hat q_{hi}(X_i))$ 可为负，故可收窄区间。m个校准样本取序号 $k=\lceil(m+1)(1-\alpha)\rceil$ 的有序分数 Q，k&gt;m时按无穷处理，输出 $[\hat q_{lo}(x)-Q,\hat q_{hi}(x)+Q]$。保证依赖校准/测试交换性，是边际标量覆盖，非逐实例条件覆盖。</p>
+<h3>7. 问题→实验设计→答案</h3>
+<p>问题→能自适应且更短吗？设计→异方差模拟与标准/局部自适应conformal比较；答案→CQR更短且适应难度。问题→真实数据是否保持？设计→11个回归数据集、20次划分、alpha=0.1，森林/神经网络及未校准分位数基线；答案→近目标覆盖下平均区间更短，未校准分位数可能过覆盖或欠覆盖。没有amodal实验。</p>
+<h3>8. 论文留下的结论及证据边界</h3>
+<p>输入相关分位数加独立校准把区间效率与声明的边际覆盖事件联系起来；它不自动产生逐实例条件保证。</p>
+<p>边际区间覆盖不创造新测量或实例唯一解。</p>
+<h3>9. 最脆弱前提和失效根因</h3>
+<p>训练/调参与校准分开，校准/测试对象须满足交换性，并固定查询与预测事件。真实遮挡可能依赖隐藏结构，造成分布变化；缺少某类背面的校准集无法为该类部署保证覆盖。区间很宽可满足统计事件却无任务效用。</p>
+<h3>10. 一周内最小判别实验</h3>
+<p>【未运行】40个留出完整对象中20校准、20测试，训练另用对象；32固定查询，随机缺失/接触遮挡/形状相关遮挡。源移植：各点标量CQR；改造：每对象最大分数校准32点同时覆盖；删除：相同预测Q=0，另用均值代最大。所有组共享骨干/头、标注、对象、查询和预测，只改后处理，报告开销与对象bootstrap区间；20校准只是可行性小样本，不能给可靠细分组保证。阳性：同时覆盖改善且宽度仍有信息；阴性：只能靠无限宽或shift下失效；无信号：不校准亦等效，未证明校准增益。</p>
+<h3>11. 最强反例</h3>
+<p>两类背面有相同正面，校准只含第一类而部署转为第二类；交换性失效，不能沿用覆盖保证。另一个反例是靠近乎全空间的集合获得总体覆盖，却无法支持任何形状决策。</p>
+<h3>12. 机制迁移与非增量方向</h3>
+<p>对象级固定查询的校准评估为高优先试验；作为部署拒答或完整形状集合为有条件试验，先定义预测事件、取得独立隐藏真值并检验交换性。后续视角只标实际显露区域，不能靠leave-one-view-out直接保证整形状覆盖。</p>
+<p>【未运行方向，新颖性未确认】把需覆盖的事件改为任务关键拓扑，而非每体素值：候选邻域必须同时包含连接/孔洞谓词，检验几何距离很小但功能拓扑错误时的集合效用。脆弱前提是SDF距离能代表完整形状风险；新事件需独立校准论证。</p>
+<p><strong>必要条件：</strong> 隐藏真值或后续视角、独立校准样本、固定 coverage target、候选质量与集合大小指标。</p>
+<p><strong>目标完整流程（研究假设，未运行）：</strong> 【未运行假设】椅背被挡的RGB-D→冻结补全骨干→两个分位数头预测32个输入决定的隐藏查询点SDF区间→以每对象最大越界分数校准整个有限查询集合→保留区间与原候选，而不把区间中心当真实背面。测量表面/自由空间在传感器容差内保留。训练需对象不重叠的完整SDF；校准需完整隐藏真值，后续视角只标它实际显露的区域。成本是双头、校准标注与32点评分。有限查询覆盖不能自动传递给mesh或删后的有限候选库。</p>
+<p><strong>源变量→目标变量：</strong></p>
+<table>
+<thead>
+<tr>
+<th>源变量</th>
+<th>目标结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>可见RGB-D、对象姿态、三态mask和固定查询坐标</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>该查询处完整真值SDF</td>
+</tr>
+<tr>
+<td>q_lo/q_hi</td>
+<td>隐藏SDF两分位数头</td>
+</tr>
+<tr>
+<td>一个校准样本</td>
+<td>一个独立对象，不能把相关体素充作独立对象</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分模块因果链：</strong></p>
+<ul>
+<li>
+<p>回归训练对→上下条件分位数→pinball loss→输入相关宽度→异方差适应；分位数表达不足或训练稀有拓扑缺失时变宽但不多峰。</p>
+</li>
+<li>
+<p>独立校准对象→有符号最大越界分数→有限样本分位数→修正区间→声明的边际覆盖事件；结构相关遮挡shift破坏交换性。</p>
+</li>
+</ul>
+<p><strong>三个方向的适用性：</strong></p>
+<ul>
+<li>
+<p>2D_amodal：可校准指定隐藏边界坐标或完整mask分数，未覆盖隐藏外观。</p>
+</li>
+<li>
+<p>visible_3D：有真值时可校准观测表面误差。</p>
+</li>
+<li>
+<p>complete_3D_amodal：有限隐藏SDF集合可定义覆盖；完整形状事件要另构造。</p>
+</li>
+</ul>
+<p><strong>术语：直觉 / 作用 / 删除 / 失败：</strong></p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>机制解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quantile head</td>
+<td>按输入调宽；去掉变点估计加全局半径；多峰拓扑可能只剩宽带。</td>
+</tr>
+<tr>
+<td>conformity score</td>
+<td>有符号越界量；截为非负将删掉原文收窄行为。</td>
+</tr>
+<tr>
+<td>exchangeability</td>
+<td>校准与测试可互换；真实遮挡按形状选择缺失时随机mask校准可能失效。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>近年相关研究与查新边界：</strong></p>
+<ul>
+<li>
+<p><a href="https://proceedings.mlr.press/v238/rossellini24a.html">Integrating Uncertainty Awareness into Conformalized Quantile Regression</a>（2024）：UACQR区分随机性与分位数估计不确定性；不能据此承诺amodal条件覆盖。 核验范围：原始摘要已核。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2612.01731">Where and How Far: Geometry-Aware Completion for Amodal Segmentation</a>（2026）：RGB与可见mask上的二维SDF形状通道与正边界解码，提供结构化形状比较；不提供完整三维、候选覆盖或物理辨识证据。 核验范围：二级代理核验问题与方法4.1–4.5；主代理复核标题；未运行。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+</ul>
+<h3>ARIS ideas：文献调研后生成，均未运行</h3>
+<h4>Idea 1：把校准单位改成整个隐藏查询集合</h4>
+<p><strong>方法步骤：</strong> 固定输入规则选32个隐藏SDF查询；拟合上下分位数；每个独立对象仅贡献一个最大有符号越界分数，再取有限样本分位数，同时覆盖该有限查询向量。</p>
+<p><strong>假设：</strong> 逐体素边际覆盖会掩盖同一物体上至少一处失败；对象最大分数能对准明确的联合预测事件，但集合可能变得无用地宽。</p>
+<p><strong>最小实验（未运行）：</strong> 源为随机单查询CQR；改造为对象最大越界CQR；删除为同对象平均分数。预测、校准身份、32查询和标签完全相同，目标覆盖90%；约200独立校准对象作正式计划，20对象仅作代码可行性检查。报对象同时覆盖与不确定体积，不把有限点保证外推整mesh。</p>
+<p><strong>监督与成本：</strong> 需要完整隐藏SDF标签和独立对象；公共分位数头只训练一次，校准CPU可行。标注与预测开销各组共享，实际成本未测。</p>
+<p><strong>阳性解释：</strong> 联合覆盖达到目标且宽度仍区分难易，支持改变校准事件。</p>
+<p><strong>阴性解释：</strong> 必须几乎全空间才能覆盖，说明统计有效但任务效用不足；交换性破坏时也可能欠覆盖。</p>
+<p><strong>无信号解释：</strong> 原逐点方案已具有相同联合覆盖和宽度，无证据支持改造。</p>
+<p><strong>贡献与源文关系：</strong> 将保证事件与完整实例评价单位对齐。；借用CQR校准逻辑，但向量最大分数事件需单独陈述交换性论证。</p>
+<p><strong>风险与最强反例：</strong> 相关体素不能伪增对象样本量，输入查询规则不得依赖测试真值。；细连接只占一个关键查询，联合覆盖需要很宽区间，仍不保证查询间拓扑。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Simultaneous object containment may require nearly useless sets. The proposed object score needs its own explicit exchangeability-based construction; scalar CQR results do not automatically transfer to correlated voxels. (<a href="https://arxiv.org/abs/1905.03222">arxiv.org</a>)</p>
+<p><strong>选择依据：</strong> Assumption: voxel coverage represents whole-object reliability. Counterfactual: increase correlated query points without adding calibration objects. Bridge: measure hidden-field containment and set width.；新颖性未确认。</p>
+<h4>Idea 2：遮挡机制变化是否破坏校准</h4>
+<p><strong>方法步骤：</strong> 冻结分位数预测，以随机mask校准、接触/形状相关遮挡测试；只改变校准对象的遮挡机制组成；机制分层校准作为后续有条件比较，不能预设其能修复任意shift。</p>
+<p><strong>假设：</strong> 缺失依赖隐藏形状时，随机缺失校准与部署对象不再可交换，可能在相同总体覆盖下出现严重组内欠覆盖。</p>
+<p><strong>最小实验（未运行）：</strong> 使用同一骨干、32查询点、对象级最大分数与同数量完整标签；比较源随机校准、等标注机制匹配校准、打乱机制分组；对象拆分、参数、候选与预测次数一致。报总体/组内同时覆盖、宽度和对象bootstrap区间；小样本不作组内保证。</p>
+<p><strong>监督与成本：</strong> 需独立完整SDF与遮挡机制标签；训练另用对象，校准不能看测试真值，后处理主要为CPU评分。代表性标签获取成本另记。</p>
+<p><strong>阳性解释：</strong> 只改变校准机制就改变特定组欠覆盖，且匹配机制后改善，支持分布前提的作用。</p>
+<p><strong>阴性解释：</strong> 匹配后仍欠覆盖，需检查有限样本、事件定义、查询泄漏与实现；不能仅归咎候选表达。</p>
+<p><strong>无信号解释：</strong> 覆盖差异落在对象采样误差内，当前数据未证实shift影响。</p>
+<p><strong>贡献与源文关系：</strong> 对真实遮挡的交换性前提做可控压力测试。；挑战CQR保证在amodal部署中的条件，不改变其原始标量定理。</p>
+<p><strong>风险与最强反例：</strong> 机制分组过细使有效校准量不足；分层不能保证未见拓扑覆盖。；同一正面可对应两种背面，而校准集只包含一种时，模型会给错误候选一个覆盖看似正常的概率；另一反例是大量候选无上限地扩大集合，coverage 上升但决策无用。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Mechanism labels and within-group exchangeability are required; stratification cannot generally repair arbitrary distribution shift.</p>
+<p><strong>选择依据：</strong> Assumption: calibration survives changed missingness. Counterfactual: random versus contact-dependent occlusion with fixed objects. Bridge: quantify deployment coverage failure before proposing recalibration.；新颖性未确认。</p>
+<h4>Idea 3：校准离散形状模式，避免用一个包络填平歧义</h4>
+<p><strong>方法步骤：</strong> 冻结产生4个连贯形状的生成器；将真隐藏几何到最近候选的距离R作为标量响应；拟合条件上分位数并独立校准半径，预测集合为4个形状邻域的并。</p>
+<p><strong>假设：</strong> 互斥拓扑用坐标区间包络可能纳入大量无效中间形状；候选邻域有机会以相同覆盖更有效率，但依赖选定几何距离。</p>
+<p><strong>最小实验（未运行）：</strong> 源为同4候选构成的坐标分位数包络；改造为最近候选距离校准的邻域并；删除为四中心替换成平均形状，保留4次预测。相同校准对象、距离、标签和覆盖目标；比较真实集合包含率、效率及无效中间拓扑，半径不可用测试标签调。</p>
+<p><strong>监督与成本：</strong> 完整形状用于校准与评价；4候选预测全部组共享。额外为距离计算与半径头，标注成本和运行时间未测。</p>
+<p><strong>阳性解释：</strong> 同覆盖下减少无效中间结构，并在新视角到来时保留正确模式。</p>
+<p><strong>阴性解释：</strong> 距离小但关键拓扑错误，或半径大到各邻域合并，表示没有实际优势。</p>
+<p><strong>无信号解释：</strong> 所测歧义只是连续形变，包络已足够，不能声称模式表示普遍优越。</p>
+<p><strong>贡献与源文关系：</strong> 检验集合几何而非仅报告覆盖百分比。；将标量分位数校准用于形状距离；原CQR并未验证这种形状表示。</p>
+<p><strong>风险与最强反例：</strong> 集合效率度量困难，候选缺真模式及几何距离忽略薄部件。；断裂连接与完整连接Chamfer距离很小，距离覆盖正确而功能拓扑仍错误。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Nearest-shape metric coverage can miss task-critical topology, and candidate-set efficiency is difficult to measure.</p>
+<p><strong>选择依据：</strong> Assumption: one interval envelope efficiently represents multiple completions. Counterfactual: disconnected topology alternatives versus continuous deformations. Bridge: compare mode-preserving shape sets at matched containment.；新颖性未确认。</p>
+<h3>深层诊断卡</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>隐藏错误却给很窄区间。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>覆盖单位/尺度不合适。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>相关体素伪增样本与缺失机制shift破坏保证前提。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>分位数拟合后独立校准。</td>
+</tr>
+<tr>
+<td>隐含前提</td>
+<td>对象交换性与固定预测事件。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>未见拓扑、接触遮挡、查询选择依赖测试真值。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>对象独立拆分、隐藏真值、有限查询规则。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>校准只含一种背面、测试同正面另一背面，分组查看欠覆盖。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>边际区间覆盖不创造新测量或实例唯一解。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>去重来源与核验范围：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/html/1905.03222">https://arxiv.org/html/1905.03222</a>：§§2–6、Algorithm1、Theorem1与实验已核；未下载PDF</p>
+</li>
+<li>
+<p><a href="https://github.com/yromano/cqr">https://github.com/yromano/cqr</a>：作者代码入口核实，未执行</p>
+</li>
+</ul>
+<h2>泛读 2：Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances</h2>
+<p><strong>原始出处：</strong> <a href="https://arxiv.org/abs/1306.0895">arxiv:1306.0895</a>；NeurIPS 2013；原始发表 2013-06-04，发表年份 2013，发表月份 2013-06；阅读归档 2026-12。</p>
+<p><strong>源领域 / 方法家族：</strong> 最优传输与分布匹配 / entropic optimal transport / Sinkhorn-Knopp scaling</p>
+<p><strong>为何选择：</strong> 它提供一个把两组点/体素分布对齐的可计算机制，适合解决跨视角重建里“同一表面证据如何匹配”而非只比较逐点距离。</p>
+<p><strong>证据状态：</strong> 原始全文HTML的方法/实验核验；精读另有PDF逐段/图表核验。来源范围逐条记录；未运行模型或迁移。</p>
+<h3>1. 问题、重要性与两层根因</h3>
+<p>【源事实】几何感知的直方图比较用精确运输线性规划，成对计算昂贵。【解释】第一层根因：全局耦合质量分配难以逐点独立求解；第二层根因：精确优化形式不能直接利用重复矩阵运算。未知对应是目标任务的同构，原文不是针对Chamfer或遮挡提出。</p>
+<h3>2. 既有工作为何不够</h3>
+<p>原文针对精确EMD计算和其他直方图距离；Chamfer/ICP是本任务的目标比较，不是作者原文主要基线。</p>
+<h3>3. 重建作者可能的思考路径</h3>
+<p>【解释】若每对直方图都解通用线性规划太慢，先寻找能以矩阵运算反复求解的平滑目标；熵正则给出正核和行列缩放。目标有真实缺失时还要重新检查质量守恒。</p>
 <h3>4. 核心直觉</h3>
 <p>熵正则允许在对应不确定时保留软 transport plan，计算上比线性规划更可承受；它解决匹配和效率问题，不会自动解决实例身份或隐藏拓扑。</p>
-<h3>5. 真实输入走完整 pipeline</h3>
-<p>多视角点/voxel 证据 + object-frame pose → visibility-masked transport plan → observed-only OT 与候选重排 → 跨视角对应更稳定、未知区不被平均 → visible consistency 改善；失效触发器是错误姿态、重复部件和质量错配。</p>
-<h3>6. 公式、变量和优化行为</h3>
-<p>目标可用 $\mathrm{OT}_\varepsilon(a,b)=\min_{\pi\in\Pi(a,b)}\langle C,\pi\rangle+\varepsilon\mathrm{H}(\pi)$，Sinkhorn 通过交替缩放求 $\pi$。迁移需把 observed/occluded/unknown 质量分开，不能让未知区向任意可见点自由搬运。</p>
-<h3>7. 按“问题→实验设计→答案”解读实验</h3>
-<p>论文证明熵正则的 OT 距离可比线性规划快很多，并在 MNIST retrieval 上比较效果。它没有验证三维重建或 amodal hidden surface。</p>
-<h3>8. 论文真正留下的结论</h3>
-<p>支持“对应未知时用可计算的软 transport plan”；不支持熵平滑本身能判断真实跨视角同一实例或恢复不可见拓扑。</p>
-<h3>9. 最脆弱的隐含前提</h3>
-<p>需要可靠坐标/姿态、合理 cost matrix、质量归一化和对遮挡区的 mask；重复纹理、非刚体、不同尺度或错误相机姿态会造成错误质量搬运。</p>
-<h3>10. 一周内可运行的最小复现实验</h3>
-<p>30 个多视角对象，比较 Chamfer、ICP、Sinkhorn、mask-aware Sinkhorn；固定点数、温度和迭代数，报告 visible alignment、hidden leakage、跨实例错误率和运行时间。</p>
-<h3>11. 能挑战主张的最强反例</h3>
+<h3>5. 具体输入走源方法 pipeline</h3>
+<p>输入两个归一化直方图r,c及bin距离矩阵M→熵正则运输→K的行列交替缩放→得到满足边缘的耦合P→以运输成本作为距离比较→用于MNIST分类核。原文是分类，不是检索。</p>
+<h3>6. 公式、变量与优化行为</h3>
+<p>【源事实】$U(r,c)=\{P\ge0:P\mathbf1=r,P^T\mathbf1=c\}$，$h(P)=-\sum_{ij}P_{ij}\log P_{ij}$。$P^\lambda=\arg\min_U\langle P,M\rangle-h(P)/\lambda$，$K=\exp(-\lambda M)$，$P=\operatorname{diag}(u)K\operatorname{diag}(v)$。若写epsilon与Shannon H，符号必须为 $\langle P,M\rangle-\varepsilon H(P)$。原文报告 $d_M^\lambda=\langle P^\lambda,M\rangle$，不含熵罚项；不能把实践量一概宣称满足全部距离公理。</p>
+<h3>7. 问题→实验设计→答案</h3>
+<p>问题→熵正则运输是否有预测价值？设计→20x20归一化MNIST直方图、距离核多类SVM及重复交叉验证；答案→优于所比距离（含EMD）。问题→接近EMD吗？设计→增大lambda；答案→成本趋近但实际设置仍不同。问题→计算如何扩展？设计→合成直方图维度、CPU/GPU及EMD求解器对比；答案→作者报告显著速度优势，不能外推本次点云运行时间。</p>
+<h3>8. 论文留下的结论及证据边界</h3>
+<p>熵正则使全局质量耦合能用矩阵缩放高效近似求解；平衡源问题并未处理目标中的真实未匹配表面。</p>
+<p>低运输成本不等于隐藏拓扑真值，熵不是后验。</p>
+<h3>9. 最脆弱前提和失效根因</h3>
+<p>平衡源问题要求归一化、兼容边缘与合理代价；部分表面目标必须改成真正允许未匹配质量的可行问题。相机/身份错误、重叠量m误估、对称部件与代价尺度失衡会导致错配；遮挡mask本身不能解除行列质量守恒。</p>
+<h3>10. 一周内最小判别实验</h3>
+<p>【未运行】30对象：10调重叠阈值、20测试；变化重叠、遮挡者污染、姿态噪声与同前面异背面。源移植balanced熵运输；改造visibility partial运输；删机制用同可见性最近邻，另恢复balanced边缘。共享冻结特征、256点、4候选、初始姿态及pair-cost和wall-time上限；比较质量-时间曲线并报边缘残差，不给改造额外迭代。阳性：低重叠下误匹配降低且真候选保留；阴性：仅丢难点致表面误差/真解拒绝变坏；无信号：全重叠等效符合机制。</p>
+<h3>11. 最强反例</h3>
 <p>两张椅子的前腿点云很相似，OT 可能把左腿对应到另一实例右腿；若给 hidden 区过大质量，最小 transport cost 会偏好平滑平均形状。</p>
-<h3>12. 非增量后续方向与深层诊断卡</h3>
+<h3>12. 机制迁移与非增量方向</h3>
 <p>推荐为 visible 3D 和跨视角部件对齐的有条件试验；对完整 amodal 只作为 matching loss，不能替代后验多解和观测证据。</p>
-<p><strong>ARIS ideas（均未运行）：</strong></p>
-<p>1. <strong>visibility-masked OT</strong>：步骤=将可见、遮挡、unknown 分成三种 mass，transport 只让可见证据匹配到同一 object-frame 支持。；假设=mask-aware OT 比 Chamfer 更少把遮挡边界复制到目标表面。；最小实验=同一对象三视角+相似异实例，固定点数与迭代预算。；阳性=visible reprojection 和 cross-view correspondence 提升，hidden leakage 下降。；阴性=普通 Chamfer 同样改善，说明收益来自点数/正则而非 transport。；无信号=姿态误差主导时 OT 不应被解释为几何恢复。；贡献=把 evidence provenance 写入点集匹配。；风险=cost matrix 可能编码错误先验。；与原论文关系=直接改造 Sinkhorn loss。。</p>
-<p>2. <strong>候选后验 transport</strong>：步骤=在 K 个完整候选之间计算 observed-only OT residual，再用残差重排候选而不平均 hidden geometry。；假设=候选重排比单一 OT barycenter 更能保持多解。；最小实验=双背面对象、K=4、两次新视角更新。；阳性=新证据淘汰错误候选，未观测区仍多峰。；阴性=输出收缩为 barycenter，说明 OT 被误用作生成器。；无信号=所有候选在可达证据上同残差，保持 posterior。；贡献=区分 transport matching 与 hidden completion。；风险=候选渲染和质量归一化成本高。；与原论文关系=将 OT 从点集 loss 提升为 belief update。。</p>
-<p>3. <strong>最强匹配反例</strong>：步骤=交换左右对称部件、遮挡一条细长结构、加入相邻同类实例，比较 OT plan 与真实 correspondence。；假设=soft plan 会在重复结构和错误姿态下出现高熵但错误匹配。；最小实验=控制结构重复、姿态误差与遮挡比例。；阳性=identity/part gate 能拒绝错误高熵匹配。；阴性=无 gate 的 OT 已足够，说明反例不触发。；无信号=没有可区分证据时应报告匹配不确定而非硬对齐。；贡献=为跨视角 OT 迁移定义可证伪边界。；风险=人工反例过于合成。；与原论文关系=检验熵正则的解释边界。。</p>
-<h3>3. Graph networks as learnable physics engines for inference and control</h3>
-<p><strong>源领域与方法家族：</strong> 物理推断、图表示与可微规划；object/relation-centric graph networks and differentiable rollout。</p>
-<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
-<h3>1. 问题和实际重要性</h3>
-<p>源任务要从场景状态推断相互作用并预测未来。第一层根因是像素/状态向量把对象与关系混成不可解释的黑箱；第二层根因是没有关系结构时，模型可用短期相关性绕开真正的接触、支撑和碰撞约束。</p>
-<h3>2. 相关工作为何不够</h3>
-<p>普通 CNN/MLP 能拟合轨迹，却在对象数量、形状和关系变化时泛化差；图网络用节点/边的组合归纳偏置，并支持可微 system identification 与 trajectory optimization。</p>
-<h3>3. 反向重建作者的思考路径</h3>
-<p>目标中可见部件/接触/支撑 → object-relation graph → 物理一致性、重投影和关系 rollout loss → 推理时筛掉穿插/悬空/不连通候选 → 结构可行的完整形状；若场景动力学或材料边界条件错，约束会排除真解。</p>
+<p>【未运行方向，新颖性未确认】共同输出可对应证据与不可辨识形状的等价类：对应求解只解释实际可观测质量，未见拓扑保留独立候选，不把一个低运输成本合成单形状。用可见对称×隐藏拓扑的正交干预决定何时对应信息足以收缩形状类。</p>
+<p><strong>必要条件：</strong> 可靠坐标/身份、相机可见性、可行partial求解器及独立调参的匹配质量m；mask alone不能修复balanced边缘。</p>
+<p><strong>目标完整流程（研究假设，未运行）：</strong> 【未运行假设】两RGB-D视图只看到椅子不同子集，固定4个完整CAD候选。共同坐标采样候选/实测各256点，计算相机可见性与实例门；使用真正的partial transport约束 $P\mathbf1\le r,P^T\mathbf1\le c,\sum P=m$，匹配量m只由调参对象的重叠规则确定；不是给balanced Sinkhorn的代价加mask就称partial。仅从允许对应更新姿态并评分，不把未观测椅背拉向前腿。监督可由合成几何产生可见性，隐藏真值只用于训练/评估；成本为每候选O(NM)代价存储与求解，多候选增加常数。</p>
+<p><strong>源变量→目标变量：</strong></p>
+<table>
+<thead>
+<tr>
+<th>源变量</th>
+<th>目标结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r,c</td>
+<td>候选表面点与测量点质量</td>
+</tr>
+<tr>
+<td>M_ij</td>
+<td>相机变换后几何/特征代价</td>
+</tr>
+<tr>
+<td>P_ij</td>
+<td>候选对实测对应质量</td>
+</tr>
+<tr>
+<td>未匹配质量</td>
+<td>当前真正不可见表面或身份mask外遮挡者，不能强配</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分模块因果链：</strong></p>
+<ul>
+<li>
+<p>直方图+几何代价→熵正则耦合→边缘约束优化→矩阵缩放软分配→快速几何感知比较；质量不等/支持不兼容则失效。</p>
+</li>
+<li>
+<p>目标部分表面→可见性和允许未匹配质量→partial目标→只解释实测支持→减少错误拉拢；m估小会丢难点，m估大又强制错配。</p>
+</li>
+</ul>
+<p><strong>三个方向的适用性：</strong></p>
+<ul>
+<li>
+<p>2D_amodal：条件性用于可见部件/边界关联，不能直接给隐藏mask。</p>
+</li>
+<li>
+<p>visible_3D：适用部分点云配准/融合。</p>
+</li>
+<li>
+<p>complete_3D_amodal：只给观测一致性评分，不产生未见背面。</p>
+</li>
+</ul>
+<p><strong>术语：直觉 / 作用 / 删除 / 失败：</strong></p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>机制解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coupling</td>
+<td>全局质量分配；去掉用最近邻会多点塌到一点；对称时仍多解。</td>
+</tr>
+<tr>
+<td>marginals</td>
+<td>规定每点必须匹配多少；部分观测需允许未匹配；完全放开会零匹配退化。</td>
+</tr>
+<tr>
+<td>entropy temperature</td>
+<td>软化对应便于缩放；太大模糊表面，太小数值困难；plan熵不是隐藏形状不确定性。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>近年相关研究与查新边界：</strong></p>
+<ul>
+<li>
+<p><a href="https://link.springer.com/article/10.1007/s43670-025-00097-1">Partial transport for point-cloud registration</a>（2025）：讨论非刚体partial与sliced运输；算法需clean point count等先验，不能用测试真重叠调m。 核验范围：原始HTML摘要及§§2–4核验。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+<li>
+<p><a href="https://proceedings.mlr.press/v267/lee25e.html">Unpaired Point Cloud Completion via Unbalanced Optimal Transport</a>（2025）：已有OT用于补全，不能声称首次；需进一步核验其观测机制。 核验范围：主代理已复核正式proceedings标题；二级生成器提供关联，主代理未全文复核，限查新线索。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+</ul>
+<h3>ARIS ideas：文献调研后生成，均未运行</h3>
+<h4>Idea 1：重复部件与相邻实例的匹配反例</h4>
+<p><strong>方法步骤：</strong> 固定点数和噪声，分别交换左右对称部件、遮挡细杆、加入邻近同类实例；用真实对应检查运输plan，而不把plan熵当可靠性。</p>
+<p><strong>假设：</strong> 全局软分配仍可能在对称与身份错误时错配；实例门或部分质量只能在提供可区分证据时有帮助。</p>
+<p><strong>最小实验（未运行）：</strong> 源balanced熵运输、目标visibility partial运输、同参数打乱身份/可见性门；共享256点、4候选、代价、温度调参次数和求解预算。对照真对应错误、可见点召回、真候选误拒与hidden塌缩；全重叠另作阴性对照。</p>
+<p><strong>监督与成本：</strong> 合成相机提供对应真值只用于评价，不能输入某一组；计每组代价矩阵、全部求解时间和内存。</p>
+<p><strong>阳性解释：</strong> 真实对应错配减少且可见点召回不靠丢点换取，支持目标约束。</p>
+<p><strong>阴性解释：</strong> 只降低熵而真实错配不变，或因错误身份门误拒真解。</p>
+<p><strong>无信号解释：</strong> 对称观测无法区别左右时各方法同样保留歧义，这是不可辨识性而非算法失败。</p>
+<p><strong>贡献与源文关系：</strong> 把对应错误与隐藏形状错误分开审计。；针对Sinkhorn源分配假设在部分实例证据中的反例。</p>
+<p><strong>风险与最强反例：</strong> 人工对称可能无法代表真实传感器误差，需自然遮挡对照。；两张椅子的前腿点云很相似，OT 可能把左腿对应到另一实例右腿；若给 hidden 区过大质量，最小 transport cost 会偏好平滑平均形状。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Handcrafted symmetry cases may not predict realistic failures; evaluate actual correspondence errors rather than treating plan entropy as reliability.</p>
+<p><strong>选择依据：</strong> Assumption: soft correspondence remains valid under repeated parts. Counterfactual: swap symmetric parts and nearby instance identities. Bridge: identify when cross-view matching corrupts complete-object geometry.；新颖性未确认。</p>
+<h4>Idea 2：允许未见表面质量不匹配</h4>
+<p><strong>方法步骤：</strong> 把候选投到实际相机，估计应见表面和实例门；使用行列不等式与固定匹配质量m的真正partial transport；只据可对应测量调姿态/排序，未见质量不被拉向可见前腿。</p>
+<p><strong>假设：</strong> 平衡质量守恒与部分可见结构不兼容，解除强匹配应减少隐藏面塌到可见面；但也可能借未匹配掩盖困难证据。</p>
+<p><strong>最小实验（未运行）：</strong> 源为全候选与实测点balanced运输；改造为可见性partial运输；删除为同partial求解器打乱等深点可见标签，另加mask-only balanced对照。共享256点、特征、温度调参、4候选和wall-time上限；m仅在调参对象确定。测hidden-to-visible塌缩及匹配可见召回/真解保留。</p>
+<p><strong>监督与成本：</strong> 合成深度/相机供可见性，不需额外人工对应；所有组预算含代价构建与求解，未实测GPU时间。</p>
+<p><strong>阳性解释：</strong> 低重叠时错误拉拢减少，且实测支持与真候选保留不下降。</p>
+<p><strong>阴性解释：</strong> 只因m过小丢弃难点，或错误可见性排除真候选，不支持几何恢复。</p>
+<p><strong>无信号解释：</strong> 全重叠时与balanced等效，符合改造只针对部分观测的预期。</p>
+<p><strong>贡献与源文关系：</strong> 定位质量守恒错配，而非把软对应解释成生成能力。；改变原Sinkhorn可行集；不能称仅加mask的原算法。</p>
+<p><strong>风险与最强反例：</strong> m与身份未知、可行性/收敛问题及代价尺度错配。；真重叠被低估时，算法完全忽略唯一可区分的细杆测量。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Unmatched mass can let the solver ignore difficult visible evidence; require visible-point recall alongside hidden-collapse measurements.</p>
+<p><strong>选择依据：</strong> Assumption: balanced mass is appropriate for partial observations. Counterfactual: vary occlusion with fixed object and noise. Bridge: test whether unmatched hidden mass prevents completion collapse.；新颖性未确认。</p>
+<h4>Idea 3：区分对应歧义与隐藏形状歧义</h4>
+<p><strong>方法步骤：</strong> 四候选各有独立运输plan；将plan熵和候选间差异分别记录；独立改变可见表面对称和背面拓扑，再给一帧区分视图。</p>
+<p><strong>假设：</strong> 软对应熵主要受匹配代价和温度影响，不应自动解释为完整形状的不确定性。</p>
+<p><strong>最小实验（未运行）：</strong> 源忠实plan输出之上的待检验启发式：平均几何后以plan熵打分；改造为4plan和独立候选评分；删除为揭示前平均候选权重。每组同4候选、4次运输、温度与求解上限；检查两种干预能否被区分及显露后真模式保留。启发式可靠性规则均非源论文主张。</p>
+<p><strong>监督与成本：</strong> 需合成真实对应与隐藏拓扑标签供评价；固定候选无需训练生成器。重复求解纳入共享预算，时间未测。</p>
+<p><strong>阳性解释：</strong> 对应歧义只改变匹配诊断，背面歧义独立改变候选集，新增测量可选对模式。</p>
+<p><strong>阴性解释：</strong> 两个分数始终混淆，或权重只是未经校准的残差排名，不支持可信区分。</p>
+<p><strong>无信号解释：</strong> 数据中的两种歧义仍相关，无法归因，需重新设计干预。</p>
+<p><strong>贡献与源文关系：</strong> 对两类不确定性做因果拆分。；审计熵正则运输的目标解释，候选权重不称后验。</p>
+<p><strong>风险与最强反例：</strong> 平均几何对照可能过弱，须加入单宽模型四候选比较。；匹配完全唯一但背面永远不可见，plan熵很低而完整形状仍多解。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Entropic regularization defines softened matching, not calibrated hidden-shape uncertainty. Candidate residual weights also require validation before any posterior interpretation. (<a href="https://arxiv.org/abs/1306.0895">arxiv.org</a>)</p>
+<p><strong>选择依据：</strong> Assumption: correspondence ambiguity tracks hidden-shape ambiguity. Counterfactual: independently vary visible symmetry and hidden topology. Bridge: separate matching diagnostics from geometric hypothesis diversity.；新颖性未确认。</p>
+<h3>深层诊断卡</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>隐藏面被拉到可见面、遮挡者被配准进对象。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>所有质量被强制匹配。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>平衡分配的源假设与结构相关缺失错配。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>可计算耦合与熵正则；目标改造改变可匹配质量。</td>
+</tr>
+<tr>
+<td>隐含前提</td>
+<td>代价尺度、相机/身份、可识别重叠。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>对称部件、错误m、位姿错。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>可行partial求解器和独立重叠规则。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>同可见面不同背面应同分；扰动重叠估计测真解误拒。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>低运输成本不等于隐藏拓扑真值，熵不是后验。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>去重来源与核验范围：</strong></p>
+<ul>
+<li><a href="https://arxiv.org/html/1306.0895">https://arxiv.org/html/1306.0895</a>：§§2–5、式2、Algorithm1与MNIST分类协议已核；未下载PDF</li>
+</ul>
+<h2>泛读 3：Graph networks as learnable physics engines for inference and control</h2>
+<p><strong>原始出处：</strong> <a href="https://arxiv.org/abs/1806.01242">arxiv:1806.01242</a>；ICML 2018；原始发表 2018-06-04，发表年份 2018，发表月份 2018-06；阅读归档 2026-12。</p>
+<p><strong>源领域 / 方法家族：</strong> 物理推断、图表示与可微规划 / object/relation-centric graph networks and differentiable rollout</p>
+<p><strong>为何选择：</strong> 它把复杂场景拆成对象节点和关系边，并让模型通过可微 forward model 做预测和规划。非模态补全需要部件关系约束 hidden geometry，但必须区分物理可行与实例真实。</p>
+<p><strong>证据状态：</strong> 原始全文HTML的方法/实验核验；精读另有PDF逐段/图表核验。来源范围逐条记录；未运行模型或迁移。</p>
+<h3>1. 问题、重要性与两层根因</h3>
+<p>【源事实】动力学学习需跨物体、关系和系统复用知识，并从行为识别隐藏物理参数。【解释】第一层根因：扁平状态向量掩盖重复关系结构；第二层根因：静态输入不足以辨识质量等隐参数，需要有信息的动作历史。源论文提供图结构，未证明自动恢复隐藏拓扑。</p>
+<h3>2. 既有工作为何不够</h3>
+<p>源文对比扁平MLP/常量预测，强调可组合关系与从激励历史识别参数；不是声称像素可自动恢复真实关系图。</p>
+<h3>3. 重建作者可能的思考路径</h3>
+<p>【解释】身体与关节重复出现，应共享局部交互规律；同状态不同物理参数无法由一帧区分，需从动作后的响应反推。先需要可观测激励，后谈系统识别。</p>
 <h3>4. 核心直觉</h3>
 <p>图网络的关系边把物理假设显式化，能让对象之间的接触、支撑和碰撞成为中间表示；但可解释关系仍需由行为或干预证据检验。</p>
-<h3>5. 真实输入走完整 pipeline</h3>
-<p>可见部件、接触痕迹和短视频运动 → object/relation graph → rollout、重投影与物理 residual → 候选被按可行性排序并保留多解 → 降低穿插和不连通；失效触发器是未知外力、软体和关系不可识别。</p>
-<h3>6. 公式、变量和优化行为</h3>
-<p>图网络的消息传递可写成 $e&#x27;_{ij}=\phi^e(e_{ij},v_i,v_j,u)$、$v&#x27;_i=\phi^v(\bar e_i,v_i,u)$、$u&#x27;=\phi^u(\bar e,\bar v,u)$。迁移应把物理 residual 作为软约束，不能让它替代图像/深度的 observed evidence。</p>
-<h3>7. 按“问题→实验设计→答案”解读实验</h3>
-<p>论文在八类物理系统上展示 forward prediction、system identification 和 gradient-based planning，支持对象/关系表示的组合泛化。它没有直接验证遮挡补全，也不保证隐变量关系等于真实因果。</p>
-<h3>8. 论文真正留下的结论</h3>
-<p>支持用关系和可微 rollout 检查候选是否物理可行；不支持“物理上能放置”就等于“这是被遮住的真实形状”。</p>
-<h3>9. 最脆弱的隐含前提</h3>
+<h3>5. 具体输入走源方法 pipeline</h3>
+<p>输入提供结构的节点/边/全局图，节点含状态、边含关系、全局含环境和动作→GN1消息传递→原图与GN1输出拼接→非共享GN2→预测状态变化。循环识别器从动态状态/动作历史推断潜在静态参数→可微rollout用于MPC/SVG控制。它不是从被挡RGB直接重建隐藏部件的系统。</p>
+<h3>6. 公式、变量与优化行为</h3>
+<p>【源事实】$e&#x27;_j=f_e(g,n_{s_j},n_{r_j},e_j)$，$n&#x27;_i=f_n(g,n_i,\sum_{j:r_j=i}e&#x27;_j)$，$g&#x27;=f_g(g,\sum_i n&#x27;_i,\sum_j e&#x27;_j)$。求和使关系聚合对排列稳健，监督状态变化并可递归rollout。正确连边决定消息去哪，错误图不会因可微自动变成真实因果。</p>
+<h3>7. 问题→实验设计→答案</h3>
+<p>问题→能预测/跨结构泛化吗？设计→Pendulum、Cartpole、Acrobot、Swimmer、Cheetah、Walker2d、模拟与真实JACO八系统，对比常量/MLP及链长变化；答案→所测预测与部分结构外推较好，大变化仍有限。问题→能识别隐藏参数吗？设计→20步 informative/uninformative动作历史；答案→有激励有帮助，不可辨识历史会失败。问题→可用于控制吗？设计→MPC/SVG；答案→所测有竞争力，rollout更长未始终更好。</p>
+<h3>8. 论文留下的结论及证据边界</h3>
+<p>已知关系图的共享动力学支持所测预测、参数识别与控制；隐藏参数的可辨识性依赖动作激励，不等于从像素发现隐藏图。</p>
+<p>识别参数不等于识别任意隐藏拓扑；静态amodal仅供启发。</p>
+<h3>9. 最脆弱前提和失效根因</h3>
 <p>需要对象分解、尺度/姿态、接触与边界条件；柔性物体、未知外力、摩擦误差和场景中非物理装饰会触发错误排除。</p>
-<h3>10. 一周内可运行的最小复现实验</h3>
-<p>20 个铰链/支撑 CAD 场景，比较无物理、图网络、错误物理参数三组；报告 visible error、穿插率、支撑一致性、hidden coverage 和错误拒绝率。</p>
-<h3>11. 能挑战主张的最强反例</h3>
+<h3>10. 一周内最小判别实验</h3>
+<p>【未运行】20个铰链/支撑CAD场景、每场景4候选、20步动作；信息动作/静止/错误材料三组。源移植GN在补齐状态和名义参数上预测；改造同尺寸GN加可见分量评分和干扰敏感性；删除把receiver关系打乱，另用无信息历史。所有组同训练场景、候选、参数、状态/动作、rollout与干扰评估次数，不能把未知图oracle只给一组。阳性：只在区分动作时排错且降低材料误拒；阴性：分数主要跟材料/跟踪误差；无信号：同动作响应的结构保留多解。</p>
+<h3>11. 最强反例</h3>
 <p>同样可见的两把椅子都满足重力与支撑约束，但背板拓扑不同；物理 loss 无法选择实例真解。若模型把软布当刚体，最物理的候选可能是错的。</p>
-<h3>12. 非增量后续方向与深层诊断卡</h3>
+<h3>12. 机制迁移与非增量方向</h3>
 <p>推荐为 visible 3D 和结构化候选筛选的有条件试验；完整 amodal 只把物理作为 veto/regularizer，不能当 hidden truth。</p>
-<p><strong>ARIS ideas（均未运行）：</strong></p>
-<p>1. <strong>physics veto for candidates</strong>：步骤=对每个完整候选做重力/接触/碰撞 rollout，只用物理残差淘汰明显不可行解，保留多个可行候选。；假设=veto 能减少穿插与悬空而不会把真实但未建模的结构全部删掉。；最小实验=刚体、柔性、未知外力三组，固定候选数和模拟步数。；阳性=物理错误下降，hidden coverage 不明显下降。；阴性=错误物理参数导致真实候选被淘汰。；无信号=场景无接触证据时物理约束不应改变 posterior。；贡献=把物理用作可审计的 veto 而非生成真值。；风险=模拟器和参数成本。；与原论文关系=直接利用 graph network rollout。。</p>
-<p>2. <strong>关系缺失反事实</strong>：步骤=保持可见几何不变，改变隐藏连接/接触；检验图关系是否真的改变候选排序。；假设=关系信号只在存在可观测运动或接触证据时才应收缩 posterior。；最小实验=同可见面异支撑结构、无接触对照。；阳性=有行为证据时排序改变，无证据时保持多解。；阴性=无证据也强制单解，说明物理先验过强。；无信号=可行候选都相同，则结果应无差异。；贡献=区分结构约束与实例恢复。；风险=需要动作或视频数据。；与原论文关系=检验 system identification 假设。。</p>
-<p>3. <strong>图结构可识别性</strong>：步骤=比较真关系、全连接和潜关系图在遮挡后预测上的差异，加入跨对象身份噪声。；假设=只有被激发的关系才可从行为中识别，未激发边不应高置信补全。；最小实验=短/长 rollout、关系切换、对象交换。；阳性=多步预测区分关系且不传播身份错误。；阴性=全连接同样好，说明关系没有被目标使用。；无信号=短轨迹不可识别时保留关系后验。；贡献=把 graph prior 的可识别性暴露出来。；风险=关系标签和行为生成成本高。；与原论文关系=延伸 graph network 的 system identification。。</p>
-<h3>4. Deep Equilibrium Models</h3>
-<p><strong>源领域与方法家族：</strong> 隐式层、固定点推断与内存高效优化；implicit equilibrium layers / root finding / implicit differentiation。</p>
-<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
-<h3>1. 问题和实际重要性</h3>
-<p>源任务的瓶颈是深度/序列模型的显存和固定层数。第一层根因是迭代次数与输入难度不匹配；第二层根因是中间状态被反复存储，却没有明确的 equilibrium consistency。非模态推断同样常需反复融合多视角、渲染和几何约束。</p>
-<h3>2. 相关工作为何不够</h3>
-<p>普通 recurrent refinement 以固定步数停止，难样本可能未收敛，易样本又浪费算力；DEQ 通过 root finding 直接求 $z=f_\theta(z,x)$ 的平衡点，并用 implicit differentiation 训练。</p>
-<h3>3. 反向重建作者的思考路径</h3>
-<p>可见证据与候选几何 → equilibrium belief state → fixed-point residual + observed consistency loss → 自适应迭代直到一致或报告不收敛 → 更稳定的跨视角状态；但固定点可能是错误吸引子，且多解需要多个根或粒子状态。</p>
+<p>【未运行方向，新颖性未确认】把输出对象从单个隐藏图改为在允许动作域内行为等价的结构类；同时扫描材料干扰，只有区分几何且不只区分材料的动作才允许收缩该类。直接挑战物理可行即可识别实例的前提。</p>
+<p><strong>必要条件：</strong> 可靠对象/部件分解、边界条件、接触观测、可微渲染或模拟器和分开报告 evidence/physics。</p>
+<p><strong>目标完整流程（研究假设，未运行）：</strong> 【未运行假设】柜门隐藏连接可能为铰链或刚性附着。固定补全器给4个候选图→输入已有20步小动作记录（本任务不执行真实动作）→识别或在调参固定范围扫描质量/摩擦→逐候选rollout→相机投影→仅比较可见、可追踪的运动分量。目标为投影rollout与实测残差，并对干扰量profile或边缘化；保留同分候选与已测表面。需要完整几何作离线评估、可靠身份相机动作；图×干扰量×时间步增加成本。物理可行仅筛除，不等于实际隐藏结构。</p>
+<p><strong>源变量→目标变量：</strong></p>
+<table>
+<thead>
+<tr>
+<th>源变量</th>
+<th>目标结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nodes</td>
+<td>可追踪可见部件及明确假设的隐藏部件</td>
+</tr>
+<tr>
+<td>edges</td>
+<td>候选铰链、刚性连接、接触</td>
+</tr>
+<tr>
+<td>dynamic state/action</td>
+<td>估计姿态速度和实测动作</td>
+</tr>
+<tr>
+<td>static latent</td>
+<td>几何候选及质量/摩擦等干扰量</td>
+</tr>
+<tr>
+<td>预测轨迹</td>
+<td>只在真正可见分量上与测量对比</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分模块因果链：</strong></p>
+<ul>
+<li>
+<p>已知图和状态→节点/边消息→状态变化监督→rollout→组合复用；关系结构错时沿错误路径传播。</p>
+</li>
+<li>
+<p>有信息动作历史→循环识别静态潜变量→预测损失→条件动力学→识别物理参数；无激励或未知外力时多参数同轨迹。</p>
+</li>
+<li>
+<p>目标候选图+实测动作→可见预测轨迹→观测残差→候选保留/淘汰→减少不可行候选；材料错配可能误拒真解。</p>
+</li>
+</ul>
+<p><strong>三个方向的适用性：</strong></p>
+<ul>
+<li>
+<p>2D_amodal：运动部件可条件约束隐藏mask；静态外观缺直接对应。</p>
+</li>
+<li>
+<p>visible_3D：有关节/接触且可追踪时检查状态/姿态。</p>
+</li>
+<li>
+<p>complete_3D_amodal：有信息动作时筛候选；任意未见曲面仍不确定。</p>
+</li>
+</ul>
+<p><strong>术语：直觉 / 作用 / 删除 / 失败：</strong></p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>机制解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static/dynamic graph</td>
+<td>区分结构/材料与运动；固定错误质量会误拒几何。</td>
+</tr>
+<tr>
+<td>message passing</td>
+<td>关系决定影响流向；打乱边是机制删除；错图传播错约束。</td>
+</tr>
+<tr>
+<td>system identification</td>
+<td>用激励历史辨物理参数；无激励则不可识别，不能把低残差当校准后验。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>近年相关研究与查新边界：</strong></p>
+<ul>
+<li>
+<p><a href="https://proceedings.mlr.press/v235/xu24j.html">Equivariant Graph Neural Operator for Modeling 3D Dynamics</a>（2024）：用等变时间Fourier操作建整段轨迹，适合作运动预测比较，但未证明恢复隐藏几何。 核验范围：原始摘要及§§3–4已核。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2606.27575">Perceptual 3D Simulation With Physical World Modeling</a>（2026）：已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。 核验范围：二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+</ul>
+<h3>ARIS ideas：文献调研后生成，均未运行</h3>
+<h4>Idea 1：隐藏关系改变何时能被行为辨识</h4>
+<p><strong>方法步骤：</strong> 固定可见柜门，交换隐藏铰链/支撑；分别提供静止历史、能区分结构的动作历史，以及仅改变材料的历史；只用可见轨迹给候选评分。</p>
+<p><strong>假设：</strong> 关系归纳偏置不创造证据；只有动作引起可观测差异时，隐藏结构候选才应收缩。</p>
+<p><strong>最小实验（未运行）：</strong> 20场景、4候选、20步，比较源名义参数GN、含可见评分及干扰参数敏感性的改造、receiver边打乱消融；同图规模、训练、参数、候选与rollout预算。材料扰动和无信息动作单列；不把真隐藏图仅给一组。</p>
+<p><strong>监督与成本：</strong> 需已有或模拟动作、相机/身份与完整图供评价；不执行真实物理操作。扫描干扰参数的调用计入各组预算。</p>
+<p><strong>阳性解释：</strong> 仅在区分动作后正确减少候选，对材料扰动仍保留真实几何。</p>
+<p><strong>阴性解释：</strong> 无新证据也强制选结构，或材料一变就误拒真解，表明物理先验主导。</p>
+<p><strong>无信号解释：</strong> 两结构在所有允许动作下同响应，保留多解才符合可观测性。</p>
+<p><strong>贡献与源文关系：</strong> 分离参数辨识、结构辨识和物理可行。；源GN已知结构，隐藏图是额外候选假设，不能说作者恢复了隐藏拓扑。</p>
+<p><strong>风险与最强反例：</strong> 跟踪、未知外力和材料都可能与结构混淆。；同样可见的两把椅子都满足重力与支撑约束，但背板拓扑不同；物理 loss 无法选择实例真解。若模型把软布当刚体，最物理的候选可能是错的。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Changing an unobserved relation supplies no evidence by itself; the experiment must distinguish relation changes from observed behavioral consequences.</p>
+<p><strong>选择依据：</strong> Assumption: relational constraints identify instance structure. Counterfactual: change hidden support with and without observable motion. Bridge: distinguish physical plausibility from recovered hidden geometry.；新颖性未确认。</p>
+<h4>Idea 2：物理模型筛除候选，同时审计真解误拒</h4>
+<p><strong>方法步骤：</strong> 候选部件、支撑和观测接触组成图；短rollout产生可见行为及穿插/支撑残差；比较整候选保留/拒绝与直接按物理loss变形。材料和外力作为干扰量单独扰动。</p>
+<p><strong>假设：</strong> 筛选连贯候选可能比连续形变更少破坏真实拓扑；但物理可行的多个形状仍无法凭此选真。</p>
+<p><strong>最小实验（未运行）：</strong> 源机制移植为GN rollout连续正则；改造为相同残差筛整候选；消融为场景内打乱接触边。等4候选、图规模、时长、模拟调用、标签与补全计算；主报物理违规和真候选保留，另看可见表面改变。</p>
+<p><strong>监督与成本：</strong> 需合成动力学/接触标签和完整几何评价；复用公共动力学模型，训练新通用模拟器超出一周计划。所有扫描成本计入，未运行。</p>
+<p><strong>阳性解释：</strong> 违规下降且保留真解，效果在干扰扫描后仍在，支持可行性筛除。</p>
+<p><strong>阴性解释：</strong> 错误材料/未知支撑导致真形状被删，说明模型约束不足以当硬证据。</p>
+<p><strong>无信号解释：</strong> 全部候选都同样可行，物理项没有新增辨识信息。</p>
+<p><strong>贡献与源文关系：</strong> 把物理正确与实例真实拆成两个可测事件。；借用源图动力学，不声称原论文验证了隐藏几何恢复。</p>
+<p><strong>风险与最强反例：</strong> 柔性、隐支撑、外力和接触模型错配。；真实软支架被刚体模拟判不可行，而错误厚板候选稳定。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Wrong material, support, or external-force assumptions can reject the true candidate.</p>
+<p><strong>选择依据：</strong> Assumption: physics should refine geometry directly. Counterfactual: valid but unusual shapes under wrong physical parameters. Bridge: compare candidate filtering against deformation at equal rollout cost.；新颖性未确认。</p>
+<h4>Idea 3：选择一次能区分隐藏结构的交互</h4>
+<p><strong>方法步骤：</strong> 构造同当前视图一致的4候选；对固定动作菜单逐候选预测未来可见响应；选择可见预测分歧最大的动作，仅在模拟执行一次，再按实际响应排除候选。</p>
+<p><strong>假设：</strong> 被动多解可能通过一次有激励的动作辨识，但预测分歧必须来自几何而非摩擦或模型误差。</p>
+<p><strong>最小实验（未运行）：</strong> 源GN加均匀选动作、改造按可见分歧选、删除为打乱动作与分数身份；每组同菜单、4候选、噪声、全部rollout调用，仅执行一次动作。主测真候选保留及存活拓扑数量；加入材料变化和无区分动作对照。</p>
+<p><strong>监督与成本：</strong> 需要可复用的模拟动力学与动作结果；不执行真实动作。无合适模型时降级为仅供启发，不承诺一周能训练通用模拟器。</p>
+<p><strong>阳性解释：</strong> 相同一次动作成本下减少错误结构且保留真解，对材料变化稳健。</p>
+<p><strong>阴性解释：</strong> 所选动作只区分摩擦，或模型预测分歧不对应真实可见分歧。</p>
+<p><strong>无信号解释：</strong> 所有允许动作都同响应，保持多解，不能靠动作排名制造信息。</p>
+<p><strong>贡献与源文关系：</strong> 把物理模型用作辨识实验设计。；从源控制能力推到amodal主动辨识，为未运行扩展。</p>
+<p><strong>风险与最强反例：</strong> 安全/可执行动作域与模拟真实性未验证。；两种背面在动作菜单内完全刚性等效，任何动作评分都不能识别。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Predicted action disagreement may reflect friction or simulator error rather than hidden geometry; a reusable dynamics model is an unresolved resource prerequisite.</p>
+<p><strong>选择依据：</strong> Assumption: passive ambiguity can become observable through action. Counterfactual: shape-identifying versus nuisance-sensitive actions. Bridge: test one-action hidden-topology elimination in a bounded simulation.；新颖性未确认。</p>
+<h3>深层诊断卡</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>物理合理候选被当唯一真解，或真实软结构被拒。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>用名义材料/边界解释可见行为。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>形状与干扰参数不可辨识，已知结构源任务与隐藏图目标错配。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>关系归纳偏置、系统识别与可微rollout。</td>
+</tr>
+<tr>
+<td>隐含前提</td>
+<td>结构/状态可靠且动作有激励。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>未知支撑、柔性、同动力学异拓扑。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>动作/身份/相机、干扰范围、真解在候选库。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>交换隐藏结构但匹配可见响应，再扰材料；不应高置信分辨。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>识别参数不等于识别任意隐藏拓扑；静态amodal仅供启发。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>去重来源与核验范围：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/html/1806.01242">https://arxiv.org/html/1806.01242</a>：§§3–8、附录D/G、已知结构与隐藏参数区分核验；未下载PDF</p>
+</li>
+<li>
+<p><a href="https://proceedings.mlr.press/v80/sanchez-gonzalez18a.html">https://proceedings.mlr.press/v80/sanchez-gonzalez18a.html</a>：正式发表元数据</p>
+</li>
+<li>
+<p><a href="https://github.com/google-deepmind/graph_nets">https://github.com/google-deepmind/graph_nets</a>：通用GN库，mass-spring示例不等于本论文全实验精确复现</p>
+</li>
+</ul>
+<h2>泛读 4：Deep Equilibrium Models</h2>
+<p><strong>原始出处：</strong> <a href="https://arxiv.org/abs/1909.01377">arxiv:1909.01377</a>；NeurIPS 2019；原始发表 2019-09-03，发表年份 2019，发表月份 2019-09；阅读归档 2026-12。</p>
+<p><strong>源领域 / 方法家族：</strong> 隐式层、固定点推断与内存高效优化 / implicit equilibrium layers / root finding / implicit differentiation</p>
+<p><strong>为何选择：</strong> 它把深层迭代网络的终点作为固定点直接求解，适合检查补全系统是否真正达到跨视角一致状态，而不是固定几步后带着未收敛的局部结果输出。</p>
+<p><strong>证据状态：</strong> 原始全文HTML的方法/实验核验；精读另有PDF逐段/图表核验。来源范围逐条记录；未运行模型或迁移。</p>
+<h3>1. 问题、重要性与两层根因</h3>
+<p>【源事实】显式深层迭代的深度受激活保存成本和预设层数限制。【解释】第一层根因：逐层反传需要存迭代轨迹；第二层根因：表示与执行多少次更新绑定。固定点形式把表示定义为终态，但没有自动获得隐藏几何证据。</p>
+<h3>2. 既有工作为何不够</h3>
+<p>源文比较显式堆叠/循环深层网络与终态求解；终态定义允许不同执行路径，但不证明任何输入都更快或更准。</p>
+<h3>3. 重建作者可能的思考路径</h3>
+<p>【解释】反复应用相同更新常趋于稳定，若只关心最终输出，为何保存整条更新轨迹？可将终态当方程根，训练时对方程求导；代价转移到求解精度与Jacobian条件数。</p>
 <h3>4. 核心直觉</h3>
-<p>固定点把反复 refinement 的终点显式化，允许用 solver residual 判断是否收敛；它解决的是迭代计算和内存问题，不自动解决隐藏几何的可识别性。</p>
-<h3>5. 真实输入走完整 pipeline</h3>
-<p>当前可见证据、姿态和候选形状 → equilibrium state → observed hard lock、reprojection 与 fixed-point residual → 难样本多迭代、未收敛样本拒答 → 更稳定的状态融合；失效触发器是错误吸引子、多根塌缩和 pose shift。</p>
-<h3>6. 公式、变量和优化行为</h3>
-<p>核心条件为 $z^*=f_\theta(z^*,x)$，训练梯度通过 $(I-J_f)^{-1}$ 的隐式方程得到。迁移需记录 root-finding residual、多个初始化/候选根和 observed hard lock，不能把收敛等价于真实 hidden geometry。</p>
-<h3>7. 按“问题→实验设计→答案”解读实验</h3>
-<p>论文在 language modeling、transformer/trellis 等任务展示 constant-memory equilibrium layers 和性能/显存权衡。它不提供视觉隐藏几何的真实性保证。</p>
-<h3>8. 论文真正留下的结论</h3>
-<p>支持以 convergence/implicit state 作为推理停止和不确定性信号；不支持单固定点解决不可观测多解或身份切换。</p>
-<h3>9. 最脆弱的隐含前提</h3>
-<p>需要可收敛的更新算子、稳定 root solver、初值策略和多根/拒答机制；非收缩、动态突变、错误姿态和错误候选会导致发散或收敛到伪解。</p>
-<h3>10. 一周内可运行的最小复现实验</h3>
-<p>固定 backbone/参数，比较 3/6/12 步 refinement、DEQ 单根、DEQ 多初始化；报告 visible reprojection、hidden coverage、residual、runtime、发散/拒答率。</p>
-<h3>11. 能挑战主张的最强反例</h3>
+<p>固定点提供可训练的终态表示，并以隐式微分减少深度相关激活保存。其作用是计算/内存权衡；数值残差需要与几何误差分别评价，不能直接充当不确定性。</p>
+<h3>5. 具体输入走源方法 pipeline</h3>
+<p>输入序列x与共享权重更新f→Broyden求g(z)=f(z;x)-z的根→终态产生预测→通过隐式线性系统/VJP求梯度而不逐层存激活。原实验是copy memory与PTB/WikiText-103语言建模；不是几何后验求解。</p>
+<h3>6. 公式、变量与优化行为</h3>
+<p>【源事实】$z^*=f_\theta(z^*;x)$。当所需逆存在，$dL/d\theta=(dL/dz^*)(I-J_f)^{-1}\partial f/\partial\theta$。隐式微分来自固定点方程两边求导；实现解线性系统，不应显式构造全逆。近奇异Jacobian会放大梯度。收缩是充分稳定条件，不能宣称任意网络都收缩。</p>
+<h3>7. 问题→实验设计→答案</h3>
+<p>问题→能保留长期信息吗？设计→copy-memory对序列基线；答案→所测保留较强。问题→可扩语言模型吗？设计→DEQ-TrellisNet/Transformer在PTB、WikiText-103；答案→竞争性perplexity与较少深度相关激活内存。问题→数值代价呢？设计→求解精度/迭代与运行时间；答案→近似差会损害精度，所测DEQ比对应显式层模型慢。constant-memory不是所有输入、参数、状态与solver history恒定。</p>
+<h3>8. 论文留下的结论及证据边界</h3>
+<p>终态方程与隐式微分减少深度相关激活保存，在原序列任务有竞争性表现；求根及反向系统带来精度/计算权衡。</p>
+<p>多初值不保证多根，收敛不保证校准或真实恢复。</p>
+<h3>9. 最脆弱前提和失效根因</h3>
+<p>根存在、近似充分及反向Jacobian系统可解是数值前提；收缩可给充分条件，但原方法不保证任意网络收缩。姿态冲突可使约束不相容，错误吸引子可稳定且低残差；多初值不保证多根，也不构成概率拒答机制。</p>
+<h3>10. 一周内最小判别实验</h3>
+<p>【未运行】30测试CAD含10同前面异背面对，训练另用对象；加入姿态噪声和冲突约束。源移植无观测投影DEQ；改造投影DEQ；删除同投影算子显式展开3/6/12步，另删投影。匹配参数、初始化、对象、损失与总训练f/VJP预算；测试12/24总函数评估（含多初值），未收敛标truncated，不偷加步数。测visible违规、hidden IoU/topology、重投影、残差、拒答、内存与时间。阳性：等预算下保护观测并改善目标；阴性：只因更多计算或低残差仍错；无信号：同预算展开等效，只支持工程取舍。</p>
+<h3>11. 最强反例</h3>
 <p>两个候选背面对应两个稳定 fixed points，但单次 root finding 只返回其中一个；另一个反例是错误的相机姿态使 solver 很快收敛到自洽但错误的几何。</p>
-<h3>12. 非增量后续方向与深层诊断卡</h3>
+<h3>12. 机制迁移与非增量方向</h3>
 <p>推荐作为迭代融合和自适应计算的有条件试验；先测 residual 与候选覆盖，不把低残差当成真实恢复。</p>
-<p><strong>ARIS ideas（均未运行）：</strong></p>
-<p>1. <strong>multi-root amodal equilibrium</strong>：步骤=用 K 个不同初始化求 equilibrium candidates，按 observed residual 保留多个根。；假设=多根比固定迭代单点更能表示同观测多解。；最小实验=双背面 CAD、两视角、K=1/4/8。；阳性=新视角可淘汰错误根，未观测时保持多解。；阴性=所有根塌缩到同一形状，说明更新算子先验过强。；无信号=求解器残差相同但 hidden 无证据时不应收缩。；贡献=把 equilibrium convergence 与 posterior multiplicity 分开。；风险=多次 root solve 成本高。；与原论文关系=扩展 DEQ 的固定点思想。。</p>
-<p>2. <strong>residual-triggered abstention</strong>：步骤=用 fixed-point residual、重投影冲突和候选分歧联合决定输出/请求新视角。；假设=低 residual 但高 candidate disagreement 的样本应保留多解而非单输出。；最小实验=姿态噪声、遮挡机制 shift、长序列。；阳性=高风险样本拒答率提高且 high-confidence hidden error 降低。；阴性=residual 与真实风险无关，说明 solver 指标是伪信号。；无信号=无新增证据时只输出不确定性。；贡献=把隐式层收敛诊断接到 amodal decision。；风险=阈值和校准集。；与原论文关系=利用 implicit residual 的可观测量。。</p>
-<p>3. <strong>memory-budget counterfactual</strong>：步骤=匹配参数和显存，对比固定 refinement、DEQ 和轻量 recurrent，检查性能收益是否只是更多迭代。；假设=若 DEQ 的收益来自一致性而非计算量，删除隐式求解但保留等预算迭代应有可区分差异。；最小实验=同样 wall-clock/显存预算，多视角融合。；阳性=DEQ 在相同预算下 residual/coverage 更优。；阴性=等预算 recurrent 一样好，迁移价值仅是工程效率。；无信号=差异低于噪声，停止扩展。；贡献=分离表示机制与资源效应。；风险=公平预算难定义。；与原论文关系=反事实审计 DEQ 主张。。</p>
-<h3>5. Learning to Reweight Examples for Robust Deep Learning</h3>
-<p><strong>源领域与方法家族：</strong> 元学习、数据偏差与鲁棒训练；meta-gradient example reweighting。</p>
-<p><strong>来源与证据边界。</strong> 只读 arXiv 摘要/公开页面与元数据；不下载泛读 PDF。 论文事实只覆盖源任务；目标迁移部分全部是未运行研究假设。</p>
-<h3>1. 问题和实际重要性</h3>
-<p>源任务面对类别不平衡和 noisy labels。第一层根因是错误/偏置样本的梯度会拉动模型；第二层根因是仅按 loss 排序不能区分难例、真反例和伪标签。非模态训练中，合成遮挡、渲染背面和跨视角伪对应同样会产生方向错误的梯度。</p>
-<h3>2. 相关工作为何不够</h3>
-<p>普通 reweighting 依赖手工 mining 和超参；论文用一个小的 clean unbiased validation set 做 meta-gradient，使样本权重朝验证风险下降的方向更新。</p>
-<h3>3. 反向重建作者的思考路径</h3>
-<p>可见 RGB-D、遮挡 mask、后续视角或高质量完整形状 → example/voxel weights → clean validation meta-loss → 低可信伪标签梯度被压低、跨视角一致样本被提升 → 更少伪标签自强化；若 clean set 与部署缺失机制不匹配，权重会学错。</p>
+<p>【未运行方向，新颖性未确认】将数值终止与认识性停止分开：一个轴报告方程求解误差，另一个轴报告哪些隐藏解释能被剩余允许观测区分。系统可数值收敛但保留多解，也可因预算截断而拒绝把数值多样性当形状多解；先用同前面异背面反证该双轴设计。</p>
+<p><strong>必要条件：</strong> 根/反向系统可解、求解预算、观测约束；若要求唯一性可用收缩充分条件，但多初值不保证多根或后验。</p>
+<p><strong>目标完整流程（研究假设，未运行）：</strong> 【未运行假设】椅子遮挡输入→有界对象网格→把显式细化层改为 $F_\theta(z;x)=P_O(f_\theta(z;x))$，只求自由坐标的根→完整对象隐藏BCE和留出视图渲染损失训练→输出候选及单列数值残差/几何误差。P_O在合成无噪时锁定实测占据/自由格点，真实传感器用容差可行集，姿态错可能使约束互相矛盾。隐式反传用自由坐标Jacobian。多个初值只是优化探针，不自动是不同根或后验采样。额外成本为可变f调用和反向VJP及solver历史。</p>
+<p><strong>源变量→目标变量：</strong></p>
+<table>
+<thead>
+<tr>
+<th>源变量</th>
+<th>目标结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x</td>
+<td>RGB-D特征、相机与实测占据/自由空间</td>
+</tr>
+<tr>
+<td>z</td>
+<td>对象坐标完整occupancy状态</td>
+</tr>
+<tr>
+<td>f_theta</td>
+<td>共享几何细化算子</td>
+</tr>
+<tr>
+<td>观测投影P_O</td>
+<td>恢复可靠实测格点约束</td>
+</tr>
+<tr>
+<td>z*</td>
+<td>收敛候选，不是校准概率</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分模块因果链：</strong></p>
+<ul>
+<li>
+<p>序列输入→输入注入共享更新→任务损失→求平衡态→减少深度相关激活保存；根不存在/求不准会失败。</p>
+</li>
+<li>
+<p>平衡态和梯度→Jacobian线性系统→隐式任务梯度→更新参数→训练；近奇异/不稳导致梯度放大。</p>
+</li>
+<li>
+<p>目标实测约束→投影细化算子→隐藏监督+留视图损失→受证据约束细化→可见一致；错误吸引子可稳定地猜错背面。</p>
+</li>
+</ul>
+<p><strong>三个方向的适用性：</strong></p>
+<ul>
+<li>
+<p>2D_amodal：mask细化可条件迁移；外观需另状态/损失。</p>
+</li>
+<li>
+<p>visible_3D：显式观测模型下可用于迭代重建。</p>
+</li>
+<li>
+<p>complete_3D_amodal：只提供细化架构，多解需另表示，不能以收敛作确定性。</p>
+</li>
+</ul>
+<p><strong>术语：直觉 / 作用 / 删除 / 失败：</strong></p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>机制解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fixed point</td>
+<td>更新后不变的终态；删掉改固定步数；可错得稳定。</td>
+</tr>
+<tr>
+<td>implicit differentiation</td>
+<td>对终态方程求导；删掉逐步反传增内存；Jacobian近奇异失稳。</td>
+</tr>
+<tr>
+<td>solver residual</td>
+<td>数值方程误差；非几何置信度，错吸引子也可极小。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>近年相关研究与查新边界：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/html/2511.18667">Equivariant Deep Equilibrium Models for Imaging Inverse Problems</a>（2025）：CT/MRI、等变成像损失与模块化隐式微分；已知线性成像算子不同于形状相关遮挡，不能直接套其保证。 核验范围：2025-11-24；原始HTML§§1–4已核。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2609.03694">Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion</a>（2026）：冻结隐式解码器与观测条件潜能量优化已用于细胞/医学SDF；与DEQ的根方程并不同构保证，真实遮挡与拓扑校准仍需另测。 核验范围：二级代理核验方法2.1–2.3及限制；主代理复核标题；未运行。相关不等于已解决目标问题；本次不是穷尽查新。</p>
+</li>
+</ul>
+<h3>ARIS ideas：文献调研后生成，均未运行</h3>
+<h4>Idea 1：低固定点残差是否能预测补全错误</h4>
+<p><strong>方法步骤：</strong> 对干净、位姿扰动、同可见输入异背面对求解；分别记录数值残差、观测重投影与隐藏几何误差；再以同验证标签校准扰动稳定性评分，与仅残差拒答比较。</p>
+<p><strong>假设：</strong> 低残差只说明算子自洽；稳定地错误也会低残差，扰动稳定性亦需实证，不能预设成不确定性。</p>
+<p><strong>最小实验（未运行）：</strong> 源忠实DEQ输出上的残差启发式、目标扰动稳定性启发式、打乱扰动与对象对应的消融；每组获取相同重复求解、总函数评估、验证对象与拒答率。主报固定保留比例下的hidden选择性风险，并单列重投影误差；两可靠性规则都不是原论文主张。</p>
+<p><strong>监督与成本：</strong> 隐藏真值只用于校准/评价，合成姿态生成扰动；全部重复求解各组共享，不给目标额外预算。成本未实测。</p>
+<p><strong>阳性解释：</strong> 某诊断在留出对象上提供超出观测误差的错误识别，且打乱后消失，只支持该范围的诊断价值。</p>
+<p><strong>阴性解释：</strong> 低残差和稳定性均无法识别错误背面，或只检测姿态错误，不支持隐藏可靠性。</p>
+<p><strong>无信号解释：</strong> 所有对象风险相近导致评分没有排序空间，实验无诊断力。</p>
+<p><strong>贡献与源文关系：</strong> 区分数值终止标准与几何正确性证据。；审计源DEQ指标的目标解释，不改变其数学求导主张。</p>
+<p><strong>风险与最强反例：</strong> 阈值过拟合验证集，扰动测试改变了输入分布。；训练先验把所有输入吸到同一错误背面，低残差且对小扰动完全稳定。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> A wrong geometry can be a stable, low-residual attractor. DEQ establishes equilibrium computation and implicit differentiation; the proposed reliability interpretation remains unproven. (<a href="https://arxiv.org/abs/1909.01377">arxiv.org</a>)</p>
+<p><strong>选择依据：</strong> Assumption: numerical convergence indicates correct completion. Counterfactual: vary tolerance, pose error, and hidden topology independently. Bridge: audit hidden-error rejection without interpreting residual as uncertainty.；新颖性未确认。</p>
+<h4>Idea 2：等计算预算下隐式终态是否有独立价值</h4>
+<p><strong>方法步骤：</strong> 共享几何更新算子与观测投影，比较显式迭代和隐式求根；固定总前向/反向函数评估预算，再分别画几何质量、残差、时间与内存曲线。</p>
+<p><strong>假设：</strong> 若优势只来自更多更新，等预算展开可达到相同几何；若隐式训练有额外作用，应在算力与标签匹配后仍可区分。</p>
+<p><strong>最小实验（未运行）：</strong> 源无投影DEQ、目标投影DEQ、同投影算子显式3/6/12步及删除投影；同初始化、参数、训练对象、损失及总f/VJP预算，测试12/24总函数评估。记录未收敛为truncated，不额外补步；主测观测违规、hidden误差与实际资源。</p>
+<p><strong>监督与成本：</strong> 完整CAD训练/评价及可靠观测坐标；计入反向线性求解、solver历史和延迟，不能仅匹配可训练参数。</p>
+<p><strong>阳性解释：</strong> 等预算下目标改造保护观测并改善隐藏评价，且删投影失效；据此定位收益。</p>
+<p><strong>阴性解释：</strong> 公平计算后差异消失，只支持计算分配解释；残差更低但几何更差不支持目标价值。</p>
+<p><strong>无信号解释：</strong> 差异低于对象采样误差，停止扩展，不宣称隐式方法更优。</p>
+<p><strong>贡献与源文关系：</strong> 明确DEQ迁移的工程取舍与机制归因。；挑战将源深度内存优势等同几何一致性优势的隐含前提。</p>
+<p><strong>风险与最强反例：</strong> 不同求解器的反向成本难匹配，需同时报告多种预算轴。；两个候选背面对应两个稳定 fixed points，但单次 root finding 只返回其中一个；另一个反例是错误的相机姿态使 solver 很快收敛到自洽但错误的几何。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Equal parameter count or solver iterations alone does not match training cost; include backward solves, latency, and memory.</p>
+<p><strong>选择依据：</strong> Assumption: implicit equilibrium adds value beyond computation allocation. Counterfactual: equal-budget recurrent refinement. Bridge: establish whether complete-geometry gains survive resource matching.；新颖性未确认。</p>
+<h4>Idea 3：不同固定点是否对应不同隐藏解释</h4>
+<p><strong>方法步骤：</strong> 对可靠测量投影约束的更新算子，从4个潜状态初始化求根；按隐藏拓扑聚类，并独立检查每个候选的数值收敛；给一帧揭示视图，测正确解释是否保留。</p>
+<p><strong>假设：</strong> 多初值可能找到不同几何吸引子，但也可能只产生未收敛噪声；它既不保证多根，也不是后验采样。</p>
+<p><strong>最小实验（未运行）：</strong> 源为一次80函数评估求解加4解码；改造为4次各20评估加4解码；消融为相同初值加匹配数值扰动的4次20评估。共享算子、参数、观测、总评估和解码次数；按统一收敛阈值分开报真正收敛与truncated，主测等观测残差下hidden模式覆盖。</p>
+<p><strong>监督与成本：</strong> 需完整形状/拓扑与可控制揭示视图；使用公共预训练/冻结解码器，全部求解与反向计总成本。未测运行时间。</p>
+<p><strong>阳性解释：</strong> 不同稳定根具有连贯且可撤销的互斥结构，等总预算仍保留更多真模式。</p>
+<p><strong>阴性解释：</strong> 所有根同形，或多样性全部来自未收敛误差，否定预期机制。</p>
+<p><strong>无信号解释：</strong> 数据只有唯一几何或算子无多吸引子，不能据此判定所有DEQ都不能多解。</p>
+<p><strong>贡献与源文关系：</strong> 检验数值多根与任务多解之间是否存在对应。；扩展原终态计算；不把多次求根归为源论文的概率保证。</p>
+<p><strong>风险与最强反例：</strong> 短求解降低收敛率，根的拓扑覆盖可能不含真实背面。；四个初值全到同一错误稳定根，同时残差极小。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Multiple roots are neither guaranteed nor posterior samples; short solves can manufacture numerical diversity.</p>
+<p><strong>选择依据：</strong> Assumption: multiple attractors preserve geometric alternatives. Counterfactual: identical-visible topology pairs followed by reveal. Bridge: compare one 80-evaluation solve with four 20-evaluation solves.；新颖性未确认。</p>
+<h3>深层诊断卡</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>低残差输出被认为隐藏形状可信。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>混淆数值收敛与观测一致。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>训练先验把多解压进单吸引子；未知区缺识别证据。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>终态表示与隐式反传。</td>
+</tr>
+<tr>
+<td>隐含前提</td>
+<td>根与梯度系统可解、近似充分。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>错误稳定吸引子、冲突观测、近奇异Jacobian。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>观测投影、总求解预算、单列不确定性。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>同可见输入换真背面，绘残差与hidden误差，检查低残差仍错。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>多初值不保证多根，收敛不保证校准或真实恢复。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>去重来源与核验范围：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/html/1909.01377">https://arxiv.org/html/1909.01377</a>：§§3–5、Theorem1、Tables1–4已核；未下载PDF</p>
+</li>
+<li>
+<p><a href="https://github.com/locuslab/deq">https://github.com/locuslab/deq</a>：官方实现入口，未运行</p>
+</li>
+</ul>
+<h2>泛读 5：Learning to Reweight Examples for Robust Deep Learning</h2>
+<p><strong>原始出处：</strong> <a href="https://arxiv.org/abs/1803.09050">arxiv:1803.09050</a>；ICML 2018；原始发表 2018-03-24，发表年份 2018，发表月份 2018-03；阅读归档 2026-12。</p>
+<p><strong>源领域 / 方法家族：</strong> 元学习、数据偏差与鲁棒训练 / meta-gradient example reweighting</p>
+<p><strong>为何选择：</strong> 把训练样本的影响与独立干净验证目标联系，可检验结构偏差与伪标签自强化；学得的是局部更新用途，需要审计验证集的代表性。</p>
+<p><strong>证据状态：</strong> 原始全文HTML的方法/实验核验；精读另有PDF逐段/图表核验。来源范围逐条记录；未运行模型或迁移。</p>
+<h3>1. 问题、重要性与两层根因</h3>
+<p>【源事实】类别不平衡/标签噪声可使训练更新损害目标分布。【解释】第一层根因：等权传播错误或过度代表的梯度；第二层根因：训练loss大小不能识别该更新对独立目标是否有益。干净验证集定义目标，不是天然无偏的真理。</p>
+<h3>2. 既有工作为何不够</h3>
+<p>源文比较手工/loss驱动重加权、随机权重及clean微调；仅比较uniform不足以归因元梯度。</p>
+<h3>3. 重建作者可能的思考路径</h3>
+<p>【解释】大loss既可能是真难例也可能是错标签，故不能只看训练误差大小；测试一次训练更新是否帮助独立干净目标，再决定相对影响。但目标样本本身的代表性必须另查。</p>
 <h3>4. 核心直觉</h3>
 <p>元梯度把“哪些证据应影响模型”交给独立验证目标，而不是把低 loss 样本自动视为可靠；它只能优化验证分布覆盖到的目标。</p>
-<h3>5. 真实输入走完整 pipeline</h3>
-<p>观测来源、遮挡机制和伪标签 provenance → sample/voxel weight → clean validation meta-loss → 错误来源梯度被压低、可信来源被保留 → 伪标签自强化减弱；失效触发器是 validation 偏置和稀有真实结构。</p>
-<h3>6. 公式、变量和优化行为</h3>
-<p>单步近似让权重 $w_i$ 由验证损失对训练梯度的方向决定；迁移时可按样本、voxel、视角或伪标签来源加权。权重不应被解释为样本真实概率，只是对当前验证目标的局部梯度选择。</p>
-<h3>7. 按“问题→实验设计→答案”解读实验</h3>
-<p>论文在 label noise 和 class imbalance 上展示少量 clean validation 数据可改善训练。它没有 amodal、三维几何或结构缺失实验。</p>
-<h3>8. 论文真正留下的结论</h3>
-<p>支持“让高质量验证目标决定哪些训练证据有用”；不支持少量 clean set 能覆盖所有隐藏拓扑，或高权重样本一定因果正确。</p>
-<h3>9. 最脆弱的隐含前提</h3>
+<h3>5. 具体输入走源方法 pipeline</h3>
+<p>输入训练batch与小干净验证batch→临时权重epsilon在0处做一次lookahead→对验证loss反传到epsilon→负元梯度正部截断与归一化→以所得非负权重更新训练参数。全零权重保持零，不回退均匀。</p>
+<h3>6. 公式、变量与优化行为</h3>
+<p>【源事实】$\hat\theta(\epsilon)=\theta-\alpha\sum_i\epsilon_i\nabla l_i(\theta)$；$u_i=-\eta\partial L_{val}(\hat\theta)/\partial\epsilon_i|_0=\eta\alpha\langle\nabla L_{val},\nabla l_i\rangle$；$\widetilde w_i=\max(u_i,0)$，$w_i=\widetilde w_i/(\sum_j\widetilde w_j+\mathbf1[\sum_j\widetilde w_j=0])$。权重是局部验证梯度用途，不是真标签概率；归一化防止简单学习率变化混入效果。</p>
+<h3>7. 问题→实验设计→答案</h3>
+<p>问题→类别不平衡？设计→MNIST4对9、小平衡干净验证集；答案→提高不平衡鲁棒性。问题→噪声标签？设计→CIFAR10/100 UniformFlip、BackgroundFlip及干净数据微调对照；答案→所测噪声下表现较强。问题→权重机制？设计→权重分布、验证集规模与训练曲线；答案→噪声常被压低，但随机加权在UniformFlip也是强基线，不能将任意增益归元梯度。</p>
+<h3>8. 论文留下的结论及证据边界</h3>
+<p>小干净验证目标可指导训练梯度的相对影响，在作者噪声/不平衡实验有效；权重不提供标签真实性概率。</p>
+<p>元权重无真值概率或全hidden覆盖保证。</p>
+<h3>9. 最脆弱前提和失效根因</h3>
 <p>需要干净验证集、明确的缺失机制分层和可追踪的伪标签来源；若 validation 只含常见物体，模型会压低稀有但真实的结构。</p>
-<h3>10. 一周内可运行的最小复现实验</h3>
-<p>40 个对象、三种伪标签来源、两个真实后续视角，比较 uniform、loss-based 和 meta-reweighted；报告 visible error、hidden coverage、稀有结构召回、权重与来源相关性。</p>
-<h3>11. 能挑战主张的最强反例</h3>
+<h3>10. 一周内最小判别实验</h3>
+<p>【未运行】40对象：20训练、10clean meta、10test，三伪标签源两后续视图，含系统性稀有背面错标及biased meta集。源移植按对象/来源权重；改造visible/unknown分账、部件权重和组平衡meta目标；删除打乱元梯度到样本对应但保留权重分布。加uniform、loss-based、clean微调控制。相同参数、唯一训练/clean数据、初始化，固定含lookahead/VJP的总算力，便宜控制可把剩余预算用于普通/clean更新，报实际计算与clean曝光。阳性：超过这些控制且打乱失效；阴性：压低正确稀有结构或公平后增益消失；无信号：随机权重同样好，只支持正则解释。</p>
+<h3>11. 最强反例</h3>
 <p>如果 clean validation 只含对称椅子，重加权会压低非对称椅背样本；若遮挡边界困难但真实，单纯按验证 loss 可能把有价值 hard cases 当噪声。</p>
-<h3>12. 非增量后续方向与深层诊断卡</h3>
+<h3>12. 机制迁移与非增量方向</h3>
 <p>推荐作为伪标签/合成遮挡训练的有条件试验；先做来源分层和 leave-one-mechanism-out，再看 hidden coverage 与可见一致性，不要只看总 loss。</p>
-<p><strong>ARIS ideas（均未运行）：</strong></p>
-<p>1. <strong>source-aware voxel reweighting</strong>：步骤=按真实观测、合成遮挡、检索先验、生成伪标签记录 source id，meta-gradient 学习 voxel/fragment 权重。；假设=真实观测和跨视角一致伪标签权重更高，错误生成先验被压低。；最小实验=四来源×三遮挡机制，固定 clean validation。；阳性=hidden coverage 提升且 observed residual 不增。；阴性=权重只追逐易例，稀有结构召回下降。；无信号=所有来源梯度方向相同，方法不应产生差异。；贡献=把证据 provenance 纳入训练信号。；风险=clean set 代表性不足。；与原论文关系=直接迁移 meta-reweighting。。</p>
-<p>2. <strong>伪标签反事实</strong>：步骤=保持可见输入不变，只替换 hidden pseudo-label 来源与拓扑；观察权重是否跟随证据质量而非表面 loss。；假设=meta-weight 对错误但容易的伪标签应降权。；最小实验=常见/稀有背面、随机/结构相关 mask。；阳性=错误来源权重下降，稀有真结构不被系统性压低。；阴性=所有伪标签权重趋零，说明验证目标无法支持补全。；无信号=无 clean evidence 时保持候选而不强行删掉。；贡献=检验伪标签自强化的第二层根因。；风险=需要来源可追踪。；与原论文关系=针对论文的 clean-validation 前提。。</p>
-<p>3. <strong>预算匹配的三路 ablation</strong>：步骤=匹配训练步数、参数和 clean validation，比较 uniform、loss-based、meta-gradient。；假设=若收益来自 meta 信号而非额外计算，等预算仍有 hidden 指标差异。；最小实验=三种权重+两种模型容量，固定 wall-clock。；阳性=meta 方法在相同预算下减少高置信隐藏错误。；阴性=loss-based 相同，机制不值得迁移。；无信号=差异无信号，停止增加复杂度。；贡献=给伪标签重加权一个最小可证伪基线。；风险=二阶梯度实现复杂。；与原论文关系=继承论文的 meta-gradient 训练。。</p></body></html>
+<p>【未运行方向，新颖性未确认】把干净目标分布本身作为不确定对象：对多种可接受遮挡/拓扑组成评估同一训练更新，只有其跨组成影响稳定才采纳未知区伪标签。检验无代表性显露证据时能否保持候选而不压低稀有结构；脆弱前提是一个小clean集能定义完整隐藏风险。</p>
+<p><strong>必要条件：</strong> 独立 clean validation、来源/遮挡机制记录、匹配模型预算、按 visible/hidden 分开指标。</p>
+<p><strong>目标完整流程（研究假设，未运行）：</strong> 【未运行假设】检索、对称、生成器给同椅背三种冲突伪标签→可见测量/自由空间loss固定权重→只对unknown伪标签分组求meta梯度→以对象不重叠的后续显露表面、按遮挡机制平衡的L_val截断归一化→更新补全器。仍未显露的部分不能冒充验证真值。需身份/姿态对应、独立可信几何和来源记录；每部件lookahead/VJP有额外训练成本。</p>
+<p><strong>源变量→目标变量：</strong></p>
+<table>
+<thead>
+<tr>
+<th>源变量</th>
+<th>目标结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练example i</td>
+<td>对象×伪标签来源×隐藏部件组</td>
+</tr>
+<tr>
+<td>l_i</td>
+<td>该来源隐藏occupancy/boundary监督</td>
+</tr>
+<tr>
+<td>L_val</td>
+<td>其他对象后续真正显露的可信表面loss</td>
+</tr>
+<tr>
+<td>epsilon_i/w_i</td>
+<td>临时扰动与实际训练权重</td>
+</tr>
+<tr>
+<td>theta</td>
+<td>共享补全模型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分模块因果链：</strong></p>
+<ul>
+<li>
+<p>噪声/偏置训练样本→临时加权一步更新→干净验证loss→梯度对齐权重→降低有害更新；验证偏置会奖励错误常见先验。</p>
+</li>
+<li>
+<p>目标多来源伪标签+显露真值→来源/部件组→unknown-only元loss与固定observed loss→调训练影响→减少自强化；正确稀有部件缺验证支持时反被压制。</p>
+</li>
+</ul>
+<p><strong>三个方向的适用性：</strong></p>
+<ul>
+<li>
+<p>2D_amodal：后续标注可支持隐藏mask/边界伪标签加权，外观另需真值。</p>
+</li>
+<li>
+<p>visible_3D：可用于训练监督加权，不证明传感器真假。</p>
+</li>
+<li>
+<p>complete_3D_amodal：有独立完整扫描/显露证据时条件迁移，未见背面仍无真值。</p>
+</li>
+</ul>
+<p><strong>术语：直觉 / 作用 / 删除 / 失败：</strong></p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>机制解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one-step lookahead</td>
+<td>检查训练更新是否帮助独立目标；删掉变loss排序；短期有益未必长期有益。</td>
+</tr>
+<tr>
+<td>rectification/normalization</td>
+<td>去掉反向梯度并控制更新尺度；全零不等于均匀；可能过度丢难例。</td>
+</tr>
+<tr>
+<td>clean meta-validation</td>
+<td>定义哪些错误值得降；换成同源伪标签会自证；常见形状偏置会伤稀有结构。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>近年相关研究与查新边界：</strong></p>
+<ul>
+<li><a href="https://arxiv.org/html/2403.12236">Improving Generalization via Meta-Learning on Hard Samples (MOLERE)</a>（2024）：联合优化验证集选择与重加权；支持检查验证组成，但hard不等于clean，测试集不能用于选择。 核验范围：原始摘要、引言及§4已核。相关不等于已解决目标问题；本次不是穷尽查新。</li>
+</ul>
+<h3>ARIS ideas：文献调研后生成，均未运行</h3>
+<h4>Idea 1：干净验证集是否悄悄删除稀有隐藏结构</h4>
+<p><strong>方法步骤：</strong> 固定噪声训练集与clean标注数量；构造随机、遮挡机制分层、刻意常见拓扑偏置三种验证组成；使用相同重加权算法追踪训练影响和稀有背面召回。</p>
+<p><strong>假设：</strong> 标签干净不等于人群代表；仅改变验证组成就可能改变哪些隐藏结构被优化。</p>
+<p><strong>最小实验（未运行）：</strong> 源随机clean集、目标等数量缺失机制分层clean集、同对象但打乱分层批次的消融；偏置集作压力测试。匹配参数、训练数据、meta步、总计算与调参次数；报平均hidden误差、最坏机制误差及稀有拓扑召回。</p>
+<p><strong>监督与成本：</strong> 完整可信形状和遮挡机制元数据；相同标注条数不代表相同获取成本，稀有样本采集另记。尚未运行。</p>
+<p><strong>阳性解释：</strong> 只改变组成即改变正确稀有结构权重，分层在保留平均质量下缓解，支持代表性解释。</p>
+<p><strong>阴性解释：</strong> 小组过拟合或所有指标下降，分层规则不能修复该偏差。</p>
+<p><strong>无信号解释：</strong> 训练梯度与各机制验证风险已对齐，组成在所测范围不影响结果。</p>
+<p><strong>贡献与源文关系：</strong> 把验证代表性变成可操作的因果变量。；审计源LRW的干净无偏验证假设，而非增加新的权重网络。</p>
+<p><strong>风险与最强反例：</strong> 机制标签不能覆盖未知拓扑，测试集不能参与clean集选择。；部署拓扑在所有可用clean层中缺席，再均衡已有层也无法保护该结构。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Balanced observed strata cannot protect an unseen topology, and equal annotation counts need not mean equal acquisition cost.</p>
+<p><strong>选择依据：</strong> Assumption: a clean set is representative. Counterfactual: swap only validation missingness and topology composition. Bridge: measure rare hidden-part retention under a fixed label budget.；新颖性未确认。</p>
+<h4>Idea 2：同输入替换伪标签，检验权重是否识别错误</h4>
+<p><strong>方法步骤：</strong> 固定可见输入与误差幅度，分别给常见错误背面、稀有正确背面；替换伪标签来源和拓扑，跟踪梯度权重与最终稀有部件；再只换独立验证集组成。</p>
+<p><strong>假设：</strong> 若元权重只奖励验证分布的常见易例，错误但常见伪标签仍可能被保留，正确稀有结构反而被压低。</p>
+<p><strong>最小实验（未运行）：</strong> 源对象/来源级重加权、目标unknown部件级加权、部件内打乱权重；补uniform、loss-based与clean微调。相同伪标签、clean显露、参数和总lookahead/VJP预算；可见测量loss固定。测源别错标拒绝、正确稀有部件召回与hidden误差。</p>
+<p><strong>监督与成本：</strong> 需要来源可追踪的伪标签与其他对象真实显露表面；clean曝光对各组一致，便宜基线可在余预算做普通更新。</p>
+<p><strong>阳性解释：</strong> 更少采用错标签且不损害稀有真结构，打乱后效果消失，支持元梯度对应。</p>
+<p><strong>阴性解释：</strong> 权重只跟随容易程度，或全归零而无法学习补全；不能说权重等于可信度。</p>
+<p><strong>无信号解释：</strong> 各来源梯度方向相同，权重改变不应带来明显效果。</p>
+<p><strong>贡献与源文关系：</strong> 揭示伪标签自强化与验证偏差的相互作用。；直接挑战LRW小干净集代表目标风险的前提。</p>
+<p><strong>风险与最强反例：</strong> 难度与真假可能仍有混杂，必须保持可见输入与错误幅度。；如果 clean validation 只含对称椅子，重加权会压低非对称椅背样本；若遮挡边界困难但真实，单纯按验证 loss 可能把有价值 hard cases 当噪声。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Easy-wrong versus hard-correct examples may differ in uncontrolled features; preserve visible inputs and corruption magnitude.</p>
+<p><strong>选择依据：</strong> Assumption: learned weights track evidence quality rather than ease. Counterfactual: replace hidden pseudo-label topology with visible input fixed. Bridge: audit self-reinforcing completion errors.；新颖性未确认。</p>
+<h4>Idea 3：用独立显露证据选择隐藏伪标签梯度</h4>
+<p><strong>方法步骤：</strong> 记录合成、检索、生成伪标签来源；用其他对象后续真实显露表面定义clean meta loss；比较样本级权重与固定采样unknown体素权重，可见测量损失保持固定。</p>
+<p><strong>假设：</strong> 同一对象内局部伪标签质量不同，体素级权重可能比整例权重更少误伤正确困难部件，但额外梯度成本与clean标签必须控制。</p>
+<p><strong>最小实验（未运行）：</strong> 源样本级元重加权、目标采样hidden体素权重、对象内打乱体素权重；增加同clean标签可用的uniform/clean微调。相同来源、骨干、采样体素、clean显露、总训练计算；主测hidden误差、稀有部件召回和各来源错误拒绝。</p>
+<p><strong>监督与成本：</strong> 普通单视图无标签不提供clean显露真值；需对应、姿态和独立对象划分。所有lookahead/VJP纳入预算，未实测时间。</p>
+<p><strong>阳性解释：</strong> 等标签和计算下局部错误被降权，正确困难部件保留；打乱对应后收益消失。</p>
+<p><strong>阴性解释：</strong> 收益完全来自额外clean监督，或正确稀有体素被共同压低，不支持粒度改造。</p>
+<p><strong>无信号解释：</strong> 质量在对象内均匀，体素权重与样本权重等效。</p>
+<p><strong>贡献与源文关系：</strong> 检验训练影响的合适空间粒度。；将源example权重改为隐藏证据组权重；不是原文证明的真值概率。</p>
+<p><strong>风险与最强反例：</strong> 局部元梯度昂贵、时空对应误差污染clean目标。；后续显露只覆盖容易部件，最难隐藏结构永无可信验证，权重系统性压低它。</p>
+<p><strong>同家族暂定审阅的最强异议：</strong> Later reveals are additional supervision, and voxel-level meta-gradients add cost; every arm needs the same clean labels and measured optimization budget.</p>
+<p><strong>选择依据：</strong> Assumption: reliability varies within an object. Counterfactual: localized wrong labels mixed with correct difficult regions. Bridge: test region-level weighting against example weighting using independent reveal evidence.；新颖性未确认。</p>
+<h3>深层诊断卡</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>高权重被当真实，稀有背面被低权重消除。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>局部验证效用被误读标签可信度。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>验证人群/可见性偏置与目标hidden风险不一致。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>训练梯度的相对影响。</td>
+</tr>
+<tr>
+<td>隐含前提</td>
+<td>小clean集代表需要优化的风险。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>稀有拓扑缺席、同源伪标签验证、错误时空对应。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>独立显露真值、来源分组、clean曝光/算力匹配。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>固定伪标签只换验证组成，追踪正确稀有结构权重与召回。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>元权重无真值概率或全hidden覆盖保证。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>去重来源与核验范围：</strong></p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/html/1803.09050">https://arxiv.org/html/1803.09050</a>：§§3–4、Algorithm1、Tables1–2与权重分析核验；未下载PDF</p>
+</li>
+<li>
+<p><a href="https://github.com/uber-research/learning-to-reweight-examples">https://github.com/uber-research/learning-to-reweight-examples</a>：官方MNIST/CIFAR入口核验，未运行</p>
+</li>
+</ul></body></html>

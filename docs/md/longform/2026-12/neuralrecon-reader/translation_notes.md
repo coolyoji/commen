@@ -1,7 +1,11 @@
-# NeuralRecon Reader Notes
+# 提取与翻译核验
 
-- Source: selectable-text arXiv PDF, 10 pages.
-- Coverage: all extracted pages, abstract, introduction, method, equations, experiments, ablations, conclusion and references.
-- Rendered assets: page-01, page-02 and page-03 were visually inspected; all other pages remain source-linked through page blocks.
-- Formula typography is medium confidence where the PDF text layer linearizes symbols; equations were checked against the rendered method page and should be read with the source PDF when exact glyph placement matters.
-- No model, dataset, checkpoint or GPU experiment was run.
+- 正文 38 段、摘要 1 段及 10 个图表图注逐段中英对照；57 条书目保留原文题名。无正文缺页，未用全页摘要替代翻译。
+- PDF v1 共 10 页；HTML 恢复段落与数学，PDF 提供实际页码。跨页段落记录 page/end_page；HTML 图号位置不作为 PDF 页码。
+- 2026-12-07 实际目视检查 PDF 第 1、3、4、5、6、7、8 页；第 2 页为文本段落，正文通过 PDF 文本与 HTML 交叉核验。第 9–10 页书目未逐字目视核验，保留 HTML 书目，不声称完整视觉核验。
+- 5 图、5 表从 PDF 裁剪；方程 E001 为 p.4 四条原式，代码损失单列且不虚构论文式号。像素坐标以长边 1600 的渲染为基准。
+- 正文原式的局部上标 l 存在“local/level”复用，保留原符号并依上下文解释；原文选帧条件写 and，翻译保留，不擅自改成代码行为。
+- P020 HTML 的角度字符损坏，以 PDF 目视 15° 修复；原公式以 PDF 目视与 HTML LaTeX 双重核验。
+- 补充材料与视频未完整读取；文中指向补充材料的协议细节不臆补。
+- 旧版页级摘要、latexit 元数据污染、错误图页和无符号损失已移除。语法验证只能证明确界与锚点，不能代替事实核验。
+- 未运行模型、复现实验或 GPU；所有目标迁移为假设，未确认新颖性。

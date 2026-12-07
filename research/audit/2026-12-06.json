@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "actually_processed": "2026-12-06",
+  "actually_processed": "2026-12-06 initial batch; 2026-12-07 evidence/content/backup correction",
   "repository": "D:\\CV-Literature\\commen",
   "remote": "https://github.com/coolyoji/commen.git",
   "counts": {
@@ -19,24 +19,34 @@
     "entries": 6,
     "ideas_per_entry": 3,
     "gpu_started": false,
-    "status": "written_unrun"
+    "status": "primary_evidence_then_secondary_generation_then_provisional_jury",
+    "candidates_considered": 30,
+    "models": "astra gateway payload unavailable; 5.5 unsupported; fallback secondary route used",
+    "novelty": "not established",
+    "review_context": "same fallback agent generated and judged candidates; same-family provisional; not a fresh independent reviewer",
+    "private_trace": ".aris/traces/idea-creator/2026-12-06_run01/ (excluded from Git)",
+    "trace_gaps": "Actual requests/responses saved; original timestamps, duration, exact executed model and runtime agent ID unavailable. Earlier failed gateway calls not reconstructed.",
+    "trace_privacy": "Only compact events and a sanitized research trace are tracked; private prompt/response trace excluded."
   },
   "nature_reader": {
     "path": "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
     "source_format": "pdf-text",
-    "source_map_parse": "verified: validate_reader_math.py --strict reports Ready: yes",
-    "formula_anchors": [
-      "E001",
-      "E002",
-      "E003"
+    "body_paragraph_pairs": 38,
+    "abstract_pairs": 1,
+    "caption_pairs": 10,
+    "references_preserved": 57,
+    "equation_anchors": [
+      "E001"
     ],
-    "figure_assets": [
-      "F001",
-      "F002",
-      "F003"
-    ],
-    "missing_pages": [],
-    "low_confidence": "formula typography medium confidence where PDF text layer linearizes symbols"
+    "figures": 5,
+    "tables": 5,
+    "missing_body_pages": [],
+    "supplement_read": false,
+    "status": "content-aware verification completed; math syntax checked separately",
+    "limitations": "Bibliography names preserved; p9–10 not individually visually audited; supplemental material/video not read.",
+    "math_validation": "validate_reader_math.py --strict: No math validation findings. Ready: yes",
+    "all_ten_crops_and_gru_equations": "contact sheet visually inspected on 2026-12-07; individual F005, T001, T005 and E001 inspected",
+    "license": "CC BY 4.0, original arXiv metadata verified 2026-12-07; attribution and adaptation notice added"
   },
   "zotero": {
     "status": "verified",
@@ -53,32 +63,60 @@
     "backup_sha256": "8bf670df73e298aab56913941e758e4758fc4dff241a8a434307d8cdb1e9b2de",
     "sqlite_quick_check": "ok",
     "foreign_key_violations": 0,
-    "closed_before_backup_and_import": true
+    "closed_before_backup_and_import": "Historical import log asserted closure; completeness of the raw pre-import backup cannot be reconstructed. Zotero was verified closed before the new consistent post-import snapshot.",
+    "pre_import_backup_completeness": "unverified; historical raw copy has 870 items vs 876 current; cannot retroactively prove checkpoint/WAL state",
+    "consistent_post_import_backup": {
+      "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.post-import-consistent-2026-12-07.bak",
+      "sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
+      "quick_check": "ok",
+      "item_count": 876,
+      "neuralrecon_items": [
+        [
+          1810,
+          "MGTMZONX"
+        ],
+        [
+          1811,
+          "QMVBUCW6"
+        ]
+      ],
+      "foreign_key_violations": 0
+    },
+    "historical_requirement_gap": "Post-import backup does not retroactively satisfy pre-import consistency requirement; no duplicate reimport performed."
   },
   "files_written": [
-    "docs/md/2026-12-06.md",
-    "docs/html/2026-12-06.html",
-    "docs/md/longform/2026-12/neuralrecon.md",
-    "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
-    "docs/md/longform/2026-12/neuralrecon-reader/source_map.json",
-    "docs/md/longform/2026-12/neuralrecon-reader/translation_notes.md",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/page-01.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/page-02.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/page-03.png",
-    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_batches/2026-12-06.json",
     "data/daily_browse_notes.json",
-    "data/latest_papers.json",
     "data/daily_deep_read.json",
     "data/daily_longform_essays.json",
     "data/daily_paper_notes.json",
-    "data/daily_batches/2026-12-06.json",
-    "research/selection-log/2026-12-06.json",
-    "research/aris/2026-12-06.json",
-    "research/audit/2026-12-06.json",
-    "docs/md/longform/2026-12/index.md",
+    "data/feed_history.json",
+    "data/latest_papers.json",
+    "data/monthly_deep_reads/2026-12.json",
+    "docs/html/2026-12-06.html",
     "docs/index.html",
     "docs/literature.md",
-    "data/feed_history.json"
+    "docs/md/2026-12-06.md",
+    "docs/md/longform/2026-12/index.md",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/F001.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/F002.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/F003.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/F004.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/F005.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/T001.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/T002.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/T003.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/T004.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/T005.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/assets/equations/E001.png",
+    "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
+    "docs/md/longform/2026-12/neuralrecon-reader/source_map.json",
+    "docs/md/longform/2026-12/neuralrecon-reader/translation_notes.md",
+    "docs/md/longform/2026-12/neuralrecon.md",
+    "research/aris/2026-12-06-trace.json",
+    "research/aris/2026-12-06.json",
+    "research/audit/2026-12-06.json",
+    "research/selection-log/2026-12-06.json"
   ],
   "validation": {
     "gpu_started": false,
@@ -90,19 +128,140 @@
     "markdown_nonempty": true,
     "html_nonempty": true,
     "daily_html_relative_links_verified": "verified: local relative targets exist",
-    "viewport_rendering": "unavailable: local browser use disabled in Work settings",
+    "viewport_rendering": "not visually verified; browser disabled in Work settings",
     "zotero_hash_match": true,
     "zotero_sqlite_quick_check": "ok",
-    "zotero_foreign_key_violations": 0
+    "zotero_foreign_key_violations": 0,
+    "reader_content_aware": "38 complete paragraph pairs + abstract + all figure/table captions; no latexit payload; equations visually checked",
+    "backup_integrity": "consistent post-import snapshot verified; historical pre-import transaction completeness unknown",
+    "review": "same-family provisional; unrun ideas, no acceptance or novelty guarantee",
+    "source_content": "signed TSDF log + truncation-band semantics; experimental numbers and timing limits checked",
+    "reader_images": "all 5 figures, 5 tables and E001 visually checked after cropping",
+    "html_tables": "18 tables parsed; math preserved before Markdown conversion; 110 local links checked",
+    "archive_months": "December 3, 4, 6 retained; one daily entry per month in home archive",
+    "raw_private_trace_committed": false
   },
   "git": {
-    "status": "content_pushed_audit_push_failed_local_retained",
+    "status": "correction_content_verified_awaiting_commit_push",
     "remote": "https://github.com/coolyoji/commen.git",
-    "content_commit": "07b6d8d6e61f3716c250b4a43636b5d9213c66a7",
-    "push_attempt": "git -c http.version=HTTP/1.1 push origin main",
-    "push_result": "content commit succeeded; follow-up audit push failed twice: github.com:443 unreachable/reset",
-    "audit_status_commit": "42b65e1",
-    "remote_main_hash": "07b6d8d6e61f3716c250b4a43636b5d9213c66a7",
-    "local_audit_commit_retained": true
-  }
+    "previous_final_success": "1209bcd25abda502b4042cad87b828c0d103f5eb was pushed; earlier audit was stale",
+    "attempt_history": [
+      "07b6d8d content push succeeded",
+      "42b65e1/1209bcd follow-up pushes failed twice initially; later retry succeeded"
+    ],
+    "correction_push": "pending"
+  },
+  "corrected_at": "2026-12-07T10:40:40.259206+08:00",
+  "completion_status": "corrected_with_historical_pre_import_backup_gap",
+  "backup_verification": {
+    "historical_pre_import_copy": {
+      "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.pre-neuralrecon.bak",
+      "sha256": "8bf670df73e298aab56913941e758e4758fc4dff241a8a434307d8cdb1e9b2de",
+      "quick_check": "ok",
+      "item_count": 870,
+      "neuralrecon_items": [],
+      "foreign_key_violations": 0
+    },
+    "post_import_consistent_backup": {
+      "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.post-import-consistent-2026-12-07.bak",
+      "sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
+      "quick_check": "ok",
+      "item_count": 876,
+      "neuralrecon_items": [
+        [
+          1810,
+          "MGTMZONX"
+        ],
+        [
+          1811,
+          "QMVBUCW6"
+        ]
+      ],
+      "foreign_key_violations": 0
+    },
+    "live": {
+      "item_count": 876,
+      "items": [
+        [
+          1810,
+          "MGTMZONX"
+        ],
+        [
+          1811,
+          "QMVBUCW6"
+        ]
+      ],
+      "collection": [
+        [
+          27
+        ]
+      ],
+      "attachment": [
+        [
+          1810,
+          "storage:Sun et al. - 2021 - NeuralRecon Real-Time Coherent 3D Reconstruction from Monocular Video.pdf"
+        ]
+      ]
+    },
+    "time": "2026-12-07T10:06:23.512924+08:00",
+    "historical_limitation": "Historical pre-import file was a raw copy; without contemporaneous WAL snapshot its transaction completeness cannot be established. Post-import backup cannot retroactively satisfy pre-import backup requirement."
+  },
+  "correction_validation": {
+    "json_artifacts_parsed": 13,
+    "selection": {
+      "deep": 1,
+      "browse": 5,
+      "ideas": 18,
+      "method_families": 5
+    },
+    "previous_feed_id_dedup": "no overlap",
+    "substantive_schema": "six mappings, six pipelines, six nine-field cards, eighteen complete unrun ideas",
+    "aris_trace": {
+      "candidates": 30,
+      "selected": 18,
+      "deferred": 12,
+      "secondary_unique_dedup_keys": 12,
+      "novelty": "not established"
+    },
+    "monthly_archive": "all three prior/current deep reads retained",
+    "links_tables_and_math": {
+      "local_links": 110,
+      "daily_tables": 18,
+      "archive_duplicate_dates": 0,
+      "html_latex_preserved": true,
+      "viewport": "not visually checked; browser disabled in Work settings"
+    },
+    "reader": {
+      "body_pairs": 38,
+      "abstract_pairs": 1,
+      "caption_pairs": 10,
+      "bibliography_entries": 57,
+      "figures": 5,
+      "tables": 5,
+      "equation_groups": 1,
+      "license": "CC BY 4.0",
+      "body_missing_pages": [],
+      "visual_audit_limits": "p2 text cross-check; p9-10 bibliography not individually visually audited; supplement not read"
+    },
+    "zotero": {
+      "parent": 1810,
+      "attachment": 1811,
+      "collection": "每日精读论文/2026/12",
+      "download_storage_sha256": "1d807d83b413c74d8f774c9cab69ee3ba13188a88099939b37f97c25ab5da496",
+      "quick_check": "ok",
+      "foreign_key_violations": 0,
+      "duplicate_import": false,
+      "original_date": "2021-04-01"
+    },
+    "backup": {
+      "consistent_post_import_snapshot": "verified",
+      "historical_pre_import_completeness": "unverified; not retroactively repaired"
+    },
+    "verified_at": "2026-12-07T10:40:41.139005+08:00"
+  },
+  "source_code_evidence": {
+    "official-utils.py": "1e6ecfe6c078c0ea88b58e0d73e56c2de2aa1c18ccfd1873ebfd1d3f4c3f2e38",
+    "official-neucon_network.py": "7c2e0a17baf91a132e2b76ef5242d4d0e8e566da3410bafbb9f91cf941e4e9b2"
+  },
+  "verified_at": "2026-12-07T10:40:41.247175+08:00"
 }

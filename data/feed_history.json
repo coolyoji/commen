@@ -495,7 +495,7 @@
         "arxiv:1909.01377",
         "arxiv:1803.09050"
       ],
-      "status": "content_verified_awaiting_push_historical_backup_gap",
+      "status": "corrected_content_pushed_historical_backup_gap_disclosed",
       "deep_count": 1,
       "browse_count": 5,
       "markdown": "docs/md/2026-12-06.md",

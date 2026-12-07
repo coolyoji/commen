@@ -142,14 +142,18 @@
     "raw_private_trace_committed": false
   },
   "git": {
-    "status": "correction_content_verified_awaiting_commit_push",
+    "status": "push_verified_at_recorded_content_commit",
     "remote": "https://github.com/coolyoji/commen.git",
     "previous_final_success": "1209bcd25abda502b4042cad87b828c0d103f5eb was pushed; earlier audit was stale",
     "attempt_history": [
       "07b6d8d content push succeeded",
       "42b65e1/1209bcd follow-up pushes failed twice initially; later retry succeeded"
     ],
-    "correction_push": "pending"
+    "correction_push": "succeeded",
+    "correction_content_commit": "d77a4e03ced26fcb1208ce26ca45c164c11b24c5",
+    "observed_remote_main_at_verification": "d77a4e03ced26fcb1208ce26ca45c164c11b24c5",
+    "push_verified_at": "2026-12-07T10:42:10.529712+08:00",
+    "scope": "The correction content commit was verified on origin/main before this final audit record was committed. Final audit commit equality is checked in the current task response."
   },
   "corrected_at": "2026-12-07T10:40:40.259206+08:00",
   "completion_status": "corrected_with_historical_pre_import_backup_gap",
@@ -263,5 +267,5 @@
     "official-utils.py": "1e6ecfe6c078c0ea88b58e0d73e56c2de2aa1c18ccfd1873ebfd1d3f4c3f2e38",
     "official-neucon_network.py": "7c2e0a17baf91a132e2b76ef5242d4d0e8e566da3410bafbb9f91cf941e4e9b2"
   },
-  "verified_at": "2026-12-07T10:40:41.247175+08:00"
+  "verified_at": "2026-12-07T10:42:10.529712+08:00"
 }

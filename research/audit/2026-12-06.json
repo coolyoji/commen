@@ -96,11 +96,13 @@
     "zotero_foreign_key_violations": 0
   },
   "git": {
-    "status": "pushed",
+    "status": "content_pushed_audit_push_failed_local_retained",
     "remote": "https://github.com/coolyoji/commen.git",
     "content_commit": "07b6d8d6e61f3716c250b4a43636b5d9213c66a7",
     "push_attempt": "git -c http.version=HTTP/1.1 push origin main",
-    "push_result": "success",
-    "remote_main_hash": "07b6d8d6e61f3716c250b4a43636b5d9213c66a7"
+    "push_result": "content commit succeeded; follow-up audit push failed twice: github.com:443 unreachable/reset",
+    "audit_status_commit": "42b65e1",
+    "remote_main_hash": "07b6d8d6e61f3716c250b4a43636b5d9213c66a7",
+    "local_audit_commit_retained": true
   }
 }

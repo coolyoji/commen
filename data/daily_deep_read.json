@@ -1,347 +1,276 @@
 {
   "date": "2026-12-06",
   "paper": {
-    "id": "arxiv:2104.00681",
-    "title": "NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video",
-    "authors": "Jiaming Sun; Yiming Xie; Linghao Chen; Xiaowei Zhou; Hujun Bao",
-    "published": "2021-04-01",
-    "publication_month": "2021-04",
-    "venue": "CVPR 2021 Oral",
-    "slug": "neuralrecon",
-    "source": "https://arxiv.org/abs/2104.00681",
-    "html_url": "https://arxiv.org/html/2104.00681",
-    "sources": [
-      "https://arxiv.org/abs/2104.00681",
-      "https://arxiv.org/html/2104.00681v1",
-      "https://github.com/zju3dv/NeuralRecon"
-    ],
-    "code": "https://github.com/zju3dv/NeuralRecon",
-    "source_domain": "单目视频实时三维重建",
-    "method_family": "sparse TSDF、coarse-to-fine reconstruction、3D GRU fusion",
-    "evidence_status": "PDF正文38段+摘要逐段中英对照；5图5表裁剪核验；57条书目保留；官方损失代码核验；无模型运行。",
-    "why": "它把局部表面重建与历史片段融合放进同一个 view-independent TSDF state，而不是先独立预测每帧深度再做事后平均。对三维 amodal 的价值在于：跨视角证据应更新同一对象坐标中的 belief，不能让每个视角独立产生互相矛盾的几何。",
-    "problem_and_gap": "【论文事实】从单目视频与外部提供的相机位姿增量重建场景表面。【解释】第一层根因：各关键帧深度独立估计，使同一表面的尺度和深度不一致；第二层根因：视角相关的中间表示重复估计同一几何，线性后融合没有直接利用历史特征决定当前表面。缺口是连贯表面与实时预算的共同约束，不是解决不可见背面的唯一性。",
-    "prior_work_gap": "深度后融合把 temporal smoothness 与 multi-view consistency 放在后处理，不能直接学习局部表面先验，也不能在每个体素上判断历史和当前片段谁更可信。NeuralRecon 用稀疏体积、coarse-to-fine 和 3D GRU 把重建、融合和状态记忆耦合起来。",
-    "why_needed": "【论文事实】从单目视频与外部提供的相机位姿增量重建场景表面。【解释】第一层根因：各关键帧深度独立估计，使同一表面的尺度和深度不一致；第二层根因：视角相关的中间表示重复估计同一几何，线性后融合没有直接利用历史特征决定当前表面。缺口是连贯表面与实时预算的共同约束，不是解决不可见背面的唯一性。",
-    "why_it_may_work": "TSDF以零交叉表示表面，多视图特征在共同坐标联合预测，GRU让当前预测读取历史并学习更新比例，coarse-to-fine控制体积开销。这里没有显式证据可靠性保证；训练损失不能阻止身份错配和位姿偏差的错误传播。向amodal迁移时，观测来源分账与多解状态是待检验的改造。",
-    "causal_chain": "RGB+位姿→射线对齐体积→多级 occupancy/SDF 监督→同体素联合预测→局部连贯；位姿漂移或真实遮挡特征混入时错位。\n当前几何特征+历史状态→GRU门控状态→端到端表面损失→选择性更新→跨片段连贯；身份切换、形变或缺失被误当自由空间时错误传播。\n粗级截断带→稀疏细级→多尺度监督→只细化保留体素→节省计算；粗级删去薄结构时后级无法恢复。",
-    "objective": "【论文事实，p.4】GRU 的更新/重置门融合历史与当前特征，原式见 Reader E001。【代码事实】$g(x)=\\operatorname{sign}(x)\\log(1+|x|)$；在有效 mask 中计算 occupancy 的带正类权重 BCE，只对真值截断带内体素计算 $|g(x)-g(x^*)|$ 的均值，各级加权相加。原文 p.5 只文字说明 log-transform，没有给该完整编号公式。符号保留表面内外，log 压缩较远距离梯度，不能用无符号 log 替代。",
-    "author_contributions_and_evidence": "问题→联合表示是否提高几何？设计→ScanNet 两种划分，分别匹配单/双层网格；答案→Atlas 划分下单层 F-score 0.562，双层 0.516，但 recall/completeness 有劣势。问题→GRU 是否优于平均？设计→表 5(ii)/(iii)；答案→recall 0.535→0.572，F-score 0.478→0.488；并非所有指标同时改善。问题→片段越长越好吗？设计→5/7/9/11 视图；答案→9 视图 F-score 0.516，11 视图降至 0.474。问题→速度如何？设计→RTX2080Ti 等特定口径下关键帧推理；答案→表 4 总计29.56ms，未含独立 SLAM，深度基线计时不含其 TSDF 融合，且部分基线引用他文。",
-    "evidence_boundary": "ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。",
-    "dependencies_and_failure": "位姿、片段坐标、实例身份和静态场景假设支撑历史融合。位姿偏差可造成重复表面，身份切换可污染新实例；学习式GRU没有显式的证据可靠性保证。单TSDF不能显式保留互斥背面，可能猜错或过平滑，但不能断言原方法必然计算多模态均值。",
-    "target_adaptation": "【未运行假设】输入被桌子遮住椅背的 9 帧 RGB-D、相机位姿和椅子 ID。插入点是 GRU 前：构建 measured occupied / ray-confirmed free / unobserved 三态及 pose covariance；只把经传感器容差验证的测量约束写入对象坐标状态，不能把视锥内等同真实无遮挡。单状态改成固定总通道预算下 K=4 状态，输出4个完整 occupancy/SDF 候选及来源 mask。监督：可见测量/自由空间一致、独立完整 CAD 的隐藏 BCE/SDF、下一视图重投影；全未见区域只能先验生成，不能贴真恢复标签。新视角仅根据实测残差淘汰候选。额外成本为可见性/身份估计、4次候选解码与持久状态维护；相同总状态内存下每候选宽度相应缩小。",
-    "counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。",
-    "recommendation_and_gap": "对 visible 3D reconstruction 属于高优先迁移骨架；对视频二维 amodal 属于有条件试验；对完整三维 amodal 只能迁移“证据状态更新”和“跨视角一致性”，必须替换单一 TSDF 为多解 belief。最先应测 hidden candidate coverage、可见区域不被改写、长遮挡后的撤销率和 pose/identity shift 下的拒答，而不是只报告全局 Chamfer 或 IoU。",
-    "transferable_mechanism": "在统一坐标系中把局部新证据与历史几何作为同一状态的 gated update，并用稀疏 coarse-to-fine 表示控制计算。",
-    "necessary_conditions": "可靠相机/对象坐标、跨帧身份、实测占据/自由/未知分账、传感器容差、隐藏多解表示与分区域评价。",
-    "minimum_experiment": "【一周计划，未运行】30个独立CAD测试对象，训练/调参另用已有不重叠对象；同可见面异背面、遮挡后换实例、姿态扰动、无新增视角四组。源忠实移植：单GRU状态+4个解码候选；目标改造：4个窄状态+三态证据；删机制：同通道同运算但三态标签打乱，另做平均融合。固定总通道、稀疏体素、4候选、9帧、训练函数调用预算与解码次数，报实际延迟/内存。主指标为遮挡期间历史表面误删率，配合可见误差、hidden topology coverage、同一新视角纠错率。阳性：保留无新证据的多解且新显露时正确撤销；阴性：只是惯性锁死错误形状；无信号：源GRU已能分辨该缺失模式。",
-    "transfer_status": "研究假设；同家族审阅暂定；未做穷尽查新，未运行",
-    "diagnosis": {
-      "表面症状": "多视图分层、历史表面误删或隐藏几何过早收缩。",
-      "第一层根因": "逐帧独立预测与错误状态更新。",
-      "第二层根因": "坐标/身份对应失效及未知和负证据混淆；单状态未表达不可观测多解。",
-      "方法作用点": "统一稀疏体积、coarse-to-fine与GRU特征融合。",
-      "隐含前提": "位姿可靠、场景近静态、训练表面先验覆盖。",
-      "失败触发器": "同类换实例、位姿偏差、未见细结构。",
-      "迁移必要条件": "对象坐标、三态证据、传感器容差、多候选、独立隐藏真值。",
-      "反证实验": "同观测交换背面，之后给区分视图；测无证据时是否自信单解、有证据时能否改错。",
-      "证据边界": "ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。"
-    },
-    "ideas": [
-      {
-        "title": "重建状态的反事实审计",
-        "steps": "固定椅子正面与相机轨迹，只交换真实背面、遮挡时长或遮挡后实例；先比较无区分证据时的候选承诺，再给一帧显露背面的视图，检查撤销与身份重置。",
-        "hypothesis": "连贯的循环状态可能只是稳定复述形状先验；若它代表受证据约束的状态，同观测异真值时应保留歧义，有新增区分证据后才改变候选。",
-        "minimal_experiment": "30个独立测试对象，含同正面异背面对；源GRU、三态证据GRU、打乱三态标签GRU，共享9帧、4候选、总状态通道、训练数据和总计算；所有组获得相同揭示视图，主动选视角另作扩展。测遮挡期误删、实例交换后污染、新视角纠错率及hidden拓扑覆盖。",
-        "positive": "只在有区分视图时排除错误背面，且实例更换不会继承旧几何，支持证据分账机制。",
-        "negative": "无证据就自信单解，或新证据无法纠错，说明状态锁死或先验主导；单有更低平均误差不足以反驳。",
-        "null": "观测完全相同且所有模型表现一致，只能确认测试未区分机制；歧义本身不构成方法收益。",
-        "contribution": "给出状态更新的可反驳诊断，而非新的隐藏真值恢复定理。",
-        "risk": "合成反例可能过于容易；须报告自然遮挡对照与真实对应错误。",
-        "relation": "直接检验NeuralRecon从历史融合走向完整实例推断时新增的前提。",
-        "status": "unrun",
-        "generator": "initial_batch_primary",
-        "review_status": "same-family provisional; novelty not established",
-        "supervision_and_cost": "需完整CAD、真实相机/身份与控制渲染；训练/调参对象另拆分。计入射线标签和四候选解码开销，尚无实测时间。",
-        "strongest_counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。",
-        "review_objection": "Synthetic ambiguity alone may expose an obvious limitation without establishing a useful reconstruction mechanism.",
-        "selection_reason": "Assumption: coherent memory reflects justified geometry. Counterfactual: identical visible trajectories with swapped backsides or instances. Bridge: test revision and unsupported commitment in complete-object reconstruction.",
-        "synthesis_status": "parent Chinese formulation; source candidate retained in trace; all unrun"
-      },
-      {
-        "title": "区分自由空间与遮挡，检验记忆是否被误删",
-        "steps": "RGB-D和相机产生实测占据、射线确认自由、未观测三态；在GRU前加入等预算证据通道，只让已确认自由空间提供否定证据；跟踪曾见椅腿在临时遮挡时是否被保留，并在真正显露为空时允许删除。",
-        "hypothesis": "若误删来自把缺失当否定，显式三态应减少遮挡期破坏，同时保留有新证据时的纠错能力。",
-        "minimal_experiment": "源方法移植为标准GRU加公共可见性输入；改造为三态与允许更新mask；删除机制为同参数同运算但在可见性分层内打乱三态。匹配体素、9帧、4解码、参数和总训练计算；主指标为历史表面误删率，必须同时测新增自由证据下的正确删除率。",
-        "positive": "遮挡时误删下降，真正否定证据来临时仍及时更新，支持缺失与负证据分离。",
-        "negative": "只是冻结所有历史，或位姿扰动下真表面被自由空间误删，说明门控阻碍纠错或约束错配。",
-        "null": "原GRU已能区分所测缺失类型，等预算差异不显著，不支持增加该模块。",
-        "contribution": "定位循环记忆中证据类型的因果作用。",
-        "risk": "位姿/深度误差会把自由空间否决变成错误的硬约束。",
-        "relation": "增加源论文未显式建模的观测三态，效果仅为迁移假设。",
-        "assumption_test": "Hold object geometry and camera trajectory fixed while changing only occluder duration and texture; hidden certainty should not change merely because an occluder persists.",
-        "source_target_variables": {
-          "source": "Fragment features G_t, recurrent state H_t, TSDF s_t.",
-          "target": "Object-frame hidden geometry, ray evidence type E_t, and persistence of previously observed parts.",
-          "transfer": "Replace an undifferentiated missing feature with an explicit distinction between negative evidence and absent evidence."
-        },
-        "supervision_and_cost": "三态来自合成深度和相机，不另增人工几何标签；真实输入需可靠深度与容差。射线渲染、姿态处理和训练均计成本，未运行。",
-        "strongest_counterexample": "细椅腿的轻微投影偏移把真实表面判成自由；再严格的更新规则也会删除真解。",
-        "status": "unrun",
-        "generator": "secondary_codex_fallback",
-        "candidate_id": "NR-01",
-        "review_status": "same-family provisional; novelty not established",
-        "review_objection": "Pose errors can turn free-space vetoes into destructive updates. P3Sim already includes geometry-consistency memory updates, so differentiation requires a controlled evidence-type result. ([arxiv.org](https://arxiv.org/abs/2606.27575))",
-        "selection_reason": "Assumption: missing observations differ from negative evidence. Counterfactual: vary occluder duration while holding geometry fixed. Bridge: protect hidden surfaces without blocking genuine free-space corrections.",
-        "synthesis_status": "parent Chinese formulation; source candidate retained in trace; all unrun"
-      },
-      {
-        "title": "固定记忆预算下保留多个连贯背面",
-        "steps": "把总循环通道拆成4个对象几何状态；同一片段分别更新，权重仅由实际观测射线的一致性评分；给出区分视图后检测错误背面是否退出而真实候选保留。",
-        "hypothesis": "单状态可能混合互斥结构；多个窄状态只有在等总容量下保存不同可撤销解释时才有价值。",
-        "minimal_experiment": "源为一个宽GRU状态加4个候选解码；改造为4个四分之一宽状态各解码一次；删除为每步平均或随机重派状态身份。固定总通道、4候选、帧数、数据和实际计算；主测显露前两种拓扑覆盖、显露后正确候选保留，同时报可见误差。",
-        "positive": "相同资源下保留互斥而连贯结构，新增测量能够有选择地淘汰错误候选。",
-        "negative": "各状态复制同一背面，或因每态太窄而同时变差；不支持状态拆分。",
-        "null": "单宽状态的4样本已等效，多状态没有独立收益。",
-        "contribution": "检验状态容量分配与多解保持的关系。",
-        "risk": "窄状态能力不足、候选库不含真解及身份重派造成假多样性。",
-        "relation": "把源GRU的单状态融合改造成候选维护；候选权重未经校准，不能称后验。",
-        "assumption_test": "Use paired objects with identical initial views; compare an informative reveal against a repeated view carrying no new information.",
-        "source_target_variables": {
-          "source": "One global recurrent feature state and one TSDF estimate.",
-          "target": "Four object-level geometry states with evidence-dependent weights.",
-          "transfer": "Learned temporal fusion becomes hypothesis maintenance rather than a single geometric commitment."
-        },
-        "supervision_and_cost": "完整合成形状和控制揭示视图；冻结公共解码器，计入4次解码、循环状态、训练函数调用。固定通道不等于已匹配全部算力，需实测。",
-        "strongest_counterexample": "四个状态分别失去关键细节，而一个宽状态已经能解码两个正确背面。",
-        "status": "unrun",
-        "generator": "secondary_codex_fallback",
-        "candidate_id": "NR-02",
-        "review_status": "same-family provisional; novelty not established",
-        "review_objection": "Dividing fixed memory among hypotheses may sacrifice capacity; distinct states need not represent meaningful modes.",
-        "selection_reason": "Assumption: recurrent averaging destroys alternatives. Counterfactual: informative versus repeated uninformative views. Bridge: evaluate hidden-mode retention under equal total memory and four decoder calls.",
-        "synthesis_status": "parent Chinese formulation; source candidate retained in trace; all unrun"
-      }
-    ],
-    "research_lit": {
-      "real_problem": "【论文事实】从单目视频与外部提供的相机位姿增量重建场景表面。【解释】第一层根因：各关键帧深度独立估计，使同一表面的尺度和深度不一致；第二层根因：视角相关的中间表示重复估计同一几何，线性后融合没有直接利用历史特征决定当前表面。缺口是连贯表面与实时预算的共同约束，不是解决不可见背面的唯一性。",
-      "specific_gap": "对 visible 3D reconstruction 属于高优先迁移骨架；对视频二维 amodal 属于有条件试验；对完整三维 amodal 只能迁移“证据状态更新”和“跨视角一致性”，必须替换单一 TSDF 为多解 belief。最先应测 hidden candidate coverage、可见区域不被改写、长遮挡后的撤销率和 pose/identity shift 下的拒答，而不是只报告全局 Chamfer 或 IoU。",
-      "source_pipeline": "取实际室内椅子/墙面视频。输入单目关键帧与 SLAM 位姿→构建 FBV→MnasNet/FPN 提取三级图像特征→相机反投影与多视图平均→稀疏三维卷积产生几何特征→裁出全局历史隐状态并经 GRU 更新→MLP 预测截断带 occupancy 与 SDF→稀疏化、上采样到细级→最后局部 TSDF 直接替换全局对应体素→Marching Cubes 网格。训练在各级用 occupancy BCE 与 log-transform 后 SDF L1。源输入是单目 RGB，不能写成源方法自带 RGB-D 或真实遮挡标签。",
-      "author_evidence": "问题→联合表示是否提高几何？设计→ScanNet 两种划分，分别匹配单/双层网格；答案→Atlas 划分下单层 F-score 0.562，双层 0.516，但 recall/completeness 有劣势。问题→GRU 是否优于平均？设计→表 5(ii)/(iii)；答案→recall 0.535→0.572，F-score 0.478→0.488；并非所有指标同时改善。问题→片段越长越好吗？设计→5/7/9/11 视图；答案→9 视图 F-score 0.516，11 视图降至 0.474。问题→速度如何？设计→RTX2080Ti 等特定口径下关键帧推理；答案→表 4 总计29.56ms，未含独立 SLAM，深度基线计时不含其 TSDF 融合，且部分基线引用他文。",
-      "evidence_boundary": "ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。",
-      "sources": [
-        {
-          "url": "https://arxiv.org/abs/2104.00681",
-          "scope": "原始元数据：v1 2021-04-01"
-        },
-        {
-          "url": "https://arxiv.org/html/2104.00681v1",
-          "scope": "正文全部 38 段、摘要、5 图、5 表与 57 条书目；与 PDF 页码交叉核验"
-        },
-        {
-          "url": "https://github.com/zju3dv/NeuralRecon",
-          "scope": "官方公开代码；utils.py 与 models/neucon_network.py 损失实现核验，未运行"
-        }
+    "arxiv": "2609.03694",
+    "slug": "observation-conditioned-latent-energy",
+    "short": "观测条件潜在能量先验",
+    "role": "deep",
+    "version": "v1",
+    "version_date": "2026-09-03",
+    "source_domain": "医学与生物形状的稀疏SDF逆问题",
+    "method_family": "冻结INR上的观测条件标量能量与测试时潜在优化",
+    "why": "目标缺口是少量可见证据不足以确定完整几何时，全局潜在先验忽略当前实例。本文2026年首发、全文与代码可核验，直接研究稀疏三维形状补全；迁移点是按当前证据约束先验，而不是把合理生成冒充背面真值。",
+    "code": "https://github.com/pbueschl/latent-energy-priors_clean.git",
+    "sections": [
+      [
+        "问题、实际重要性与两层根因",
+        "【论文事实，摘要、§1、Reader S006】固定坐标解码器fθ(x,z)，从少量非网格坐标/SDF对优化新实例编码z，观测误差会下降而未观测几何反而失真，作者称为latent drift。第一层为什么：稀疏约束只检查m个位置，许多编码都能解释这些值。第二层为什么：损失在未测空间存在不可辨识自由度，固定解码器和全局L2只能提供群体偏好，不能知道当前证据支持哪个形状。根因落在可观测多解、先验表示与推断目标，而不是优化步数不足。\n\n【解释】医学中错误边界可能影响体积或形态统计；对象补全中，合乎类别常识的椅背也可能属于错误实例。本文解决的是“在给定解码器支持内选择更相容的解”，并未证明隐藏形状可唯一辨识。"
       ],
-      "recent_related": [
-        {
-          "title": "Continuous 3D Perception Model with Persistent State (CUT3R)",
-          "year": 2025,
-          "url": "https://arxiv.org/abs/2501.12387",
-          "scope": "原始摘要已核",
-          "relevance": "循环状态在共同坐标生成pointmaps，也可查询未观测视图；说明持久状态已发展，虚拟视图仍是先验预测。"
-        },
-        {
-          "title": "DUSt3R: Geometric 3D Vision Made Easy",
-          "year": 2024,
-          "url": "https://arxiv.org/abs/2312.14132",
-          "scope": "v1发表于2023-12，CVPR2024；原始摘要已核",
-          "relevance": "点图回归和全局对齐减少预先给定位姿依赖，不代表消除隐藏多解。"
-        },
-        {
-          "title": "Perceptual 3D Simulation With Physical World Modeling",
-          "year": 2026,
-          "url": "https://arxiv.org/abs/2606.27575",
-          "scope": "二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值",
-          "relevance": "已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。"
-        }
+      [
+        "相关工作为何仍不够",
+        "【论文事实，§1】L2对应径向、观测无关的潜在收缩。全局GMM可表达多峰密度，但同一个编码面对不同观测仍得到相同全局评分。重新训练完整生成器成本大，也会改变解码器使机制对照不清楚。本文把缺口限定为冻结INR的事后条件先验，比较轻量L2、GMM及条件能量；没有系统超过flow、diffusion或其他强条件生成模型的证据。经典DeepSDF、DeepSets和Energy Matching只作机制来源，不占本日六篇。"
+      ],
+      [
+        "反向重建作者的思考路径",
+        "【基于原文设计的解释，非作者自述】先固定解码器，排除表示能力变化导致的提升；再发现L2虽然稳定却对观测盲目，因而不应直接扔掉L2，而应添加观测相关残差；输入是无序点集，遂用DeepSets编码；单靠正确组合的低能量可能让网络忽略条件，于是同时比较错潜在与错上下文；能量外推不稳定，再以离流形负样本和尺度正则约束。最后以匹配/打乱条件的锁定测试，把“多一个全局先验”和“利用当前实例证据”分开。"
+      ],
+      [
+        "核心直觉",
+        "L2把编码留在尺度可控的区域，条件能量告诉优化器在这些区域中哪些位置与当前稀疏观测更相容。能量不直接补网格，而是改变潜在梯度，再由同一个冻结解码器产生完整SDF。条件能量只有在输入携带可辨别信息、训练支持覆盖目标形状、优化没有被错误先验支配时才可能改善隐藏几何。"
+      ],
+      [
+        "用具体输入走源方法完整pipeline",
+        "【源任务实例化；不是额外实验】从MedShapeNet肝脏归一化网格预计算的SDF中抽32个坐标/值对，输入O={(xj,sj)}，不是给模型一张肝脏照片。训练阶段先在训练形状上共同学习解码器和逐实例z，再冻结解码器；从同一训练形状的4096类离散采样池或相应MedShape SDF池下采样观测，用训练统计标准化z，DeepSets把坐标与SDF编码为c；梯度匹配、错配排序与负样本训练标量Eφ(z~,c)。测试阶段冻结f、E和上下文网络，计算当前c，只优化新z使观测损失+调优L2+条件能量下降；按共同查询网格解码SDF，以零水平集取表面。上下文不是从完整测试网格编码；完整真值只用于独立评价。"
+      ],
+      [
+        "公式来源、变量与优化行为",
+        "【原文§2，Reader E001–E008，PDF pp.4–5】观测项为 $\\mathcal L_{obs}(z)=m^{-1}\\sum_j\\ell(f_\\theta(x_j,z),s_j)$；上下文为 $c_\\psi(O)=\\rho_\\psi(\\operatorname{Pool}_j h_\\psi(x_j,s_j))$；测试目标为 $\\mathcal L_{obs}+\\lambda_2R_2(z)+\\lambda_CE_\\phi(\\tilde z,c_\\psi(O))$，$\\tilde z=(z-\\mu)/(\\sigma+\\epsilon)$，均值与尺度只由训练潜在编码计算。三个梯度作用不同：观测项约束测量、L2抑制尺度漂移、条件能量改变实例相关偏好。$\\lambda_2,\\lambda_C$由验证集选择，不能从测试指标回调。\n\n能量训练把高斯噪声与正确潜在编码插值，监督能量负梯度朝匹配编码；排序损失含两个softplus项：同上下文比较正确/错误z，同z比较正确/错误上下文。仅保留前项会漏掉原文Eq.5的一半。短Langevin链只生成训练负样本；测试不是通过Langevin后验采样，而是优化一个z。负样本calibration是能量排序训练，不能当覆盖率校准。完整公式与每个符号见逐段阅读器；“product of experts”在此对应相加优化项，不自动给出归一化、可采样或校准的真实后验。"
+      ],
+      [
+        "问题→实验设计→答案",
+        "问题→条件项是否优于公平调优的全局正则？设计→同解码器、同稀疏点、同初始化、同优化预算，先验证锁定权重；细胞核2924/699/492，MedShape六类960/120/120。答案→表1的16点Grid MAE从L2的0.0851降至0.0838，surface Dice从0.8590至0.8650；128点Grid MAE同为0.0485，不能说所有指标严格提升。\n\n问题→异质形状能否只用GMM解释？设计→MedShape同预算比较L2、六分量GMM与L2+CondE。答案→表2的32点Grid MAE为0.1046/0.0998/0.0919，IoU为0.4425/0.4587/0.4863；仅在这些数据与评价口径成立。\n\n问题→收益是否来自当前观测？设计→表3交换上下文但保留当前观测拟合。答案→匹配在全部点数优于打乱；打乱也优于L2，说明同时存在一般先验和条件化收益。跨类别打乱可能混入类别辨识，应再做同类难例交换。\n\n问题→可否删L2？设计→CondE-only。答案→细胞核上弱于Tuned L2，支持补充而非替代。配对bootstrap与FDR校正检验支持所测设置内比较，不证明真实遮挡泛化。细胞核1000步Adam、学习率0.01、潜在64维；MedShape2000步。"
+      ],
+      [
+        "论文真正留下的结论",
+        "【事实与解释】轻量条件能量能在冻结解码器和匹配预算下，改善所测随机稀疏SDF补全；匹配条件比打乱强，支持额外的观测特异作用。图1确定训练/推断分工，图2展示配对收益及跨零区间，图3给类别相容的几何示例，图4只描述潜在分布结构。图4的PCA分群不是“条件化必然有效”的因果证明。论文没有证明真实遮挡下隐藏表面真实，也没有概率校准、多解覆盖、广泛OOD或强生成先验比较。"
+      ],
+      [
+        "最脆弱的隐含前提",
+        "源训练把完整SDF池随机下采样，默认观测分布与测试稀疏方式相近。真实相机只看到朝向自己的表面，缺失与形状、遮挡物和视角相关；同样32点不代表同等信息。更深一层，传感器表面点通常只有SDF≈0，不能获得任意内部点的真实有符号距离；若直接套原输入，等于偷偷提供了完整几何oracle。再者冻结解码器只能输出训练支持内结构，条件能量不能创造解码器无法表达的把手或孔洞。域错配、标签构造错误与支持不足可同时出现。"
+      ],
+      [
+        "一周内可运行的最小复现实验",
+        "【计划，未运行】先用公开代码做检查点/数据可得性闸门：仓库有模型、配置和流程，但未找到可直接下载的训练权重、完整数据清单与结果CSV，需自行准备公开网格或重训，不能承诺一周复现全部表。若已有解码器，第一天锁定训练/验证/测试实例，第二天在小水密子集重现L2与GMM，第三至四天训练条件能量，第五天锁定验证权重，第六天比较随机SDF与射线可见表面，第七天审计逐对象差与失败样本。主对照每对象相同32观测、相同z初始化、2000步、相同候选数，配对报告留出SDF、hidden surface误差、孔洞/部件召回、可见残差、内存与时间。没有权重时，缩成能量机制小试验并明示不等价完整复现。"
+      ],
+      [
+        "挑战主张的最强反例",
+        "两个对象所有可见表面和自由空间相同，但背面一个有孔、另一个实心；轨迹永远不显露区别。任何由同一观测决定的单形状估计都会至少错一个，低能量只反映训练偏好。另一个反例是病理形状或不对称椅背在训练潜在支持外：强条件先验把正确异常压回常见形状，可能降低整体MAE却毁掉关键小结构。反例挑战的是隐藏真实性和OOD主张，不否认原文在所测随机SDF任务上的配对收益。"
+      ],
+      [
+        "迁移与非增量后续方向",
+        "【研究假设，未运行，新颖性未确认】把单个最佳编码改为“证据等价类”：输出多个可见一致的完整形状，并保存每片几何由实测还是先验支持；只有新实测能淘汰候选。条件能量负责候选排序，不充当真假证据。研究核心从“更漂亮的完整形状”转成“哪些隐藏差异可被哪个新视角反证”。这需要联合选择性观测模型、可撤销先验与可区分性评价；不能简单把K次随机初始化称为已校准多模态后验。"
       ]
-    },
-    "idea_creator": [
-      {
-        "title": "重建状态的反事实审计",
-        "steps": "固定椅子正面与相机轨迹，只交换真实背面、遮挡时长或遮挡后实例；先比较无区分证据时的候选承诺，再给一帧显露背面的视图，检查撤销与身份重置。",
-        "hypothesis": "连贯的循环状态可能只是稳定复述形状先验；若它代表受证据约束的状态，同观测异真值时应保留歧义，有新增区分证据后才改变候选。",
-        "minimal_experiment": "30个独立测试对象，含同正面异背面对；源GRU、三态证据GRU、打乱三态标签GRU，共享9帧、4候选、总状态通道、训练数据和总计算；所有组获得相同揭示视图，主动选视角另作扩展。测遮挡期误删、实例交换后污染、新视角纠错率及hidden拓扑覆盖。",
-        "positive": "只在有区分视图时排除错误背面，且实例更换不会继承旧几何，支持证据分账机制。",
-        "negative": "无证据就自信单解，或新证据无法纠错，说明状态锁死或先验主导；单有更低平均误差不足以反驳。",
-        "null": "观测完全相同且所有模型表现一致，只能确认测试未区分机制；歧义本身不构成方法收益。",
-        "contribution": "给出状态更新的可反驳诊断，而非新的隐藏真值恢复定理。",
-        "risk": "合成反例可能过于容易；须报告自然遮挡对照与真实对应错误。",
-        "relation": "直接检验NeuralRecon从历史融合走向完整实例推断时新增的前提。",
-        "status": "unrun",
-        "generator": "initial_batch_primary",
-        "review_status": "same-family provisional; novelty not established",
-        "supervision_and_cost": "需完整CAD、真实相机/身份与控制渲染；训练/调参对象另拆分。计入射线标签和四候选解码开销，尚无实测时间。",
-        "strongest_counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。",
-        "review_objection": "Synthetic ambiguity alone may expose an obvious limitation without establishing a useful reconstruction mechanism.",
-        "selection_reason": "Assumption: coherent memory reflects justified geometry. Counterfactual: identical visible trajectories with swapped backsides or instances. Bridge: test revision and unsupported commitment in complete-object reconstruction.",
-        "synthesis_status": "parent Chinese formulation; source candidate retained in trace; all unrun"
-      },
-      {
-        "title": "区分自由空间与遮挡，检验记忆是否被误删",
-        "steps": "RGB-D和相机产生实测占据、射线确认自由、未观测三态；在GRU前加入等预算证据通道，只让已确认自由空间提供否定证据；跟踪曾见椅腿在临时遮挡时是否被保留，并在真正显露为空时允许删除。",
-        "hypothesis": "若误删来自把缺失当否定，显式三态应减少遮挡期破坏，同时保留有新证据时的纠错能力。",
-        "minimal_experiment": "源方法移植为标准GRU加公共可见性输入；改造为三态与允许更新mask；删除机制为同参数同运算但在可见性分层内打乱三态。匹配体素、9帧、4解码、参数和总训练计算；主指标为历史表面误删率，必须同时测新增自由证据下的正确删除率。",
-        "positive": "遮挡时误删下降，真正否定证据来临时仍及时更新，支持缺失与负证据分离。",
-        "negative": "只是冻结所有历史，或位姿扰动下真表面被自由空间误删，说明门控阻碍纠错或约束错配。",
-        "null": "原GRU已能区分所测缺失类型，等预算差异不显著，不支持增加该模块。",
-        "contribution": "定位循环记忆中证据类型的因果作用。",
-        "risk": "位姿/深度误差会把自由空间否决变成错误的硬约束。",
-        "relation": "增加源论文未显式建模的观测三态，效果仅为迁移假设。",
-        "assumption_test": "Hold object geometry and camera trajectory fixed while changing only occluder duration and texture; hidden certainty should not change merely because an occluder persists.",
-        "source_target_variables": {
-          "source": "Fragment features G_t, recurrent state H_t, TSDF s_t.",
-          "target": "Object-frame hidden geometry, ray evidence type E_t, and persistence of previously observed parts.",
-          "transfer": "Replace an undifferentiated missing feature with an explicit distinction between negative evidence and absent evidence."
-        },
-        "supervision_and_cost": "三态来自合成深度和相机，不另增人工几何标签；真实输入需可靠深度与容差。射线渲染、姿态处理和训练均计成本，未运行。",
-        "strongest_counterexample": "细椅腿的轻微投影偏移把真实表面判成自由；再严格的更新规则也会删除真解。",
-        "status": "unrun",
-        "generator": "secondary_codex_fallback",
-        "candidate_id": "NR-01",
-        "review_status": "same-family provisional; novelty not established",
-        "review_objection": "Pose errors can turn free-space vetoes into destructive updates. P3Sim already includes geometry-consistency memory updates, so differentiation requires a controlled evidence-type result. ([arxiv.org](https://arxiv.org/abs/2606.27575))",
-        "selection_reason": "Assumption: missing observations differ from negative evidence. Counterfactual: vary occluder duration while holding geometry fixed. Bridge: protect hidden surfaces without blocking genuine free-space corrections.",
-        "synthesis_status": "parent Chinese formulation; source candidate retained in trace; all unrun"
-      },
-      {
-        "title": "固定记忆预算下保留多个连贯背面",
-        "steps": "把总循环通道拆成4个对象几何状态；同一片段分别更新，权重仅由实际观测射线的一致性评分；给出区分视图后检测错误背面是否退出而真实候选保留。",
-        "hypothesis": "单状态可能混合互斥结构；多个窄状态只有在等总容量下保存不同可撤销解释时才有价值。",
-        "minimal_experiment": "源为一个宽GRU状态加4个候选解码；改造为4个四分之一宽状态各解码一次；删除为每步平均或随机重派状态身份。固定总通道、4候选、帧数、数据和实际计算；主测显露前两种拓扑覆盖、显露后正确候选保留，同时报可见误差。",
-        "positive": "相同资源下保留互斥而连贯结构，新增测量能够有选择地淘汰错误候选。",
-        "negative": "各状态复制同一背面，或因每态太窄而同时变差；不支持状态拆分。",
-        "null": "单宽状态的4样本已等效，多状态没有独立收益。",
-        "contribution": "检验状态容量分配与多解保持的关系。",
-        "risk": "窄状态能力不足、候选库不含真解及身份重派造成假多样性。",
-        "relation": "把源GRU的单状态融合改造成候选维护；候选权重未经校准，不能称后验。",
-        "assumption_test": "Use paired objects with identical initial views; compare an informative reveal against a repeated view carrying no new information.",
-        "source_target_variables": {
-          "source": "One global recurrent feature state and one TSDF estimate.",
-          "target": "Four object-level geometry states with evidence-dependent weights.",
-          "transfer": "Learned temporal fusion becomes hypothesis maintenance rather than a single geometric commitment."
-        },
-        "supervision_and_cost": "完整合成形状和控制揭示视图；冻结公共解码器，计入4次解码、循环状态、训练函数调用。固定通道不等于已匹配全部算力，需实测。",
-        "strongest_counterexample": "四个状态分别失去关键细节，而一个宽状态已经能解码两个正确背面。",
-        "status": "unrun",
-        "generator": "secondary_codex_fallback",
-        "candidate_id": "NR-02",
-        "review_status": "same-family provisional; novelty not established",
-        "review_objection": "Dividing fixed memory among hypotheses may sacrifice capacity; distinct states need not represent meaningful modes.",
-        "selection_reason": "Assumption: recurrent averaging destroys alternatives. Counterfactual: informative versus repeated uninformative views. Bridge: evaluate hidden-mode retention under equal total memory and four decoder calls.",
-        "synthesis_status": "parent Chinese formulation; source candidate retained in trace; all unrun"
-      }
     ],
-    "source_evidence": [
-      {
-        "url": "https://arxiv.org/abs/2104.00681",
-        "scope": "原始元数据：v1 2021-04-01"
-      },
-      {
-        "url": "https://arxiv.org/html/2104.00681v1",
-        "scope": "正文全部 38 段、摘要、5 图、5 表与 57 条书目；与 PDF 页码交叉核验"
-      },
-      {
-        "url": "https://github.com/zju3dv/NeuralRecon",
-        "scope": "官方公开代码；utils.py 与 models/neucon_network.py 损失实现核验，未运行"
-      }
-    ],
-    "source_pipeline": "取实际室内椅子/墙面视频。输入单目关键帧与 SLAM 位姿→构建 FBV→MnasNet/FPN 提取三级图像特征→相机反投影与多视图平均→稀疏三维卷积产生几何特征→裁出全局历史隐状态并经 GRU 更新→MLP 预测截断带 occupancy 与 SDF→稀疏化、上采样到细级→最后局部 TSDF 直接替换全局对应体素→Marching Cubes 网格。训练在各级用 occupancy BCE 与 log-transform 后 SDF L1。源输入是单目 RGB，不能写成源方法自带 RGB-D 或真实遮挡标签。",
-    "experiment_qa": "问题→联合表示是否提高几何？设计→ScanNet 两种划分，分别匹配单/双层网格；答案→Atlas 划分下单层 F-score 0.562，双层 0.516，但 recall/completeness 有劣势。问题→GRU 是否优于平均？设计→表 5(ii)/(iii)；答案→recall 0.535→0.572，F-score 0.478→0.488；并非所有指标同时改善。问题→片段越长越好吗？设计→5/7/9/11 视图；答案→9 视图 F-score 0.516，11 视图降至 0.474。问题→速度如何？设计→RTX2080Ti 等特定口径下关键帧推理；答案→表 4 总计29.56ms，未含独立 SLAM，深度基线计时不含其 TSDF 融合，且部分基线引用他文。",
     "variable_map": [
       [
-        "图像/位姿 I_t,xi_t",
-        "目标可见 RGB(-D)、对象姿态及可见性来源"
+        "O={(x,s)}随机离网格SDF",
+        "相机/深度测得表面点、射线自由空间及来源标记；未知区不赋SDF伪真值"
       ],
       [
-        "世界坐标全局特征 H_t^g",
-        "同一实例的持久证据状态；动态物体需对象坐标"
+        "标准化z与冻结fθ",
+        "目标类完整形状潜在空间；先验支持和尺度须重新审计"
       ],
       [
-        "截断带 occupancy o 与 SDF x",
-        "测量表面状态与隐藏候选分开，o 不是实体内部概率"
+        "DeepSets上下文c",
+        "带可见性、视角与噪声的证据集合，不能编码完整测试真值"
       ],
       [
-        "当前片段 G_t",
-        "可重投影的新证据，不包括臆造背面测量"
+        "标量Eφ与L2",
+        "先验偏好与尺度控制；不与测量置信度混成一个数"
+      ],
+      [
+        "留出SDF/Grid IoU",
+        "可见/隐藏分区误差、稀有拓扑和多解覆盖；总体指标只是辅助"
       ]
     ],
-    "target_pipeline": "【未运行假设】输入被桌子遮住椅背的 9 帧 RGB-D、相机位姿和椅子 ID。插入点是 GRU 前：构建 measured occupied / ray-confirmed free / unobserved 三态及 pose covariance；只把经传感器容差验证的测量约束写入对象坐标状态，不能把视锥内等同真实无遮挡。单状态改成固定总通道预算下 K=4 状态，输出4个完整 occupancy/SDF 候选及来源 mask。监督：可见测量/自由空间一致、独立完整 CAD 的隐藏 BCE/SDF、下一视图重投影；全未见区域只能先验生成，不能贴真恢复标签。新视角仅根据实测残差淘汰候选。额外成本为可见性/身份估计、4次候选解码与持久状态维护；相同总状态内存下每候选宽度相应缩小。",
     "module_chains": [
-      "RGB+位姿→射线对齐体积→多级 occupancy/SDF 监督→同体素联合预测→局部连贯；位姿漂移或真实遮挡特征混入时错位。",
-      "当前几何特征+历史状态→GRU门控状态→端到端表面损失→选择性更新→跨片段连贯；身份切换、形变或缺失被误当自由空间时错误传播。",
-      "粗级截断带→稀疏细级→多尺度监督→只细化保留体素→节省计算；粗级删去薄结构时后级无法恢复。"
+      "训练完整形状→共享INR及逐实例z→SDF重建监督→冻结连续解码→形成可查询形状支持→目标拓扑不在支持内时无法恢复。",
+      "稀疏(x,s)集合→DeepSets上下文c→同形状配对训练→同z在不同上下文获不同能量→实例相关偏好→池化丢掉小部件线索或选择性缺失未建模时误导。",
+      "噪声与训练z→插值潜在→梯度匹配+双向错配排序→优化被引向匹配潜在→改善条件选择→模糊上下文对应多解却用单点方向时可能压窄模式。",
+      "离流形潜在→短Langevin负样本→间隔损失+能量平方正则→训练中约束异常低能量→改善优化稳定性→负样本覆盖不足时尾部仍无保证。",
+      "测试测量+c→单z→观测损失+调优L2+固定条件能量→迭代更新z→可见一致且较合理的SDF→测量模型错误、先验权重过强或局部极小值时失败。"
     ],
+    "necessary_conditions": "需要可信相机/对象坐标、可见性和自由空间标记、只由测量构造的数据项、覆盖目标拓扑的冻结解码器、独立完整训练/校准/测试形状、同预算消融。观察到的SDF与生成的SDF必须分账；跨视角需可靠身份和尺度。",
+    "target_pipeline": "【具体非模态方案，未运行】输入被桌面挡住下半部的椅子单帧RGB-D、相机内参和实例mask。插入点在冻结SDF解码器的潜在优化之前：从实测深度反投影表面点(x,0)，仅在可靠射线前方加自由空间不等式约束，遮挡后方保持unknown；DeepSets输入扩展为坐标/证据类型/视角/噪声，不给未知点伪造负SDF。以独立完整CAD经真实遮挡渲染的训练对重新训练条件能量，保留L2，目标为表面绝对SDF+自由空间违例惩罚+条件能量；训练条件能量时沿用配对/错配和梯度机制。输出固定K=4个可见一致的完整SDF候选及证据来源mask，用新实测视角做候选淘汰。监督来自训练CAD完整形状与渲染可见性；测试不读取隐藏真值。额外成本是条件网络、每步能量梯度、K候选解码与射线检查，匹配总梯度求值而非只匹配步数。二维mask可投影候选，隐藏外观仍需另建纹理模型。",
     "three_directions": {
-      "2D_amodal": "条件性迁移视频mask状态，不能直接恢复隐藏外观。",
-      "visible_3D": "最贴近原任务，优先复用坐标统一与融合。",
-      "complete_3D_amodal": "需独立多解表示和真隐藏评价；原文无此保证。"
+      "2d_amodal": "有条件：由完整SDF候选渲染完整mask；需要相机与实例分离。隐藏RGB外观没有直接机制，不能据几何推断已恢复纹理。",
+      "visible_3d": "可试验：可见表面数据一致性须保持，测量充足时条件先验收益可能缩小；先检查它是否损伤细节。",
+      "complete_3d_amodal": "高优先机制试验：最接近源任务，但必须替换随机SDF观测模型、保留多解并报告真实隐藏误差，不能直接宣称已验证。"
     },
-    "terminology": [
+    "minimum_experiment": "【未运行】独立训练/验证/测试CAD，测试包含30对同可见异背面对象，随机SDF与真实射线遮挡各32点。A忠实源输入/目标，B射线证据类型与来源分账的改造，C与B同架构但打乱条件，另有Tuned L2。固定同解码器、总能量梯度次数、K=4、训练形状与调参次数，报告实际耗时。阳性：B改善隐藏部件召回且不损可见残差，并在新显露时排错；阴性：仅常见类提升、异常结构被抹除，说明先验偏置；无信号：B≈C或观测已充分，不能归因条件化。",
+    "counterexample": "同可见异背面且没有判别视角；目标拓扑不在冻结解码器支持；把相机无法测得的隐藏SDF当输入。",
+    "recommendation": "高优先机制试验。理由是源/目标共享部分证据下的潜在选择结构，且公开方法可核验；推荐不代表已复现，也不代表有现成完整权重。",
+    "terms": [
       [
-        "TSDF",
-        "到表面的截断带符号距离；统一表面/融合；删符号失内外，薄结构易失败。"
+        "latent drift",
+        "少量约束下编码可向错误潜在区域移动；根因是目标在未测位置欠定；能量改变优化方向；删去先验会更依赖初始化；真实选择性缺失/OOD最易触发。"
       ],
       [
-        "FBV",
-        "限制片段处理并保留边界上下文；删掉改变计算与融合范围；姿态误差导致盒错位。"
+        "DeepSets",
+        "对无序点先逐点编码再汇总；解决输入顺序无意义的问题，作用于表示；删上下文退化全局先验；小线索被池化淹没时失败。"
       ],
       [
-        "GRU fusion",
-        "依数据更新历史；换平均失选择性；身份/动态变化会传播错误。"
+        "Energy Matching",
+        "训练标量能量的梯度场，不是训练网格生成器；为优化提供方向监督；删除后只剩排序/负样本信号；一上下文多互斥模式时方向可能冲突。"
+      ],
+      [
+        "SDF与水密性",
+        "有符号距离的零面是边界，内外依赖可定义的封闭几何；删符号不能直接推occupancy；非水密网格的Dice/IoU须按代码说明作为探索性，或限定水密子集。"
+      ],
+      [
+        "残差专家",
+        "在L2外加条件能量，作用于测试目标；删L2已有消融变差；不能把专家得分当经校准概率。"
       ]
     ],
-    "recent_related": [
+    "ideas": [
       {
-        "title": "Continuous 3D Perception Model with Persistent State (CUT3R)",
-        "year": 2025,
-        "url": "https://arxiv.org/abs/2501.12387",
-        "scope": "原始摘要已核",
-        "relevance": "循环状态在共同坐标生成pointmaps，也可查询未观测视图；说明持久状态已发展，虚拟视图仍是先验预测。"
+        "kind": "隐含前提检验",
+        "title": "观测点数相同，选择机制是否改变条件收益？",
+        "hypothesis": "随机SDF上的条件收益不一定保留到形状相关的射线缺失。",
+        "steps": "对同一完整训练/测试对象生成随机体SDF、可见表面与前景遮挡三种32点证据；训练只随机、训练混合、显式证据类型三组。",
+        "minimum": "冻结同一解码器、同条件网络宽度、同总梯度次数、同验证搜索；测试按可见比例与部件稀有性分层。",
+        "positive": "只有匹配/显式缺失模型在真实遮挡保住收益，支持选择机制是必要环节。",
+        "negative": "改造同样失败且完整z也无法重建，指向解码器支持不足。",
+        "null": "三者相当或置信区间宽，不能认定缺失模型有用；扩大判别难度或数据后再测。",
+        "contribution": "区分采样模式偏移与先验本身效力的诊断。",
+        "risk": "渲染自由空间与测量噪声不真实；不把估计SDF当实测。",
+        "relation": "扩展作者明确留下的realistic observation patterns缺口。",
+        "minimal_experiment": "冻结同一解码器、同条件网络宽度、同总梯度次数、同验证搜索；测试按可见比例与部件稀有性分层。",
+        "status": "unrun",
+        "generator": "primary_synthesis",
+        "review_status": "degraded independent review; novelty unconfirmed"
       },
       {
-        "title": "DUSt3R: Geometric 3D Vision Made Easy",
-        "year": 2024,
-        "url": "https://arxiv.org/abs/2312.14132",
-        "scope": "v1发表于2023-12，CVPR2024；原始摘要已核",
-        "relevance": "点图回归和全局对齐减少预先给定位姿依赖，不代表消除隐藏多解。"
+        "kind": "反事实/失败诊断",
+        "title": "同类上下文交换与隐藏局部反事实",
+        "hypothesis": "跨类别打乱的收益可能主要来自类别识别，未必来自实例特定隐藏几何。",
+        "steps": "同类别、同可见面构造仅背面孔洞不同的形状对；交换c而保留数据项、初始z和预算；再只改一条实际可见的孔洞线索。",
+        "minimum": "匹配、同类交换、跨类交换、去条件四组；记录能量排序、潜在位移和隐藏拓扑，不能只报整体MAE。",
+        "positive": "能量随真实判别线索改变且新视图排错，支持实例条件信息。",
+        "negative": "仅跨类交换变差、同类无差，说明主要学到类别先验。",
+        "null": "线索太弱或模型未收敛时保持未定，检查编码与优化是否读取该线索。",
+        "contribution": "对观测特异性主张给出更强反证。",
+        "risk": "两形状若解码器支持不同会混淆，先做oracle潜在拟合。",
+        "relation": "细化原文shuffled-context消融，非已实现贡献。",
+        "minimal_experiment": "匹配、同类交换、跨类交换、去条件四组；记录能量排序、潜在位移和隐藏拓扑，不能只报整体MAE。",
+        "status": "unrun",
+        "generator": "primary_synthesis",
+        "review_status": "degraded independent review; novelty unconfirmed"
       },
       {
-        "title": "Perceptual 3D Simulation With Physical World Modeling",
-        "year": 2026,
-        "url": "https://arxiv.org/abs/2606.27575",
-        "scope": "二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值",
-        "relevance": "已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。"
+        "kind": "amodal/三维连接",
+        "title": "带来源标记的多解补全与主动反证",
+        "hypothesis": "在可见等价类中保持候选，比单个低能量输出更适合不可辨识背面。",
+        "steps": "按target pipeline生成K=4候选；仅用实测数据一致筛选；在新视角用真实测量淘汰候选，同时保存每次撤销原因。",
+        "minimum": "源单z重复初始化、来源分账改造、打乱来源标签三组，总候选/解码/视图预算一致；加同可见异背面和新视角负对照。",
+        "positive": "隐藏候选覆盖提高且新视图能撤销错误，不靠无限加候选。",
+        "negative": "覆盖只靠更大体积或新视图也不撤销，说明不是有效belief。",
+        "null": "单解已足够或K太小；不能声称多模态价值。",
+        "contribution": "把完成度与可反证性联合评价；新颖性未确认。",
+        "risk": "K次优化可能收敛同一模式；增加多样性约束也可能损测量一致。",
+        "relation": "基于原条件能量提出目标改造；与Matisse可测量视角选择比较。",
+        "minimal_experiment": "源单z重复初始化、来源分账改造、打乱来源标签三组，总候选/解码/视图预算一致；加同可见异背面和新视角负对照。",
+        "status": "unrun",
+        "generator": "primary_synthesis",
+        "review_status": "degraded independent review; novelty unconfirmed"
       }
     ],
     "diagnostic_card": {
-      "表面症状": "多视图分层、历史表面误删或隐藏几何过早收缩。",
-      "第一层根因": "逐帧独立预测与错误状态更新。",
-      "第二层根因": "坐标/身份对应失效及未知和负证据混淆；单状态未表达不可观测多解。",
-      "方法作用点": "统一稀疏体积、coarse-to-fine与GRU特征融合。",
-      "隐含前提": "位姿可靠、场景近静态、训练表面先验覆盖。",
-      "失败触发器": "同类换实例、位姿偏差、未见细结构。",
-      "迁移必要条件": "对象坐标、三态证据、传感器容差、多候选、独立隐藏真值。",
-      "反证实验": "同观测交换背面，之后给区分视图；测无证据时是否自信单解、有证据时能否改错。",
-      "证据边界": "ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。"
+      "表面症状": "观测误差下降、隐藏几何仍漂移或被常见形状替代。",
+      "第一层根因": "稀疏数据项不足以约束潜在编码。",
+      "第二层根因": "真实遮挡的选择性缺失、冻结支持与全局先验目标不匹配。",
+      "方法作用点": "条件能量为潜在优化增加观测相关偏好；L2维持尺度。",
+      "隐含前提": "条件有判别信息且训练潜在/缺失机制覆盖测试。",
+      "失败触发器": "同可见异背面、OOD拓扑、伪SDF、错误位姿或过强先验。",
+      "迁移必要条件": "真实测量/先验分账、射线可见性、完整独立真值和同预算对照。",
+      "反证实验": "同类交换条件、射线缺失替换随机SDF、同可见异背面新视角排错。",
+      "证据边界": "原文随机稀疏SDF两数据集；代码可查但权重/数据清单未齐；全部迁移与复现实验未运行。"
     },
-    "publication_year": 2021,
-    "original_source": "https://arxiv.org/abs/2104.00681",
+    "id": "arxiv:2609.03694",
+    "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
+    "authors": "Büschl, Paul; de la Rosa, Ezequiel; Wolleb, Julia; McGinnis, Julian; Nombela-Arrieta, César; Menze, Bjoern",
+    "published": "2026-09-03",
+    "first_public_date": "2026-09-03",
+    "date_basis": "earliest verified arXiv version; earlier non-arXiv release not exhaustively excluded",
+    "publication_year": 2026,
+    "publication_month": "2026-09",
+    "venue_date": null,
     "reading_month": "2026-12",
+    "reading_version": "v1",
+    "venue": "arXiv preprint; formal venue/date not independently verified",
+    "original_source": "https://arxiv.org/abs/2609.03694",
+    "source": "https://arxiv.org/abs/2609.03694",
+    "html_url": "https://arxiv.org/html/2609.03694v1",
+    "sources": [
+      "https://arxiv.org/abs/2609.03694",
+      "https://arxiv.org/html/2609.03694v1",
+      "https://github.com/pbueschl/latent-energy-priors_clean.git"
+    ],
+    "evidence_status": "primary arXiv metadata, full HTML methods/results/appendices read; no experiment run; transfer hypotheses unverified",
+    "transfer_status": "research hypothesis; primary-only synthesis; degraded independent review; novelty unconfirmed",
+    "problem_and_gap": "【论文事实，摘要、§1、Reader S006】固定坐标解码器fθ(x,z)，从少量非网格坐标/SDF对优化新实例编码z，观测误差会下降而未观测几何反而失真，作者称为latent drift。第一层为什么：稀疏约束只检查m个位置，许多编码都能解释这些值。第二层为什么：损失在未测空间存在不可辨识自由度，固定解码器和全局L2只能提供群体偏好，不能知道当前证据支持哪个形状。根因落在可观测多解、先验表示与推断目标，而不是优化步数不足。\n\n【解释】医学中错误边界可能影响体积或形态统计；对象补全中，合乎类别常识的椅背也可能属于错误实例。本文解决的是“在给定解码器支持内选择更相容的解”，并未证明隐藏形状可唯一辨识。",
+    "prior_work_gap": "【论文事实，§1】L2对应径向、观测无关的潜在收缩。全局GMM可表达多峰密度，但同一个编码面对不同观测仍得到相同全局评分。重新训练完整生成器成本大，也会改变解码器使机制对照不清楚。本文把缺口限定为冻结INR的事后条件先验，比较轻量L2、GMM及条件能量；没有系统超过flow、diffusion或其他强条件生成模型的证据。经典DeepSDF、DeepSets和Energy Matching只作机制来源，不占本日六篇。",
+    "why_needed": "【论文事实，摘要、§1、Reader S006】固定坐标解码器fθ(x,z)，从少量非网格坐标/SDF对优化新实例编码z，观测误差会下降而未观测几何反而失真，作者称为latent drift。第一层为什么：稀疏约束只检查m个位置，许多编码都能解释这些值。第二层为什么：损失在未测空间存在不可辨识自由度，固定解码器和全局L2只能提供群体偏好，不能知道当前证据支持哪个形状。根因落在可观测多解、先验表示与推断目标，而不是优化步数不足。\n\n【解释】医学中错误边界可能影响体积或形态统计；对象补全中，合乎类别常识的椅背也可能属于错误实例。本文解决的是“在给定解码器支持内选择更相容的解”，并未证明隐藏形状可唯一辨识。",
+    "why_it_may_work": "L2把编码留在尺度可控的区域，条件能量告诉优化器在这些区域中哪些位置与当前稀疏观测更相容。能量不直接补网格，而是改变潜在梯度，再由同一个冻结解码器产生完整SDF。条件能量只有在输入携带可辨别信息、训练支持覆盖目标形状、优化没有被错误先验支配时才可能改善隐藏几何。",
+    "causal_chain": "训练完整形状→共享INR及逐实例z→SDF重建监督→冻结连续解码→形成可查询形状支持→目标拓扑不在支持内时无法恢复。\n稀疏(x,s)集合→DeepSets上下文c→同形状配对训练→同z在不同上下文获不同能量→实例相关偏好→池化丢掉小部件线索或选择性缺失未建模时误导。\n噪声与训练z→插值潜在→梯度匹配+双向错配排序→优化被引向匹配潜在→改善条件选择→模糊上下文对应多解却用单点方向时可能压窄模式。\n离流形潜在→短Langevin负样本→间隔损失+能量平方正则→训练中约束异常低能量→改善优化稳定性→负样本覆盖不足时尾部仍无保证。\n测试测量+c→单z→观测损失+调优L2+固定条件能量→迭代更新z→可见一致且较合理的SDF→测量模型错误、先验权重过强或局部极小值时失败。",
+    "objective": "【原文§2，Reader E001–E008，PDF pp.4–5】观测项为 $\\mathcal L_{obs}(z)=m^{-1}\\sum_j\\ell(f_\\theta(x_j,z),s_j)$；上下文为 $c_\\psi(O)=\\rho_\\psi(\\operatorname{Pool}_j h_\\psi(x_j,s_j))$；测试目标为 $\\mathcal L_{obs}+\\lambda_2R_2(z)+\\lambda_CE_\\phi(\\tilde z,c_\\psi(O))$，$\\tilde z=(z-\\mu)/(\\sigma+\\epsilon)$，均值与尺度只由训练潜在编码计算。三个梯度作用不同：观测项约束测量、L2抑制尺度漂移、条件能量改变实例相关偏好。$\\lambda_2,\\lambda_C$由验证集选择，不能从测试指标回调。\n\n能量训练把高斯噪声与正确潜在编码插值，监督能量负梯度朝匹配编码；排序损失含两个softplus项：同上下文比较正确/错误z，同z比较正确/错误上下文。仅保留前项会漏掉原文Eq.5的一半。短Langevin链只生成训练负样本；测试不是通过Langevin后验采样，而是优化一个z。负样本calibration是能量排序训练，不能当覆盖率校准。完整公式与每个符号见逐段阅读器；“product of experts”在此对应相加优化项，不自动给出归一化、可采样或校准的真实后验。",
+    "author_contributions_and_evidence": "问题→条件项是否优于公平调优的全局正则？设计→同解码器、同稀疏点、同初始化、同优化预算，先验证锁定权重；细胞核2924/699/492，MedShape六类960/120/120。答案→表1的16点Grid MAE从L2的0.0851降至0.0838，surface Dice从0.8590至0.8650；128点Grid MAE同为0.0485，不能说所有指标严格提升。\n\n问题→异质形状能否只用GMM解释？设计→MedShape同预算比较L2、六分量GMM与L2+CondE。答案→表2的32点Grid MAE为0.1046/0.0998/0.0919，IoU为0.4425/0.4587/0.4863；仅在这些数据与评价口径成立。\n\n问题→收益是否来自当前观测？设计→表3交换上下文但保留当前观测拟合。答案→匹配在全部点数优于打乱；打乱也优于L2，说明同时存在一般先验和条件化收益。跨类别打乱可能混入类别辨识，应再做同类难例交换。\n\n问题→可否删L2？设计→CondE-only。答案→细胞核上弱于Tuned L2，支持补充而非替代。配对bootstrap与FDR校正检验支持所测设置内比较，不证明真实遮挡泛化。细胞核1000步Adam、学习率0.01、潜在64维；MedShape2000步。",
+    "evidence_boundary": "原文随机稀疏SDF两数据集；代码可查但权重/数据清单未齐；全部迁移与复现实验未运行。",
+    "dependencies_and_failure": "源训练把完整SDF池随机下采样，默认观测分布与测试稀疏方式相近。真实相机只看到朝向自己的表面，缺失与形状、遮挡物和视角相关；同样32点不代表同等信息。更深一层，传感器表面点通常只有SDF≈0，不能获得任意内部点的真实有符号距离；若直接套原输入，等于偷偷提供了完整几何oracle。再者冻结解码器只能输出训练支持内结构，条件能量不能创造解码器无法表达的把手或孔洞。域错配、标签构造错误与支持不足可同时出现。",
+    "target_adaptation": "【具体非模态方案，未运行】输入被桌面挡住下半部的椅子单帧RGB-D、相机内参和实例mask。插入点在冻结SDF解码器的潜在优化之前：从实测深度反投影表面点(x,0)，仅在可靠射线前方加自由空间不等式约束，遮挡后方保持unknown；DeepSets输入扩展为坐标/证据类型/视角/噪声，不给未知点伪造负SDF。以独立完整CAD经真实遮挡渲染的训练对重新训练条件能量，保留L2，目标为表面绝对SDF+自由空间违例惩罚+条件能量；训练条件能量时沿用配对/错配和梯度机制。输出固定K=4个可见一致的完整SDF候选及证据来源mask，用新实测视角做候选淘汰。监督来自训练CAD完整形状与渲染可见性；测试不读取隐藏真值。额外成本是条件网络、每步能量梯度、K候选解码与射线检查，匹配总梯度求值而非只匹配步数。二维mask可投影候选，隐藏外观仍需另建纹理模型。",
+    "transferable_mechanism": "冻结INR上的观测条件标量能量与测试时潜在优化",
+    "recommendation_and_gap": "高优先机制试验。理由是源/目标共享部分证据下的潜在选择结构，且公开方法可核验；推荐不代表已复现，也不代表有现成完整权重。",
+    "diagnosis": {
+      "表面症状": "观测误差下降、隐藏几何仍漂移或被常见形状替代。",
+      "第一层根因": "稀疏数据项不足以约束潜在编码。",
+      "第二层根因": "真实遮挡的选择性缺失、冻结支持与全局先验目标不匹配。",
+      "方法作用点": "条件能量为潜在优化增加观测相关偏好；L2维持尺度。",
+      "隐含前提": "条件有判别信息且训练潜在/缺失机制覆盖测试。",
+      "失败触发器": "同可见异背面、OOD拓扑、伪SDF、错误位姿或过强先验。",
+      "迁移必要条件": "真实测量/先验分账、射线可见性、完整独立真值和同预算对照。",
+      "反证实验": "同类交换条件、射线缺失替换随机SDF、同可见异背面新视角排错。",
+      "证据边界": "原文随机稀疏SDF两数据集；代码可查但权重/数据清单未齐；全部迁移与复现实验未运行。"
+    },
     "pdf_downloaded": true,
-    "paper_takeaway": "共同坐标的特征状态与稀疏表面预测可在所测室内序列取得连贯性与速度收益；GRU消融支持特征融合，但未验证从未见背面的真实性。",
-    "follow_up_direction": "【未运行方向，新颖性未确认】从静态形状输出转为可撤销的证据状态协议：每次几何改变必须关联新测量或明确先验来源；输出同观测等价的完整形状类，并以新增视角是否能排错作为主评价。脆弱前提是跨片段同一实例与观测负证据可靠。",
-    "full_note": "**原始出处：** [arxiv:2104.00681](https://arxiv.org/abs/2104.00681)；CVPR 2021 Oral；原始发表 2021-04-01，发表年份 2021，发表月份 2021-04；阅读归档 2026-12。\n\n**源领域 / 方法家族：** 单目视频实时三维重建 / sparse TSDF、coarse-to-fine reconstruction、3D GRU fusion\n\n**为何选择：** 它把局部表面重建与历史片段融合放进同一个 view-independent TSDF state，而不是先独立预测每帧深度再做事后平均。对三维 amodal 的价值在于：跨视角证据应更新同一对象坐标中的 belief，不能让每个视角独立产生互相矛盾的几何。\n\n**证据状态：** PDF正文38段+摘要逐段中英对照；5图5表裁剪核验；57条书目保留；官方损失代码核验；无模型运行。\n\n### 1. 问题、重要性与两层根因\n\n【论文事实】从单目视频与外部提供的相机位姿增量重建场景表面。【解释】第一层根因：各关键帧深度独立估计，使同一表面的尺度和深度不一致；第二层根因：视角相关的中间表示重复估计同一几何，线性后融合没有直接利用历史特征决定当前表面。缺口是连贯表面与实时预算的共同约束，不是解决不可见背面的唯一性。\n\n### 2. 既有工作为何不够\n\n逐帧深度与线性融合在尺度/重复计算上存在根本耦合，原文§2比较MVS、Atlas和循环对象重建。全局离线聚合也可能混入无关视图。\n\n### 3. 重建作者可能的思考路径\n\n【基于背景的重建，非作者自述】若同一墙面在多关键帧反复估计，先问是否必须以逐视角深度为中间量；若每次从头预测，应让当前预测读取历史；若整个场景代价太大，则限制局部计算并保留共享全局状态。\n\n### 4. 核心直觉\n\nTSDF以零交叉表示表面，多视图特征在共同坐标联合预测，GRU让当前预测读取历史并学习更新比例，coarse-to-fine控制体积开销。这里没有显式证据可靠性保证；训练损失不能阻止身份错配和位姿偏差的错误传播。向amodal迁移时，观测来源分账与多解状态是待检验的改造。\n\n### 5. 具体输入走源方法 pipeline\n\n取实际室内椅子/墙面视频。输入单目关键帧与 SLAM 位姿→构建 FBV→MnasNet/FPN 提取三级图像特征→相机反投影与多视图平均→稀疏三维卷积产生几何特征→裁出全局历史隐状态并经 GRU 更新→MLP 预测截断带 occupancy 与 SDF→稀疏化、上采样到细级→最后局部 TSDF 直接替换全局对应体素→Marching Cubes 网格。训练在各级用 occupancy BCE 与 log-transform 后 SDF L1。源输入是单目 RGB，不能写成源方法自带 RGB-D 或真实遮挡标签。\n\n### 6. 公式、变量与优化行为\n\n【论文事实，p.4】GRU 的更新/重置门融合历史与当前特征，原式见 Reader E001。【代码事实】$g(x)=\\operatorname{sign}(x)\\log(1+|x|)$；在有效 mask 中计算 occupancy 的带正类权重 BCE，只对真值截断带内体素计算 $|g(x)-g(x^*)|$ 的均值，各级加权相加。原文 p.5 只文字说明 log-transform，没有给该完整编号公式。符号保留表面内外，log 压缩较远距离梯度，不能用无符号 log 替代。\n\n### 7. 问题→实验设计→答案\n\n问题→联合表示是否提高几何？设计→ScanNet 两种划分，分别匹配单/双层网格；答案→Atlas 划分下单层 F-score 0.562，双层 0.516，但 recall/completeness 有劣势。问题→GRU 是否优于平均？设计→表 5(ii)/(iii)；答案→recall 0.535→0.572，F-score 0.478→0.488；并非所有指标同时改善。问题→片段越长越好吗？设计→5/7/9/11 视图；答案→9 视图 F-score 0.516，11 视图降至 0.474。问题→速度如何？设计→RTX2080Ti 等特定口径下关键帧推理；答案→表 4 总计29.56ms，未含独立 SLAM，深度基线计时不含其 TSDF 融合，且部分基线引用他文。\n\n### 8. 论文留下的结论及证据边界\n\n共同坐标的特征状态与稀疏表面预测可在所测室内序列取得连贯性与速度收益；GRU消融支持特征融合，但未验证从未见背面的真实性。\n\nScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。\n\n### 9. 最脆弱前提和失效根因\n\n位姿、片段坐标、实例身份和静态场景假设支撑历史融合。位姿偏差可造成重复表面，身份切换可污染新实例；学习式GRU没有显式的证据可靠性保证。单TSDF不能显式保留互斥背面，可能猜错或过平滑，但不能断言原方法必然计算多模态均值。\n\n### 10. 一周内最小判别实验\n\n【一周计划，未运行】30个独立CAD测试对象，训练/调参另用已有不重叠对象；同可见面异背面、遮挡后换实例、姿态扰动、无新增视角四组。源忠实移植：单GRU状态+4个解码候选；目标改造：4个窄状态+三态证据；删机制：同通道同运算但三态标签打乱，另做平均融合。固定总通道、稀疏体素、4候选、9帧、训练函数调用预算与解码次数，报实际延迟/内存。主指标为遮挡期间历史表面误删率，配合可见误差、hidden topology coverage、同一新视角纠错率。阳性：保留无新证据的多解且新显露时正确撤销；阴性：只是惯性锁死错误形状；无信号：源GRU已能分辨该缺失模式。\n\n### 11. 最强反例\n\n两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。\n\n### 12. 机制迁移与非增量方向\n\n对 visible 3D reconstruction 属于高优先迁移骨架；对视频二维 amodal 属于有条件试验；对完整三维 amodal 只能迁移“证据状态更新”和“跨视角一致性”，必须替换单一 TSDF 为多解 belief。最先应测 hidden candidate coverage、可见区域不被改写、长遮挡后的撤销率和 pose/identity shift 下的拒答，而不是只报告全局 Chamfer 或 IoU。\n\n【未运行方向，新颖性未确认】从静态形状输出转为可撤销的证据状态协议：每次几何改变必须关联新测量或明确先验来源；输出同观测等价的完整形状类，并以新增视角是否能排错作为主评价。脆弱前提是跨片段同一实例与观测负证据可靠。\n\n**必要条件：** 可靠相机/对象坐标、跨帧身份、实测占据/自由/未知分账、传感器容差、隐藏多解表示与分区域评价。\n\n**目标完整流程（研究假设，未运行）：** 【未运行假设】输入被桌子遮住椅背的 9 帧 RGB-D、相机位姿和椅子 ID。插入点是 GRU 前：构建 measured occupied / ray-confirmed free / unobserved 三态及 pose covariance；只把经传感器容差验证的测量约束写入对象坐标状态，不能把视锥内等同真实无遮挡。单状态改成固定总通道预算下 K=4 状态，输出4个完整 occupancy/SDF 候选及来源 mask。监督：可见测量/自由空间一致、独立完整 CAD 的隐藏 BCE/SDF、下一视图重投影；全未见区域只能先验生成，不能贴真恢复标签。新视角仅根据实测残差淘汰候选。额外成本为可见性/身份估计、4次候选解码与持久状态维护；相同总状态内存下每候选宽度相应缩小。\n\n**源变量→目标变量：**\n\n| 源变量 | 目标结构 |\n|---|---|\n| 图像/位姿 I_t,xi_t | 目标可见 RGB(-D)、对象姿态及可见性来源 |\n| 世界坐标全局特征 H_t^g | 同一实例的持久证据状态；动态物体需对象坐标 |\n| 截断带 occupancy o 与 SDF x | 测量表面状态与隐藏候选分开，o 不是实体内部概率 |\n| 当前片段 G_t | 可重投影的新证据，不包括臆造背面测量 |\n\n**分模块因果链：**\n\n- RGB+位姿→射线对齐体积→多级 occupancy/SDF 监督→同体素联合预测→局部连贯；位姿漂移或真实遮挡特征混入时错位。\n\n- 当前几何特征+历史状态→GRU门控状态→端到端表面损失→选择性更新→跨片段连贯；身份切换、形变或缺失被误当自由空间时错误传播。\n\n- 粗级截断带→稀疏细级→多尺度监督→只细化保留体素→节省计算；粗级删去薄结构时后级无法恢复。\n\n**三个方向的适用性：**\n\n- 2D_amodal：条件性迁移视频mask状态，不能直接恢复隐藏外观。\n\n- visible_3D：最贴近原任务，优先复用坐标统一与融合。\n\n- complete_3D_amodal：需独立多解表示和真隐藏评价；原文无此保证。\n\n**术语：直觉 / 作用 / 删除 / 失败：**\n\n| 术语 | 机制解释 |\n|---|---|\n| TSDF | 到表面的截断带符号距离；统一表面/融合；删符号失内外，薄结构易失败。 |\n| FBV | 限制片段处理并保留边界上下文；删掉改变计算与融合范围；姿态误差导致盒错位。 |\n| GRU fusion | 依数据更新历史；换平均失选择性；身份/动态变化会传播错误。 |\n\n**近年相关研究与查新边界：**\n\n- [Continuous 3D Perception Model with Persistent State (CUT3R)](https://arxiv.org/abs/2501.12387)（2025）：循环状态在共同坐标生成pointmaps，也可查询未观测视图；说明持久状态已发展，虚拟视图仍是先验预测。 核验范围：原始摘要已核。相关不等于已解决目标问题；本次不是穷尽查新。\n\n- [DUSt3R: Geometric 3D Vision Made Easy](https://arxiv.org/abs/2312.14132)（2024）：点图回归和全局对齐减少预先给定位姿依赖，不代表消除隐藏多解。 核验范围：v1发表于2023-12，CVPR2024；原始摘要已核。相关不等于已解决目标问题；本次不是穷尽查新。\n\n- [Perceptual 3D Simulation With Physical World Modeling](https://arxiv.org/abs/2606.27575)（2026）：已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。 核验范围：二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值。相关不等于已解决目标问题；本次不是穷尽查新。\n\n### ARIS ideas：文献调研后生成，均未运行\n\n#### Idea 1：重建状态的反事实审计\n\n**方法步骤：** 固定椅子正面与相机轨迹，只交换真实背面、遮挡时长或遮挡后实例；先比较无区分证据时的候选承诺，再给一帧显露背面的视图，检查撤销与身份重置。\n\n**假设：** 连贯的循环状态可能只是稳定复述形状先验；若它代表受证据约束的状态，同观测异真值时应保留歧义，有新增区分证据后才改变候选。\n\n**最小实验（未运行）：** 30个独立测试对象，含同正面异背面对；源GRU、三态证据GRU、打乱三态标签GRU，共享9帧、4候选、总状态通道、训练数据和总计算；所有组获得相同揭示视图，主动选视角另作扩展。测遮挡期误删、实例交换后污染、新视角纠错率及hidden拓扑覆盖。\n\n**监督与成本：** 需完整CAD、真实相机/身份与控制渲染；训练/调参对象另拆分。计入射线标签和四候选解码开销，尚无实测时间。\n\n**阳性解释：** 只在有区分视图时排除错误背面，且实例更换不会继承旧几何，支持证据分账机制。\n\n**阴性解释：** 无证据就自信单解，或新证据无法纠错，说明状态锁死或先验主导；单有更低平均误差不足以反驳。\n\n**无信号解释：** 观测完全相同且所有模型表现一致，只能确认测试未区分机制；歧义本身不构成方法收益。\n\n**贡献与源文关系：** 给出状态更新的可反驳诊断，而非新的隐藏真值恢复定理。；直接检验NeuralRecon从历史融合走向完整实例推断时新增的前提。\n\n**风险与最强反例：** 合成反例可能过于容易；须报告自然遮挡对照与真实对应错误。；两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。\n\n**同家族暂定审阅的最强异议：** Synthetic ambiguity alone may expose an obvious limitation without establishing a useful reconstruction mechanism.\n\n**选择依据：** Assumption: coherent memory reflects justified geometry. Counterfactual: identical visible trajectories with swapped backsides or instances. Bridge: test revision and unsupported commitment in complete-object reconstruction.；新颖性未确认。\n\n#### Idea 2：区分自由空间与遮挡，检验记忆是否被误删\n\n**方法步骤：** RGB-D和相机产生实测占据、射线确认自由、未观测三态；在GRU前加入等预算证据通道，只让已确认自由空间提供否定证据；跟踪曾见椅腿在临时遮挡时是否被保留，并在真正显露为空时允许删除。\n\n**假设：** 若误删来自把缺失当否定，显式三态应减少遮挡期破坏，同时保留有新证据时的纠错能力。\n\n**最小实验（未运行）：** 源方法移植为标准GRU加公共可见性输入；改造为三态与允许更新mask；删除机制为同参数同运算但在可见性分层内打乱三态。匹配体素、9帧、4解码、参数和总训练计算；主指标为历史表面误删率，必须同时测新增自由证据下的正确删除率。\n\n**监督与成本：** 三态来自合成深度和相机，不另增人工几何标签；真实输入需可靠深度与容差。射线渲染、姿态处理和训练均计成本，未运行。\n\n**阳性解释：** 遮挡时误删下降，真正否定证据来临时仍及时更新，支持缺失与负证据分离。\n\n**阴性解释：** 只是冻结所有历史，或位姿扰动下真表面被自由空间误删，说明门控阻碍纠错或约束错配。\n\n**无信号解释：** 原GRU已能区分所测缺失类型，等预算差异不显著，不支持增加该模块。\n\n**贡献与源文关系：** 定位循环记忆中证据类型的因果作用。；增加源论文未显式建模的观测三态，效果仅为迁移假设。\n\n**风险与最强反例：** 位姿/深度误差会把自由空间否决变成错误的硬约束。；细椅腿的轻微投影偏移把真实表面判成自由；再严格的更新规则也会删除真解。\n\n**同家族暂定审阅的最强异议：** Pose errors can turn free-space vetoes into destructive updates. P3Sim already includes geometry-consistency memory updates, so differentiation requires a controlled evidence-type result. ([arxiv.org](https://arxiv.org/abs/2606.27575))\n\n**选择依据：** Assumption: missing observations differ from negative evidence. Counterfactual: vary occluder duration while holding geometry fixed. Bridge: protect hidden surfaces without blocking genuine free-space corrections.；新颖性未确认。\n\n#### Idea 3：固定记忆预算下保留多个连贯背面\n\n**方法步骤：** 把总循环通道拆成4个对象几何状态；同一片段分别更新，权重仅由实际观测射线的一致性评分；给出区分视图后检测错误背面是否退出而真实候选保留。\n\n**假设：** 单状态可能混合互斥结构；多个窄状态只有在等总容量下保存不同可撤销解释时才有价值。\n\n**最小实验（未运行）：** 源为一个宽GRU状态加4个候选解码；改造为4个四分之一宽状态各解码一次；删除为每步平均或随机重派状态身份。固定总通道、4候选、帧数、数据和实际计算；主测显露前两种拓扑覆盖、显露后正确候选保留，同时报可见误差。\n\n**监督与成本：** 完整合成形状和控制揭示视图；冻结公共解码器，计入4次解码、循环状态、训练函数调用。固定通道不等于已匹配全部算力，需实测。\n\n**阳性解释：** 相同资源下保留互斥而连贯结构，新增测量能够有选择地淘汰错误候选。\n\n**阴性解释：** 各状态复制同一背面，或因每态太窄而同时变差；不支持状态拆分。\n\n**无信号解释：** 单宽状态的4样本已等效，多状态没有独立收益。\n\n**贡献与源文关系：** 检验状态容量分配与多解保持的关系。；把源GRU的单状态融合改造成候选维护；候选权重未经校准，不能称后验。\n\n**风险与最强反例：** 窄状态能力不足、候选库不含真解及身份重派造成假多样性。；四个状态分别失去关键细节，而一个宽状态已经能解码两个正确背面。\n\n**同家族暂定审阅的最强异议：** Dividing fixed memory among hypotheses may sacrifice capacity; distinct states need not represent meaningful modes.\n\n**选择依据：** Assumption: recurrent averaging destroys alternatives. Counterfactual: informative versus repeated uninformative views. Bridge: evaluate hidden-mode retention under equal total memory and four decoder calls.；新颖性未确认。\n\n### 深层诊断卡\n\n| 项目 | 诊断 |\n|---|---|\n| 表面症状 | 多视图分层、历史表面误删或隐藏几何过早收缩。 |\n| 第一层根因 | 逐帧独立预测与错误状态更新。 |\n| 第二层根因 | 坐标/身份对应失效及未知和负证据混淆；单状态未表达不可观测多解。 |\n| 方法作用点 | 统一稀疏体积、coarse-to-fine与GRU特征融合。 |\n| 隐含前提 | 位姿可靠、场景近静态、训练表面先验覆盖。 |\n| 失败触发器 | 同类换实例、位姿偏差、未见细结构。 |\n| 迁移必要条件 | 对象坐标、三态证据、传感器容差、多候选、独立隐藏真值。 |\n| 反证实验 | 同观测交换背面，之后给区分视图；测无证据时是否自信单解、有证据时能否改错。 |\n| 证据边界 | ScanNet/7-Scenes表面重建；未验证校准、多解与动态身份。 |\n\n**去重来源与核验范围：**\n\n- [https://arxiv.org/abs/2104.00681](https://arxiv.org/abs/2104.00681)：原始元数据：v1 2021-04-01\n\n- [https://arxiv.org/html/2104.00681v1](https://arxiv.org/html/2104.00681v1)：正文全部 38 段、摘要、5 图、5 表与 57 条书目；与 PDF 页码交叉核验\n\n- [https://github.com/zju3dv/NeuralRecon](https://github.com/zju3dv/NeuralRecon)：官方公开代码；utils.py 与 models/neucon_network.py 损失实现核验，未运行"
+    "related_work": [
+      {
+        "id": "arxiv:2511.18667",
+        "url": "https://arxiv.org/abs/2511.18667",
+        "scope": "本日已核原文的机制对照；不是穷尽查新"
+      },
+      {
+        "id": "arxiv:2605.21094",
+        "url": "https://arxiv.org/abs/2605.21094",
+        "scope": "本日已核原文的机制对照；不是穷尽查新"
+      },
+      {
+        "id": "arxiv:2606.27575",
+        "url": "https://arxiv.org/abs/2606.27575",
+        "scope": "本日已核原文的机制对照；不是穷尽查新"
+      }
+    ],
+    "longform": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
+    "reader": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
+    "zotero": {
+      "status": "verified",
+      "closed_before_backup_and_import": true,
+      "backup_method": "SQLite Connection.backup (includes committed WAL state)",
+      "backup": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.pre-2609.03694-20261207T031047Z.sqlite",
+      "backup_sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
+      "collection": "每日精读论文/2026/12",
+      "collection_id": 27,
+      "top_level_item_id": 1812,
+      "item_key": "H4Z369EH",
+      "attachment_id": 1813,
+      "attachment_key": "A4L16UJ3",
+      "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\A4L16UJ3\\Bueschl et al. - 2026 - Observation-Conditioned Latent Energy Priors.pdf",
+      "download_sha256": "c0cf1a0d4a016c42664df405a02d087dc8f78195286b2466f7b48122c47c786f",
+      "storage_sha256": "c0cf1a0d4a016c42664df405a02d087dc8f78195286b2466f7b48122c47c786f",
+      "sqlite_quick_check": "ok",
+      "foreign_key_violations": 0,
+      "historical_neuralrecon_retained": true
+    },
+    "code_revision": "40abcfa7a7357e20ebe577f19b92b8bae4ca0ea1",
+    "code_availability": "public implementation verified; no checkpoints, complete public data manifest or result CSV included; not run"
   }
 }

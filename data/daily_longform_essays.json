@@ -2,11 +2,12 @@
   "date": "2026-12-06",
   "essays": [
     {
-      "slug": "neuralrecon",
-      "title": "NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video",
-      "path": "docs/md/longform/2026-12/neuralrecon.md",
-      "reader": "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
-      "status": "source_grounded_body_verified_backup_history_gap_disclosed"
+      "slug": "observation-conditioned-latent-energy",
+      "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
+      "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
+      "reader": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
+      "html": "docs/html/longform/2026-12/observation-conditioned-latent-energy.html",
+      "status": "source-grounded; transfer unrun; independent review degraded"
     }
   ]
 }

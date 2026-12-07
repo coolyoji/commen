@@ -1,23 +1,47 @@
 {
   "date": "2026-12-06",
   "deep_read": [
-    "arxiv:2104.00681"
+    "arxiv:2609.03694"
   ],
   "browse": [
-    "arxiv:1905.03222",
-    "arxiv:1306.0895",
-    "arxiv:1806.01242",
-    "arxiv:1909.01377",
-    "arxiv:1803.09050"
+    "arxiv:2511.18667",
+    "arxiv:2605.21094",
+    "arxiv:2606.27575",
+    "arxiv:2609.38746",
+    "arxiv:2507.14760"
   ],
-  "status": "corrected_content_pushed_historical_backup_gap_disclosed",
+  "status": "replaced with 2025–2026 papers; transfer unrun",
   "files": [
     "docs/md/2026-12-06.md",
     "docs/html/2026-12-06.html",
-    "docs/md/longform/2026-12/neuralrecon.md",
-    "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
-    "research/aris/2026-12-06.json",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
+    "docs/html/longform/2026-12/observation-conditioned-latent-energy.html",
+    "docs/html/longform/2026-12/observation-conditioned-latent-energy-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "docs/browse-transfer-policy.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-06.json",
     "research/selection-log/2026-12-06.json",
-    "research/audit/2026-12-06.json"
+    "research/aris/2026-12-06.json",
+    "research/aris/2026-12-06-trace.json",
+    "research/audit/2026-12-06.json",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/source_map.json",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/translation_notes.md",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png"
   ]
 }

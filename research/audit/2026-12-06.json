@@ -1,6 +1,7 @@
 {
   "date": "2026-12-06",
-  "actually_processed": "2026-12-06 initial batch; 2026-12-07 evidence/content/backup correction",
+  "actually_processed": "2026-12-07 correction of Dec 6; no Dec 7 batch",
+  "corrected_at": "2026-12-07T11:47:09.018992+08:00",
   "repository": "D:\\CV-Literature\\commen",
   "remote": "https://github.com/coolyoji/commen.git",
   "counts": {
@@ -8,6 +9,12 @@
     "browse": 5,
     "total": 6,
     "ideas": 18
+  },
+  "year_filter": {
+    "minimum": 2025,
+    "maximum": 2026,
+    "basis": "earliest verified arXiv",
+    "all_selected_pass": true
   },
   "paperforge": {
     "applied": true,
@@ -19,253 +26,220 @@
     "entries": 6,
     "ideas_per_entry": 3,
     "gpu_started": false,
-    "status": "primary_evidence_then_secondary_generation_then_provisional_jury",
-    "candidates_considered": 30,
-    "models": "astra gateway payload unavailable; 5.5 unsupported; fallback secondary route used",
-    "novelty": "not established",
-    "review_context": "same fallback agent generated and judged candidates; same-family provisional; not a fresh independent reviewer",
-    "private_trace": ".aris/traces/idea-creator/2026-12-06_run01/ (excluded from Git)",
-    "trace_gaps": "Actual requests/responses saved; original timestamps, duration, exact executed model and runtime agent ID unavailable. Earlier failed gateway calls not reconstructed.",
-    "trace_privacy": "Only compact events and a sanitized research trace are tracked; private prompt/response trace excluded."
+    "status": "primary-only synthesis; degraded independent review",
+    "novelty": "unconfirmed",
+    "trace": "research/aris/2026-12-06-trace.json"
   },
   "nature_reader": {
-    "path": "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
+    "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
+    "html": "docs/html/longform/2026-12/observation-conditioned-latent-energy-reader.html",
     "source_format": "pdf-text",
-    "body_paragraph_pairs": 38,
-    "abstract_pairs": 1,
-    "caption_pairs": 10,
-    "references_preserved": 57,
-    "equation_anchors": [
-      "E001"
-    ],
-    "figures": 5,
-    "tables": 5,
+    "pages": 12,
+    "aligned_blocks": 71,
+    "prose_caption_heading_pairs": 63,
+    "equations": 8,
+    "references": 22,
+    "figures": 4,
+    "tables": 3,
     "missing_body_pages": [],
-    "supplement_read": false,
-    "status": "content-aware verification completed; math syntax checked separately",
-    "limitations": "Bibliography names preserved; p9–10 not individually visually audited; supplemental material/video not read.",
-    "math_validation": "validate_reader_math.py --strict: No math validation findings. Ready: yes",
-    "all_ten_crops_and_gru_equations": "contact sheet visually inspected on 2026-12-07; individual F005, T001, T005 and E001 inspected",
-    "license": "CC BY 4.0, original arXiv metadata verified 2026-12-07; attribution and adaptation notice added"
+    "license": "CC BY 4.0",
+    "math_validation": "strict validator passed; equations checked against PDF incl. both Eq5 terms",
+    "visual_audit": "all 7 crops contact sheet inspected; equations/PDF page mappings checked",
+    "limitations": "Fig1 fine text limited by original bitmap resolution; no raw author logs or external videos verified"
   },
   "zotero": {
     "status": "verified",
+    "closed_before_backup_and_import": true,
+    "backup_method": "SQLite Connection.backup (includes committed WAL state)",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.pre-2609.03694-20261207T031047Z.sqlite",
+    "backup_sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
     "collection": "每日精读论文/2026/12",
     "collection_id": 27,
-    "item_key": "MGTMZONX",
-    "attachment_key": "QMVBUCW6",
-    "top_level_item_id": 1810,
-    "attachment_id": 1811,
-    "sha256": "1d807d83b413c74d8f774c9cab69ee3ba13188a88099939b37f97c25ab5da496",
-    "storage_sha256": "1d807d83b413c74d8f774c9cab69ee3ba13188a88099939b37f97c25ab5da496",
-    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\QMVBUCW6\\Sun et al. - 2021 - NeuralRecon Real-Time Coherent 3D Reconstruction from Monocular Video.pdf",
-    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.pre-neuralrecon.bak",
-    "backup_sha256": "8bf670df73e298aab56913941e758e4758fc4dff241a8a434307d8cdb1e9b2de",
+    "top_level_item_id": 1812,
+    "item_key": "H4Z369EH",
+    "attachment_id": 1813,
+    "attachment_key": "A4L16UJ3",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\A4L16UJ3\\Bueschl et al. - 2026 - Observation-Conditioned Latent Energy Priors.pdf",
+    "download_sha256": "c0cf1a0d4a016c42664df405a02d087dc8f78195286b2466f7b48122c47c786f",
+    "storage_sha256": "c0cf1a0d4a016c42664df405a02d087dc8f78195286b2466f7b48122c47c786f",
     "sqlite_quick_check": "ok",
     "foreign_key_violations": 0,
-    "closed_before_backup_and_import": "Historical import log asserted closure; completeness of the raw pre-import backup cannot be reconstructed. Zotero was verified closed before the new consistent post-import snapshot.",
-    "pre_import_backup_completeness": "unverified; historical raw copy has 870 items vs 876 current; cannot retroactively prove checkpoint/WAL state",
-    "consistent_post_import_backup": {
-      "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.post-import-consistent-2026-12-07.bak",
-      "sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
-      "quick_check": "ok",
-      "item_count": 876,
-      "neuralrecon_items": [
-        [
-          1810,
-          "MGTMZONX"
+    "historical_neuralrecon_retained": true
+  },
+  "historical_import_gap": {
+    "paper": "NeuralRecon, no longer selected in Dec 6",
+    "historical_pre_import_backup": "completeness unverified; not retroactively repaired",
+    "preserved_item": "MGTMZONX",
+    "preserved_attachment": "QMVBUCW6",
+    "previous_backup_verification": {
+      "historical_pre_import_copy": {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.pre-neuralrecon.bak",
+        "sha256": "8bf670df73e298aab56913941e758e4758fc4dff241a8a434307d8cdb1e9b2de",
+        "quick_check": "ok",
+        "item_count": 870,
+        "neuralrecon_items": [],
+        "foreign_key_violations": 0
+      },
+      "post_import_consistent_backup": {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.post-import-consistent-2026-12-07.bak",
+        "sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
+        "quick_check": "ok",
+        "item_count": 876,
+        "neuralrecon_items": [
+          [
+            1810,
+            "MGTMZONX"
+          ],
+          [
+            1811,
+            "QMVBUCW6"
+          ]
         ],
-        [
-          1811,
-          "QMVBUCW6"
+        "foreign_key_violations": 0
+      },
+      "live": {
+        "item_count": 876,
+        "items": [
+          [
+            1810,
+            "MGTMZONX"
+          ],
+          [
+            1811,
+            "QMVBUCW6"
+          ]
+        ],
+        "collection": [
+          [
+            27
+          ]
+        ],
+        "attachment": [
+          [
+            1810,
+            "storage:Sun et al. - 2021 - NeuralRecon Real-Time Coherent 3D Reconstruction from Monocular Video.pdf"
+          ]
         ]
-      ],
-      "foreign_key_violations": 0
-    },
-    "historical_requirement_gap": "Post-import backup does not retroactively satisfy pre-import consistency requirement; no duplicate reimport performed."
+      },
+      "time": "2026-12-07T10:06:23.512924+08:00",
+      "historical_limitation": "Historical pre-import file was a raw copy; without contemporaneous WAL snapshot its transaction completeness cannot be established. Post-import backup cannot retroactively satisfy pre-import backup requirement."
+    }
+  },
+  "source_content": "All six full primary HTML; deep PDF and conditional-energy code; frozen decoder, Eq5 both terms, Matisse v2 D=5/exploration, QUTCC v3 finite-size correction/monotonicity addressed",
+  "code_evidence": {
+    "revision": "40abcfa7a7357e20ebe577f19b92b8bae4ca0ea1",
+    "hashes": {
+      "code-README.md": "4c92c79d589cdd1c2f1f014cab37db76ccc0c6117a43a98bdcb1938debb19e74",
+      "code-docs-REPRODUCIBILITY.md": "d429014825e13c1f7ba3ae9a05236a923a8db02ad0cdd32c9398469c429a219e",
+      "code-lep-conditional_energy.py": "ef5a0781d86c34d727c9b228560ca16373f1fdbc7ce6de7946e399d88a29d119"
+    }
   },
   "files_written": [
-    "data/daily_batches/2026-12-06.json",
+    "docs/md/2026-12-06.md",
+    "docs/html/2026-12-06.html",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
+    "docs/html/longform/2026-12/observation-conditioned-latent-energy.html",
+    "docs/html/longform/2026-12/observation-conditioned-latent-energy-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "docs/browse-transfer-policy.md",
+    "data/monthly_deep_reads/2026-12.json",
     "data/daily_browse_notes.json",
     "data/daily_deep_read.json",
     "data/daily_longform_essays.json",
     "data/daily_paper_notes.json",
-    "data/feed_history.json",
     "data/latest_papers.json",
-    "data/monthly_deep_reads/2026-12.json",
-    "docs/html/2026-12-06.html",
-    "docs/index.html",
-    "docs/literature.md",
-    "docs/md/2026-12-06.md",
-    "docs/md/longform/2026-12/index.md",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/F001.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/F002.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/F003.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/F004.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/F005.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/T001.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/T002.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/T003.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/T004.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/T005.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/assets/equations/E001.png",
-    "docs/md/longform/2026-12/neuralrecon-reader/paper.md",
-    "docs/md/longform/2026-12/neuralrecon-reader/source_map.json",
-    "docs/md/longform/2026-12/neuralrecon-reader/translation_notes.md",
-    "docs/md/longform/2026-12/neuralrecon.md",
-    "research/aris/2026-12-06-trace.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-06.json",
+    "research/selection-log/2026-12-06.json",
     "research/aris/2026-12-06.json",
+    "research/aris/2026-12-06-trace.json",
     "research/audit/2026-12-06.json",
-    "research/selection-log/2026-12-06.json"
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/source_map.json",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/translation_notes.md",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png"
   ],
   "validation": {
     "gpu_started": false,
     "browse_pdfs_downloaded": 0,
-    "json_parse": "verified: all required daily JSON artifacts parsed",
-    "papers_exactly_six": "verified: 1 deep + 5 browse",
-    "ideas_exactly_eighteen": "verified: 6 papers x 3 unrun ideas",
-    "history_deduplication": "verified: selected IDs absent from prior feed_history days",
-    "markdown_nonempty": true,
-    "html_nonempty": true,
-    "daily_html_relative_links_verified": "verified: local relative targets exist",
-    "viewport_rendering": "not visually verified; browser disabled in Work settings",
-    "zotero_hash_match": true,
-    "zotero_sqlite_quick_check": "ok",
-    "zotero_foreign_key_violations": 0,
-    "reader_content_aware": "38 complete paragraph pairs + abstract + all figure/table captions; no latexit payload; equations visually checked",
-    "backup_integrity": "consistent post-import snapshot verified; historical pre-import transaction completeness unknown",
-    "review": "same-family provisional; unrun ideas, no acceptance or novelty guarantee",
-    "source_content": "signed TSDF log + truncation-band semantics; experimental numbers and timing limits checked",
-    "reader_images": "all 5 figures, 5 tables and E001 visually checked after cropping",
-    "html_tables": "18 tables parsed; math preserved before Markdown conversion; 110 local links checked",
-    "archive_months": "December 3, 4, 6 retained; one daily entry per month in home archive",
-    "raw_private_trace_committed": false
+    "experiments": "all unrun",
+    "review": "primary synthesis; independent review degraded; novelty unconfirmed",
+    "viewport": "not visually checked; browser disabled in Work settings; static links/HTML checked separately",
+    "status": "passed",
+    "paper_count": 6,
+    "deep_count": 1,
+    "browse_count": 5,
+    "first_release_years": [
+      2026,
+      2025,
+      2026,
+      2026,
+      2026,
+      2025
+    ],
+    "ideas": 18,
+    "ideas_status": "all unrun",
+    "analysis_sections": 72,
+    "diagnostic_cards": 6,
+    "json_files_parsed": 13,
+    "local_html_links_checked": 95,
+    "html_tables": 30,
+    "archive_other_dates": "unchanged",
+    "selected_cross_day_duplicates": 0,
+    "zotero_parent_attachment_collection": "verified",
+    "download_storage_hash_match": true,
+    "pre_import_consistent_backup": "hash, integrity, absence of new items verified",
+    "reader_math": "validate_reader_math.py --strict: No math validation findings. Ready: yes",
+    "viewport_visual_check": "unavailable; browser disabled in Work settings",
+    "first_release_metadata": "All six official arXiv abstract pages re-fetched over HTTPS on 2026-12-07; citation titles/dates match saved metadata",
+    "git_diff_check": "passed",
+    "historical_duplicate_date": "Pre-existing duplicate 2026-09-28 history entries preserved; Dec 6 entry unique and selected IDs absent from other dates"
   },
   "git": {
-    "status": "push_verified_at_recorded_content_commit",
-    "remote": "https://github.com/coolyoji/commen.git",
-    "previous_final_success": "1209bcd25abda502b4042cad87b828c0d103f5eb was pushed; earlier audit was stale",
-    "attempt_history": [
-      "07b6d8d content push succeeded",
-      "42b65e1/1209bcd follow-up pushes failed twice initially; later retry succeeded"
-    ],
-    "correction_push": "succeeded",
-    "correction_content_commit": "d77a4e03ced26fcb1208ce26ca45c164c11b24c5",
-    "observed_remote_main_at_verification": "d77a4e03ced26fcb1208ce26ca45c164c11b24c5",
-    "push_verified_at": "2026-12-07T10:42:10.529712+08:00",
-    "scope": "The correction content commit was verified on origin/main before this final audit record was committed. Final audit commit equality is checked in the current task response."
+    "status": "validated_pending_commit_and_push",
+    "remote": "https://github.com/coolyoji/commen.git"
   },
-  "corrected_at": "2026-12-07T10:40:40.259206+08:00",
-  "completion_status": "corrected_with_historical_pre_import_backup_gap",
-  "backup_verification": {
-    "historical_pre_import_copy": {
-      "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.pre-neuralrecon.bak",
-      "sha256": "8bf670df73e298aab56913941e758e4758fc4dff241a8a434307d8cdb1e9b2de",
-      "quick_check": "ok",
-      "item_count": 870,
-      "neuralrecon_items": [],
-      "foreign_key_violations": 0
-    },
-    "post_import_consistent_backup": {
-      "path": "D:\\CV-Literature\\commen\\.work-2026-12-06\\backups\\zotero.sqlite.post-import-consistent-2026-12-07.bak",
-      "sha256": "20fc76b21771dba1520bf1782c1e94b8fba79ff424272aa8fdfb20bdd031928f",
-      "quick_check": "ok",
-      "item_count": 876,
-      "neuralrecon_items": [
-        [
-          1810,
-          "MGTMZONX"
-        ],
-        [
-          1811,
-          "QMVBUCW6"
-        ]
-      ],
-      "foreign_key_violations": 0
-    },
-    "live": {
-      "item_count": 876,
-      "items": [
-        [
-          1810,
-          "MGTMZONX"
-        ],
-        [
-          1811,
-          "QMVBUCW6"
-        ]
-      ],
-      "collection": [
-        [
-          27
-        ]
-      ],
-      "attachment": [
-        [
-          1810,
-          "storage:Sun et al. - 2021 - NeuralRecon Real-Time Coherent 3D Reconstruction from Monocular Video.pdf"
-        ]
-      ]
-    },
-    "time": "2026-12-07T10:06:23.512924+08:00",
-    "historical_limitation": "Historical pre-import file was a raw copy; without contemporaneous WAL snapshot its transaction completeness cannot be established. Post-import backup cannot retroactively satisfy pre-import backup requirement."
+  "completion_status": "validated_pending_commit_and_push",
+  "automation_policy": "cv prompt and repository policy verified: all daily six require first release >=2025; classical sources background only",
+  "artifact_sha256": {
+    "docs/md/2026-12-06.md": "bab566c3463fe823b251bf0342a6860ec375404063a59dea5bc87cc02004cb03",
+    "docs/html/2026-12-06.html": "f2f75a956b134b62a29185ddb20e3522694b1a628fd14f60887641f523339873",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy.md": "54fe49ba59da5e791dd185dbeaefcf9fb9e9f17ef85e76ae10afb0bf38b75949",
+    "docs/html/longform/2026-12/observation-conditioned-latent-energy.html": "b67c11dbb1d6976a46b0e41fa8f8b18289fb7968ccf89d176aef3679c2e817fe",
+    "docs/html/longform/2026-12/observation-conditioned-latent-energy-reader.html": "8e4d1892ad4c189a17943e84d2b59fa9448e1f323f1b7316998f8b972fc5dbbd",
+    "docs/md/longform/2026-12/index.md": "bc12871a306f5c72b8c8e39b69fe0f072f5991b9bd6750f2fe0e330d953b96da",
+    "docs/index.html": "4cc1a5786e250bcbe6007ac756b0d40914feef66ca01cfb1640716baf775f6fe",
+    "docs/literature.md": "e2ffd0f2d745ed17553ac9765a6852309c8874f38971fde1aeab5f5c9619b82e",
+    "docs/browse-transfer-policy.md": "ac5a5c42e4bbcda64273340fcc57021ff50a62b9c1adf33fb1344fa7117d46c4",
+    "data/monthly_deep_reads/2026-12.json": "3835a720a44b3a8c77e4079e4c886a0107262c7ee8297abf161458244133fb89",
+    "data/daily_browse_notes.json": "5b9ff5592c8703b265f83adfcf054823b8b8e010f758bdc5a5c47a44e10ee275",
+    "data/daily_deep_read.json": "0cbd0c12c32b35109d9084c0ed363651e568be4f92bab11b3b19fc74f4036320",
+    "data/daily_longform_essays.json": "b8a11819e019c7b6ee681d908aaa45156a77442c18c204e59a3004ced31c6100",
+    "data/daily_paper_notes.json": "4c76807417f4eeedaa0611e866566518256493248a777edfb551f1e533999bb6",
+    "data/latest_papers.json": "ecba8565bdb7b455e3eebc53b3a8d81065d0d953b93bb8bc6b221f337b46e489",
+    "data/feed_history.json": "3c442b7756ad8e37f465ec103cd47b97294058d0fe246e2e2735ca4ba33cbb26",
+    "data/daily_batches/2026-12-06.json": "f96e3ce39fa658d0ab04cdf1ca8dc04192a43fb80134f3144c76b50770774da0",
+    "research/selection-log/2026-12-06.json": "3a637bfd40665a7c5a02159e7b99057d5bf3af8fc8476858ce3c5dc2116c4dfa",
+    "research/aris/2026-12-06.json": "76b603822ded69c4082753fe2d894284afd8f2e4d2a007fc800b0eb47ac9d732",
+    "research/aris/2026-12-06-trace.json": "c9aaf3a6a81dc1e2eefb66e2245e23f728cc74fd265a71eb71bd67add6bd86bb",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md": "c0cf27c075ad2905f0f5c0c473af02ed04cf392ed8bca55c73ecd4296a5dc34d",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/source_map.json": "134e1920abbf32affb0cf666b1346b8fb6c1ce626a7bf87d7e5a657ef0fa26d9",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/translation_notes.md": "77a7c644f92b55de9d0eaf236013a024e2ba953e13377a0dbee6819966caaa02",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png": "d19422bcdf9198ceca67e2b8aeee8ed76042da39964c366a3feea9da9290aac5",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png": "2c5fd787e6a5da68755052030144bb8e67c886c6ef664e0b0912bd4b57a9f431",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png": "5a80a36fb7e892b2c628a463230ce1438cb506d2d254678677232f6345c80be5",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png": "807e32566efe78bd638b69fcc146cdd469ea5f551d673aa31001bf3f2525fff7",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png": "cda30ea8a72531f10b0a6a0e3bef00a796b29aa8ba3582579bb8cef5c2b6a39f",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png": "da4d9d3030f700c5d070dab4bc751544eb46af4424b8867aeabf0e4e8e803d17",
+    "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png": "303acb0a737359db12f9f3d47a9988a956e5b032b50901f8a10e673dea279141"
   },
-  "correction_validation": {
-    "json_artifacts_parsed": 13,
-    "selection": {
-      "deep": 1,
-      "browse": 5,
-      "ideas": 18,
-      "method_families": 5
-    },
-    "previous_feed_id_dedup": "no overlap",
-    "substantive_schema": "six mappings, six pipelines, six nine-field cards, eighteen complete unrun ideas",
-    "aris_trace": {
-      "candidates": 30,
-      "selected": 18,
-      "deferred": 12,
-      "secondary_unique_dedup_keys": 12,
-      "novelty": "not established"
-    },
-    "monthly_archive": "all three prior/current deep reads retained",
-    "links_tables_and_math": {
-      "local_links": 110,
-      "daily_tables": 18,
-      "archive_duplicate_dates": 0,
-      "html_latex_preserved": true,
-      "viewport": "not visually checked; browser disabled in Work settings"
-    },
-    "reader": {
-      "body_pairs": 38,
-      "abstract_pairs": 1,
-      "caption_pairs": 10,
-      "bibliography_entries": 57,
-      "figures": 5,
-      "tables": 5,
-      "equation_groups": 1,
-      "license": "CC BY 4.0",
-      "body_missing_pages": [],
-      "visual_audit_limits": "p2 text cross-check; p9-10 bibliography not individually visually audited; supplement not read"
-    },
-    "zotero": {
-      "parent": 1810,
-      "attachment": 1811,
-      "collection": "每日精读论文/2026/12",
-      "download_storage_sha256": "1d807d83b413c74d8f774c9cab69ee3ba13188a88099939b37f97c25ab5da496",
-      "quick_check": "ok",
-      "foreign_key_violations": 0,
-      "duplicate_import": false,
-      "original_date": "2021-04-01"
-    },
-    "backup": {
-      "consistent_post_import_snapshot": "verified",
-      "historical_pre_import_completeness": "unverified; not retroactively repaired"
-    },
-    "verified_at": "2026-12-07T10:40:41.139005+08:00"
-  },
-  "source_code_evidence": {
-    "official-utils.py": "1e6ecfe6c078c0ea88b58e0d73e56c2de2aa1c18ccfd1873ebfd1d3f4c3f2e38",
-    "official-neucon_network.py": "7c2e0a17baf91a132e2b76ef5242d4d0e8e566da3410bafbb9f91cf941e4e9b2"
-  },
-  "verified_at": "2026-12-07T10:42:10.529712+08:00"
+  "last_audit_update": "2026-12-07T11:47:53.436491+08:00"
 }

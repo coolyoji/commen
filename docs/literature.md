@@ -153,7 +153,8 @@
 
 ## 2026-12-06
 
-- 精读：NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video（2021-04，CVPR 2021 Oral）
-- 泛读：Conformalized Quantile Regression、Sinkhorn Distances、Graph networks as learnable physics engines for inference and control、Deep Equilibrium Models、Learning to Reweight Examples for Robust Deep Learning。
-- 迁移主线：统一状态融合、对象级覆盖、允许未匹配的对应、行为辨识、数值收敛审计和验证目标偏差。全部迁移未运行。
-- 2026-12-07 修订：补齐逐段阅读器、图表和官方损失核验、六篇机制映射及18个方案；[当天页面](md/2026-12-06.md)、[精读长文](md/longform/2026-12/neuralrecon.md)、[阅读器](md/longform/2026-12/neuralrecon-reader/paper.md)。Zotero 历史导入前备份完整性未能追溯，已另建导入后一致性备份。
+- 2026-12-07按用户要求更换六篇：均为2025–2026年首发；经典只作背景。
+- 精读：Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion（2026-09）。
+- 泛读：Equivariant DEQ（2025-11）、UOTIP（2026-05）、P3Sim（2026-06）、Matisse（2026-09）、QUTCC（2025-07）。
+- 覆盖等变逆问题、非平衡运输、世界模型记忆、主动感知、风险校准；18个可反驳方案均未运行，独立审阅降级、新颖性未确认。
+- [当天页面](html/2026-12-06.html)、[完整长文](md/longform/2026-12/observation-conditioned-latent-energy.md)、[逐段双语阅读器](html/longform/2026-12/observation-conditioned-latent-energy-reader.html)。精读PDF及Zotero月份归档/附件哈希已核。历史NeuralRecon保留但不占当前六篇。

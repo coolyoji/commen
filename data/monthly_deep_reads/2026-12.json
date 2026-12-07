@@ -24,15 +24,17 @@
       "path": "docs/md/longform/2026-12/active-3d-vision-touch.md"
     },
     {
-      "date": "2026-12-06",
-      "id": "arxiv:2104.00681",
-      "title": "NeuralRecon: Real-Time Coherent 3D Reconstruction from Monocular Video",
-      "slug": "neuralrecon",
-      "original_source": "https://arxiv.org/abs/2104.00681",
-      "publication_year": 2021,
-      "publication_month": "2021-04",
+      "id": "arxiv:2609.03694",
+      "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
+      "slug": "observation-conditioned-latent-energy",
+      "original_source": "https://arxiv.org/abs/2609.03694",
+      "first_public_date": "2026-09-03",
+      "publication_year": 2026,
+      "publication_month": "2026-09",
+      "venue_date": null,
       "reading_month": "2026-12",
-      "path": "docs/md/longform/2026-12/neuralrecon.md"
+      "date": "2026-12-06",
+      "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md"
     }
   ]
 }

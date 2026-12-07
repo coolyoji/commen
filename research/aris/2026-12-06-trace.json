@@ -1,1024 +1,434 @@
 {
   "date": "2026-12-06",
-  "corrected_at": "2026-12-07T10:40:40.259206+08:00",
+  "corrected_at": "2026-12-07T11:47:09.018992+08:00",
   "workflow": {
-    "generation": "gpt-6-astra route failed: payload omitted twice; gpt-5.5 route unsupported 404; fallback Codex secondary produced 12 candidates",
-    "candidate_count": 30,
-    "selected_count": 18,
-    "deferred_count": 12,
+    "effort": "balanced",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary-only synthesis after unavailable secondary payloads; not independent reviewed",
+    "review_status": "degraded independent review; novelty unconfirmed",
     "gpu_started": false,
-    "pilots": "skipped per user; all unrun; cost estimates unmeasured",
-    "novelty": "targeted related-work checks only, no confirmed novelty",
-    "review_independence": "same-family",
-    "acceptance_status": "provisional",
-    "trace": "research/aris/2026-12-06-trace.json"
+    "pilots": "all unrun"
   },
-  "source_shard": "browse_sources_dec06",
-  "generator_shard": "idea_fallback_dec06",
+  "retrieval": {
+    "priority": "Zotero/local then primary arXiv HTML; only deep PDF downloaded",
+    "arxiv_api": "helper/search route did not provide usable retrieval; direct official arXiv pages used",
+    "semantic_scholar": "not used for final factual support",
+    "web_tool": "web.run attempts, including final retries on 2026-12-07, returned no usable source payload; direct HTTPS official source snapshots and hashes retained locally",
+    "dedup_key": "arxiv canonical ID; version merged with earliest first release"
+  },
+  "secondary_attempts": [
+    {
+      "task": "recent_idea_review",
+      "result": "failed/unusable payload"
+    },
+    {
+      "task": "recent_idea_alternative",
+      "result": "failed/unusable payload"
+    }
+  ],
+  "trace_limits": "Previous secondary attempt runtime/model/timing not reconstructed; no successful independent jury claimed. Old-paper generation traces are historical and not reused as review of this new six.",
   "evidence": [
     {
-      "id": "arxiv:2104.00681",
+      "id": "arxiv:2609.03694",
+      "first_public_date": "2026-09-03",
+      "version": "v1",
       "sources": [
         {
-          "url": "https://arxiv.org/abs/2104.00681",
-          "scope": "原始元数据：v1 2021-04-01"
-        },
-        {
-          "url": "https://arxiv.org/html/2104.00681v1",
-          "scope": "正文全部 38 段、摘要、5 图、5 表与 57 条书目；与 PDF 页码交叉核验"
-        },
-        {
-          "url": "https://github.com/zju3dv/NeuralRecon",
-          "scope": "官方公开代码；utils.py 与 models/neucon_network.py 损失实现核验，未运行"
-        }
-      ],
-      "recent_related": [
-        {
-          "title": "Continuous 3D Perception Model with Persistent State (CUT3R)",
-          "year": 2025,
-          "url": "https://arxiv.org/abs/2501.12387",
-          "scope": "原始摘要已核",
-          "relevance": "循环状态在共同坐标生成pointmaps，也可查询未观测视图；说明持久状态已发展，虚拟视图仍是先验预测。"
-        },
-        {
-          "title": "DUSt3R: Geometric 3D Vision Made Easy",
-          "year": 2024,
-          "url": "https://arxiv.org/abs/2312.14132",
-          "scope": "v1发表于2023-12，CVPR2024；原始摘要已核",
-          "relevance": "点图回归和全局对齐减少预先给定位姿依赖，不代表消除隐藏多解。"
-        },
-        {
-          "title": "Perceptual 3D Simulation With Physical World Modeling",
-          "year": 2026,
-          "url": "https://arxiv.org/abs/2606.27575",
-          "scope": "二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值",
-          "relevance": "已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。"
-        }
-      ]
-    },
-    {
-      "id": "arxiv:1905.03222",
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/1905.03222",
-          "scope": "§§2–6、Algorithm1、Theorem1与实验已核；未下载PDF"
-        },
-        {
-          "url": "https://github.com/yromano/cqr",
-          "scope": "作者代码入口核实，未执行"
-        }
-      ],
-      "recent_related": [
-        {
-          "title": "Integrating Uncertainty Awareness into Conformalized Quantile Regression",
-          "year": 2024,
-          "url": "https://proceedings.mlr.press/v238/rossellini24a.html",
-          "scope": "原始摘要已核",
-          "relevance": "UACQR区分随机性与分位数估计不确定性；不能据此承诺amodal条件覆盖。"
-        },
-        {
-          "title": "Where and How Far: Geometry-Aware Completion for Amodal Segmentation",
-          "year": 2026,
-          "url": "https://arxiv.org/abs/2612.01731",
-          "scope": "二级代理核验问题与方法4.1–4.5；主代理复核标题；未运行",
-          "relevance": "RGB与可见mask上的二维SDF形状通道与正边界解码，提供结构化形状比较；不提供完整三维、候选覆盖或物理辨识证据。"
-        }
-      ]
-    },
-    {
-      "id": "arxiv:1306.0895",
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/1306.0895",
-          "scope": "§§2–5、式2、Algorithm1与MNIST分类协议已核；未下载PDF"
-        }
-      ],
-      "recent_related": [
-        {
-          "title": "Partial transport for point-cloud registration",
-          "year": 2025,
-          "url": "https://link.springer.com/article/10.1007/s43670-025-00097-1",
-          "scope": "原始HTML摘要及§§2–4核验",
-          "relevance": "讨论非刚体partial与sliced运输；算法需clean point count等先验，不能用测试真重叠调m。"
-        },
-        {
-          "title": "Unpaired Point Cloud Completion via Unbalanced Optimal Transport",
-          "year": 2025,
-          "url": "https://proceedings.mlr.press/v267/lee25e.html",
-          "scope": "主代理已复核正式proceedings标题；二级生成器提供关联，主代理未全文复核，限查新线索",
-          "relevance": "已有OT用于补全，不能声称首次；需进一步核验其观测机制。"
-        }
-      ]
-    },
-    {
-      "id": "arxiv:1806.01242",
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/1806.01242",
-          "scope": "§§3–8、附录D/G、已知结构与隐藏参数区分核验；未下载PDF"
-        },
-        {
-          "url": "https://proceedings.mlr.press/v80/sanchez-gonzalez18a.html",
-          "scope": "正式发表元数据"
-        },
-        {
-          "url": "https://github.com/google-deepmind/graph_nets",
-          "scope": "通用GN库，mass-spring示例不等于本论文全实验精确复现"
-        }
-      ],
-      "recent_related": [
-        {
-          "title": "Equivariant Graph Neural Operator for Modeling 3D Dynamics",
-          "year": 2024,
-          "url": "https://proceedings.mlr.press/v235/xu24j.html",
-          "html": "https://arxiv.org/html/2401.11037",
-          "scope": "原始摘要及§§3–4已核",
-          "relevance": "用等变时间Fourier操作建整段轨迹，适合作运动预测比较，但未证明恢复隐藏几何。"
-        },
-        {
-          "title": "Perceptual 3D Simulation With Physical World Modeling",
-          "year": 2026,
-          "url": "https://arxiv.org/abs/2606.27575",
-          "scope": "二级代理核验原文方法3.1–3.3；主代理复核arXiv标题元数据；未运行或独立复核作者数值",
-          "relevance": "已有几何条件、持久记忆与amodal几何预测，故不能把记忆加补全或物理先验本身称首次；诊断须限定证据类型与可辨识性。"
-        }
-      ]
-    },
-    {
-      "id": "arxiv:1909.01377",
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/1909.01377",
-          "scope": "§§3–5、Theorem1、Tables1–4已核；未下载PDF"
-        },
-        {
-          "url": "https://github.com/locuslab/deq",
-          "scope": "官方实现入口，未运行"
-        }
-      ],
-      "recent_related": [
-        {
-          "title": "Equivariant Deep Equilibrium Models for Imaging Inverse Problems",
-          "year": 2025,
-          "url": "https://arxiv.org/html/2511.18667",
-          "scope": "2025-11-24；原始HTML§§1–4已核",
-          "relevance": "CT/MRI、等变成像损失与模块化隐式微分；已知线性成像算子不同于形状相关遮挡，不能直接套其保证。"
-        },
-        {
-          "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
-          "year": 2026,
           "url": "https://arxiv.org/abs/2609.03694",
-          "scope": "二级代理核验方法2.1–2.3及限制；主代理复核标题；未运行",
-          "relevance": "冻结隐式解码器与观测条件潜能量优化已用于细胞/医学SDF；与DEQ的根方程并不同构保证，真实遮挡与拓扑校准仍需另测。"
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.03694v1",
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://github.com/pbueschl/latent-energy-priors_clean.git",
+          "scope": "primary metadata/full paper; code when listed"
         }
-      ]
+      ],
+      "local_evidence_hashes": {
+        "2609.03694-abs.html": "f0966c6b0e3eea85fdaa3d233812851d6e72701879b88beb7f064a338f90f014",
+        "2609.03694.html": "2709afd3896bb032ac4a7e227953d6150e7ce9c3c746bb05aa11c45d330373ff",
+        "2609.03694-extracted.json": "7fd28e4976ca88ec8a014018ad53a7b3d05a2d3d9d61deda9b4d85fde5ee2cf2",
+        "2609.03694.txt": "1b65e90f775e44601d9df616471a2efd807b7b9fc206d539fb389e597c65b2e2"
+      },
+      "related_work": [
+        {
+          "id": "arxiv:2511.18667",
+          "url": "https://arxiv.org/abs/2511.18667",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2605.21094",
+          "url": "https://arxiv.org/abs/2605.21094",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2606.27575",
+          "url": "https://arxiv.org/abs/2606.27575",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        }
+      ],
+      "evidence_boundary": "原文随机稀疏SDF两数据集；代码可查但权重/数据清单未齐；全部迁移与复现实验未运行。"
     },
     {
-      "id": "arxiv:1803.09050",
+      "id": "arxiv:2511.18667",
+      "first_public_date": "2025-11-24",
+      "version": "v1",
       "sources": [
         {
-          "url": "https://arxiv.org/html/1803.09050",
-          "scope": "§§3–4、Algorithm1、Tables1–2与权重分析核验；未下载PDF"
+          "url": "https://arxiv.org/abs/2511.18667",
+          "scope": "primary metadata/full paper; code when listed"
         },
         {
-          "url": "https://github.com/uber-research/learning-to-reweight-examples",
-          "scope": "官方MNIST/CIFAR入口核验，未运行"
+          "url": "https://arxiv.org/html/2511.18667v1",
+          "scope": "primary metadata/full paper; code when listed"
         }
       ],
-      "recent_related": [
+      "local_evidence_hashes": {
+        "2511.18667-abs.html": "7ee93a3f60d3fdc52f6201193c03a8c2d0738128ba4756377255648457e7c879",
+        "2511.18667.html": "2888be4f207f7899c04f0da8d0404820cee23df97ffaa21b462200f3c32ac658",
+        "2511.18667-extracted.json": "8cca65425be30ac7254de8d1ad5f4b9787d23b450116a1d44e008f7e627d31ad",
+        "2511.18667.txt": "d6d608820e04a21a531ca0457be73e9530e8e7f73b50877fe9dba23794986222"
+      },
+      "related_work": [
         {
-          "title": "Improving Generalization via Meta-Learning on Hard Samples (MOLERE)",
-          "year": 2024,
-          "url": "https://arxiv.org/html/2403.12236",
-          "scope": "原始摘要、引言及§4已核",
-          "relevance": "联合优化验证集选择与重加权；支持检查验证组成，但hard不等于clean，测试集不能用于选择。"
+          "id": "arxiv:2609.03694",
+          "url": "https://arxiv.org/abs/2609.03694",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2605.21094",
+          "url": "https://arxiv.org/abs/2605.21094",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2606.27575",
+          "url": "https://arxiv.org/abs/2606.27575",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
         }
-      ]
+      ],
+      "evidence_boundary": "小规模CT/MRI，未验证目标任务；全部迁移未运行。"
+    },
+    {
+      "id": "arxiv:2605.21094",
+      "first_public_date": "2026-05-20",
+      "version": "v1",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2605.21094",
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://arxiv.org/html/2605.21094v1",
+          "scope": "primary metadata/full paper; code when listed"
+        }
+      ],
+      "local_evidence_hashes": {
+        "2605.21094-abs.html": "3c4f1b0b2cacfdfca1ed4428fe1eb9e46290ac2615fb543024a6802800561b4c",
+        "2605.21094.html": "aa45b99e71216c17a514910d21d0c4a4d113f3194920ea2aea9cae7787fc2081",
+        "2605.21094-extracted.json": "58ab7a085ac5365f7507a8253b6d5f4af3e5f873be72f711f5d3f327b61bc460",
+        "2605.21094.txt": "c8f11ce40bd4ee93121147221fcbb4ec642b2f49db3223b6e2899d48f6a679ae"
+      },
+      "related_work": [
+        {
+          "id": "arxiv:2609.03694",
+          "url": "https://arxiv.org/abs/2609.03694",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2511.18667",
+          "url": "https://arxiv.org/abs/2511.18667",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2606.27575",
+          "url": "https://arxiv.org/abs/2606.27575",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        }
+      ],
+      "evidence_boundary": "图像逆问题实验；无非模态结果；映射唯一不等于物理唯一。"
+    },
+    {
+      "id": "arxiv:2606.27575",
+      "first_public_date": "2026-06-25",
+      "version": "v1",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2606.27575",
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://arxiv.org/html/2606.27575v1",
+          "scope": "primary metadata/full paper; code when listed"
+        }
+      ],
+      "local_evidence_hashes": {
+        "2606.27575-abs.html": "3f3778cc3ab7c399bdf588665564555f637ec1e00a082e65750e1734a1670902",
+        "2606.27575.html": "d240b008c9ad2e037b8f1503d8b8728f866c94703f138b7d9c33f0ba07b93b69",
+        "2606.27575-extracted.json": "fa68d3c9c349fd71a48116b286115556600f8bb0076c0e5b20406c372e1de923",
+        "2606.27575.txt": "255e55a44a545babdecfee78356fc6f3fd987965e1199563afc46d1375c7ad8f"
+      },
+      "related_work": [
+        {
+          "id": "arxiv:2609.03694",
+          "url": "https://arxiv.org/abs/2609.03694",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2511.18667",
+          "url": "https://arxiv.org/abs/2511.18667",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2605.21094",
+          "url": "https://arxiv.org/abs/2605.21094",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        }
+      ],
+      "evidence_boundary": "源场景模拟定量和amodal定性；无已核定量隐藏真恢复，未确认完整可复现代码。"
+    },
+    {
+      "id": "arxiv:2609.38746",
+      "first_public_date": "2026-09-30",
+      "version": "v2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2609.38746",
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.38746v2",
+          "scope": "primary metadata/full paper; code when listed"
+        }
+      ],
+      "local_evidence_hashes": {
+        "2609.38746-abs.html": "115811249781e2d48863e37e892f5f05289cd19e05dfb71335c07c6f747fda1d",
+        "2609.38746.html": "a2345e86a651a50f726cd04105d1f1d89e9d6725ab86304ca689e870fe1e82ed",
+        "2609.38746-extracted.json": "1be09f7c417b9d22b7be642c4cdb9de715100dad9ea70ebc5b347e5019d11f3a",
+        "2609.38746.txt": "cf2b6fd0039828945933505f7235596642f5dc8e5b6dd9dd19e2be8001a67aba"
+      },
+      "related_work": [
+        {
+          "id": "arxiv:2609.03694",
+          "url": "https://arxiv.org/abs/2609.03694",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2511.18667",
+          "url": "https://arxiv.org/abs/2511.18667",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2605.21094",
+          "url": "https://arxiv.org/abs/2605.21094",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        }
+      ],
+      "evidence_boundary": "v2重建与效率；无真实隐藏校准/完整拓扑保证；未运行。"
+    },
+    {
+      "id": "arxiv:2507.14760",
+      "first_public_date": "2025-07-19",
+      "version": "v3",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2507.14760",
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://arxiv.org/html/2507.14760v3",
+          "scope": "primary metadata/full paper; code when listed"
+        },
+        {
+          "url": "https://cassandra-t-ye.github.io/projects/QUTCC/",
+          "scope": "primary metadata/full paper; code when listed"
+        }
+      ],
+      "local_evidence_hashes": {
+        "2507.14760-abs.html": "a239ed8907a7f673dc4464207b0e1a8dd3999f19a71ae96649087bb289161e82",
+        "2507.14760.html": "aa4920efb7e90516b4cba537e4b39135dffbe246bf3e0e93aff94643a7247a3d",
+        "2507.14760-extracted.json": "913487090f387c40fc519a8f73055e16c1500858303eeba97cf6f668fdcb35f7",
+        "2507.14760.txt": "e162574298b17c0d34854899a9dcc546945cf063bfc3edd137a5c609ef1cc5d0"
+      },
+      "related_work": [
+        {
+          "id": "arxiv:2609.03694",
+          "url": "https://arxiv.org/abs/2609.03694",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2511.18667",
+          "url": "https://arxiv.org/abs/2511.18667",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        },
+        {
+          "id": "arxiv:2605.21094",
+          "url": "https://arxiv.org/abs/2605.21094",
+          "scope": "本日已核原文的机制对照；不是穷尽查新"
+        }
+      ],
+      "evidence_boundary": "源pixel-marginal声明与成像实验；未独立证明泛化保证、无3D联合结果；代码可用性未确认。"
     }
   ],
-  "candidates_and_jury": [
+  "candidates": [
     {
-      "paper_id": "arxiv:2104.00681",
-      "candidates": [
-        {
-          "title": "多候选 TSDF 记忆",
-          "steps": "将单一 global hidden state 改为 K 个带权 sparse TSDF candidates；当前 fragment 只对可见体素做 hard observation update，对 hidden 体素按新视角渲染残差重评分。",
-          "hypothesis": "在同可见面异背面数据上，多候选记忆比单 TSDF 更能保持 hidden coverage 且不损伤 visible consistency。",
-          "minimal_experiment": "30 个双背面物体、4 个视角、K=1/4/8，固定稀疏体素和网络参数，对比 depth-fuse、单状态 GRU、多候选 GRU。",
-          "positive": "新视角能淘汰错误候选，visible error 不升高，候选覆盖率随证据增加而上升。",
-          "negative": "K 增加只复制同一 mode，说明状态多样性来自噪声而非结构后验。",
-          "null": "所有可达视角都无法区分候选时，系统保持多解且校准置信度不收缩。",
-          "contribution": "把 NeuralRecon 的状态融合改成可撤销的 amodal belief update。",
-          "risk": "候选库不含真解、渲染器错配或显存线性增长。",
-          "relation": "直接延伸 sparse TSDF + GRU fusion，替换单峰状态。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。"
-        },
-        {
-          "title": "可见性门控与姿态不确定性",
-          "steps": "在 GRU gate 输入加入 observed/occluded/unknown 三态和 pose covariance；仅在几何证据足够时写入，位姿不确定时扩大候选而不是平均更新。",
-          "hypothesis": "显式证据来源能降低遮挡边界双层和位姿漂移造成的错误记忆。",
-          "minimal_experiment": "加入 0/1/3 度旋转与 0/2/5 cm 平移噪声，比较原 GRU、visibility-gated GRU 和 oracle pose。",
-          "positive": "误写入率和跨视角重复层下降，unknown 区置信度随噪声增大而下降。",
-          "negative": "门控无效但增加容量有效，说明收益来自容量而非证据分账。",
-          "null": "观测没有新增可辨识表面时状态不应变化。",
-          "contribution": "将位姿/可见性纳入 fusion 的因果证据接口。",
-          "risk": "需要可靠的 visibility 与 pose uncertainty 标注。",
-          "relation": "改造论文的 GRU selective attention。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。"
-        },
-        {
-          "title": "重建状态的反事实审计",
-          "steps": "保持同一可见轨迹，交换隐藏拓扑、遮挡时长和遮挡后实例；比较单 TSDF、候选 TSDF 与主动请求新视角。",
-          "hypothesis": "若模型把合理先验当真值，反事实会产生高置信但不可被后续观测撤销的错误。",
-          "minimal_experiment": "四类反事实×三种状态模型，测 hidden error、confidence、rollback rate 与拒答率。",
-          "positive": "候选模型在无区分证据时保持多解，在新证据出现时可撤销。",
-          "negative": "所有模型都高置信收缩，说明数据/损失没有提供可识别性。",
-          "null": "动作与新观测对候选无区分力，系统应报告 no-information。",
-          "contribution": "把实时重建的 coherence 主张与 amodal truth/uncertainty 分开。",
-          "risk": "需要完整隐藏真值和严格对象身份控制。",
-          "relation": "针对 NeuralRecon 单峰 TSDF 与数据分布假设。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两个椅子正面与当前多视角可见区域完全相同，但一个背面是横梁、一个背面是整板；如果相机轨迹始终不进入可区分视角，GRU 只能稳定地记住错误先验。另一个反例是遮挡期间把同类新椅子换入画面，若无 identity reset，历史 hidden state 会把旧实例几何写到新实例上。"
-        },
-        {
-          "title": "Test whether separating free space from occlusion prevents destructive memory updates",
-          "steps": "Render sequential partial views and derive occupied, ray-confirmed free, and unobserved voxel masks.；Supply the three masks to the recurrent TSDF update; permit negative geometric evidence only along confirmed free-space rays.；Measure whether a previously observed part survives temporary occlusion and is corrected when contradictory evidence genuinely appears.",
-          "hypothesis": "At equal capacity, evidence-type separation reduces erroneous deletion behind occluders without preventing updates from genuine newly observed free space.",
-          "minimal_experiment": "源方法移植：Standard GRU fusion with the common visibility input.；目标改造：GRU fusion with occupied/free/unobserved evidence channels and permitted-update masks.；删机制：The same channels, parameters, and operations with evidence-type labels permuted within matched visibility strata.；匹配：Matched voxel budget, fragment count, trainable parameters, decoder calls, and training computation.；主指标：Deletion rate for previously observed surfaces during occlusion, with newly revealed free-space correction as a required secondary check.",
-          "positive": "Deletion falls and real contradictory evidence still changes the state.",
-          "negative": "The method preserves erroneous geometry even after a clean reveal, showing that it learned inertia rather than evidence separation.",
-          "null": "Original and adapted fusion already distinguish these cases equally well; the additional evidence interface is unnecessary in this regime.",
-          "contribution": "A falsifiable account of which kinds of missingness recurrent completion should treat as evidence.",
-          "risk": "MEDIUM: visibility and pose errors can invert the intended update semantics.",
-          "relation": "Transfers NeuralRecon's recurrent fusion; R1 and R7 make broad temporal-memory novelty claims inappropriate.",
-          "assumption_test": "Hold object geometry and camera trajectory fixed while changing only occluder duration and texture; hidden certainty should not change merely because an occluder persists.",
-          "source_target_variables": {
-            "source": "Fragment features G_t, recurrent state H_t, TSDF s_t.",
-            "target": "Object-frame hidden geometry, ray evidence type E_t, and persistence of previously observed parts.",
-            "transfer": "Replace an undifferentiated missing feature with an explicit distinction between negative evidence and absent evidence."
-          },
-          "supervision_and_cost": "Ray labels come from synthetic depth and camera poses, adding no manual geometry annotation. Estimated 0.5–2 GPU-hours per arm for head-only adaptation; pose-aware rendering is additional CPU work.",
-          "strongest_counterexample": "A small pose error marks a true surface as free space; an explicit veto then destroys correct memory more decisively than the original GRU.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "NR-01",
-          "review_status": "same-family provisional; novelty not established"
-        },
-        {
-          "title": "Keep several coherent hidden shapes instead of averaging them in recurrent memory",
-          "steps": "Partition a fixed state-memory budget across four weighted geometry hypotheses.；Update each hypothesis with the same fragment and score only its agreement with actual observed rays.；Reveal a discriminating view and test whether the wrong hidden topology loses weight while the correct hypothesis survives.",
-          "hypothesis": "At equal total state memory and candidate count, hypothesis-specific recurrent updates retain alternative hidden topologies more reliably than sampling repeatedly from a single fused state.",
-          "minimal_experiment": "源方法移植：One full-width GRU state and four completion samples.；目标改造：Four quarter-width states and one sample per state.；删机制：Four states with their hypothesis assignments averaged or randomly reassigned after every update.；匹配：Equal total recurrent channels, four decoded candidates, sequence length, and measured computation.；主指标：Coverage of both plausible topologies before reveal and correct mode retention after reveal.",
-          "positive": "Both modes remain represented without evidence, and discriminating observations select the appropriate mode.",
-          "negative": "All states collapse, or reduced state width destroys reconstruction quality; multiplicity alone does not create useful hypotheses.",
-          "null": "Single-state sampling has equivalent mode coverage and revision behavior at the same budget.",
-          "contribution": "Separates memory consistency from representation of observational ambiguity.",
-          "risk": "HIGH: fixed memory divided among hypotheses may reduce capacity more than it helps ambiguity.",
-          "relation": "Extends NR's state representation; compare against generative completion context R2 and persistent memory R7.",
-          "assumption_test": "Use paired objects with identical initial views; compare an informative reveal against a repeated view carrying no new information.",
-          "source_target_variables": {
-            "source": "One global recurrent feature state and one TSDF estimate.",
-            "target": "Four object-level geometry states with evidence-dependent weights.",
-            "transfer": "Learned temporal fusion becomes hypothesis maintenance rather than a single geometric commitment."
-          },
-          "supervision_and_cost": "Requires complete synthetic shapes and controlled reveal views. Estimated 1–2 GPU-hours per arm with a frozen decoder; state memory is fixed rather than multiplied by four.",
-          "strongest_counterexample": "The true hidden topology is absent from the decoder's support; no number of recurrent hypotheses can recover it.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "NR-02",
-          "review_status": "same-family provisional; novelty not established"
-        }
-      ],
-      "jury": {
-        "ranked_titles": [
-          "重建状态的反事实审计",
-          "Test whether separating free space from occlusion prevents destructive memory updates",
-          "Keep several coherent hidden shapes instead of averaging them in recurrent memory"
-        ],
-        "strongest_objection": [
-          "Synthetic ambiguity alone may expose an obvious limitation without establishing a useful reconstruction mechanism.",
-          "Pose errors can turn free-space vetoes into destructive updates. P3Sim already includes geometry-consistency memory updates, so differentiation requires a controlled evidence-type result. ([arxiv.org](https://arxiv.org/abs/2606.27575))",
-          "Dividing fixed memory among hypotheses may sacrifice capacity; distinct states need not represent meaningful modes."
-        ],
-        "selected_reason": [
-          "Assumption: coherent memory reflects justified geometry. Counterfactual: identical visible trajectories with swapped backsides or instances. Bridge: test revision and unsupported commitment in complete-object reconstruction.",
-          "Assumption: missing observations differ from negative evidence. Counterfactual: vary occluder duration while holding geometry fixed. Bridge: protect hidden surfaces without blocking genuine free-space corrections.",
-          "Assumption: recurrent averaging destroys alternatives. Counterfactual: informative versus repeated uninformative views. Bridge: evaluate hidden-mode retention under equal total memory and four decoder calls."
-        ],
-        "excluded_for_budget_or_deferred": [
-          {
-            "title": "多候选 TSDF 记忆",
-            "reason": "Deferred as overlapping with the selected fixed-memory hypothesis experiment; retain its K sweep as a later extension."
-          },
-          {
-            "title": "可见性门控与姿态不确定性",
-            "reason": "Deferred until evidence-type separation is established; pose-covariance estimation adds an unverified dependency and confound."
-          }
-        ]
-      }
+      "paper": "arxiv:2609.03694",
+      "dedup_key": "arxiv:2609.03694:1",
+      "title": "观测点数相同，选择机制是否改变条件收益？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
     },
     {
-      "paper_id": "arxiv:1905.03222",
-      "candidates": [
-        {
-          "title": "hidden-surface CQR",
-          "steps": "用后续视角验证 hidden SDF 误差，训练上下分位数并做 conformal residual 校准。",
-          "hypothesis": "覆盖目标固定时，难遮挡样本会得到更宽但更诚实的集合。",
-          "minimal_experiment": "同可见面异背面、三种遮挡协议、固定 backbone。",
-          "positive": "coverage 接近目标且集合大小随不可辨识度增长。",
-          "negative": "删除校准仍同样覆盖，说明收益来自分位数而非 conformal。",
-          "null": "没有后续真值或候选不含真解时不能声称 coverage。",
-          "contribution": "把 amodal 输出改成有覆盖目标的候选集。",
-          "risk": "marginal coverage 掩盖 instance-level failure。",
-          "relation": "直接迁移 CQR 的分位数+校准。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "同一正面可对应两种背面，而校准集只包含一种时，模型会给错误候选一个覆盖看似正常的概率；另一反例是大量候选无上限地扩大集合，coverage 上升但决策无用。"
-        },
-        {
-          "title": "遮挡机制 shift 校准",
-          "steps": "校准集用随机 mask，测试用接触/结构相关遮挡，测 coverage drift 并按机制分层再校准。",
-          "hypothesis": "missingness shift 会破坏单一 conformal 阈值。",
-          "minimal_experiment": "三种 train/test mismatch，匹配候选数与参数。",
-          "positive": "机制分层校准恢复覆盖，统一阈值失败。",
-          "negative": "所有阈值都失败，说明候选表达不足。",
-          "null": "遮挡对候选无新增区分时保持宽集合。",
-          "contribution": "把 coverage 与缺失机制显式连接。",
-          "risk": "需要足够的真实机制标签。",
-          "relation": "针对 CQR 的 exchangeability 前提。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "同一正面可对应两种背面，而校准集只包含一种时，模型会给错误候选一个覆盖看似正常的概率；另一反例是大量候选无上限地扩大集合，coverage 上升但决策无用。"
-        },
-        {
-          "title": "coverage 驱动主动观测",
-          "steps": "当校准后的 hidden coverage 低于阈值时请求新视角/触觉；否则保留候选集。",
-          "hypothesis": "与固定动作预算相比，coverage trigger 更少浪费无信息动作。",
-          "minimal_experiment": "8 个视角、K=4 候选、固定动作成本。",
-          "positive": "相同 hidden coverage 下动作数更少。",
-          "negative": "动作选择无差异，说明 calibration 没有转化为信息增益。",
-          "null": "所有动作都无法区分候选，系统拒答。",
-          "contribution": "将统计覆盖转成 active amodal policy。",
-          "risk": "coverage 只能是边际而非因果信息增益。",
-          "relation": "连接 conformal 与主动感知。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "同一正面可对应两种背面，而校准集只包含一种时，模型会给错误候选一个覆盖看似正常的概率；另一反例是大量候选无上限地扩大集合，coverage 上升但决策无用。"
-        },
-        {
-          "title": "Calibrate a complete hidden field at the object level",
-          "steps": "Train lower and upper SDF quantile heads on a fixed query grid.；Assign each calibration object one score: the maximum interval violation over its input-determined hidden query points.；Use the finite-sample conformal score quantile to expand intervals and evaluate simultaneous containment of a new object's hidden field.",
-          "hypothesis": "Object-level calibration exposes and repairs the gap between apparently good voxelwise coverage and poor simultaneous hidden-shape containment.",
-          "minimal_experiment": "源方法移植：CQR calibrated for a uniformly sampled hidden voxel target.；目标改造：CQR calibrated using the maximum hidden-field violation per object.；删机制：Object scores formed by averaging instead of maximizing violations.；匹配：Identical quantile predictions, calibration identities, field resolution, and available labels.；主指标：Object-level containment at a 90% target, reported jointly with uncertain-volume size.",
-          "positive": "The adapted set attains useful object-level containment on exchangeable tests with tolerable width.",
-          "negative": "Intervals become nearly unconstrained; the guarantee is too expensive to be useful for this representation.",
-          "null": "Voxelwise and objectwise failures are already almost perfectly correlated, so the calibration-unit change adds little.",
-          "contribution": "A diagnostic and potentially useful calibration target for complete hidden geometry, rather than isolated occupancy entries.",
-          "risk": "MEDIUM: simultaneous coverage can require very broad fields; marginal coverage is not per-category or OOD coverage.",
-          "relation": "Directly adapts CQR; R4 already establishes conformal occupancy prediction, so novelty must concern object-level hidden-field containment.",
-          "assumption_test": "Keep the number of calibration objects fixed while increasing correlated query points per object; voxel count must not masquerade as independent sample size.",
-          "source_target_variables": {
-            "source": "Scalar response Y, conditional quantiles, and calibration residual.",
-            "target": "An object's hidden SDF vector and maximum coordinatewise violation.",
-            "transfer": "Change the calibration unit from correlated voxels to independent object examples."
-          },
-          "supervision_and_cost": "Needs full hidden SDF labels for approximately 200 independent calibration objects. Calibration itself is CPU-feasible; estimated 0.5–1 GPU-hour per arm only if quantile heads require fitting.",
-          "strongest_counterexample": "The deployment occlusion mechanism or shape family differs from calibration; object-level aggregation does not restore exchangeability.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "CQR-01",
-          "review_status": "same-family provisional; novelty not established"
-        },
-        {
-          "title": "Calibrate separate shape modes instead of filling the space between them",
-          "steps": "Freeze a generator producing four coherent complete-shape candidates.；Learn a conditional upper quantile for distance from the true hidden geometry to its nearest candidate.；Conformalize this radius using independent objects and represent the prediction set as a union of four shape-space neighborhoods.",
-          "hypothesis": "For genuinely multimodal completions, a union of coherent candidate neighborhoods offers better set efficiency than a single geometric envelope at comparable containment.",
-          "minimal_experiment": "源方法移植：Single coordinatewise quantile envelope from the same four predictions.；目标改造：Four candidate neighborhoods with a calibrated nearest-distance radius.；删机制：Replace all four centers with their mean shape while preserving prediction calls and radius-calibration labels.；匹配：Equal four-candidate generation cost, calibration objects, distance metric, and coverage target.；主指标：Containment versus set efficiency, plus invalid intermediate topology admitted by each representation.",
-          "positive": "The union retains competing modes while admitting fewer unsupported intermediate shapes.",
-          "negative": "A missing true mode forces a huge radius that erases the efficiency advantage.",
-          "null": "The tested completion distribution is effectively unimodal, so separate neighborhoods provide no benefit.",
-          "contribution": "A mode-preserving calibration construction with an explicit metric-dependent evidence boundary.",
-          "risk": "HIGH: shape-set volume is difficult to compare, and metric containment need not imply functional correctness.",
-          "relation": "Combines CQR with completion uncertainty; R4 and R5 cover adjacent calibration and downstream-uncertainty territory.",
-          "assumption_test": "Vary hidden topology while preserving the visible rendering; compare disconnected mode pairs against ordinary continuous deformations.",
-          "source_target_variables": {
-            "source": "Scalar conditional quantile and calibrated interval.",
-            "target": "Nearest-candidate hidden-shape distance R and a union of candidate-centered geometry sets.",
-            "transfer": "Use scalar conformal calibration without forcing distinct topologies into one coordinatewise envelope."
-          },
-          "supervision_and_cost": "Requires complete hidden shapes for calibration. Estimated 0.5–2 GPU-hours for candidate prediction and radius-head fitting; candidate generation is shared across arms.",
-          "strongest_counterexample": "A candidate set omits a thin but important hidden part; a small average surface distance can still admit a task-critical topological error.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "CQR-02",
-          "review_status": "same-family provisional; novelty not established"
-        }
-      ],
-      "jury": {
-        "ranked_titles": [
-          "Calibrate a complete hidden field at the object level",
-          "遮挡机制 shift 校准",
-          "Calibrate separate shape modes instead of filling the space between them"
-        ],
-        "strongest_objection": [
-          "Simultaneous object containment may require nearly useless sets. The proposed object score needs its own explicit exchangeability-based construction; scalar CQR results do not automatically transfer to correlated voxels. ([arxiv.org](https://arxiv.org/abs/1905.03222))",
-          "Mechanism labels and within-group exchangeability are required; stratification cannot generally repair arbitrary distribution shift.",
-          "Nearest-shape metric coverage can miss task-critical topology, and candidate-set efficiency is difficult to measure."
-        ],
-        "selected_reason": [
-          "Assumption: voxel coverage represents whole-object reliability. Counterfactual: increase correlated query points without adding calibration objects. Bridge: measure hidden-field containment and set width.",
-          "Assumption: calibration survives changed missingness. Counterfactual: random versus contact-dependent occlusion with fixed objects. Bridge: quantify deployment coverage failure before proposing recalibration.",
-          "Assumption: one interval envelope efficiently represents multiple completions. Counterfactual: disconnected topology alternatives versus continuous deformations. Bridge: compare mode-preserving shape sets at matched containment."
-        ],
-        "excluded_for_budget_or_deferred": [
-          {
-            "title": "hidden-surface CQR",
-            "reason": "Deferred as a broad precursor subsumed by the selected object-level target; keep it as the scalar or voxel baseline."
-          },
-          {
-            "title": "coverage 驱动主动观测",
-            "reason": "Deferred because individual-instance coverage is unavailable at deployment. First define an observable trigger such as calibrated set size and separately validate action utility."
-          }
-        ]
-      }
+      "paper": "arxiv:2609.03694",
+      "dedup_key": "arxiv:2609.03694:2",
+      "title": "同类上下文交换与隐藏局部反事实",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
     },
     {
-      "paper_id": "arxiv:1306.0895",
-      "candidates": [
-        {
-          "title": "visibility-masked OT",
-          "steps": "将可见、遮挡、unknown 分成三种 mass，transport 只让可见证据匹配到同一 object-frame 支持。",
-          "hypothesis": "mask-aware OT 比 Chamfer 更少把遮挡边界复制到目标表面。",
-          "minimal_experiment": "同一对象三视角+相似异实例，固定点数与迭代预算。",
-          "positive": "visible reprojection 和 cross-view correspondence 提升，hidden leakage 下降。",
-          "negative": "普通 Chamfer 同样改善，说明收益来自点数/正则而非 transport。",
-          "null": "姿态误差主导时 OT 不应被解释为几何恢复。",
-          "contribution": "把 evidence provenance 写入点集匹配。",
-          "risk": "cost matrix 可能编码错误先验。",
-          "relation": "直接改造 Sinkhorn loss。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两张椅子的前腿点云很相似，OT 可能把左腿对应到另一实例右腿；若给 hidden 区过大质量，最小 transport cost 会偏好平滑平均形状。"
-        },
-        {
-          "title": "候选后验 transport",
-          "steps": "在 K 个完整候选之间计算 observed-only OT residual，再用残差重排候选而不平均 hidden geometry。",
-          "hypothesis": "候选重排比单一 OT barycenter 更能保持多解。",
-          "minimal_experiment": "双背面对象、K=4、两次新视角更新。",
-          "positive": "新证据淘汰错误候选，未观测区仍多峰。",
-          "negative": "输出收缩为 barycenter，说明 OT 被误用作生成器。",
-          "null": "所有候选在可达证据上同残差，保持 posterior。",
-          "contribution": "区分 transport matching 与 hidden completion。",
-          "risk": "候选渲染和质量归一化成本高。",
-          "relation": "将 OT 从点集 loss 提升为 belief update。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两张椅子的前腿点云很相似，OT 可能把左腿对应到另一实例右腿；若给 hidden 区过大质量，最小 transport cost 会偏好平滑平均形状。"
-        },
-        {
-          "title": "最强匹配反例",
-          "steps": "交换左右对称部件、遮挡一条细长结构、加入相邻同类实例，比较 OT plan 与真实 correspondence。",
-          "hypothesis": "soft plan 会在重复结构和错误姿态下出现高熵但错误匹配。",
-          "minimal_experiment": "控制结构重复、姿态误差与遮挡比例。",
-          "positive": "identity/part gate 能拒绝错误高熵匹配。",
-          "negative": "无 gate 的 OT 已足够，说明反例不触发。",
-          "null": "没有可区分证据时应报告匹配不确定而非硬对齐。",
-          "contribution": "为跨视角 OT 迁移定义可证伪边界。",
-          "risk": "人工反例过于合成。",
-          "relation": "检验熵正则的解释边界。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两张椅子的前腿点云很相似，OT 可能把左腿对应到另一实例右腿；若给 hidden 区过大质量，最小 transport cost 会偏好平滑平均形状。"
-        },
-        {
-          "title": "Allow hidden surface mass to remain unmatched",
-          "steps": "Render each complete candidate into the observed cameras and identify candidate surface points that should be visible.；Compute transport only between observed evidence and eligible candidate surfaces, leaving occluded mass unmatched.；Optimize or rank candidates and inspect whether hidden surfaces are incorrectly pulled onto visible surfaces.",
-          "hypothesis": "Separating unmatched hidden mass prevents transport losses from rewarding collapsed completions under severe occlusion.",
-          "minimal_experiment": "源方法移植：Balanced entropic transport between the full candidate and observed points.；目标改造：Visibility-constrained partial transport with an unmatched-mass option.；删机制：The same partial transport solver with visibility labels shuffled among equal-depth points.；匹配：Identical point count, cost construction, temperature tuning allowance, solver iteration cap, and completion backbone.；主指标：Hidden-to-visible collapse rate at matched visible alignment.",
-          "positive": "Hidden geometry remains coherent while visible alignment is maintained.",
-          "negative": "The unmatched option simply discards difficult visible points and stops constraining the candidate.",
-          "null": "The backbone already preserves hidden structure, leaving no transport-induced collapse to correct.",
-          "contribution": "Identifies when transport mass conservation is an incorrect observation model for amodal completion.",
-          "risk": "MEDIUM: unmatched penalties and pose errors can dominate the result.",
-          "relation": "R3 already applies unbalanced OT to completion; this proposal specifically tests observation eligibility and evidence leakage.",
-          "assumption_test": "Change occlusion fraction while keeping the underlying object and observed-point noise fixed.",
-          "source_target_variables": {
-            "source": "Histogram masses a and b, transport plan π, and geometric cost C.",
-            "target": "Observed surface mass, candidate-visible mass, and explicitly unmatched hidden mass.",
-            "transfer": "Replace balanced all-surface matching with an observation-eligible partial correspondence problem."
-          },
-          "supervision_and_cost": "Synthetic depth and poses provide visibility labels; no paired correspondence annotation is needed. Estimated 0.5–2 GPU-hours per arm using fixed-size point sets.",
-          "strongest_counterexample": "Incorrect visibility labels declare an actually visible thin component hidden, allowing the method to ignore decisive evidence.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "OT-01",
-          "review_status": "same-family provisional; novelty not established"
-        },
-        {
-          "title": "Separate uncertainty in correspondence from uncertainty in hidden shape",
-          "steps": "Produce four coherent completion candidates and compute a transport plan for each.；Keep candidate weights separate from within-candidate transport entropy.；Intervene independently on correspondence ambiguity and hidden-topology ambiguity to test which uncertainty measure changes.",
-          "hypothesis": "Transport-plan entropy can change substantially without any change in hidden-shape identifiability; retaining separate candidate weights avoids this conflation.",
-          "minimal_experiment": "源方法移植：Rank confidence using transport-plan entropy after collapsing four candidates into one geometry.；目标改造：Maintain four separate plans and candidate weights; report both uncertainty axes.；删机制：Keep four plans but average candidate weights before the reveal.；匹配：Four candidate generations and four transport solves for every arm, with identical regularization and solver caps. Entropy-based confidence is an evaluated heuristic, not a claim of the Sinkhorn paper.；主指标：Ability to distinguish the two ambiguity interventions and preserve the correct hidden mode after reveal.",
-          "positive": "The two uncertainty axes respond to their intended interventions, while entropy alone fails the hidden-topology test.",
-          "negative": "Candidate weights are just as confounded by matching symmetry, refuting the proposed separation in this implementation.",
-          "null": "The tested data never separate the two ambiguity sources; the experiment is non-identifying.",
-          "contribution": "A diagnostic distinction between soft correspondence and epistemic shape ambiguity.",
-          "risk": "MEDIUM: candidate diversity may be insufficient, and the result may chiefly be a benchmark contribution.",
-          "relation": "Uses the original entropic matching mechanism while avoiding overlap with R3's unpaired-completion formulation.",
-          "assumption_test": "Use a factorial design: unique versus symmetric visible correspondences crossed with one versus two observationally equivalent hidden topologies.",
-          "source_target_variables": {
-            "source": "Entropically softened correspondence plan π.",
-            "target": "Within-shape correspondence uncertainty and between-shape hypothesis ambiguity.",
-            "transfer": "Treat transport entropy as a matching diagnostic rather than automatically interpreting it as shape uncertainty."
-          },
-          "supervision_and_cost": "Requires synthetic correspondence symmetry and hidden-topology labels. Estimated 0.5–1.5 GPU-hours per arm with frozen candidates.",
-          "strongest_counterexample": "Different hidden shapes have indistinguishable rendered costs in every available view; no transport weighting can identify the true mode.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "OT-02",
-          "review_status": "same-family provisional; novelty not established"
-        }
-      ],
-      "jury": {
-        "ranked_titles": [
-          "最强匹配反例",
-          "Allow hidden surface mass to remain unmatched",
-          "Separate uncertainty in correspondence from uncertainty in hidden shape"
-        ],
-        "strongest_objection": [
-          "Handcrafted symmetry cases may not predict realistic failures; evaluate actual correspondence errors rather than treating plan entropy as reliability.",
-          "Unmatched mass can let the solver ignore difficult visible evidence; require visible-point recall alongside hidden-collapse measurements.",
-          "Entropic regularization defines softened matching, not calibrated hidden-shape uncertainty. Candidate residual weights also require validation before any posterior interpretation. ([arxiv.org](https://arxiv.org/abs/1306.0895))"
-        ],
-        "selected_reason": [
-          "Assumption: soft correspondence remains valid under repeated parts. Counterfactual: swap symmetric parts and nearby instance identities. Bridge: identify when cross-view matching corrupts complete-object geometry.",
-          "Assumption: balanced mass is appropriate for partial observations. Counterfactual: vary occlusion with fixed object and noise. Bridge: test whether unmatched hidden mass prevents completion collapse.",
-          "Assumption: correspondence ambiguity tracks hidden-shape ambiguity. Counterfactual: independently vary visible symmetry and hidden topology. Bridge: separate matching diagnostics from geometric hypothesis diversity."
-        ],
-        "excluded_for_budget_or_deferred": [
-          {
-            "title": "visibility-masked OT",
-            "reason": "Deferred as overlapping with the selected unmatched-mass experiment; preserve it as a mask-only baseline."
-          },
-          {
-            "title": "候选后验 transport",
-            "reason": "Deferred as overlapping with the selected ambiguity-separation test. Rename residual-based candidate ranking unless a likelihood and calibration justify posterior language."
-          }
-        ]
-      }
+      "paper": "arxiv:2609.03694",
+      "dedup_key": "arxiv:2609.03694:3",
+      "title": "带来源标记的多解补全与主动反证",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
     },
     {
-      "paper_id": "arxiv:1806.01242",
-      "candidates": [
-        {
-          "title": "physics veto for candidates",
-          "steps": "对每个完整候选做重力/接触/碰撞 rollout，只用物理残差淘汰明显不可行解，保留多个可行候选。",
-          "hypothesis": "veto 能减少穿插与悬空而不会把真实但未建模的结构全部删掉。",
-          "minimal_experiment": "刚体、柔性、未知外力三组，固定候选数和模拟步数。",
-          "positive": "物理错误下降，hidden coverage 不明显下降。",
-          "negative": "错误物理参数导致真实候选被淘汰。",
-          "null": "场景无接触证据时物理约束不应改变 posterior。",
-          "contribution": "把物理用作可审计的 veto 而非生成真值。",
-          "risk": "模拟器和参数成本。",
-          "relation": "直接利用 graph network rollout。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "同样可见的两把椅子都满足重力与支撑约束，但背板拓扑不同；物理 loss 无法选择实例真解。若模型把软布当刚体，最物理的候选可能是错的。"
-        },
-        {
-          "title": "关系缺失反事实",
-          "steps": "保持可见几何不变，改变隐藏连接/接触；检验图关系是否真的改变候选排序。",
-          "hypothesis": "关系信号只在存在可观测运动或接触证据时才应收缩 posterior。",
-          "minimal_experiment": "同可见面异支撑结构、无接触对照。",
-          "positive": "有行为证据时排序改变，无证据时保持多解。",
-          "negative": "无证据也强制单解，说明物理先验过强。",
-          "null": "可行候选都相同，则结果应无差异。",
-          "contribution": "区分结构约束与实例恢复。",
-          "risk": "需要动作或视频数据。",
-          "relation": "检验 system identification 假设。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "同样可见的两把椅子都满足重力与支撑约束，但背板拓扑不同；物理 loss 无法选择实例真解。若模型把软布当刚体，最物理的候选可能是错的。"
-        },
-        {
-          "title": "图结构可识别性",
-          "steps": "比较真关系、全连接和潜关系图在遮挡后预测上的差异，加入跨对象身份噪声。",
-          "hypothesis": "只有被激发的关系才可从行为中识别，未激发边不应高置信补全。",
-          "minimal_experiment": "短/长 rollout、关系切换、对象交换。",
-          "positive": "多步预测区分关系且不传播身份错误。",
-          "negative": "全连接同样好，说明关系没有被目标使用。",
-          "null": "短轨迹不可识别时保留关系后验。",
-          "contribution": "把 graph prior 的可识别性暴露出来。",
-          "risk": "关系标签和行为生成成本高。",
-          "relation": "延伸 graph network 的 system identification。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "同样可见的两把椅子都满足重力与支撑约束，但背板拓扑不同；物理 loss 无法选择实例真解。若模型把软布当刚体，最物理的候选可能是错的。"
-        },
-        {
-          "title": "Use physical relations to reject impossible candidates without treating plausibility as truth",
-          "steps": "Represent candidate parts, support surfaces, and observed contacts as a graph.；Use short learned rollouts to score penetration and support inconsistency.；Compare soft candidate rejection with directly deforming every completion toward a physical-loss minimum.",
-          "hypothesis": "Physical candidate filtering reduces impossible completions with less destruction of legitimate multimodal geometry than physical-loss-driven shape averaging.",
-          "minimal_experiment": "源方法移植：Graph-physics rollout residual used as a continuous completion regularizer.；目标改造：The same residual used to retain or reject whole candidates.；删机制：Identical graph computation with contact edges permuted within scenes.；匹配：Equal candidate count, graph size, rollout horizon, simulator calls, labels, and completion computation.；主指标：Physical violation reduction jointly with true-candidate retention.",
-          "positive": "Impossible candidates are removed while physically equivalent alternative topologies remain.",
-          "negative": "True unusual shapes are disproportionately rejected, exposing a learned physical-prior bias.",
-          "null": "All candidates satisfy the same physical constraints; physics correctly provides no ranking information.",
-          "contribution": "Measures the useful and harmful information supplied by physical feasibility in amodal inference.",
-          "risk": "HIGH: segmentation, contact estimation, and model mismatch can dominate geometry effects.",
-          "relation": "R6 already uses contact priors and R7 combines physical modeling with partial perception; the proposed distinction is feasibility filtering versus instance identification.",
-          "assumption_test": "Pair different hidden topologies that share the same observed contacts, and separately introduce wrong support or material assumptions.",
-          "source_target_variables": {
-            "source": "Object states, relation edges, physical parameters, and rollout trajectories.",
-            "target": "Hidden-shape candidates, contact constraints, and false rejection of the true geometry.",
-            "transfer": "A learned relational simulator supplies feasibility evidence while visual observations retain priority."
-          },
-          "supervision_and_cost": "Requires synthetic contact and dynamics labels plus complete geometry for evaluation. Estimated 1–2 GPU-hours per arm using short rigid-body rollouts.",
-          "strongest_counterexample": "A hidden external support or compliant material makes the true shape appear impossible under the assumed rigid-body graph.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "GN-01",
-          "review_status": "same-family provisional; novelty not established"
-        },
-        {
-          "title": "Choose one interaction that makes hidden alternatives distinguishable",
-          "steps": "Construct several hidden-shape candidates consistent with the current view.；Roll out the same fixed action menu under each candidate and choose the action with the greatest predicted observable disagreement.；Execute that action only in simulation, assimilate the resulting observation, and measure candidate elimination.",
-          "hypothesis": "One action selected for candidate disagreement reduces hidden-topology uncertainty more than a random action under an equal interaction and rollout budget.",
-          "minimal_experiment": "源方法移植：Graph model with a uniformly selected action.；目标改造：Graph model selecting maximum predicted observable candidate disagreement.；删机制：The same rollout scores with action identities shuffled before selection.；匹配：One executed action, identical action set, candidate count, observation noise, and total rollout calls in every arm.；主指标：Correct-candidate retention and reduction of surviving hidden-topology alternatives after one action.",
-          "positive": "Selected actions reveal topology while preserving the correct candidate.",
-          "negative": "Actions distinguish nuisance parameters or simulator artifacts instead of shape.",
-          "null": "No allowed action produces candidate-dependent observations; the environment is not identifiable under the action budget.",
-          "contribution": "An action-conditioned identifiability test for amodal geometry.",
-          "risk": "HIGH: useful interactions may be unavailable or unsafe outside simulation.",
-          "relation": "Transfers GN's planning capability; R5 concerns uncertainty-aware grasp ranking, which differs from acquiring information to resolve hidden shape.",
-          "assumption_test": "Cross shape-identifying actions with actions whose effects depend only on friction or mass; test whether the policy mistakes nuisance sensitivity for geometric information.",
-          "source_target_variables": {
-            "source": "Differentiable graph rollout under action a and latent physical parameters.",
-            "target": "Action-dependent separation of candidate hidden geometries in future observable measurements.",
-            "transfer": "Use learned physics for experimental design rather than only passive regularization."
-          },
-          "supervision_and_cost": "Requires simulated dynamics and action outcomes. Estimated 1–2 GPU-hours per arm if a dynamics model is already available; training a new general simulator is outside the pilot.",
-          "strongest_counterexample": "Two shapes have identical external geometry over all reachable contacts and differ only in an inaccessible cavity.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "GN-02",
-          "review_status": "same-family provisional; novelty not established"
-        }
-      ],
-      "jury": {
-        "ranked_titles": [
-          "关系缺失反事实",
-          "Use physical relations to reject impossible candidates without treating plausibility as truth",
-          "Choose one interaction that makes hidden alternatives distinguishable"
-        ],
-        "strongest_objection": [
-          "Changing an unobserved relation supplies no evidence by itself; the experiment must distinguish relation changes from observed behavioral consequences.",
-          "Wrong material, support, or external-force assumptions can reject the true candidate.",
-          "Predicted action disagreement may reflect friction or simulator error rather than hidden geometry; a reusable dynamics model is an unresolved resource prerequisite."
-        ],
-        "selected_reason": [
-          "Assumption: relational constraints identify instance structure. Counterfactual: change hidden support with and without observable motion. Bridge: distinguish physical plausibility from recovered hidden geometry.",
-          "Assumption: physics should refine geometry directly. Counterfactual: valid but unusual shapes under wrong physical parameters. Bridge: compare candidate filtering against deformation at equal rollout cost.",
-          "Assumption: passive ambiguity can become observable through action. Counterfactual: shape-identifying versus nuisance-sensitive actions. Bridge: test one-action hidden-topology elimination in a bounded simulation."
-        ],
-        "excluded_for_budget_or_deferred": [
-          {
-            "title": "physics veto for candidates",
-            "reason": "Deferred as overlapping with the selected feasibility-filter experiment; retain rigid, flexible, and unknown-force strata as stress tests."
-          },
-          {
-            "title": "图结构可识别性",
-            "reason": "Deferred because simultaneous graph learning, identity noise, and rollout-length sweeps expand the resource and attribution burden beyond the bounded first test."
-          }
-        ]
-      }
+      "paper": "arxiv:2511.18667",
+      "dedup_key": "arxiv:2511.18667:1",
+      "title": "同一群，遮挡可见性是否仍合法？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
     },
     {
-      "paper_id": "arxiv:1909.01377",
-      "candidates": [
-        {
-          "title": "multi-root amodal equilibrium",
-          "steps": "用 K 个不同初始化求 equilibrium candidates，按 observed residual 保留多个根。",
-          "hypothesis": "多根比固定迭代单点更能表示同观测多解。",
-          "minimal_experiment": "双背面 CAD、两视角、K=1/4/8。",
-          "positive": "新视角可淘汰错误根，未观测时保持多解。",
-          "negative": "所有根塌缩到同一形状，说明更新算子先验过强。",
-          "null": "求解器残差相同但 hidden 无证据时不应收缩。",
-          "contribution": "把 equilibrium convergence 与 posterior multiplicity 分开。",
-          "risk": "多次 root solve 成本高。",
-          "relation": "扩展 DEQ 的固定点思想。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两个候选背面对应两个稳定 fixed points，但单次 root finding 只返回其中一个；另一个反例是错误的相机姿态使 solver 很快收敛到自洽但错误的几何。"
-        },
-        {
-          "title": "residual-triggered abstention",
-          "steps": "用 fixed-point residual、重投影冲突和候选分歧联合决定输出/请求新视角。",
-          "hypothesis": "低 residual 但高 candidate disagreement 的样本应保留多解而非单输出。",
-          "minimal_experiment": "姿态噪声、遮挡机制 shift、长序列。",
-          "positive": "高风险样本拒答率提高且 high-confidence hidden error 降低。",
-          "negative": "residual 与真实风险无关，说明 solver 指标是伪信号。",
-          "null": "无新增证据时只输出不确定性。",
-          "contribution": "把隐式层收敛诊断接到 amodal decision。",
-          "risk": "阈值和校准集。",
-          "relation": "利用 implicit residual 的可观测量。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两个候选背面对应两个稳定 fixed points，但单次 root finding 只返回其中一个；另一个反例是错误的相机姿态使 solver 很快收敛到自洽但错误的几何。"
-        },
-        {
-          "title": "memory-budget counterfactual",
-          "steps": "匹配参数和显存，对比固定 refinement、DEQ 和轻量 recurrent，检查性能收益是否只是更多迭代。",
-          "hypothesis": "若 DEQ 的收益来自一致性而非计算量，删除隐式求解但保留等预算迭代应有可区分差异。",
-          "minimal_experiment": "同样 wall-clock/显存预算，多视角融合。",
-          "positive": "DEQ 在相同预算下 residual/coverage 更优。",
-          "negative": "等预算 recurrent 一样好，迁移价值仅是工程效率。",
-          "null": "差异低于噪声，停止扩展。",
-          "contribution": "分离表示机制与资源效应。",
-          "risk": "公平预算难定义。",
-          "relation": "反事实审计 DEQ 主张。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "两个候选背面对应两个稳定 fixed points，但单次 root finding 只返回其中一个；另一个反例是错误的相机姿态使 solver 很快收敛到自洽但错误的几何。"
-        },
-        {
-          "title": "Test whether different fixed points preserve different hidden explanations",
-          "steps": "Define an observation-conditioned geometry update with measured regions constrained.；Solve from four initial latent states under a shared total function-evaluation budget.；Cluster converged roots by hidden topology and test whether a revealing view eliminates the appropriate roots.",
-          "hypothesis": "Multiple initializations recover useful alternative hidden geometries more often than spending the same computation refining one root.",
-          "minimal_experiment": "源方法移植：One root solve with 80 function evaluations and four decoder calls.；目标改造：Four root solves with 20 evaluations each and four decoder calls.；删机制：Four 20-evaluation solves from the same initial state with matched numerical perturbations.；匹配：Identical update operator, parameters, total function evaluations, observed constraints, and decoder calls.；主指标：Hidden-mode coverage at a fixed observed residual and total computation.",
-          "positive": "Distinct roots represent coherent alternatives and respond correctly to new evidence.",
-          "negative": "Roots collapse, remain unconverged, or represent numerical artifacts rather than shape modes.",
-          "null": "The learned operator has one relevant attractor; extra starts cannot express the intended ambiguity.",
-          "contribution": "Separates equilibrium multiplicity from the usual computation and memory motivation of DEQ.",
-          "risk": "HIGH: root multiplicity is neither guaranteed nor calibrated.",
-          "relation": "Extends DEQ inference; R8 is close recent context for observation-conditioned latent optimization but does not establish this fixed-point interpretation.",
-          "assumption_test": "Use paired identical-visible inputs with different hidden topology and sweep the allocation of a fixed evaluation budget across starts.",
-          "source_target_variables": {
-            "source": "Fixed point z*=f(z*,x), initialization, and root residual.",
-            "target": "Multiple complete geometries consistent with the same visible evidence.",
-            "transfer": "Interpret distinct roots as candidate explanations to test, without assuming that they are posterior samples."
-          },
-          "supervision_and_cost": "Requires complete synthetic shapes and topology labels. Estimated 1–2 GPU-hours per arm for a small pretrained or frozen-decoder update module.",
-          "strongest_counterexample": "Both true alternatives map into one attractor because the learned operator has encoded a strong single-shape prior.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "DEQ-01",
-          "review_status": "same-family provisional; novelty not established"
-        },
-        {
-          "title": "Audit whether a low equilibrium residual is evidence of reliable completion",
-          "steps": "Solve the same completion operator on clean inputs, slightly perturbed poses, and identical-visible hidden-topology pairs.；Record numerical residual, observed reprojection error, and variation of the recovered hidden shape.；Compare residual-only rejection with a calibrated perturbation-stability rejection score.",
-          "hypothesis": "Numerical residual alone cannot identify confident hidden-shape errors; sensitivity to realistic observation perturbations sometimes supplies additional information.",
-          "minimal_experiment": "源方法移植：A residual-only rejection heuristic applied to source-faithful DEQ outputs.；目标改造：A perturbation-stability score calibrated on the same validation labels.；删机制：Identical repeated solves with perturbation-to-object assignments shuffled before scoring.；匹配：Every arm receives the same repeated solves, total function evaluations, validation objects, and rejection rate. Neither reliability rule is attributed to the original DEQ paper.；主指标：Hidden-geometry selective risk at fixed retained coverage.",
-          "positive": "Residual is demonstrably insufficient, while stability reduces retained hidden error at equal rejection rate.",
-          "negative": "Stable but wrong priors defeat both diagnostics, limiting any reliability claim.",
-          "null": "Error variation is too small or the perturbation distribution is uninformative; no diagnostic advantage is established.",
-          "contribution": "A counterfactual reliability audit of implicit completion, with useful negative outcomes.",
-          "risk": "MEDIUM: perturbation choice can create an artificial correlation with error.",
-          "relation": "Directly tests the evidence boundary of DEQ; R5 supplies adjacent motivation for reliable downstream use of completion uncertainty.",
-          "assumption_test": "Independently vary solver tolerance, pose noise, and hidden topology so that easier numerical convergence is not confounded with easier reconstruction.",
-          "source_target_variables": {
-            "source": "Numerical fixed-point residual and local solver behavior.",
-            "target": "Hidden-geometry error and selective prediction risk.",
-            "transfer": "Evaluate solver diagnostics as proposed reliability signals rather than assuming convergence certifies correctness."
-          },
-          "supervision_and_cost": "Needs hidden geometry only for calibration and evaluation; perturbations use known synthetic poses. Estimated 0.5–1.5 GPU-hours per arm for inference-only auditing.",
-          "strongest_counterexample": "A wrong hidden shape is a strongly stable attractor under every small visible-input perturbation.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "DEQ-02",
-          "review_status": "same-family provisional; novelty not established"
-        }
-      ],
-      "jury": {
-        "ranked_titles": [
-          "Audit whether a low equilibrium residual is evidence of reliable completion",
-          "memory-budget counterfactual",
-          "Test whether different fixed points preserve different hidden explanations"
-        ],
-        "strongest_objection": [
-          "A wrong geometry can be a stable, low-residual attractor. DEQ establishes equilibrium computation and implicit differentiation; the proposed reliability interpretation remains unproven. ([arxiv.org](https://arxiv.org/abs/1909.01377))",
-          "Equal parameter count or solver iterations alone does not match training cost; include backward solves, latency, and memory.",
-          "Multiple roots are neither guaranteed nor posterior samples; short solves can manufacture numerical diversity."
-        ],
-        "selected_reason": [
-          "Assumption: numerical convergence indicates correct completion. Counterfactual: vary tolerance, pose error, and hidden topology independently. Bridge: audit hidden-error rejection without interpreting residual as uncertainty.",
-          "Assumption: implicit equilibrium adds value beyond computation allocation. Counterfactual: equal-budget recurrent refinement. Bridge: establish whether complete-geometry gains survive resource matching.",
-          "Assumption: multiple attractors preserve geometric alternatives. Counterfactual: identical-visible topology pairs followed by reveal. Bridge: compare one 80-evaluation solve with four 20-evaluation solves."
-        ],
-        "excluded_for_budget_or_deferred": [
-          {
-            "title": "multi-root amodal equilibrium",
-            "reason": "Deferred as overlapping with the selected explicitly budget-matched multi-start test."
-          },
-          {
-            "title": "residual-triggered abstention",
-            "reason": "Deferred until the diagnostic audit establishes predictive value; residual, reprojection conflict, and candidate disagreement must remain separate measured signals."
-          }
-        ]
-      }
+      "paper": "arxiv:2511.18667",
+      "dedup_key": "arxiv:2511.18667:2",
+      "title": "好固定点还是对的固定点？",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
     },
     {
-      "paper_id": "arxiv:1803.09050",
-      "candidates": [
-        {
-          "title": "source-aware voxel reweighting",
-          "steps": "按真实观测、合成遮挡、检索先验、生成伪标签记录 source id，meta-gradient 学习 voxel/fragment 权重。",
-          "hypothesis": "真实观测和跨视角一致伪标签权重更高，错误生成先验被压低。",
-          "minimal_experiment": "四来源×三遮挡机制，固定 clean validation。",
-          "positive": "hidden coverage 提升且 observed residual 不增。",
-          "negative": "权重只追逐易例，稀有结构召回下降。",
-          "null": "所有来源梯度方向相同，方法不应产生差异。",
-          "contribution": "把证据 provenance 纳入训练信号。",
-          "risk": "clean set 代表性不足。",
-          "relation": "直接迁移 meta-reweighting。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "如果 clean validation 只含对称椅子，重加权会压低非对称椅背样本；若遮挡边界困难但真实，单纯按验证 loss 可能把有价值 hard cases 当噪声。"
-        },
-        {
-          "title": "伪标签反事实",
-          "steps": "保持可见输入不变，只替换 hidden pseudo-label 来源与拓扑；观察权重是否跟随证据质量而非表面 loss。",
-          "hypothesis": "meta-weight 对错误但容易的伪标签应降权。",
-          "minimal_experiment": "常见/稀有背面、随机/结构相关 mask。",
-          "positive": "错误来源权重下降，稀有真结构不被系统性压低。",
-          "negative": "所有伪标签权重趋零，说明验证目标无法支持补全。",
-          "null": "无 clean evidence 时保持候选而不强行删掉。",
-          "contribution": "检验伪标签自强化的第二层根因。",
-          "risk": "需要来源可追踪。",
-          "relation": "针对论文的 clean-validation 前提。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "如果 clean validation 只含对称椅子，重加权会压低非对称椅背样本；若遮挡边界困难但真实，单纯按验证 loss 可能把有价值 hard cases 当噪声。"
-        },
-        {
-          "title": "预算匹配的三路 ablation",
-          "steps": "匹配训练步数、参数和 clean validation，比较 uniform、loss-based、meta-gradient。",
-          "hypothesis": "若收益来自 meta 信号而非额外计算，等预算仍有 hidden 指标差异。",
-          "minimal_experiment": "三种权重+两种模型容量，固定 wall-clock。",
-          "positive": "meta 方法在相同预算下减少高置信隐藏错误。",
-          "negative": "loss-based 相同，机制不值得迁移。",
-          "null": "差异无信号，停止增加复杂度。",
-          "contribution": "给伪标签重加权一个最小可证伪基线。",
-          "risk": "二阶梯度实现复杂。",
-          "relation": "继承论文的 meta-gradient 训练。",
-          "status": "unrun",
-          "generator": "initial_batch_primary",
-          "review_status": "same-family provisional; novelty not established",
-          "supervision_and_cost": "使用本篇目标pipeline所列独立监督与匹配预算；运行时间未实测。",
-          "strongest_counterexample": "如果 clean validation 只含对称椅子，重加权会压低非对称椅背样本；若遮挡边界困难但真实，单纯按验证 loss 可能把有价值 hard cases 当噪声。"
-        },
-        {
-          "title": "Use later reveals to decide which hidden pseudo-label gradients to trust",
-          "steps": "Train on mixtures of synthetic, retrieved, and generated hidden pseudo-labels with recorded provenance.；Use a small independent set of later-revealed surfaces to compute the clean meta-validation loss.；Compare example-level weighting with weighting sampled hidden voxels while keeping measured observations fixed.",
-          "hypothesis": "Hidden-voxel weighting can suppress localized pseudo-label errors without discarding otherwise useful difficult objects.",
-          "minimal_experiment": "源方法移植：Example-level meta-gradient reweighting.；目标改造：Meta-gradient weights for a fixed sampled set of hidden voxels.；删机制：Adapted weights shuffled among hidden voxels within each object.；匹配：Identical clean reveal labels, pseudo-label sources, backbone, sampled voxel count, and optimization computation; add uniform weighting with the same clean labels available as an auxiliary baseline.；主指标：Hidden error and rare-part recall, jointly with source-specific corruption rejection.",
-          "positive": "Localized false labels lose influence while correct difficult regions retain it.",
-          "negative": "Weights favor common easy geometry and suppress rare true parts.",
-          "null": "Corruption is predominantly object-wide, so voxel granularity offers no advantage over original example weighting.",
-          "contribution": "Tests whether pseudo-label reliability should be estimated at object or hidden-region granularity.",
-          "risk": "MEDIUM: expensive gradients and an unrepresentative clean set can erase the benefit.",
-          "relation": "Transfers LRW's gradient-direction selection. R2 shows the relevance of strong generative completion priors, whose outputs here are treated as fallible training evidence.",
-          "assumption_test": "Inject easy but wrong hidden labels into otherwise correct objects, and separately include hard but correct rare parts.",
-          "source_target_variables": {
-            "source": "Training-example gradients, clean validation loss, and learned example weights.",
-            "target": "Pseudo-label voxel gradients and independently revealed hidden-surface accuracy.",
-            "transfer": "Change the weighting unit to the hidden evidence that is actually unreliable."
-          },
-          "supervision_and_cost": "Requires a small clean reveal set unavailable from ordinary unlabeled single views. Estimated 1–2 GPU-hours per arm with a small weighting head and sampled voxels; all extra gradient work counts toward the budget.",
-          "strongest_counterexample": "Clean reveal views systematically miss the rare hidden component; its correct gradients appear unhelpful to the meta-objective.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "LRW-01",
-          "review_status": "same-family provisional; novelty not established"
-        },
-        {
-          "title": "Test whether the clean validation set silently removes rare hidden structures",
-          "steps": "Fix one noisy completion-training set and the same total clean-label budget.；Construct random, occlusion-stratified, and deliberately common-topology-biased clean validation sets.；Apply the same reweighting algorithm and trace how validation composition changes training weights and rare hidden-topology recall.",
-          "hypothesis": "A clean set balanced across missingness mechanisms preserves rare true geometry better than an equally sized clean set dominated by common easy shapes.",
-          "minimal_experiment": "源方法移植：Original example reweighting with an ordinary random clean set.；目标改造：The same algorithm with an equally sized missingness-stratified clean set.；删机制：The same clean objects but shuffled stratum assignments for batching; include a deliberately biased clean set as a stress test.；匹配：Equal clean annotation count, model parameters, training data, meta-steps, total computation, and tuning allowance.；主指标：Rare-topology recall and worst-mechanism hidden error, alongside average hidden error.",
-          "positive": "Stratification protects rare true structures without merely trading away all average accuracy.",
-          "negative": "Stratification overfits small groups or reduces performance everywhere; representativeness cannot be repaired by this sampling rule alone.",
-          "null": "Training gradients and validation risks align across mechanisms, making validation composition immaterial in the tested regime.",
-          "contribution": "A controlled diagnosis of validation-induced bias in amodal pseudo-label reweighting.",
-          "risk": "MEDIUM: a clean-label budget does not imply equal acquisition cost across strata.",
-          "relation": "Directly probes LRW's clean unbiased validation premise; the contribution is a missingness-specific causal experiment rather than a new weighting architecture.",
-          "assumption_test": "Hold visible inputs and label correctness constant while swapping only the clean set's hidden-topology and occlusion-mechanism composition.",
-          "source_target_variables": {
-            "source": "Clean validation distribution and meta-gradient example weights.",
-            "target": "Coverage of occlusion mechanisms and rare hidden structures in the learned completion model.",
-            "transfer": "Make the representativeness assumption experimentally manipulable rather than treating clean labels as automatically unbiased."
-          },
-          "supervision_and_cost": "Needs clean complete shapes plus occlusion-mechanism metadata. Estimated 1–2 GPU-hours per arm; annotation count is unchanged, but obtaining representative rare examples may cost more.",
-          "strongest_counterexample": "A deployment topology is absent from every available clean stratum; balancing observed groups cannot protect an unseen one.",
-          "status": "unrun",
-          "generator": "secondary_codex_fallback",
-          "candidate_id": "LRW-02",
-          "review_status": "same-family provisional; novelty not established"
-        }
-      ],
-      "jury": {
-        "ranked_titles": [
-          "Test whether the clean validation set silently removes rare hidden structures",
-          "伪标签反事实",
-          "Use later reveals to decide which hidden pseudo-label gradients to trust"
-        ],
-        "strongest_objection": [
-          "Balanced observed strata cannot protect an unseen topology, and equal annotation counts need not mean equal acquisition cost.",
-          "Easy-wrong versus hard-correct examples may differ in uncontrolled features; preserve visible inputs and corruption magnitude.",
-          "Later reveals are additional supervision, and voxel-level meta-gradients add cost; every arm needs the same clean labels and measured optimization budget."
-        ],
-        "selected_reason": [
-          "Assumption: a clean set is representative. Counterfactual: swap only validation missingness and topology composition. Bridge: measure rare hidden-part retention under a fixed label budget.",
-          "Assumption: learned weights track evidence quality rather than ease. Counterfactual: replace hidden pseudo-label topology with visible input fixed. Bridge: audit self-reinforcing completion errors.",
-          "Assumption: reliability varies within an object. Counterfactual: localized wrong labels mixed with correct difficult regions. Bridge: test region-level weighting against example weighting using independent reveal evidence."
-        ],
-        "excluded_for_budget_or_deferred": [
-          {
-            "title": "source-aware voxel reweighting",
-            "reason": "Deferred as overlapping with the selected reveal-supervised granularity test; retain provenance as an analysis variable rather than another module."
-          },
-          {
-            "title": "预算匹配的三路 ablation",
-            "reason": "Deferred as a standalone research idea; uniform, loss-based, and meta-gradient controls are mandatory components of the selected experiments."
-          }
-        ]
-      }
+      "paper": "arxiv:2511.18667",
+      "dedup_key": "arxiv:2511.18667:3",
+      "title": "带证据前提的SDF固定点层",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.21094",
+      "dedup_key": "arxiv:2605.21094:1",
+      "title": "质量松弛丢的是噪声还是稀有真结构？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.21094",
+      "dedup_key": "arxiv:2605.21094:2",
+      "title": "τ缩放是否掩盖λ的理论缺口？",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.21094",
+      "dedup_key": "arxiv:2605.21094:3",
+      "title": "实测不可松弛的非配对SDF补全",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2606.27575",
+      "dedup_key": "arxiv:2606.27575:1",
+      "title": "预测回放会不会被当成新增证据？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2606.27575",
+      "dedup_key": "arxiv:2606.27575:2",
+      "title": "深度误差如何触发不可逆carving？",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2606.27575",
+      "dedup_key": "arxiv:2606.27575:3",
+      "title": "可撤销的多候选对象记忆",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.38746",
+      "dedup_key": "arxiv:2609.38746:1",
+      "title": "D=5上限后还剩多少相关性过信？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.38746",
+      "dedup_key": "arxiv:2609.38746:2",
+      "title": "从occupied集合删掉一个真实部件",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.38746",
+      "dedup_key": "arxiv:2609.38746:3",
+      "title": "选择能反证完整候选的真实视角",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2507.14760",
+      "dedup_key": "arxiv:2507.14760:1",
+      "title": "像素数量能否替代独立对象数量？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2507.14760",
+      "dedup_key": "arxiv:2507.14760:2",
+      "title": "全图达标但全部漏把手",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2507.14760",
+      "dedup_key": "arxiv:2507.14760:3",
+      "title": "按隐藏分区校准完整SDF候选",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
     }
   ],
-  "related_work_limits": [
-    "Related work was checked through primary abstracts, author project pages, and proceedings metadata; this is not a complete novelty audit.",
-    "No numerical improvement, coverage result, runtime, or feasibility estimate has been empirically validated.",
-    "None of the mechanisms can uniquely recover hidden geometry when all permitted observations and actions are identical across alternatives."
-  ],
-  "secondary_reference_audit": {
-    "review_status": "Same-family provisional jury: 30 candidates considered, 18 selected, 12 deferred. All unrun; no novelty acceptance, writes, or experiments. No demonstrated hard-budget exclusion; previous runtime estimates remain unmeasured.",
-    "primary_verified": [
-      {
-        "title": "Perceptual 3D Simulation With Physical World Modeling",
-        "date": "2026-06-25",
-        "depth": "Primary arXiv text checked through method sections 3.1–3.3; proceedings text was also search-index verified. The previously supplied CVF HTML endpoint failed to open.",
-        "scope": "Multimodal prediction, geometric conditioning, persistent memory, and demonstrated amodal geometry completion; this is direct related work, not merely generic physics context.",
-        "boundary": "No independent verification of reported performance, calibrated hidden-truth coverage, or novelty against the proposed diagnostics.",
-        "citation": "([arxiv.org](https://arxiv.org/abs/2606.27575))"
-      },
-      {
-        "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
-        "date": "2026-09-03",
-        "depth": "Primary arXiv text checked through methods 2.1–2.3 and limitations.",
-        "scope": "Frozen INR decoder, observation-conditioned energy, and latent optimization in cell-nucleus and MedShapeNet-derived SDF settings.",
-        "boundary": "Does not establish transfer to realistic occluded surfaces, topology-rich objects, or calibrated uncertainty; those extensions are explicitly outside its demonstrated scope.",
-        "citation": "([arxiv.org](https://arxiv.org/abs/2609.03694))"
-      },
-      {
-        "title": "Where and How Far: Geometry-Aware Completion for Amodal Segmentation",
-        "date": "2026-12-01",
-        "depth": "Primary arXiv text checked through problem definition and methods 4.1–4.5.",
-        "scope": "2D RGB-plus-visible-mask amodal segmentation using a jointly generated SDF shape channel and positive-boundary-guided decoding.",
-        "boundary": "Its 2D SDF is not evidence of complete 3D instance recovery, temporal belief calibration, or physical identification.",
-        "citation": "([arxiv.org](https://arxiv.org/abs/2612.01731))"
-      }
-    ],
-    "abstract_only": [],
-    "qualification": "All three were upgraded to method-level primary checks during this jury turn. The earlier response should be treated as related-work pointers, not a full novelty audit. No claim that any reference is the latest or globally exhaustive."
-  },
-  "cost_boundary": "Raw generator GPU-hour estimates were not measured and are not accepted pilot budgets. No experiment was run."
+  "candidate_count": 18,
+  "selected_count": 18,
+  "objective_gate": "No GPU pilot authorized; one-week plans conditional on weights/data; no novelty or quality rejection asserted",
+  "code_evidence": {
+    "revision": "40abcfa7a7357e20ebe577f19b92b8bae4ca0ea1",
+    "hashes": {
+      "code-README.md": "4c92c79d589cdd1c2f1f014cab37db76ccc0c6117a43a98bdcb1938debb19e74",
+      "code-docs-REPRODUCIBILITY.md": "d429014825e13c1f7ba3ae9a05236a923a8db02ad0cdd32c9398469c429a219e",
+      "code-lep-conditional_energy.py": "ef5a0781d86c34d727c9b228560ca16373f1fdbc7ce6de7946e399d88a29d119"
+    }
+  }
 }

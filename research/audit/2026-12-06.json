@@ -204,10 +204,20 @@
     "historical_duplicate_date": "Pre-existing duplicate 2026-09-28 history entries preserved; Dec 6 entry unique and selected IDs absent from other dates"
   },
   "git": {
-    "status": "validated_pending_commit_and_push",
-    "remote": "https://github.com/coolyoji/commen.git"
+    "status": "content_commit_push_verified",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "branch": "main",
+    "content_commit": "4480c8d2d170399457716aacbe61da5da37b3b34",
+    "observed_remote_main": "4480c8d2d170399457716aacbe61da5da37b3b34",
+    "verified_at": "2026-12-07T11:51:39.778649+08:00",
+    "push_attempts": [
+      "Direct HTTPS connection reset",
+      "HTTP/1.1 direct connection failed",
+      "Succeeded using the existing Windows system HTTP proxy at localhost:10808; per-command only, no Git configuration changed"
+    ],
+    "scope": "Content commit verified on origin/main. This audit is committed separately; final audit commit equality checked read-only in task response."
   },
-  "completion_status": "validated_pending_commit_and_push",
+  "completion_status": "completed_with_degraded_independent_review_and_historical_backup_gap",
   "automation_policy": "cv prompt and repository policy verified: all daily six require first release >=2025; classical sources background only",
   "artifact_sha256": {
     "docs/md/2026-12-06.md": "bab566c3463fe823b251bf0342a6860ec375404063a59dea5bc87cc02004cb03",
@@ -241,5 +251,5 @@
     "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png": "da4d9d3030f700c5d070dab4bc751544eb46af4424b8867aeabf0e4e8e803d17",
     "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png": "303acb0a737359db12f9f3d47a9988a956e5b032b50901f8a10e673dea279141"
   },
-  "last_audit_update": "2026-12-07T11:47:53.436491+08:00"
+  "last_audit_update": "2026-12-07T11:51:39.778649+08:00"
 }

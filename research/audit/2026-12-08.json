@@ -370,13 +370,17 @@
     "checked_at": "2026-12-08T23:01:02.914999+08:00"
   },
   "git": {
-    "status": "validated_pending_commit_and_push",
+    "status": "content_commit_push_verified",
     "remote": "https://github.com/coolyoji/commen.git",
     "branch": "main",
     "base_commit": "b7f6b5b4fe2c1e12e405e4204668d6056acfe598",
-    "connectivity": "Use existing local HTTP proxy per command if direct HTTPS fails; no global Git configuration changed"
+    "connectivity": "Use existing local HTTP proxy per command if direct HTTPS fails; no global Git configuration changed",
+    "content_commit": "8075a6f22380595726c000592ed0d87cf43c04a8",
+    "observed_remote_main": "8075a6f22380595726c000592ed0d87cf43c04a8",
+    "verified_at": "2026-12-08T23:07:57.815833+08:00",
+    "scope": "Content commit verified on origin/main. Audit committed separately; final audit commit equality checked read-only in this task."
   },
-  "completion_status": "validated_pending_commit_and_push",
+  "completion_status": "completed_with_unverified_code_and_degraded_independent_review",
   "automation_policy": "Repository and cv automation require all six earliest public versions >=2025; 2025-2026 prioritized; classics background only.",
   "artifact_sha256": {
     "docs/md/2026-12-08.md": "8a665edde983f978e088759610255cd5a820c3d9ad8d04e2dd2fb98506a6fed2",
@@ -406,5 +410,5 @@
     "docs/md/longform/2026-12/sscb-reader/source_map.json": "312726ce9ea0d2645eacf7f5ef1ab00b4bd59093b3c2863655b8e93001e0f3c4",
     "docs/md/longform/2026-12/sscb-reader/translation_notes.md": "4b0aa5c1a54a20275638830ac2b3e58ec99a91b7932a73fb3c25900adcba959c"
   },
-  "last_audit_update": "2026-12-08T23:01:02.914999+08:00"
+  "last_audit_update": "2026-12-08T23:07:57.815833+08:00"
 }

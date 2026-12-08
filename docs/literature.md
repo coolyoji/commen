@@ -1,3 +1,9 @@
+## 2026-12-08
+
+精读 **SSCB**（首发2026-05-18）：[长文](md/longform/2026-12/sscb.md)、[Nature Reader](html/longform/2026-12/sscb-reader.html)。9页全文、2图、9式；Zotero月份附件及哈希已核。观测空间校准不能认证隐藏几何；代码API404、式7归一化疑点保留。
+
+五篇泛读：Equivariant Splitting（2025-10）、Nested Modality Masks（2026-12）、Weak Shadow Variable（2026-02）、ATAP（2026-09）、Contact Factor Graphs（2025-03），覆盖五种机制。[六篇分析与18个未运行idea](md/2026-12-08.md) · [网页](html/2026-12-08.html) · [ARIS](../research/aris/2026-12-08.json)。独立审阅降级，新颖性未确认。
+
 ## 2026-12-07
 
 精读 **OmniLatent**（首发2026-11-06）：[长文](md/longform/2026-12/omnilatent.md)、[Nature Reader](html/longform/2026-12/omnilatent-reader.html)。PDF已导入Zotero月份集合，下载/storage哈希一致；代码/权重未核验。部件补全依赖完整生成几何，不作真实隐藏结构恢复证据。

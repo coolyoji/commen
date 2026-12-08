@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-08",
+  "dedup_key": "canonical arXiv ID; versions merged",
+  "entries": [
+    {
+      "id": "arxiv:2605.18655",
+      "first_public_date": "2026-05-18",
+      "version": "v1",
+      "metadata": {
+        "id": "2605.18655",
+        "citation": {
+          "citation_title": [
+            "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification"
+          ],
+          "citation_author": [
+            "Aldridge, Henry J.",
+            "Liaudat, Tobías I.",
+            "Pereyra, Marcelo",
+            "McEwen, Jason D."
+          ],
+          "citation_date": [
+            "2026/05/18"
+          ],
+          "citation_online_date": [
+            "2026/05/18"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2605.18655"
+          ],
+          "citation_arxiv_id": [
+            "2605.18655"
+          ],
+          "citation_abstract": [
+            "Inverse problems are ubiquitous in modern scientific studies and involve recovering an underlying signal from noisy observations often transformed by a measurement operator. These problems are frequently ill-posed, particularly in imaging, leading to multiple plausible solutions and considerable uncertainty in reconstructed images. In fields like the physical and biological sciences, accurate uncertainty quantification (UQ) is critical for trustworthy scientific analyses and confident diagnoses. Current UQ methods for imaging often fall short; they can be inaccurate, or require unavailable or difficult-to-acquire ground truth data for calibration, which can introduce hidden biases due to distribution shifts between calibration and observed data. We introduce a UQ approach that leverages equivariant bootstrapping to generate heuristic coverages by exploiting data symmetries. We then refine these coverages through a conformal prediction calibration step, while crucially employing a self-supervised approach to avoid the need for ground truth calibration data. We demonstrate this method with weak lensing mass-mapping, where we aim to reconstruct the convergence field from shear measurements of distant galaxies weakly-lensed by gravitational fields. Mass-mapping in particular benefits from the self-supervised approach, as simulating calibration data is expensive and relies on specific cosmological models that could introduce biases in downstream cosmological inference tasks."
+          ]
+        },
+        "history": "Submission history From: Henry Aldridge [ view email ] [v1] Mon, 18 May 2026 17:00:40 UTC (4,170 KB)",
+        "html_url": "https://arxiv.org/html/2605.18655v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2605.18655",
+        "https://arxiv.org/html/2605.18655v1"
+      ],
+      "evidence_boundary": "9页PDF与全文HTML核读；图2定性，无原始曲线数值；代码404；无复现或目标效果。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2605.18655-abs.html",
+          "sha256": "6198be4df37d764a2f4acdf84c1fa5c60cae4694b8c6a893ada05d0abcf940f0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2605.18655.html",
+          "sha256": "b3fa4a9ad07ed7bfb882f96a3e8150f027fbde9d9f8b434c2b3f1c13d50350d0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2605.18655-metadata.json",
+          "sha256": "1c281e0ba621e37b696585e32134a096564a88e9138e39edce78903e2c546d68"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2605.18655-extracted.json",
+          "sha256": "843ddb387492c5aa73b4a0169dcdbdc302780ca2784b2f6e73be130b6a3e04f2"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2605.18655.txt",
+          "sha256": "f453d736a0a2fe85e164b912111a58f4730124ab6136f3f2d0196f22d45e8ed5"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2510.00929",
+      "first_public_date": "2025-10-01",
+      "version": "v6",
+      "metadata": {
+        "id": "2510.00929",
+        "citation": {
+          "citation_title": [
+            "Equivariant Splitting: Self-supervised learning from incomplete data"
+          ],
+          "citation_author": [
+            "Sechaud, Victor",
+            "Scanvic, Jérémy",
+            "Barthélemy, Quentin",
+            "Abry, Patrice",
+            "Tachella, Julián"
+          ],
+          "citation_date": [
+            "2025/10/01"
+          ],
+          "citation_online_date": [
+            "2026/05/12"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2510.00929"
+          ],
+          "citation_arxiv_id": [
+            "2510.00929"
+          ],
+          "citation_abstract": [
+            "Self-supervised learning for inverse problems allows to train a reconstruction network from noise and/or incomplete data alone. These methods have the potential of enabling learning-based solutions when obtaining ground-truth references for training is expensive or even impossible. In this paper, we propose a new self-supervised learning strategy devised for the challenging setting where measurements are observed via a single incomplete observation model. We introduce a new definition of equivariance in the context of reconstruction networks, and show that the combination of self-supervised splitting losses and equivariant reconstruction networks results in unbiased estimates of the supervised loss. Through a series of experiments on image inpainting, accelerated magnetic resonance imaging, sparse-view computed tomography, and compressive sensing, we demonstrate that the proposed loss achieves state-of-the-art performance in settings with highly rank-deficient forward models. The code is available at https://github.com/vsechaud/Equivariant-Splitting"
+          ]
+        },
+        "history": "Submission history From: Jérémy Scanvic [ view email ] [v1] Wed, 1 Oct 2025 14:08:17 UTC (1,197 KB) [v2] Thu, 2 Oct 2025 15:27:28 UTC (1,197 KB) [v3] Fri, 3 Oct 2025 17:59:18 UTC (1,198 KB) [v4] Sat, 13 Dec 2025 22:02:37 UTC (2,924 KB) [v5] Tue, 10 Mar 2026 23:10:52 UTC (2,925 KB) [v6] Tue, 12 May 2026 20:08:27 UTC (2,925 KB)",
+        "html_url": "https://arxiv.org/html/2510.00929v6",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2510.00929",
+        "https://arxiv.org/html/2510.00929v6"
+      ],
+      "evidence_boundary": "全文HTML与作者表格；理论/代码未独立复现；无amodal实证。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2510.00929-abs.html",
+          "sha256": "b470e3a55f16ccdcc1d3f2a0b986d98419b30a92091794f8aad6d0a23ef8744d"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2510.00929.html",
+          "sha256": "060f41d0a0c98d78791f986fbe18eb2ae5fa660b6fc44df253db3efef1bbb81f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2510.00929-metadata.json",
+          "sha256": "d2b946b486b5ebdf610fa49b159fd8651153f259c0434e52f17072db3aaef9fe"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2510.00929-extracted.json",
+          "sha256": "977cd4683e2221b4605df9bf9b66d19a5dc0722cb5ae1a135285ed01756f4581"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2510.00929.txt",
+          "sha256": "34efebff11018b5a4652836a44eb1eed34f50fc43b848be067bf630e4f74a11a"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.02928",
+      "first_public_date": "2026-12-02",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.02928",
+        "citation": {
+          "citation_title": [
+            "Conformal Prediction with Nested Modality Masks"
+          ],
+          "citation_author": [
+            "Moayedikia, Alireza"
+          ],
+          "citation_date": [
+            "2026/12/02"
+          ],
+          "citation_online_date": [
+            "2026/12/02"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.02928"
+          ],
+          "citation_arxiv_id": [
+            "2612.02928"
+          ],
+          "citation_abstract": [
+            "Multimodal classifiers with incomplete inputs need prediction sets that are valid conditionally on which modalities are present. Mondrian calibration by modality-presence mask provides this but splits the calibration data across exponentially many masks, leaving rare masks with unstable or trivial thresholds. We study calibration that pools scores across masks ordered by inclusion of their observed modalities. If removing modalities never lowers the conformity-score quantile at the target level, a condition we call quantile dominance, then calibrating a mask on scores pooled from masks with fewer modalities is training-conditionally valid for every mask simultaneously with no assumption on the missingness mechanism; when the condition fails, the coverage loss is bounded by a one-sided discrepancy between the relevant quantiles. A data-driven pooling set, chosen without sample splitting, satisfies an oracle inequality and is never worse than mask-wise calibration. A minimax lower bound shows that per-mask sharpness over the dominance class is still governed by the calibration points carrying the exact mask, so dominance makes validity cheap while sharpness is attainable only adaptively. In synthetic experiments the bounds held in every setting, and under label-dependent missingness that preserves dominance, methods that re-mask calibration points under-covered while nested pooling remained valid. On three multimodal benchmarks with an evidential score, the condition held on two datasets once the score included a vacuity term; with this score, nested pooling kept per-mask coverage valid across calibration samples on all three datasets, unlike every method with an averaged or group-level guarantee, at the cost of larger prediction sets."
+          ]
+        },
+        "history": "Submission history From: Alireza Moayedikia [ view email ] [v1] Wed, 2 Dec 2026 00:27:02 UTC (187 KB)",
+        "html_url": "https://arxiv.org/html/2612.02928v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.02928",
+        "https://arxiv.org/html/2612.02928v1"
+      ],
+      "evidence_boundary": "原文分类理论与三基准MCAR；UR支配仍违背；形状迁移未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2612.02928-abs.html",
+          "sha256": "0d49d409df658748b35e6678de26bb26d9176bc7c16e88caf8f562cfefe987df"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2612.02928.html",
+          "sha256": "30e25893baa76ae7bf96ef2826cb70b9c3a5ddc85bd2f0bfbee00671d7a2b9e8"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2612.02928-metadata.json",
+          "sha256": "af31a15176163977bbb38eac1c854f4e3439cb7af37dbbb0b2e4eeb06922ff19"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2612.02928-extracted.json",
+          "sha256": "4f576f6981db53dc2fc1ea47d2e27274b8b175f5739cf1feee25cce389ab8c64"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2612.02928.txt",
+          "sha256": "ea55fe7b2e82b05fa0f5746227f869ba5ff4a7e0342f5b5315b358ffc8a947fd"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2602.16061",
+      "first_public_date": "2026-02-17",
+      "version": "v3",
+      "metadata": {
+        "id": "2602.16061",
+        "citation": {
+          "citation_title": [
+            "AI-Generated Measurements for Identification and Inference with Missing Data: A Weak Shadow Variable Approach"
+          ],
+          "citation_author": [
+            "Chen, Hongyu",
+            "Simchi-Levi, David",
+            "Xiong, Ruoxuan"
+          ],
+          "citation_date": [
+            "2026/02/17"
+          ],
+          "citation_online_date": [
+            "2026/08/28"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2602.16061"
+          ],
+          "citation_arxiv_id": [
+            "2602.16061"
+          ],
+          "citation_abstract": [
+            "Across business and social science applications, outcomes are often missing in ways that depend on the unobserved outcomes themselves. In service systems, for example, whether a customer submits a rating depends on the rating they would have provided. Such missing-not-at-random (MNAR) mechanisms make population quantities difficult to identify without strong assumptions on the observation process. Meanwhile, rich unstructured data, such as customer interaction histories, are increasingly available and can be used to construct structured measurements using tools such as large language models (LLMs). In this work, we develop an assumption-lean partial identification framework that uses such measurements as weak shadow variables, defined as outcome-informative proxies that are conditionally independent of missingness given the true outcome and observed covariates. Importantly, they need not accurately predict missing outcomes or satisfy the completeness requirement in the classical shadow variable literature. For identification, we characterize sharp bounds on population quantities through a pair of linear programs. For estimation and inference, we propose a localized penalized estimator that remains feasible under sampling error, and a subsampling algorithm for constructing confidence intervals. In semi-synthetic experiments using real customer-service dialogues, weak-shadow-variable intervals are about 89\\% narrower than those without auxiliary information, while their midpoints have around 41\\% lower estimation error than classical MNAR methods."
+          ]
+        },
+        "history": "Submission history From: Hongyu Chen [ view email ] [v1] Tue, 17 Feb 2026 22:18:27 UTC (103 KB) [v2] Mon, 8 Jun 2026 12:56:50 UTC (188 KB) [v3] Fri, 28 Aug 2026 19:20:35 UTC (200 KB)",
+        "html_url": "https://arxiv.org/html/2602.16061v3",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2602.16061",
+        "https://arxiv.org/html/2602.16061v3"
+      ],
+      "evidence_boundary": "客服半合成/理论，非形状实验；迁移未运行，线上排除不可完全检验。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2602.16061-abs.html",
+          "sha256": "b8ac05e5b14f16b7a5fa1defbc6456a78928a4e3b35a2e205102a2a42efecb65"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2602.16061.html",
+          "sha256": "3b1f3d4c0752cbf5ea3bbe0d81614cd7f6f3b89fd1fdab52e869fe3ca267cce4"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2602.16061-metadata.json",
+          "sha256": "da9d92afb6866f73ecc3447384cef06c9f7f45c536daed04aff6142bf40b7b0b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2602.16061-extracted.json",
+          "sha256": "a936a551fa04d2032ccc2eaab05c3c8878e6f0c272b0535e29a80ecc57974df4"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2602.16061.txt",
+          "sha256": "914f5a5d8c218a982fea8f80794340f873ec2d2115fab581a388f808393feb5d"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2609.23504",
+      "first_public_date": "2026-09-20",
+      "version": "v1",
+      "metadata": {
+        "id": "2609.23504",
+        "citation": {
+          "citation_title": [
+            "Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes"
+          ],
+          "citation_author": [
+            "Cui, Jingzhi",
+            "Liu, Xuefeng",
+            "Han, Feng",
+            "Liu, Xinyu",
+            "Chen, Wei",
+            "Niu, Jianwei"
+          ],
+          "citation_date": [
+            "2026/09/20"
+          ],
+          "citation_online_date": [
+            "2026/09/20"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2609.23504"
+          ],
+          "citation_arxiv_id": [
+            "2609.23504"
+          ],
+          "citation_abstract": [
+            "Task-oriented grasping (TOG) requires robots to grasp functional parts of objects (e.g., the handle of a mug for pouring), yet these affordance regions are frequently occluded in cluttered scenes. Active perception via next-best-view (NBV) planning can resolve such occlusions by moving the camera for more informative observations. However, existing NBV methods typically optimize viewpoints for grasping the target object as a whole without distinguishing which part is task-relevant. A naive adaptation, fully scanning the target object before predicting the affordance, wastes most of the viewpoint budget on task-irrelevant surfaces (e.g., the mug body for pouring). To address this, we propose ATAP, an Affordance-Targeted Active Perception framework that shifts viewpoint planning from exhaustive target scanning to targeted affordance verification. ATAP hypothesizes the occluded target geometry via a generative shape prior and predicts the affordance distribution over the imagined complete surface. In cluttered scenes, severe occlusion can make the location of the hidden affordance ambiguous, leaving multiple locations plausible given the partial observation. ATAP therefore introduces an uncertainty-aware viewpoint planner that jointly optimizes expected entropy reduction over these competing hypotheses and expected affordance verification gain from real observations. This process iterates until the affordance is sufficiently verified for grasp execution. Experiments in simulation and real-world cluttered scenes show that ATAP substantially improves the functional grasp success rate over fixed-view TOG baselines, and outperforms reconstruction-based active perception with over 57% fewer NBV steps."
+          ]
+        },
+        "history": "Submission history From: Jingzhi Cui [ view email ] [v1] Sun, 20 Sep 2026 09:42:38 UTC (13,137 KB)",
+        "html_url": "https://arxiv.org/html/2609.23504v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2609.23504",
+        "https://arxiv.org/html/2609.23504v1",
+        "https://arxiv.org/abs/2601.05499",
+        "https://arxiv.org/html/2601.05499v1",
+        "https://arxiv.org/abs/2606.19091",
+        "https://arxiv.org/html/2606.19091v1"
+      ],
+      "evidence_boundary": "官方元数据和全文HTML已读；未下载泛读PDF、未核图像数值、未得代码/日志、未复现实验；停止矛盾是基于打印公式的推导，所有迁移和ideas均未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2609.23504-abs.html",
+          "sha256": "6ade1d71c0fdab33bee3e15266b9639e524cdf8dda442aa1bbebd1b75cded01c"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2609.23504.html",
+          "sha256": "ed5c3a9a5940fd386322f64a484d1c9b7b83caccea6de59b54b677bf16ee0fd3"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2609.23504-metadata.json",
+          "sha256": "748284dd4529527fafc39d870f01c8ce9e18810ed757d236dbecddb56fd9f611"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2609.23504-extracted.json",
+          "sha256": "480ac8e3f5b24961421d4a0dbf53cec931f0612ea73a840ef90010e2272fdfc0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2609.23504.txt",
+          "sha256": "d323e63997231af21f2eecb3d80dd753025946a649f2d3c132c99c9a8e7d6904"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2503.06300",
+      "first_public_date": "2025-03-08",
+      "version": "v1",
+      "metadata": {
+        "id": "2503.06300",
+        "citation": {
+          "citation_title": [
+            "Efficient Gradient-Based Inference for Manipulation Planning in Contact Factor Graphs"
+          ],
+          "citation_author": [
+            "Lee, Jeongmin",
+            "Park, Sunkyung",
+            "Lee, Minji",
+            "Lee, Dongjun"
+          ],
+          "citation_date": [
+            "2025/03/08"
+          ],
+          "citation_online_date": [
+            "2025/03/08"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2503.06300"
+          ],
+          "citation_arxiv_id": [
+            "2503.06300"
+          ],
+          "citation_abstract": [
+            "This paper presents a framework designed to tackle a range of planning problems arise in manipulation, which typically involve complex geometric-physical reasoning related to contact and dynamic constraints. We introduce the Contact Factor Graph (CFG) to graphically model these diverse factors, enabling us to perform inference on the graphs to approximate the distribution and sample appropriate solutions. We propose a novel approach that can incorporate various phenomena of contact manipulation as differentiable factors, and develop an efficient inference algorithm for CFG that leverages this differentiability along with the conditional probabilities arising from the structured nature of contact. Our results demonstrate the capability of our framework in generating viable samples and approximating posterior distributions for various manipulation scenarios."
+          ]
+        },
+        "history": "Submission history From: Jeongmin  Lee [ view email ] [v1] Sat, 8 Mar 2025 18:25:26 UTC (2,502 KB)",
+        "html_url": "https://arxiv.org/html/2503.06300v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2503.06300",
+        "https://arxiv.org/html/2503.06300v1"
+      ],
+      "evidence_boundary": "作者规划模拟与毫秒报告；HTML式11符号未澄清；无形状复现实验。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2503.06300-abs.html",
+          "sha256": "dcbebb0f9fa68d6f6655d8da74c9528f9be79d878efe6602a3acd4ccd63763f7"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2503.06300.html",
+          "sha256": "c395e494224a7b17a5d692b6680f9c324b7cba9ed654fd9c298b9706b8ed436c"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2503.06300-metadata.json",
+          "sha256": "e330c3cc44a1eae81556ad363bb403c4a12d426ea84b8d85131145da83d03449"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2503.06300-extracted.json",
+          "sha256": "545ff73fafa0673fbc56edc1c8c5aea41412fbd2458093e3073f9c6878a28b1d"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\2503.06300.txt",
+          "sha256": "1376e449a32ea704c527fe949b0bd44ecef2f6e4e2a8f3578c9b9c548ab57aec"
+        }
+      ]
+    }
+  ],
+  "code_checks": [
+    {
+      "repository": "astro-informatics/sscb-imaging",
+      "url": "https://api.github.com/repos/astro-informatics/sscb-imaging",
+      "checked_at": "2026-12-08T14:58:02.902816+00:00",
+      "status": 404,
+      "accessible": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repository": "vsechaud/Equivariant-Splitting",
+      "url": "https://api.github.com/repos/vsechaud/Equivariant-Splitting",
+      "checked_at": "2026-12-08T14:58:06.080795+00:00",
+      "status": 200,
+      "accessible": true,
+      "default_branch": "main",
+      "description": "Equivariant Splitting: Self-supervised learning from incomplete data",
+      "pushed_at": "2026-11-24T16:55:44Z"
+    }
+  ]
+}

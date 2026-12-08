@@ -1,309 +1,294 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "paper": {
-    "arxiv": "2611.09055",
-    "slug": "omnilatent",
-    "short": "OmniLatent统一部件潜在表示",
+    "arxiv": "2605.18655",
+    "slug": "sscb",
+    "short": "SSCB观测空间自监督校准",
     "role": "deep",
     "version": "v1",
-    "version_date": "2026-11-06",
-    "source_domain": "单图三维资产生成、表面部件分割及给定完整几何的部件补全",
-    "method_family": "多属性共享潜在表示、证据锚定与自由补全token",
-    "why": "目标缺口是怎样让部件边界、几何和外观共享坐标，同时区分已见证据和无位置的补全容量。其表示及消融可核，但补全输入含完整生成几何，不能当作真实局部观测到完整形状的直接证据。",
+    "version_date": "2026-05-18",
+    "source_domain": "宇宙学弱引力透镜成像与逆问题不确定性",
+    "method_family": "等变自助采样、SURE风险估计与RCPS集合校准",
+    "why": "目标缺口是补全器不确定性看似很小，却未区分实测证据支持的误差与完全隐藏的形状自由度。本篇把无完整真值的校准推进到观测空间，也明确承认零空间盲区，适合建立证据/先验分离的边界实验。作者给出代码入口但目前返回404，公开代码优先项未满足；不能声称已经可复现。",
     "sections": [
       [
         "问题、实际重要性与两层根因",
-        "【论文事实，§1、3】可编辑三维资产需要可寻址部件，单纯生成一个好看的整体网格不够。第一层为什么：先生成再分割会使薄结构、纹理边界和几何误差在阶段间累积。第二层为什么：几何/外观与部件标签分别学习，表示坐标和语义粒度未对齐，而20K部件对象远少于900K几何、300K纹理对象；部件监督无法独立覆盖结构分布。另一个问题是单视图mask只标可见表面，背面连通关系不可观测。源方法主要处理共享表示和标签补全，未知实例几何的不可辨识性仍存在。"
+        "【论文事实，§1】弱透镜质量制图从含噪星系剪切恢复暗物质会聚图，科学推断需要知道重建何处/多大程度不确定。第一层为什么点预测不够：噪声与逆算子使不同重建都解释观测，平滑还会删掉小尺度。第二层为什么已有误差条可能不可信：强先验与观测分布不匹配，校准用的模拟真值依赖宇宙学参数，得到的概率未必有部署覆盖。根因落在可观测性、噪声模型、先验错配和校准数据来源。自监督能减少模拟真值依赖，不会自动消灭传感器漂移或零空间不可辨识。"
       ],
       [
         "相关工作为何不够",
-        "【§2】后处理分割依赖已有表面质量；部件生成工作能组织结构，但几何、纹理和部件监督的共用不充分。作者沿用VoxSet体素查询和集合式交叉注意力，用同一潜在token解码SDF、形变、albedo和6-bit ID，再将预训练模型适配到点提示与部件补全。不是首次提出VAE、rectified flow或部件生成；本次没有独立核查所有被引工作。"
+        "【§1/2】Bayesian后验的概率语义依赖似然/先验，频率覆盖不自动成立；普通parametric bootstrap围绕一个已有偏差的点估计再加噪，可能复现相同错误。Equivariant bootstrap通过变换扩大重建变异；CARB一类监督校准仍要完整真值；自监督SURE校准不使用每图自助分位数时集合较粗。作者把这些机制组合，贡献在每图启发式尺度和无真值校准的接口，并非发明SURE或证明隐藏几何可识别。相关工作按原文及本日ES/Nested机制比较，未穷尽外部查新。"
       ],
       [
-        "反向重建作者的设计路径",
-        "【解释，非作者自述】先解决“几何与标签落在不同表面”的表示问题，再用几何/纹理预训练弥补标签稀少；然后以物体内随机ID避免把编号当固定语义类别。对补全，已见表面要有位置锚，未知部分不能硬绑到可见位置；因此划分RoPE与no-RoPE token。局部注意力负责部件细节，全局注意力与完整几何条件负责部件之间的一致。每步解决的根因不同，不能把它们都解释成更强生成能力。"
+        "反向重建作者的思考路径",
+        "【基于证据的解释，非作者自述】先保留任何快速重建器，再尝试不用真值评估误差；SURE给观测空间二次误差的期望估计。不同图误差尺度不同，故在每张图先做等变自助得到局部分位数，再在交换观测集上选择统一缩放。这样把“哪里产生变异”和“集合要多大”拆开，但可校准的分数取决于A：看不到的误差并没有因变换而获得真值监督。本文实验选择近乎满秩的质量制图，正好弱化了这个缺陷，因此要专门设计强秩亏反例。"
       ],
       [
-        "2–4句核心直觉",
-        "让几何、外观和部件标签在同一潜在空间中相互约束。已见部件使用位置锚定，未见部件区域给自由token容量，再通过全局上下文避免各部件独立乱长。这个直觉支持结构化资产生成；完整生成几何提供的先验仍不是实测证据。"
+        "核心直觉",
+        "先变换点估计、模拟观测、重建并逆变换，得到每图自己的误差尺度。再用含噪观测上的SURE替代不可得的真实二次误差，调整集合阈值。它最可迁移的认识是“校准必须明确校准哪个误差”，而非所有补全不确定性都能靠自监督认证。"
       ],
       [
         "真实输入走完整pipeline",
-        "【§3，源任务示例】输入一张椅子图，可选二维部件mask；MM-DiT从噪声按rectified flow产生统一潜在token，SDF先定义表面，再在表面顶点查询形变、albedo和二进制部件ID。点提示适配把坐标和6-bit ID经MLP变成附加token。进入amodal适配时，输入已经包括基座模型生成的完整椅子几何及所有部件的部分表面mask；按每部件可见体素数分配token，保留RoPE观测token，增加no-RoPE补全token，交替局部/全局注意力并cross-attend完整几何latent，输出完整部件分解。若椅腿在基座几何里从未生成，不能推定此模块能从真实证据找回它。"
+        "【§2/3】输入一幅300×300复数剪切图γ、已知卷积算子A和高斯噪声Σ。Kaiser–Squires反演并平滑得到κhat；随机翻转/90度旋转/循环平移及可逆频率shelving变换T，计算ytilde=A Tκhat+ε，重建后T逆变换回原坐标，100个样本给投影分数分位数q。用1000张校准观测的SURE分数和二项风险上界搜索最小λ，使集合s(x,κhat)<λq达到作者RCPS目标；另一1000张测试模拟用独立真值测覆盖。复数观测拆为2m实维。没有重新训练重建网络；自动微分/随机迹估计承担SURE散度项。实测新证据没有被创造，100次重建也不能替代隐藏标签。"
       ],
       [
         "公式来源、变量与优化行为",
-        "【§3.2–3.3，PDF p5，阅读器E001/E002；原文均无式号】VAE联合目标为 $L_{VAE}=\\lambda_{kl}L_{kl}+\\lambda_{sdf}L_{sdf}+\\lambda_{def}L_{def}+\\lambda_{app}L_{app}+\\lambda_{part}L_{part}$。权重依次为 $10^{-6},1,0.1,1,1$；小形变权重避免位移任务主导共享表示。rectified-flow目标是 $E\\|v_\\theta(z_t,t,c)-(z_1-z_0)\\|^2$，$z_0$是噪声、$z_1$是数据潜在变量、$c$是图像/mask条件；学习从噪声到潜在数据的速度场。补全按可见体素分配容量，夹到平均token的0.5–1.5倍；no-RoPE占比训练20–40%、推断30%，补全token损失加权5倍。这些权重强化训练信号，没有给隐藏真实性或校准后验的保证。"
+        "【Eq1–9】$y=Ax^\\star+\\epsilon$，$\\epsilon\\sim N(0,\\Sigma)$；主要分数为$s=\\|A(x^\\star-\\hat x(y))\\|_2^2/m$，故任意$z\\in\\ker A$都不改变分数。Eq7原样为$\\mathrm{SURE}(y)=\\|y-A\\hat x\\|^2/m-\\mathrm{tr}(\\Sigma)+(2/m)\\mathrm{tr}(\\Sigma\\partial_yA\\hat x)$。第一项是观测残差、第二项扣噪声、第三项补偿用同一噪声拟合引起的偏差。PDF p4和HTML第二项都未除m，而附录Eq9有1/m；这是未澄清归一化疑点，原式不擅改。RCPS目标$P(R(C_{\\lambda;\\alpha})\\leq\\alpha)\\geq1-\\delta$针对校准抽样；二值失败事件风险的上界不能仅从SURE平均MSE无偏直接推出。本文没有独立完成该替换步骤的保证证明，作者主张与我们核验范围分开。"
       ],
       [
         "问题→实验设计→答案",
-        "【§4，作者报告，非本地复现】共享表示是否有益→表8比较Part-ID-only 67.69、去CA-RoPE 69.20、完整74.18 mIoU→支持共享表示和条件位置对齐，但不隔离全部预训练数据/算力因素。分割对比是否由表面差异造成→表2同生成表面最强基线56.01，本方法74.18；GT表面无mask62.42、有mask76.53→须区分mask引导与自主模式。补全锚定与跨部件通信有用吗→表5完整部件CD/F0.05为0.08/0.78，去surface RoPE为0.15/0.64，去full-attn为0.13/0.68→支持给定完整几何下的这两个模块。200例、四个yaw取最优，不能据此评判真实相机坐标恢复。"
+        "【作者报告，§3，图1/2】无真值校准能否更接近目标覆盖→κTNG模拟、常量高斯噪声、不用真实COSMOS mask，1000校准/1000测试，每图100自助，δ=0.1→图2校准曲线总体更接近理想线，未校准参数自助几乎不覆盖。是否代表每个置信水平精确达标→图2低置信区仍有欠覆盖，原始数值未公开在本文表格中→只作曲线定性判断，不编造精确率。是否覆盖真实复杂遮挡/噪声→未设计这些实验→无答案。图1仅展示模拟真值、剪切实虚部与平滑重建；全文无结果表，不从视觉示例推出小结构恢复。"
       ],
       [
-        "论文真正留下的结论",
-        "在作者的资产生成和部件协议下，多属性共享latent支持更一致的部件分割与交互编辑；给完整生成几何与所有部件的部分mask时，锚定/自由token及全局通信有可核消融收益。表1的74.18是mask-guided表面分割，不是隐藏形状恢复率。训练过滤“至少四个部件各需补全超过60%”的对象；严重结构相关缺失没有被完整覆盖。代码和权重本次未核验，因此公开代码优先条件未完全满足，审计保留这一选文不足。"
+        "真正结论与证据边界",
+        "【事实与解释分开】本文提供一个不依赖完整真值校准的观测误差UQ方案，在简化质量制图模拟得到经验覆盖改善。A除DC模近乎满秩，因此观测误差近似图像误差；该特性在真实遮挡中通常不存在。保证、集合紧凑性和避免分布偏移是作者表述，本次没有独立审计全部理论或实现。当前代码入口404，未核权重、外部日志或运行成本；所有amodal迁移是未运行研究假设。"
       ],
       [
         "最脆弱的隐含前提",
-        "完整生成几何已包含正确实例结构，所有部件有可用mask身份，可见大小足以决定隐藏容量。完全隐藏的大部件可能没有ID，也没有可见体素分到token；6-bit最多64个物体内ID且不提供跨对象语义对应。最近邻真值标签传播、按真值部件平均可能弱罚额外碎片；best-of-four yaw弱罚姿态错。作者报告对称布局不一致、语义合并、视图mask导致背面错误分裂，其深层根因是ID/可见性监督不确定及跨面连通证据缺失。"
+        "第一处是噪声高斯/协方差已知且重建器满足SURE所需正则性；错误Σ会让扣噪和散度补偿失真。第二处是校准/测试可交换，单一天空相关裁块或传感漂移不能仅因不需要真值就忽略。第三处是变换保信号分布，shelving滤波实际上放宽此要求，可能把尺度失真当不确定性。第四处最危险：评价分数是否包含真正目标误差；投影分数天生看不到隐藏自由度。缺陷分别来自传感模型、数据依赖、归纳偏置与目标错配，不是单纯样本数不足。"
       ],
       [
-        "一周内的最小复现实验",
-        "【未运行】先做协议复核与小型机制实验：固定一批有完整部件CAD，记录生成几何/GT几何差异；用同token数的小型部件补全器比较锚定与不锚定、局部与全局注意力，不冒称复现1.9B完整模型。作者VAE约3天、DiT约7天但未披露硬件；权重/数据未核验，不承诺一周重训。冻结对象级划分，专设完全不可见部件、极端缺失和不对称结构。报告真实相机坐标、固定对齐和四yaw最优三种指标。"
+        "一周内可运行的最小复现",
+        "【未运行】先在CPU做小线性逆问题：固定线性平滑重建器、已知高斯噪声，复现parametric/equivariant bootstrap与SURE分数，再比较已知真风险和二值超阈事件。保持同100次重建预算，分别测满秩、漏整块、强秩亏A。对Eq7按打印原式及标准归一化候选分别记录，不把修正版结果冒充作者实现；用闭式线性迹先排除自动微分误差。第二阶段才接冻结补全器和小CAD缓存，不启动GPU，不承诺一周复现不可访问代码。"
       ],
       [
-        "能挑战主张的最强反例",
-        "两把椅子当前RGB-D、可见mask完全相同，一把背后有横撑，另一把没有；完整生成几何都选了无横撑原型。即使部件mIoU、整体验证和无RoPE容量表现很好，模块仍无证据区分两个实例。另造一个几乎全遮住但体积很大的部件：按可见体素分配会压缩它，而真实需要更多容量。这同时挑战输入前提和容量代理，不能靠平均分割指标排除。"
+        "最强反例",
+        "两把椅子正面可见面完全相同，背部一把有横撑另一把没有。固定观测算子只采正面，两真形状差z位于ker A。两者对所有本文投影分数、SURE和校准λ完全相同，隐藏拓扑却相反；集合可以在投影意义覆盖，却对完整形状几乎不约束。这个反例不反驳作者观测空间目标，而反驳将其直接宣传为完整三维真实性校准。再以同图相关裁块作校准可单独挑战交换性。"
       ],
       [
-        "基于脆弱前提的非增量方向",
-        "【研究假设】把“完整几何条件”改成有来源的部分几何证据与可撤销完整候选，显式建模未知部件出生和身份不确定性。每次新视角只更新其确实观测的区域，并能删除先前生成部件；目标由静态资产补全转为可反证的实例结构推断。是否优于直接多候选生成尚未知，新颖性未确认。"
+        "非增量后续方向",
+        "【研究假设】构建分层证据集合：可观测子空间保留自监督残差校准，隐藏空间保留多个拓扑及来源标识，只有获得独立显露视角才更新隐藏结构评估。目标从单一置信标量改为指出哪些自由度无可校准证据。后续需研究隐藏集合的非空洞覆盖是否必须付出额外采集或完整校准标签；若无可辨识证据应保留不可知，而非以强先验缩窄后称真实恢复。"
       ]
     ],
     "variable_map": [
       [
-        "共享几何/外观/ID latent",
-        "目标SDF+实测表面/自由/unknown来源，保留物体坐标"
+        "κ/γ/A/Σ",
+        "完整形状参数/实测深度与射线/可见性前向过程/传感噪声；真实遮挡通常非固定线性A"
       ],
       [
-        "所有部件的部分mask",
-        "真实场景可能缺整个部件，需unknown/new-part槽，不能假定ID齐全"
+        "每图自助q",
+        "冻结补全器在合法几何变换下的候选残差尺度；不是隐藏真值分布"
       ],
       [
-        "RoPE观测/no-RoPE补全token",
-        "带测量位置的证据token/不预定隐藏位置的候选token"
+        "SURE观测分数",
+        "已观测表面与自由空间的误差估计；不覆盖unknown拓扑"
       ],
       [
-        "完整生成几何cross-attention",
-        "完整候选是先验；可见RGB-D是证据，必须分通道"
+        "交换校准观测",
+        "同设备同采样协议的独立对象；相邻视频帧不能假定独立"
       ],
       [
-        "6-bit物体内随机ID",
-        "置换不变部件标识；不是跨对象语义编号"
+        "ker A",
+        "背面、全隐藏部件和未被射线触达的形状自由度"
       ]
     ],
     "module_chains": [
-      "多属性资产→同体素查询latent→SDF/形变/外观/ID联合VAE与渐进训练→同一表面解码→边界与几何相容→纹理和部件语义冲突或标签粒度不一致时仍误合并。",
-      "图像及可选mask→CA-RoPE条件与rectified-flow latent→速度匹配→联合生成四属性→单次生成部件资产→二维mask跨面歧义时背面错误分裂。",
-      "可见部件体素→动态容量、RoPE观测/no-RoPE补全→补全权重5倍→保持锚定并延展部件→完整部件结构→完全不可见部件无槽位、可见面积与隐藏大小脱钩时容量错配。",
-      "完整生成几何与各部件token→几何cross-attention、交替局部/全局注意力→适配训练→协调邻部件→整体一致→几何先验漏部件时一致地补错，而非独立证据纠错。"
+      "剪切/已知A和Σ→点重建κhat→固定反演和平滑，无新训练损失→输出平滑会聚图→快速重建→噪声放大、小尺度被平滑或模型A错时偏差保留。",
+      "κhat及合法变换→变换/模拟/重建/逆变换样本→自助投影残差分位数→生成每图尺度q→表达重建敏感性→共同先验偏差、非保分布变换或零空间目标时变异不足。",
+      "校准观测与重建→残差、噪声迹和散度→SURE期望二次风险估计→替代不可得真分数→减少完整真值需求→错噪声、非正则重建器及Eq7归一化疑点限制核验。",
+      "每图q和校准分数→λ缩放集合→二项风险上界/根搜索→扩大或收紧阈值→作者目标覆盖→不可交换、估计分数与事件损失关系未证或目标漏零空间时不能继承完整形状保证。"
     ],
-    "necessary_conditions": "原始相机、对象身份和尺度可靠；实测与生成条件分开；对完全不可见部件提供候选机制；按真实遮挡测试；独立完整形状或后来显露表面用于评估。",
-    "target_pipeline": "【具体非模态方案，未运行】桌子挡住椅腿的RGB-D、相机和可见部件mask输入。插入在部件补全器的条件接口：实测点和射线编码为RoPE evidence tokens；自由空间显式排除占据；unknown区域给无位置token及new-part槽，完整几何候选走单独prior通道，不当观测。输出K个完整SDF/部件候选与每区域来源。训练CAD以真实渲染遮挡配对，Lvis约束实测表面和自由空间，Lhid只在有完整CAD时监督隐藏SDF，Lpart用置换匹配，跨视图仅对可靠对应施加一致性；新观测用于淘汰候选。成本是K次解码、来源通道和渲染，须与同K同token基线匹配。隐藏外观单独解码监督，不能由部件正确推定。",
+    "necessary_conditions": "明确校准目标；已知噪声和适用SURE的前向模型；合法分布变换；独立校准/测试协议；估计分数到风险保证单独验证；隐藏结构有独立评价真值；先澄清式7和实现。",
+    "target_pipeline": "【具体方案，未运行】椅子被桌沿挡住，输入RGB-D、mask、相机及噪声标定。冻结完整形状生成器，保留K个SDF候选；真实深度表面、射线自由空间、unknown分通道。先在固定可见射线的局部线性近似中用Lobs=噪声加权深度/自由空间残差，合法刚体变换同时变换相机/射线；不把任意像素遮挡当独立缺失。自助接口插在生成器之后，仅输出可观测残差尺度及其校准集合；若渲染/遮挡非线性不满足SURE，不沿用保证，只当诊断。隐藏Lhid仅在独立完整CAD训练/评估存在时用，真实unknown不给伪真值。额外显露视角评估隐藏候选覆盖、薄部件召回与错误确信。成本为K候选和每图100次重建/渲染，必须和同调用数普通自助及监督校准比较。",
     "three_directions": {
-      "2d_amodal": "有条件：证据/自由token可用于完整mask；隐藏RGB外观需单独监督，不能从表面ID结果继承。",
-      "visible_3d": "有条件：联合表示能对齐表面属性，但必须保持实测深度和相机，生成几何相似度不是重建误差。",
-      "complete_3d_amodal": "有条件且前提变化很大：先取消完整几何与全ID已知前提，测试未知部件、多解和新视角反证。"
+      "二维完整mask/隐藏外观": "可诊断已见轮廓/像素残差，mask离散性和遮挡非线性不直接满足SURE；隐藏外观没有观测保证。",
+      "可见三维重建": "已标定深度的近线性子问题最接近，可先做噪声/投影误差校准；相机对应错误需另诊断。",
+      "完整三维amodal": "只迁证据/先验分离与集合接口，不能用投影覆盖认证背面、拓扑和全隐藏部件。"
     },
-    "minimum_experiment": "【未运行】A直接源接口，用同一基座完整生成几何+部分mask；B来源分离、unknown/new-part槽；C同B但把生成prior标成实测，另删new-part槽。相同对象、参数容量、K、token、训练步及渲染调用；将几何先验正确/漏部件与可见程度正交控制。阳性：B隐藏部件召回改善、实测误差不增且新观测能撤销错解；阴性：仅全局CD升而完全隐藏部件仍漏；无信号：先验全正确或测试无完全隐藏部件，不能回答前提问题。",
-    "counterexample": "同可见异背面、漏掉整个部件的生成几何，且可见体素容量代理误判大隐藏部件。",
-    "recommendation": "有条件试验：优先移植证据锚定与部件通信，先补齐代码/权重核验；不能直接继承真实完整形状恢复主张。",
+    "minimum_experiment": "【未运行】A直接把SSCB投影集合当完整形状置信；B按可观测/未知分层，隐藏保持K候选并以独立GT评估；C同B去等变变换仅保普通参数自助。固定数据、对象划分、生成器参数、K、100次调用及总算时；另加有GT监督校准参照。报告投影覆盖、隐藏候选覆盖/错误确信、集合大小、可见冲突和成本。阳性：B正确指出隐藏盲区且C漏重建敏感性；阴性：观测覆盖好而隐藏过度确信，否定直接迁移；无信号：A近满秩或候选同质，不能辨别隐藏问题。没有本地实验成功率。",
+    "counterexample": "同可见异背面形状差在ker A；任何投影校准都不能区分，集合小不代表真实背面准确。",
+    "recommendation": "高优先做零空间/风险替换诊断；完整形状校准仅有条件试验。代码404与式7疑点解决前不承诺原方法复现。",
     "terms": [
       [
-        "OmniLatent",
-        "同一表示承载多属性；根因是阶段/坐标错配和部件监督稀少；在VAE/生成/解码中复用；删掉回到独立分割；几何与语义冲突时负迁移。"
+        "SURE",
+        "用残差、扣噪和散度估期望二次风险，解决无真值评估；作用于校准分数，非生成监督。删散度会把拟合噪声当准确；错Σ/非高斯/零空间最危险。"
       ],
       [
-        "RoPE/no-RoPE",
-        "旋转位置编码给已见token空间锚，未知token不预定位置；根因是已见/未知约束不同；用于注意力；删除锚可能漂移、全加位置可能锁死补全；坐标错误时锚定错误证据。"
+        "equivariant bootstrap",
+        "变换后重新测量再重建，探测点估计的非等变偏差；去掉变换只围绕同偏差估计；分布不保或全部样本共同错时失效。"
       ],
       [
-        "rectified flow",
-        "学习噪声到数据潜在分布的速度；缓解高维生成建模；速度平方误差训练、积分推断；删除需替代生成器；数据先验不覆盖稀有结构时生成合理但错误。"
+        "RCPS",
+        "用风险上界选集合缩放；消除未经校准阈值；删除后只有启发式尺度；风险估计不对应真实事件时保证不可照搬。"
       ],
       [
-        "binary part ID",
-        "6位编码物体内最多64个ID并随机映射；降低连续RGB编码的碎片；用于标签场和提示；删随机化可能学编号捷径；完全隐藏部件无ID和跨对象对应仍未解决。"
+        "nullspace",
+        "不改变实测的形状变化，解决不了不是噪声问题；决定分数盲区；忽略后过度确信，完整隐藏部件最典型。"
+      ],
+      [
+        "shelving filter",
+        "频段降到5%而非清零，保可逆并探尺度敏感性；在采样表示中起作用，无此变换少一类扰动；保分布前提放宽可引入假变异。"
       ]
     ],
     "ideas": [
       {
         "kind": "隐含前提检验",
-        "title": "完整几何究竟贡献了多少补全答案？",
-        "hypothesis": "源补全收益部分依赖完整几何已编码隐藏部件。",
-        "steps": "固定可见输入，分别用正确完整几何、漏隐藏部件几何、实测部分几何作为条件，保持模型和预算。",
-        "minimum": "对象级留出与同可见异背面对；记录隐藏召回、ID数、固定姿态指标。",
-        "positive": "完整几何一改答案就改，量化条件依赖而非证明泄漏。",
-        "negative": "缺几何仍对需查mask/数据先验是否携带答案。",
-        "null": "先验与真值差异太小，无法检验。",
-        "contribution": "划清资产分解与实例恢复的证据边界。",
-        "risk": "条件分布外扰动会混入鲁棒性因素。",
-        "relation": "检验§3.5/4.4的输入前提。",
-        "minimal_experiment": "对象级留出与同可见异背面对；记录隐藏召回、ID数、固定姿态指标。",
+        "title": "SURE无偏能否替代失败事件",
+        "hypothesis": "平均二次风险准确仍可能产生错误阈值覆盖。",
+        "steps": "先用闭式线性估计器测SURE均值，再逐阈值比较真实超限事件与SURE替代事件；分别改Σ和m。",
+        "minimum": "CPU高斯模拟，打印式7和标准归一化分支分开，1000校准/1000测试，多随机种子。",
+        "positive": "均值近似正确但事件偏，定位风险替换缺口。",
+        "negative": "均值也偏需先查公式/实现，不能归因保形失效。",
+        "null": "集合始终全空间或阈值极端，无法检验。",
+        "contribution": "区分分数风险和集合风险的可证性。",
+        "risk": "有限样本不能证明一般定理。",
+        "relation": "检验原方法隐含接口，不宣称发现已证理论错误。",
+        "minimal_experiment": "CPU高斯模拟，打印式7和标准归一化分支分开，1000校准/1000测试，多随机种子。",
         "status": "unrun",
         "generator": "primary_synthesis",
         "review_status": "independent review degraded; novelty unconfirmed"
       },
       {
         "kind": "反事实/失败诊断",
-        "title": "可见面积能代表隐藏容量吗？",
-        "hypothesis": "严重遮挡下动态token分配会系统性压缩大隐藏部件。",
-        "steps": "同一CAD保持隐藏几何不变只调遮挡物，比较动态/均分/训练oracle容量，测试筛除区。",
-        "minimum": "总token和推理调用完全相同，按部件可见率、真实体积分层。",
-        "positive": "动态组在低可见大部件特异失败，支持容量代理错配。",
-        "negative": "均分也失败指向缺证据/部件槽。",
-        "null": "所有策略饱和，减少容量或提高遮挡再诊断。",
-        "contribution": "把容量设计与不可观测性分开。",
-        "risk": "oracle只作上界，不能进入测试可用方案。",
-        "relation": "挑战动态分配及训练过滤条件。",
-        "minimal_experiment": "总token和推理调用完全相同，按部件可见率、真实体积分层。",
+        "title": "同观测不同背面",
+        "hypothesis": "投影覆盖不能预测隐藏拓扑覆盖。",
+        "steps": "固定正面射线，构造有/无横撑配对完整形状，保持观测完全相同，比较分数和隐藏评价。",
+        "minimum": "冻结生成器与候选、同100调用、同噪声，逐步扩大ker A。",
+        "positive": "同分数却隐藏相反，否定完整恢复解释。",
+        "negative": "观测不同则反例不成立，重做几何/射线。",
+        "null": "没有独立完整GT，无法判定背面。",
+        "contribution": "显式画出可校准误差边界。",
+        "risk": "局部线性算子不代表所有真实遮挡。",
+        "relation": "遵守作者已承认零空间限制，并量化目标后果。",
+        "minimal_experiment": "冻结生成器与候选、同100调用、同噪声，逐步扩大ker A。",
         "status": "unrun",
         "generator": "primary_synthesis",
         "review_status": "independent review degraded; novelty unconfirmed"
       },
       {
         "kind": "amodal/三维连接",
-        "title": "能出生、能撤销的未知部件槽",
-        "hypothesis": "来源分离和new-part槽可表达先前未见部件而不覆盖实测。",
-        "steps": "按目标pipeline补全；再给真实新视角，检查候选淘汰、ID关联和自由空间冲突。",
-        "minimum": "直接源、目标改造、删除来源/新槽三组同K同token；低分辨CAD机制实验。",
-        "positive": "新增部件被新测量支持且错误候选可撤销。",
-        "negative": "新槽只增加碎片或prior无法被推翻。",
-        "null": "新视角不区分候选，保持多解不强判。",
-        "contribution": "从静态标签补全转向可反证实例结构。",
-        "risk": "身份漂移和候选膨胀；新颖性未确认。",
-        "relation": "扩展源锚定token，不是原文已验证功能。",
-        "minimal_experiment": "直接源、目标改造、删除来源/新槽三组同K同token；低分辨CAD机制实验。",
+        "title": "带来源的分层形状集合",
+        "hypothesis": "分离观测集合和隐藏候选可减少错误确信。",
+        "steps": "按目标pipeline构建三通道证据，保K拓扑，新视角只更新被真实测到的区域；输出来源图。",
+        "minimum": "A/B/C及监督校准同候选与采集预算，分开测mask、表面、隐藏拓扑。",
+        "positive": "冲突和错误确信下降且隐藏覆盖不靠全空间集合获得。",
+        "negative": "只有扩大所有集合换覆盖，任务价值有限。",
+        "null": "新增视角无区分力或候选漏真值，记录不可知。",
+        "contribution": "校准对象与完整形状语义分离。",
+        "risk": "K候选仍不穷尽未知拓扑。",
+        "relation": "迁移机制组合，尚无直接目标证据、新颖性未确认。",
+        "minimal_experiment": "A/B/C及监督校准同候选与采集预算，分开测mask、表面、隐藏拓扑。",
         "status": "unrun",
         "generator": "primary_synthesis",
         "review_status": "independent review degraded; novelty unconfirmed"
       }
     ],
     "diagnostic_card": {
-      "表面症状": "部件看似完整却漏真实隐藏结构，或背面分裂。",
-      "第一层根因": "生成几何、可见mask和部件身份条件不完整/有误。",
-      "第二层根因": "不可观测多解、结构相关缺失与完整条件协议错配，指标弱罚碎片和姿态。",
-      "方法作用点": "共享表示、位置锚定、自由token和全局部件通信。",
-      "隐含前提": "完整几何与所有部件部分mask可得，可见体素代表容量。",
-      "失败触发器": "全隐藏部件、不对称结构、错误几何先验、超过64部件。",
-      "迁移必要条件": "证据/先验分离、unknown/new-part、可靠跨视图对应。",
-      "反证实验": "交换隐藏几何条件、固定总token改变遮挡、固定坐标评价。",
-      "证据边界": "原文完整HTML/PDF核验；给定完整生成几何的部件补全；代码/权重和外部日志未核，全部迁移未运行。"
+      "表面症状": "误差条很小却补错背面。",
+      "第一层根因": "自助围绕偏差点估计，投影分数漏隐藏误差。",
+      "第二层根因": "不可观测多解与风险目标错配；模拟/观测分布、噪声和变换前提可能不符。",
+      "方法作用点": "等变样本产生每图尺度，SURE估观测风险，RCPS选λ。",
+      "隐含前提": "已知适用噪声、交换校准、有效变换、分数与目标一致。",
+      "失败触发器": "强秩亏、错Σ、非保分布滤波、相关裁块、慢重建器；式7实现未澄清。",
+      "迁移必要条件": "只认证实测方向，隐藏多解独立评价，来源与候选覆盖明确。",
+      "反证实验": "固定观测换背面、测风险指示函数、变秩与噪声。",
+      "证据边界": "9页PDF与全文HTML核读；图2定性，无原始曲线数值；代码404；无复现或目标效果。"
     },
-    "id": "arxiv:2611.09055",
-    "title": "OmniLatent: Unified Latent for 3D Part Modeling",
-    "authors": "Yang, Yunhan; Zhao, Yunfei; Lai, Zeqiang; Lin, Qingxiang; Xu, Jiachen; Wang, Minxiu; Han, Xintong; Yue, Xiangyu; Liu, Xihui; Guo, Chunchao",
-    "published": "2026-11-06",
-    "first_public_date": "2026-11-06",
+    "id": "arxiv:2605.18655",
+    "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
+    "authors": "Aldridge, Henry J.; Liaudat, Tobías I.; Pereyra, Marcelo; McEwen, Jason D.",
+    "published": "2026-05-18",
+    "first_public_date": "2026-05-18",
     "publication_year": 2026,
-    "publication_month": "2026-11",
+    "publication_month": "2026-05",
     "venue_date": null,
     "reading_month": "2026-12",
     "reading_version": "v1",
-    "venue": "arXiv preprint; formal venue/date not independently verified",
-    "date_basis": "earliest verified arXiv version; earlier non-arXiv release not exhaustively excluded",
-    "original_source": "https://arxiv.org/abs/2611.09055",
-    "source": "https://arxiv.org/abs/2611.09055",
-    "html_url": "https://arxiv.org/html/2611.09055v1",
+    "venue": "arXiv preprint; formal publication/month not independently verified",
+    "date_basis": "earliest verified arXiv submission history; earlier non-arXiv releases not exhaustively excluded",
+    "source": "https://arxiv.org/abs/2605.18655",
+    "original_source": "https://arxiv.org/abs/2605.18655",
+    "html_url": "https://arxiv.org/html/2605.18655v1",
     "sources": [
-      "https://arxiv.org/abs/2611.09055",
-      "https://arxiv.org/html/2611.09055v1"
+      "https://arxiv.org/abs/2605.18655",
+      "https://arxiv.org/html/2605.18655v1"
     ],
-    "evidence_status": "primary metadata and full HTML read; deep PDF inspected; experiments and transfers unrun",
-    "transfer_status": "research hypothesis; primary-only synthesis; independent review degraded; novelty unconfirmed",
-    "problem_and_gap": "【论文事实，§1、3】可编辑三维资产需要可寻址部件，单纯生成一个好看的整体网格不够。第一层为什么：先生成再分割会使薄结构、纹理边界和几何误差在阶段间累积。第二层为什么：几何/外观与部件标签分别学习，表示坐标和语义粒度未对齐，而20K部件对象远少于900K几何、300K纹理对象；部件监督无法独立覆盖结构分布。另一个问题是单视图mask只标可见表面，背面连通关系不可观测。源方法主要处理共享表示和标签补全，未知实例几何的不可辨识性仍存在。",
-    "prior_work_gap": "【§2】后处理分割依赖已有表面质量；部件生成工作能组织结构，但几何、纹理和部件监督的共用不充分。作者沿用VoxSet体素查询和集合式交叉注意力，用同一潜在token解码SDF、形变、albedo和6-bit ID，再将预训练模型适配到点提示与部件补全。不是首次提出VAE、rectified flow或部件生成；本次没有独立核查所有被引工作。",
-    "why_needed": "【论文事实，§1、3】可编辑三维资产需要可寻址部件，单纯生成一个好看的整体网格不够。第一层为什么：先生成再分割会使薄结构、纹理边界和几何误差在阶段间累积。第二层为什么：几何/外观与部件标签分别学习，表示坐标和语义粒度未对齐，而20K部件对象远少于900K几何、300K纹理对象；部件监督无法独立覆盖结构分布。另一个问题是单视图mask只标可见表面，背面连通关系不可观测。源方法主要处理共享表示和标签补全，未知实例几何的不可辨识性仍存在。",
-    "why_it_may_work": "让几何、外观和部件标签在同一潜在空间中相互约束。已见部件使用位置锚定，未见部件区域给自由token容量，再通过全局上下文避免各部件独立乱长。这个直觉支持结构化资产生成；完整生成几何提供的先验仍不是实测证据。",
-    "causal_chain": "多属性资产→同体素查询latent→SDF/形变/外观/ID联合VAE与渐进训练→同一表面解码→边界与几何相容→纹理和部件语义冲突或标签粒度不一致时仍误合并。\n图像及可选mask→CA-RoPE条件与rectified-flow latent→速度匹配→联合生成四属性→单次生成部件资产→二维mask跨面歧义时背面错误分裂。\n可见部件体素→动态容量、RoPE观测/no-RoPE补全→补全权重5倍→保持锚定并延展部件→完整部件结构→完全不可见部件无槽位、可见面积与隐藏大小脱钩时容量错配。\n完整生成几何与各部件token→几何cross-attention、交替局部/全局注意力→适配训练→协调邻部件→整体一致→几何先验漏部件时一致地补错，而非独立证据纠错。",
-    "objective": "【§3.2–3.3，PDF p5，阅读器E001/E002；原文均无式号】VAE联合目标为 $L_{VAE}=\\lambda_{kl}L_{kl}+\\lambda_{sdf}L_{sdf}+\\lambda_{def}L_{def}+\\lambda_{app}L_{app}+\\lambda_{part}L_{part}$。权重依次为 $10^{-6},1,0.1,1,1$；小形变权重避免位移任务主导共享表示。rectified-flow目标是 $E\\|v_\\theta(z_t,t,c)-(z_1-z_0)\\|^2$，$z_0$是噪声、$z_1$是数据潜在变量、$c$是图像/mask条件；学习从噪声到潜在数据的速度场。补全按可见体素分配容量，夹到平均token的0.5–1.5倍；no-RoPE占比训练20–40%、推断30%，补全token损失加权5倍。这些权重强化训练信号，没有给隐藏真实性或校准后验的保证。",
-    "author_contributions_and_evidence": "【§4，作者报告，非本地复现】共享表示是否有益→表8比较Part-ID-only 67.69、去CA-RoPE 69.20、完整74.18 mIoU→支持共享表示和条件位置对齐，但不隔离全部预训练数据/算力因素。分割对比是否由表面差异造成→表2同生成表面最强基线56.01，本方法74.18；GT表面无mask62.42、有mask76.53→须区分mask引导与自主模式。补全锚定与跨部件通信有用吗→表5完整部件CD/F0.05为0.08/0.78，去surface RoPE为0.15/0.64，去full-attn为0.13/0.68→支持给定完整几何下的这两个模块。200例、四个yaw取最优，不能据此评判真实相机坐标恢复。",
-    "evidence_boundary": "原文完整HTML/PDF核验；给定完整生成几何的部件补全；代码/权重和外部日志未核，全部迁移未运行。",
-    "dependencies_and_failure": "完整生成几何已包含正确实例结构，所有部件有可用mask身份，可见大小足以决定隐藏容量。完全隐藏的大部件可能没有ID，也没有可见体素分到token；6-bit最多64个物体内ID且不提供跨对象语义对应。最近邻真值标签传播、按真值部件平均可能弱罚额外碎片；best-of-four yaw弱罚姿态错。作者报告对称布局不一致、语义合并、视图mask导致背面错误分裂，其深层根因是ID/可见性监督不确定及跨面连通证据缺失。",
-    "target_adaptation": "【具体非模态方案，未运行】桌子挡住椅腿的RGB-D、相机和可见部件mask输入。插入在部件补全器的条件接口：实测点和射线编码为RoPE evidence tokens；自由空间显式排除占据；unknown区域给无位置token及new-part槽，完整几何候选走单独prior通道，不当观测。输出K个完整SDF/部件候选与每区域来源。训练CAD以真实渲染遮挡配对，Lvis约束实测表面和自由空间，Lhid只在有完整CAD时监督隐藏SDF，Lpart用置换匹配，跨视图仅对可靠对应施加一致性；新观测用于淘汰候选。成本是K次解码、来源通道和渲染，须与同K同token基线匹配。隐藏外观单独解码监督，不能由部件正确推定。",
-    "transferable_mechanism": "多属性共享潜在表示、证据锚定与自由补全token",
-    "recommendation_and_gap": "有条件试验：优先移植证据锚定与部件通信，先补齐代码/权重核验；不能直接继承真实完整形状恢复主张。",
+    "evidence_status": "official metadata/full HTML read; deep PDF visually checked; author experiments not replicated",
+    "transfer_status": "unrun hypotheses; primary synthesis; independent ideation/review degraded; novelty unconfirmed",
+    "problem_and_gap": "【论文事实，§1】弱透镜质量制图从含噪星系剪切恢复暗物质会聚图，科学推断需要知道重建何处/多大程度不确定。第一层为什么点预测不够：噪声与逆算子使不同重建都解释观测，平滑还会删掉小尺度。第二层为什么已有误差条可能不可信：强先验与观测分布不匹配，校准用的模拟真值依赖宇宙学参数，得到的概率未必有部署覆盖。根因落在可观测性、噪声模型、先验错配和校准数据来源。自监督能减少模拟真值依赖，不会自动消灭传感器漂移或零空间不可辨识。",
+    "prior_work_gap": "【§1/2】Bayesian后验的概率语义依赖似然/先验，频率覆盖不自动成立；普通parametric bootstrap围绕一个已有偏差的点估计再加噪，可能复现相同错误。Equivariant bootstrap通过变换扩大重建变异；CARB一类监督校准仍要完整真值；自监督SURE校准不使用每图自助分位数时集合较粗。作者把这些机制组合，贡献在每图启发式尺度和无真值校准的接口，并非发明SURE或证明隐藏几何可识别。相关工作按原文及本日ES/Nested机制比较，未穷尽外部查新。",
+    "why_needed": "【论文事实，§1】弱透镜质量制图从含噪星系剪切恢复暗物质会聚图，科学推断需要知道重建何处/多大程度不确定。第一层为什么点预测不够：噪声与逆算子使不同重建都解释观测，平滑还会删掉小尺度。第二层为什么已有误差条可能不可信：强先验与观测分布不匹配，校准用的模拟真值依赖宇宙学参数，得到的概率未必有部署覆盖。根因落在可观测性、噪声模型、先验错配和校准数据来源。自监督能减少模拟真值依赖，不会自动消灭传感器漂移或零空间不可辨识。",
+    "why_it_may_work": "先变换点估计、模拟观测、重建并逆变换，得到每图自己的误差尺度。再用含噪观测上的SURE替代不可得的真实二次误差，调整集合阈值。它最可迁移的认识是“校准必须明确校准哪个误差”，而非所有补全不确定性都能靠自监督认证。",
+    "causal_chain": "剪切/已知A和Σ→点重建κhat→固定反演和平滑，无新训练损失→输出平滑会聚图→快速重建→噪声放大、小尺度被平滑或模型A错时偏差保留。\nκhat及合法变换→变换/模拟/重建/逆变换样本→自助投影残差分位数→生成每图尺度q→表达重建敏感性→共同先验偏差、非保分布变换或零空间目标时变异不足。\n校准观测与重建→残差、噪声迹和散度→SURE期望二次风险估计→替代不可得真分数→减少完整真值需求→错噪声、非正则重建器及Eq7归一化疑点限制核验。\n每图q和校准分数→λ缩放集合→二项风险上界/根搜索→扩大或收紧阈值→作者目标覆盖→不可交换、估计分数与事件损失关系未证或目标漏零空间时不能继承完整形状保证。",
+    "objective": "【Eq1–9】$y=Ax^\\star+\\epsilon$，$\\epsilon\\sim N(0,\\Sigma)$；主要分数为$s=\\|A(x^\\star-\\hat x(y))\\|_2^2/m$，故任意$z\\in\\ker A$都不改变分数。Eq7原样为$\\mathrm{SURE}(y)=\\|y-A\\hat x\\|^2/m-\\mathrm{tr}(\\Sigma)+(2/m)\\mathrm{tr}(\\Sigma\\partial_yA\\hat x)$。第一项是观测残差、第二项扣噪声、第三项补偿用同一噪声拟合引起的偏差。PDF p4和HTML第二项都未除m，而附录Eq9有1/m；这是未澄清归一化疑点，原式不擅改。RCPS目标$P(R(C_{\\lambda;\\alpha})\\leq\\alpha)\\geq1-\\delta$针对校准抽样；二值失败事件风险的上界不能仅从SURE平均MSE无偏直接推出。本文没有独立完成该替换步骤的保证证明，作者主张与我们核验范围分开。",
+    "author_contributions_and_evidence": "【作者报告，§3，图1/2】无真值校准能否更接近目标覆盖→κTNG模拟、常量高斯噪声、不用真实COSMOS mask，1000校准/1000测试，每图100自助，δ=0.1→图2校准曲线总体更接近理想线，未校准参数自助几乎不覆盖。是否代表每个置信水平精确达标→图2低置信区仍有欠覆盖，原始数值未公开在本文表格中→只作曲线定性判断，不编造精确率。是否覆盖真实复杂遮挡/噪声→未设计这些实验→无答案。图1仅展示模拟真值、剪切实虚部与平滑重建；全文无结果表，不从视觉示例推出小结构恢复。",
+    "evidence_boundary": "9页PDF与全文HTML核读；图2定性，无原始曲线数值；代码404；无复现或目标效果。",
+    "dependencies_and_failure": "第一处是噪声高斯/协方差已知且重建器满足SURE所需正则性；错误Σ会让扣噪和散度补偿失真。第二处是校准/测试可交换，单一天空相关裁块或传感漂移不能仅因不需要真值就忽略。第三处是变换保信号分布，shelving滤波实际上放宽此要求，可能把尺度失真当不确定性。第四处最危险：评价分数是否包含真正目标误差；投影分数天生看不到隐藏自由度。缺陷分别来自传感模型、数据依赖、归纳偏置与目标错配，不是单纯样本数不足。",
+    "target_adaptation": "【具体方案，未运行】椅子被桌沿挡住，输入RGB-D、mask、相机及噪声标定。冻结完整形状生成器，保留K个SDF候选；真实深度表面、射线自由空间、unknown分通道。先在固定可见射线的局部线性近似中用Lobs=噪声加权深度/自由空间残差，合法刚体变换同时变换相机/射线；不把任意像素遮挡当独立缺失。自助接口插在生成器之后，仅输出可观测残差尺度及其校准集合；若渲染/遮挡非线性不满足SURE，不沿用保证，只当诊断。隐藏Lhid仅在独立完整CAD训练/评估存在时用，真实unknown不给伪真值。额外显露视角评估隐藏候选覆盖、薄部件召回与错误确信。成本为K候选和每图100次重建/渲染，必须和同调用数普通自助及监督校准比较。",
+    "transferable_mechanism": "等变自助采样、SURE风险估计与RCPS集合校准",
+    "recommendation_and_gap": "高优先做零空间/风险替换诊断；完整形状校准仅有条件试验。代码404与式7疑点解决前不承诺原方法复现。",
     "diagnosis": {
-      "表面症状": "部件看似完整却漏真实隐藏结构，或背面分裂。",
-      "第一层根因": "生成几何、可见mask和部件身份条件不完整/有误。",
-      "第二层根因": "不可观测多解、结构相关缺失与完整条件协议错配，指标弱罚碎片和姿态。",
-      "方法作用点": "共享表示、位置锚定、自由token和全局部件通信。",
-      "隐含前提": "完整几何与所有部件部分mask可得，可见体素代表容量。",
-      "失败触发器": "全隐藏部件、不对称结构、错误几何先验、超过64部件。",
-      "迁移必要条件": "证据/先验分离、unknown/new-part、可靠跨视图对应。",
-      "反证实验": "交换隐藏几何条件、固定总token改变遮挡、固定坐标评价。",
-      "证据边界": "原文完整HTML/PDF核验；给定完整生成几何的部件补全；代码/权重和外部日志未核，全部迁移未运行。"
+      "表面症状": "误差条很小却补错背面。",
+      "第一层根因": "自助围绕偏差点估计，投影分数漏隐藏误差。",
+      "第二层根因": "不可观测多解与风险目标错配；模拟/观测分布、噪声和变换前提可能不符。",
+      "方法作用点": "等变样本产生每图尺度，SURE估观测风险，RCPS选λ。",
+      "隐含前提": "已知适用噪声、交换校准、有效变换、分数与目标一致。",
+      "失败触发器": "强秩亏、错Σ、非保分布滤波、相关裁块、慢重建器；式7实现未澄清。",
+      "迁移必要条件": "只认证实测方向，隐藏多解独立评价，来源与候选覆盖明确。",
+      "反证实验": "固定观测换背面、测风险指示函数、变秩与噪声。",
+      "证据边界": "9页PDF与全文HTML核读；图2定性，无原始曲线数值；代码404；无复现或目标效果。"
     },
     "pdf_downloaded": true,
-    "related_work_scope": "Author-reported related-work positioning in section 2; not independently re-read in full. Other selected papers are mechanism comparisons, not claimed direct prior art.",
+    "related_work_scope": "Author positioning and references plus other selected mechanism families; not an exhaustive novelty review or independent full reading of every cited work.",
     "mechanism_comparisons": [
       {
-        "id": "arxiv:2612.07577",
-        "family": "观测过程建模、多尺度证据聚合与直接潜在接口",
-        "url": "https://arxiv.org/abs/2612.07577"
+        "id": "arxiv:2510.00929",
+        "family": "测量拆分与观测算子条件等变自监督"
       },
       {
-        "id": "arxiv:2612.05625",
-        "family": "外部模态记忆检索与候选重排序",
-        "url": "https://arxiv.org/abs/2612.05625"
+        "id": "arxiv:2612.02928",
+        "family": "嵌套模态mask的分位数支配与自适应池化校准"
       },
       {
-        "id": "arxiv:2612.05887",
-        "family": "匹配干预、重复性门控与候选级差分监督",
-        "url": "https://arxiv.org/abs/2612.05887"
+        "id": "arxiv:2602.16061",
+        "family": "弱影子变量、线性规划部分识别与排除限制敏感性"
       },
       {
-        "id": "arxiv:2611.41181",
-        "family": "无放回置信序列、共享对照与历史残差检验",
-        "url": "https://arxiv.org/abs/2611.41181"
+        "id": "arxiv:2609.23504",
+        "family": "多配准假设、实测验证与任务条件下一最佳视角"
       },
       {
-        "id": "arxiv:2611.40571",
-        "family": "核范数凸恢复、单mask对偶证书与采样下界",
-        "url": "https://arxiv.org/abs/2611.40571"
+        "id": "arxiv:2503.06300",
+        "family": "接触因子图、内层凸力优化与外层几何推断"
       }
     ],
-    "longform": "docs/md/longform/2026-12/omnilatent.md",
-    "reader": "docs/md/longform/2026-12/omnilatent-reader/paper.md",
+    "longform": "docs/md/longform/2026-12/sscb.md",
+    "reader": "docs/md/longform/2026-12/sscb-reader/paper.md",
     "zotero": {
       "status": "verified",
       "closed_before_backup_and_import": true,
-      "backup_method": "SQLite Connection.backup including committed WAL",
-      "backup": "D:\\CV-Literature\\commen\\.work-2026-12-07\\backups\\zotero.pre-2611.09055-20261207T145242Z.sqlite",
-      "backup_sha256": "ba26f68d05c11193bed946506e80dd3672e77aa5013b5c828c808f2dae8dbd03",
+      "backup_method": "SQLite Connection.backup; integrity and foreign keys checked before mutation",
+      "backup": "D:\\CV-Literature\\commen\\.work-2026-12-08\\backups\\zotero.pre-2605.18655-20261208T141604Z.sqlite",
+      "backup_sha256": "32f65d91c1cbc1b47ec663bc232198dd58bda9a144d21f6b67ca1a7c85888883",
       "collection": "每日精读论文/2026/12",
       "collection_id": 27,
-      "top_level_item_id": 1814,
-      "item_key": "OSA3WX9V",
-      "attachment_id": 1815,
-      "attachment_key": "VXDE1C8Z",
-      "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\VXDE1C8Z\\Yang et al. - 2026 - OmniLatent.pdf",
-      "download_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
-      "storage_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
-      "independent_download_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
-      "http_etag": "a3cac230ed69a455a937956bc5601354d3e566567977e17c9ab503fd9f1f1c20",
-      "etag_status": "differs from local digest; semantics unverified, not used as checksum; two independent official downloads byte-identical and PDF readable",
-      "sqlite_quick_check": "ok",
-      "foreign_key_violations": 0,
-      "creators_source": "PDF p1; 10 authors, versus 9 in abstract metadata",
+      "top_level_item_id": 1816,
+      "item_key": "XS3OS1FH",
+      "attachment_id": 1817,
+      "attachment_key": "LC3MBQK2",
+      "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\LC3MBQK2\\Aldridge et al. - 2026 - Self-Supervised Conformal Prediction.pdf",
+      "download_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
+      "storage_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
+      "independent_download_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
       "creators": [
-        "Yang, Yunhan",
-        "Zhao, Yunfei",
-        "Lai, Zeqiang",
-        "Lin, Qingxiang",
-        "Xu, Jiachen",
-        "Wang, Minxiu",
-        "Han, Xintong",
-        "Yue, Xiangyu",
-        "Liu, Xihui",
-        "Guo, Chunchao"
+        "Aldridge, Henry J.",
+        "Liaudat, Tobías I.",
+        "Pereyra, Marcelo",
+        "McEwen, Jason D."
       ],
-      "abstract_metadata_creators": [
-        "Yang, Yunhan",
-        "Zhao, Yunfei",
-        "Lai, Zeqiang",
-        "Xu, Jiachen",
-        "Wang, Minxiu",
-        "Han, Xintong",
-        "Yue, Xiangyu",
-        "Liu, Xihui",
-        "Guo, Chunchao"
-      ],
-      "creator_correction_backup": "D:\\CV-Literature\\commen\\.work-2026-12-07\\backups\\zotero.pre-creator-correction-20261207T151012Z.sqlite",
-      "creator_correction_backup_sha256": "cbcf328b21f5f2e98b22500650933624a46f04b3d29939362b18eb78bdfc4ae3"
+      "sqlite_quick_check": "ok",
+      "foreign_key_violations": 0
+    },
+    "code_availability": "Author GitHub repository API returns 404; implementation/weights unverified",
+    "code_evidence": {
+      "repository": "astro-informatics/sscb-imaging",
+      "url": "https://api.github.com/repos/astro-informatics/sscb-imaging",
+      "checked_at": "2026-12-08T14:58:02.902816+00:00",
+      "status": 404,
+      "accessible": false,
+      "error": "HTTP Error 404: Not Found"
     },
     "code_revision": null,
-    "code_availability": "unverified; public-code preference not fully met",
-    "author_discrepancy": "PDF p1 lists Qingxiang Lin after Zeqiang Lai; arXiv abstract metadata omits this name. Bibliography uses PDF author list; source-specific lists preserved."
+    "venue_note": "PDF header mentions 44th MaxEnt workshop; formal date unverified"
   }
 }

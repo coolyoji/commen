@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-08",
+  "processed_at": "2026-12-08T22:59:55.938622+08:00",
+  "repository": "D:\\CV-Literature\\commen",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "year_filter": {
+    "minimum": 2025,
+    "maximum": 2026,
+    "basis": "earliest verified arXiv version",
+    "all_selected_pass": true
+  },
+  "paperforge": {
+    "twelve_part_notes": true,
+    "deep_diagnostic_cards": 6
+  },
+  "aris": {
+    "path": "research/aris/2026-12-08.json",
+    "entries": 6,
+    "ideas_per_entry": 3,
+    "gpu_started": false,
+    "status": "primary synthesis; independent review degraded",
+    "novelty": "unconfirmed",
+    "trace": "research/aris/2026-12-08-trace.json"
+  },
+  "nature_reader": {
+    "path": "docs/md/longform/2026-12/sscb-reader/paper.md",
+    "html": "docs/html/longform/2026-12/sscb-reader.html",
+    "source_format": "pdf-text",
+    "pages": 9,
+    "aligned_blocks": 54,
+    "prose_caption_heading_pairs": 45,
+    "equations": 9,
+    "figures": 2,
+    "tables": 0,
+    "references": 37,
+    "missing_body_pages": [],
+    "license": "CC BY 4.0",
+    "math_validation": "validate_reader_math.py --strict passed",
+    "visual_audit": "F001/F002/E007 visually inspected complete",
+    "limitations": "R004/R023 page mapping low-confidence; Eq7 normalization question; code404; no raw curve data"
+  },
+  "zotero": {
+    "status": "verified",
+    "closed_before_backup_and_import": true,
+    "backup_method": "SQLite Connection.backup; integrity and foreign keys checked before mutation",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-08\\backups\\zotero.pre-2605.18655-20261208T141604Z.sqlite",
+    "backup_sha256": "32f65d91c1cbc1b47ec663bc232198dd58bda9a144d21f6b67ca1a7c85888883",
+    "collection": "每日精读论文/2026/12",
+    "collection_id": 27,
+    "top_level_item_id": 1816,
+    "item_key": "XS3OS1FH",
+    "attachment_id": 1817,
+    "attachment_key": "LC3MBQK2",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\LC3MBQK2\\Aldridge et al. - 2026 - Self-Supervised Conformal Prediction.pdf",
+    "download_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
+    "storage_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
+    "independent_download_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
+    "creators": [
+      "Aldridge, Henry J.",
+      "Liaudat, Tobías I.",
+      "Pereyra, Marcelo",
+      "McEwen, Jason D."
+    ],
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "source_content": "six full primary HTML; deep 9-page PDF; facts/interpretation/hypotheses separated",
+  "evidence": "research/evidence/2026-12-08/primary-sources.json",
+  "code_evidence": [
+    {
+      "repository": "astro-informatics/sscb-imaging",
+      "url": "https://api.github.com/repos/astro-informatics/sscb-imaging",
+      "checked_at": "2026-12-08T14:58:02.902816+00:00",
+      "status": 404,
+      "accessible": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repository": "vsechaud/Equivariant-Splitting",
+      "url": "https://api.github.com/repos/vsechaud/Equivariant-Splitting",
+      "checked_at": "2026-12-08T14:58:06.080795+00:00",
+      "status": 200,
+      "accessible": true,
+      "default_branch": "main",
+      "description": "Equivariant Splitting: Self-supervised learning from incomplete data",
+      "pushed_at": "2026-11-24T16:55:44Z"
+    }
+  ],
+  "files_written": [
+    "docs/md/2026-12-08.md",
+    "docs/html/2026-12-08.html",
+    "docs/md/longform/2026-12/sscb.md",
+    "docs/html/longform/2026-12/sscb.html",
+    "docs/html/longform/2026-12/sscb-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-08.json",
+    "research/selection-log/2026-12-08.json",
+    "research/aris/2026-12-08.json",
+    "research/aris/2026-12-08-trace.json",
+    "research/audit/2026-12-08.json",
+    "research/evidence/2026-12-08/primary-sources.json",
+    "docs/md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+    "docs/md/longform/2026-12/sscb-reader/assets/F001.png",
+    "docs/md/longform/2026-12/sscb-reader/assets/F002.png",
+    "docs/md/longform/2026-12/sscb-reader/paper.md",
+    "docs/md/longform/2026-12/sscb-reader/source_map.json",
+    "docs/md/longform/2026-12/sscb-reader/translation_notes.md"
+  ],
+  "validation": {
+    "status": "passed",
+    "paper_count": 6,
+    "deep_count": 1,
+    "browse_count": 5,
+    "first_release_years": [
+      2026,
+      2025,
+      2026,
+      2026,
+      2026,
+      2025
+    ],
+    "official_metadata_rechecks": [
+      {
+        "id": "arxiv:2605.18655",
+        "first_public_date": "2026-05-18",
+        "version_date": "2026-05-18",
+        "snapshot_history": "verified",
+        "http_status": 200,
+        "fresh_metadata": "verified",
+        "connection": "system default",
+        "abstract_sha256_at_recheck": "6198be4df37d764a2f4acdf84c1fa5c60cae4694b8c6a893ada05d0abcf940f0"
+      },
+      {
+        "id": "arxiv:2510.00929",
+        "first_public_date": "2025-10-01",
+        "version_date": "2026-05-12",
+        "snapshot_history": "verified",
+        "http_status": 200,
+        "fresh_metadata": "verified",
+        "connection": "system default",
+        "abstract_sha256_at_recheck": "b470e3a55f16ccdcc1d3f2a0b986d98419b30a92091794f8aad6d0a23ef8744d"
+      },
+      {
+        "id": "arxiv:2612.02928",
+        "first_public_date": "2026-12-02",
+        "version_date": "2026-12-02",
+        "snapshot_history": "verified",
+        "http_status": 200,
+        "fresh_metadata": "verified",
+        "connection": "system default",
+        "abstract_sha256_at_recheck": "0d49d409df658748b35e6678de26bb26d9176bc7c16e88caf8f562cfefe987df"
+      },
+      {
+        "id": "arxiv:2602.16061",
+        "first_public_date": "2026-02-17",
+        "version_date": "2026-08-28",
+        "snapshot_history": "verified",
+        "http_status": 200,
+        "fresh_metadata": "verified",
+        "connection": "system default",
+        "abstract_sha256_at_recheck": "b8ac05e5b14f16b7a5fa1defbc6456a78928a4e3b35a2e205102a2a42efecb65"
+      },
+      {
+        "id": "arxiv:2609.23504",
+        "first_public_date": "2026-09-20",
+        "version_date": "2026-09-20",
+        "snapshot_history": "verified",
+        "http_status": 200,
+        "fresh_metadata": "verified",
+        "connection": "system default",
+        "abstract_sha256_at_recheck": "6ade1d71c0fdab33bee3e15266b9639e524cdf8dda442aa1bbebd1b75cded01c"
+      },
+      {
+        "id": "arxiv:2503.06300",
+        "first_public_date": "2025-03-08",
+        "version_date": "2025-03-08",
+        "snapshot_history": "verified",
+        "http_status": 200,
+        "fresh_metadata": "verified",
+        "connection": "system default",
+        "abstract_sha256_at_recheck": "dcbebb0f9fa68d6f6655d8da74c9528f9be79d878efe6602a3acd4ccd63763f7"
+      }
+    ],
+    "ideas": 18,
+    "ideas_status": "all unrun",
+    "analysis_sections": 72,
+    "diagnostic_cards": 6,
+    "json_files_parsed": 14,
+    "local_html_links_checked": 87,
+    "html_tables": 29,
+    "archive_other_dates": "unchanged",
+    "selected_cross_day_duplicates": 0,
+    "zotero_parent_attachment_collection": "verified",
+    "zotero_pdf_authors": 4,
+    "download_storage_hash_match": true,
+    "pre_import_consistent_backup": "hash, integrity, foreign keys and absence of imported items verified",
+    "browse_pdfs_downloaded": 0,
+    "reader_math": "strict validator passed",
+    "reader_visuals": "F001/F002/E007 inspected; R004/R023 reference page mapping low confidence",
+    "viewport_visual_check": "Daily, longform and bilingual reader checked at 1440px and 390px; no page overflow, missing images, MathJax errors or page errors. Screenshots inspected. Long formula scrolls locally.",
+    "review": "primary synthesis; independent review degraded; novelty unconfirmed",
+    "layout_checks": [
+      {
+        "name": "daily",
+        "width": 390,
+        "viewport": 390,
+        "documentWidth": 390,
+        "images": [
+          {
+            "src": "../md/longform/2026-12/sscb-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/sscb-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 31,
+        "mathErrors": [],
+        "headings": 128,
+        "tables": 25,
+        "pageErrors": []
+      },
+      {
+        "name": "longform",
+        "width": 390,
+        "viewport": 390,
+        "documentWidth": 390,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 6,
+        "mathErrors": [],
+        "headings": 23,
+        "tables": 4,
+        "pageErrors": []
+      },
+      {
+        "name": "reader",
+        "width": 390,
+        "viewport": 390,
+        "documentWidth": 390,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 209,
+        "mathErrors": [],
+        "headings": 27,
+        "tables": 0,
+        "pageErrors": []
+      },
+      {
+        "name": "daily",
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "images": [
+          {
+            "src": "../md/longform/2026-12/sscb-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/sscb-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 31,
+        "mathErrors": [],
+        "headings": 128,
+        "tables": 25,
+        "pageErrors": []
+      },
+      {
+        "name": "longform",
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 6,
+        "mathErrors": [],
+        "headings": 23,
+        "tables": 4,
+        "pageErrors": []
+      },
+      {
+        "name": "reader",
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 209,
+        "mathErrors": [],
+        "headings": 27,
+        "tables": 0,
+        "pageErrors": []
+      }
+    ],
+    "git_diff_check": "passed",
+    "checked_at": "2026-12-08T23:01:02.914999+08:00"
+  },
+  "git": {
+    "status": "validated_pending_commit_and_push",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "branch": "main",
+    "base_commit": "b7f6b5b4fe2c1e12e405e4204668d6056acfe598",
+    "connectivity": "Use existing local HTTP proxy per command if direct HTTPS fails; no global Git configuration changed"
+  },
+  "completion_status": "validated_pending_commit_and_push",
+  "automation_policy": "Repository and cv automation require all six earliest public versions >=2025; 2025-2026 prioritized; classics background only.",
+  "artifact_sha256": {
+    "docs/md/2026-12-08.md": "8a665edde983f978e088759610255cd5a820c3d9ad8d04e2dd2fb98506a6fed2",
+    "docs/html/2026-12-08.html": "fe138ab446d3ad296c44c0a558fe85fd3ddcc2af034853b7e2b4a98131a26916",
+    "docs/md/longform/2026-12/sscb.md": "1b971c5db9734ee8ca945bfb8c9d5b22e8150b8d723b5b578885de41a432a627",
+    "docs/html/longform/2026-12/sscb.html": "a24e20892834cad4f4b1331bec5647dff7ceda366e2200dd39f130409ab4bfb7",
+    "docs/html/longform/2026-12/sscb-reader.html": "1da70e1cc99b4a4867b55cbdddd624e188a4bae9d1bf9fd084656d3158f97207",
+    "docs/md/longform/2026-12/index.md": "f4e66930878d179d07eef0ae38d1870a84f2d770ab8ca6b560bc8826852b50bc",
+    "docs/index.html": "4020ce04070f8b6eb40127219d9ab30de9a1a492d26cb2325eb60e7f01bc7056",
+    "docs/literature.md": "e6d404a59daed522f8358bfbb31eb699b24be626dc7a4fc1365177696f3c1e6b",
+    "data/monthly_deep_reads/2026-12.json": "a2214088831dc63c7d891df34f510f3b5c377b1516515660469d8ad38094ad1d",
+    "data/daily_browse_notes.json": "44401df19f660be091e40a0077045aa4b93a7a167695eb42f79b30a1b5c9745d",
+    "data/daily_deep_read.json": "1b8e012c65e69a83ca3533bfa918cd707ea787c0a3e790c4814a8acd9420fc91",
+    "data/daily_longform_essays.json": "c03883f7d4715ae60c0b041c0422e99d7b233def98e78c755a8817797890efdf",
+    "data/daily_paper_notes.json": "ed6aa94d60ad6a40da0e97a1584ce0da8b72aef693752b28e1f00afbc0760f48",
+    "data/latest_papers.json": "c8ba35cc9c0907da184ef19b79fc62c8521a327f6acea76a55a94e28022c05ff",
+    "data/feed_history.json": "fc1e18808334197aba1f909392cbf8b05cb87884cbb17eb28464a8a5960bcfb1",
+    "data/daily_batches/2026-12-08.json": "2bb1a3c267273f9466d0b0f836852e6d687b0b6d9dceb052a406054de6344581",
+    "research/selection-log/2026-12-08.json": "4f4b87eafcd336436bcc2216af7f33ce90441fe954f6797e1532194e68883889",
+    "research/aris/2026-12-08.json": "49d11c6433f1a5c9db8d3169aee37e75f1e22f5e5b4fd1756428ce3b5a7b5bf3",
+    "research/aris/2026-12-08-trace.json": "7e5c95528af635499b9911f52a072280b3c95de9b0f351e99093f73fb42e5660",
+    "research/evidence/2026-12-08/primary-sources.json": "56cec7185cdd07bd1ac944717ad70bbb075598d1bb2198bec35d30d30336f436",
+    "docs/md/longform/2026-12/sscb-reader/assets/equations/E007.png": "abeb2d05df1a2105c4e3ed39ed098c1fba9c81e8574050961e96d5771f705b40",
+    "docs/md/longform/2026-12/sscb-reader/assets/F001.png": "b1b7630ca3f940a024ef01af887870a6d8ae4fc6830e73b2adf45a295eb79341",
+    "docs/md/longform/2026-12/sscb-reader/assets/F002.png": "0fea75b2bc3584411abff052a2ca6ee93165e9380f57f4f6c6aacf1ce62810b1",
+    "docs/md/longform/2026-12/sscb-reader/paper.md": "fc77eed592f26bdb033ee03ba641fab1ceab8dff634da863d779066b254c02b3",
+    "docs/md/longform/2026-12/sscb-reader/source_map.json": "312726ce9ea0d2645eacf7f5ef1ab00b4bd59093b3c2863655b8e93001e0f3c4",
+    "docs/md/longform/2026-12/sscb-reader/translation_notes.md": "4b0aa5c1a54a20275638830ac2b3e58ec99a91b7932a73fb3c25900adcba959c"
+  },
+  "last_audit_update": "2026-12-08T23:01:02.914999+08:00"
+}

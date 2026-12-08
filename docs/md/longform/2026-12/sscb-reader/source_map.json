@@ -1,0 +1,1672 @@
+{
+  "paper": {
+    "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
+    "authors": [
+      "Aldridge, Henry J.",
+      "Liaudat, Tobías I.",
+      "Pereyra, Marcelo",
+      "McEwen, Jason D."
+    ],
+    "first_public_date": "2026-05-18",
+    "version": "v1",
+    "pages": 9,
+    "source_type": "pdf-text",
+    "source_path": "https://arxiv.org/pdf/2605.18655v1",
+    "language": "en",
+    "license": "CC BY 4.0",
+    "venue": null,
+    "venue_note": "PDF header: 44th MaxEnt workshop; formal publication/date not independently verified",
+    "sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "order": 1,
+      "original_text": "SELF-SUPERVISED CONFORMAL PREDICTION WITH EQUIVARIANT BOOTSTRAPPING FOR IMAGE UNCERTAINTY QUANTIFICATION",
+      "translation": "用于图像不确定性量化的等变自助法与自监督保形预测",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B001",
+      "html_id": null
+    },
+    {
+      "id": "S002",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "order": 2,
+      "original_text": "Inverse problems are ubiquitous in modern scientific studies and involve recovering an underlying signal from noisy observations often transformed by a measurement operator. These problems are frequently ill-posed, particularly in imaging, leading to multiple plausible solutions and considerable uncertainty in reconstructed images. In fields like the physical and biological sciences, accurate uncertainty quantification (UQ) is critical for trustworthy scientific analyses and confident diagnoses. Current UQ methods for imaging often fall short; they can be inaccurate, or require unavailable or difficult-to-acquire ground truth data for calibration, which can introduce hidden biases due to distribution shifts between calibration and observed data. We introduce a UQ approach that leverages equivariant bootstrapping to generate heuristic coverages by exploiting data symmetries. We then refine these coverages through a conformal prediction calibration step, while crucially employing a self-supervised approach to avoid the need for ground truth calibration data. We demonstrate this method with weak lensing mass-mapping, where we aim to reconstruct the convergence field from shear measurements of distant galaxies weakly-lensed by gravitational fields. Mass-mapping in particular benefits from the self-supervised approach, as simulating calibration data is expensive and relies on specific cosmological models that could introduce biases in downstream cosmological inference tasks.",
+      "translation": "逆问题普遍存在于现代科学研究中，任务是从经过测量算子变换且带噪的观测恢复底层信号。尤其在成像中，这些问题往往不适定，因而存在多个合理解，重建图像具有显著不确定性。在物理和生物科学等领域，准确的不确定性量化（uncertainty quantification，UQ）对可信分析和诊断至关重要。现有成像UQ方法可能不准确，也可能依赖不可得或难以获取的校准真值；校准数据与实际观测的分布偏移还会引入隐性偏差。本文利用数据对称性的equivariant bootstrapping生成启发式覆盖区域，再以conformal prediction校准，并采用自监督方法避免依赖校准真值。作者用弱引力透镜质量制图验证：从遥远星系受到引力场弱透镜作用后的剪切测量恢复会聚场。该任务的校准模拟昂贵且依赖特定宇宙学模型，可能使后续宇宙学推断产生偏差，因此尤其适合这种自监督思路。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B002",
+      "html_id": "abstract1.1"
+    },
+    {
+      "id": "S003",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "order": 3,
+      "original_text": "1. Introduction",
+      "translation": "1. 引言",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B003",
+      "html_id": "S1"
+    },
+    {
+      "id": "S004",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "order": 4,
+      "original_text": "Inverse imaging problems",
+      "translation": "成像逆问题",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B004",
+      "html_id": "S1.SS0.SSS0.Px1"
+    },
+    {
+      "id": "S005",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "order": 5,
+      "original_text": "Inverse imaging is the task of reconstructing an image ${x^{\\star}}\\in\\mathbb{R}^{n}$ from a noisy observation ${y}\\in\\mathbb{R}^{m}$ that is a realisation of some stochastic process usually arising from a noisy acquisition process. We consider linear inverse imaging problems of the form",
+      "translation": "成像逆问题从含噪观测 ${y}\\in\\mathbb{R}^{m}$ 重建图像 ${x^{\\star}}\\in\\mathbb{R}^{n}$；该观测通常来自带噪采集随机过程的一次实现。本文考虑如下线性模型：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B005",
+      "html_id": "S1.SS0.SSS0.Px1.p1.1"
+    },
+    {
+      "id": "E001",
+      "page": 1,
+      "type": "equation",
+      "order": 6,
+      "equation_number": "1",
+      "latex": "{y}=\\mathbf{A}{x^{\\star}}+{\\epsilon},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B006",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S007",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "order": 7,
+      "original_text": "where $\\mathbf{A}\\in\\mathbb{R}^{m\\times n}$ is a forward operator that models our measurement process and ${\\epsilon}\\sim\\mathcal{N}(0,\\Sigma)$ is additive Gaussian noise with covariance matrix $\\Sigma$ . Inverse imaging problems are associated with substantial reconstruction uncertainty due to ill-posed inverse mappings and noisy measurements, which can admit many plausible image reconstructions.",
+      "translation": "其中 $\\mathbf{A}\\in\\mathbb{R}^{m\\times n}$ 建模测量过程，${\\epsilon}\\sim\\mathcal{N}(0,\\Sigma)$ 是协方差为 $\\Sigma$ 的加性高斯噪声。逆映射的不适定性与噪声允许多个合理重建，因此产生显著不确定性。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B007",
+      "html_id": "S1.SS0.SSS0.Px1.p1.2"
+    },
+    {
+      "id": "S008",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "order": 8,
+      "original_text": "Reliable uncertainty quantification (UQ) in high-dimensional inverse problems is critical in imaging domains like medical diagnostics and astronomy, where uncertainty is tied to diagnoses or downstream scientific analysis. Existing UQ methods in inverse imaging problems often generate heuristic uncertainties that lack accuracy guarantees, or require ground truth data for calibration. We present a general method for performing image uncertainty quantification in a self-supervised manner and demonstrate it for the task of dark matter mass-mapping.",
+      "translation": "医学诊断和天文学中的不确定性直接关联诊断或下游科学分析，因而需要可靠的高维UQ。现有方法往往只产生无准确性保证的启发式不确定性，或需要真值校准。本文提出自监督图像UQ方法，并以暗物质质量制图为例。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B008",
+      "html_id": "S1.SS0.SSS0.Px1.p2.1"
+    },
+    {
+      "id": "S009",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "order": 9,
+      "original_text": "High-dimensional uncertainty quantification",
+      "translation": "高维不确定性量化",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B009",
+      "html_id": "S1.SS0.SSS0.Px2"
+    },
+    {
+      "id": "S010",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "type": "paragraph",
+      "order": 10,
+      "original_text": "Despite strong progress with regards to recovering point estimates of ${x^{\\star}}$ , particularly with the advent of modern deep learning frameworks [ 17 ] , estimating accurate and calibrated uncertainties in high dimensions remains a challenge. Existing approaches to UQ are typically formulated with a Bayesian statistical framework. These methods often exploit a physics-based likelihood term and employ different choices of prior models to regularise the ill-posed inverse problem. These priors can rely on simple assumptions like Gaussianity or sparsity in a given wavelet basis, or be data-driven and learned from large datasets of images. In either case, a recent study has shown that, in high dimensions, the probabilities of such models are poorly calibrated when confronted with a frequentist validation test [ 34 ] .",
+      "translation": "虽然对 ${x^{\\star}}$ 的点估计随深度学习而显著进步[17]，高维准确校准仍然困难。常见贝叶斯方法把物理似然与先验结合，对不适定问题进行正则化。先验可假设高斯性、小波稀疏性，也可以从大规模图像数据学习。但近期研究[34]发现：面对频率学验证时，这些高维模型给出的概率可能校准不佳。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B010",
+      "html_id": "S1.SS0.SSS0.Px2.p1.1"
+    },
+    {
+      "id": "S011",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 11,
+      "original_text": "Conformal prediction [ 2 , 1 ] provides a statistically rigorous approach to calibrate uncertainties without assumptions on the error distribution and regardless of reconstruction method. Nevertheless, it relies on the availability of a set of exchangeable ground truth calibration data. In many applications, ground truth data are unavailable, expensive to simulate, or prone to distribution shifts relative to real observations. To ensure robustness in deployment, we must reduce reliance on ground-truth calibration data and move towards self-supervised methods.",
+      "translation": "Conformal prediction[2,1]不依赖误差分布形式或重建方法，为不确定性校准提供统计框架；但它仍需要可交换的真值校准集。真值可能不可得、模拟昂贵，或与实际观测存在分布差异。作者据此主张减少对真值校准的依赖，转向自监督。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B011",
+      "html_id": "S1.SS0.SSS0.Px2.p2.1"
+    },
+    {
+      "id": "S012",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 12,
+      "original_text": "A self-supervised approach to conformal prediction has recently been shown to provide accurate UQ consistent with its supervised counterpart in imaging problems with Gaussian noise statistics [ 8 ] and Poisson noise statistics [ 33 ] . Given only a set of measurements and their reconstructions, the method utilises Stein’s Unbiased Risk Estimator (SURE) [ 29 ] to provide an unbiased estimate of the mean squared error (MSE) between the unknown ground truth and the reconstructed images. Conformal prediction sets are constructed from quantile estimates of the MSE across the set of image reconstructions. Meanwhile, supervised conformalisation procedures have been applied to calibrate heuristic uncertainties, such as in [ 3 , 6 , 14 , 15 ] . Such approaches may generate per-pixel uncertainties and lead to more compact prediction sets.",
+      "translation": "近期工作在高斯噪声[8]和泊松噪声[33]成像中展示了与监督版本一致的自监督保形UQ。它只用测量及其重建，借Stein无偏风险估计（SURE）[29]无偏估计未知真值与重建之间的MSE，再由重建集合上的MSE分位数构造预测集。另一些监督保形方法校准启发式不确定性[3,6,14,15]，能够产生逐像素不确定性并缩小集合。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B012",
+      "html_id": "S1.SS0.SSS0.Px2.p3.1"
+    },
+    {
+      "id": "S013",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 13,
+      "original_text": "Equivariant bootstrapping [ 31 ] provides a framework for generating per-image UQ, independent of the reconstruction method. The approach leverages symmetries in the imaging task to generate compact confidence regions in situations that are highly ill-posed due to large nullspaces of the forward operator. In CARB [ 6 ] , the equivariant bootstrapping approach was combined with a conformal prediction step to calibrate the resulting UQ. However, the method still relies on the availability of a calibration dataset, which may not be possible to obtain in a realistic setting, and no self-supervised approach has been explored.",
+      "translation": "Equivariant bootstrapping[31]提供与重建方法无关的逐图UQ。它利用成像任务的对称性，在前向算子零空间很大、问题高度不适定时生成紧凑置信区域。CARB[6]已将等变自助法与保形步骤结合，但仍需校准真值，而现实中这些真值可能不可获得；作者认为这一组合的自监督版本尚未得到探索。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B013",
+      "html_id": "S1.SS0.SSS0.Px2.p4.1"
+    },
+    {
+      "id": "S014",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "heading",
+      "order": 14,
+      "original_text": "Contributions",
+      "translation": "贡献",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B014",
+      "html_id": "S1.SS0.SSS0.Px3"
+    },
+    {
+      "id": "S015",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 15,
+      "original_text": "Our approach aims to combine the method-agnostic uncertainty quantification of the equivariant bootstrapping with a self-supervised SURE-based conformal prediction step. We follow [ 6 ] in using Risk-Controlling Prediction Sets (RCPS) [ 5 , 3 ] , a conformal prediction approach that provides guaranteed coverage to a user-specified level of error, to calibrate the confidence regions provided by equivariant bootstrapping. Notably, the proposed UQ framework is fully self-supervised, requiring no ground truth calibration data and therefore avoiding distribution shifts. We demonstrate the method for weak gravitational lensing mass-mapping, a cosmological inverse imaging problem that aims to reconstruct the dark matter convergence field from noisy shear observations of distant galaxies. Existing UQ methods for mass-mapping often rely on simulated data for training or calibration, which may introduce hidden biases when exposed to real observations. Our self-supervised approach avoids this issue while providing statistically rigorous uncertainty quantification.",
+      "translation": "本文旨在把等变自助法中不依赖重建方法的不确定性量化，与基于SURE的自监督保形预测步骤结合。沿用[6]，我们采用Risk-Controlling Prediction Sets（RCPS）[5,3]；这种保形预测方法以用户指定的误差水平提供覆盖保证，用于校准等变自助法给出的置信区域。该UQ框架完全自监督，无需真值校准数据，从而避免分布偏移。我们在弱引力透镜质量制图中演示该方法：从遥远星系含噪剪切观测恢复暗物质会聚场。现有质量制图UQ方法常用模拟数据训练或校准，在真实观测上可能引入隐性偏差。我们的自监督方法避免这一问题，同时提供统计严格的不确定性量化。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B015",
+      "html_id": "S1.SS0.SSS0.Px3.p1.1"
+    },
+    {
+      "id": "S016",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "order": 16,
+      "original_text": "We continue this article by introducing the weak gravitational lensing mass-mapping inverse problem in Section 1.1 . In Section 2 we present our proposed self-supervised UQ framework. In Section 3 we demonstrate the method for weak lensing mass-mapping and we conclude with final remarks in Section 4 .",
+      "translation": "下文先在1.1节介绍弱引力透镜质量制图，2节给出UQ框架，3节演示实验，4节总结。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B016",
+      "html_id": "S1.SS0.SSS0.Px3.p2.1"
+    },
+    {
+      "id": "S017",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "heading",
+      "order": 17,
+      "original_text": "1.1 The weak gravitational lensing mass-mapping inverse problem",
+      "translation": "1.1 弱引力透镜质量制图逆问题",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B017",
+      "html_id": "S1.SS1"
+    },
+    {
+      "id": "S018",
+      "page": 2,
+      "pages": [
+        2,
+        3
+      ],
+      "type": "paragraph",
+      "order": 18,
+      "original_text": "We demonstrate our proposed method with a cosmological application based on weak gravitational lensing, which probes the distribution of dark matter from galaxy observations. The photons emitted by these distant galaxies are weakly lensed by the gravitational potential of intervening matter (predominantly dark matter). By measuring the ellipticities of these galaxies, we obtain an estimate of the cosmic shear map, which constitutes the observation of the mass-mapping inverse problem. The convergence map, describing the extent of magnification of an object in that area of the sky, can then be inferred from the observed shear and forms a key component of modern cosmological analyses [ 16 ] . Large scale surveys such as the ongoing Euclid space mission [ 23 ] and the Vera C. Rubin Observatory [ 37 ] will provide vast amounts of data for unprecedented precision levels of cosmological analysis. It is therefore imperative that UQ for weak lensing mass-mapping is accurate to avoid biases in the estimation of cosmological parameters. Existing UQ approaches are often tied to specific sets of cosmological parameters by the training of data-driven prior models on simulated data [ 24 , 35 ] or by performing conformal prediction with a set of simulated calibration data [ 14 , 15 ] . These methods are therefore prone to exhibit hidden biases when exposed to distribution shifts in the observational data. Other mass-mapping methods with UQ do not rely on simulation-trained models, but they rely on simple priors like sparsity in a wavelet domain [ 21 ] or Gaussian assumptions [ 36 ] . These choices of priors are not complex enough to faithfully represent the underlying convergence field and can also provide uncalibrated probabilities.",
+      "translation": "作者以弱引力透镜探测暗物质分布作为应用。遥远星系光子受中间物质（主要是暗物质）的引力势弱透镜作用；测量星系椭率可估计宇宙剪切图，构成质量制图的观测。由剪切推断描述天区放大程度的会聚图，是现代宇宙学分析的重要环节[16]。Euclid[23]与Vera C. Rubin Observatory[37]等巡天提供大量数据，因此UQ误差可能影响宇宙学参数估计。模拟学习先验[24,35]和模拟校准[14,15]均可能绑定特定宇宙学参数，在观测分布改变时产生偏差；小波稀疏[21]或高斯[36]等简单先验虽不依赖模拟训练，也可能不足以真实表达会聚场并导致概率失校准。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B018",
+      "html_id": "S1.SS1.p1.1"
+    },
+    {
+      "id": "S019",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 19,
+      "original_text": "In mass-mapping, we aim to recover the convergence map $\\kappa\\in\\mathbb{R}^{m}$ from the observed shear map $\\gamma\\in\\mathbb{C}^{m}$ . The forward measurement process can be recast as a convolution with a lensing operator in the Fourier domain, along with additive Gaussian noise dependent on the standard deviation of galaxy ellipticities and number of galaxies observed per pixel. Following the formalism of ( 1 ), our inverse problem can be expressed as",
+      "translation": "质量制图由观测剪切图 $\\gamma\\in\\mathbb{C}^{m}$ 恢复会聚图 $\\kappa\\in\\mathbb{R}^{m}$。前向过程是傅里叶域透镜算子的卷积，加上由星系椭率标准差和每像素星系数决定的高斯噪声。按式(1)，得到：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B019",
+      "html_id": "S1.SS1.p2.1"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "type": "equation",
+      "order": 20,
+      "equation_number": "2",
+      "latex": "{\\gamma}=\\mathbf{F}^{-1}\\mathbf{DF}{\\kappa}+{\\epsilon}\\qquad\\text{where}\\qquad\\mathbf{D}=\\frac{k_{x}^{2}-k_{y}^{2}+2ik_{x}k_{y}}{k_{x}^{2}+k_{y}^{2}}.",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B020",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S021",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 21,
+      "original_text": "Here, $\\mathbf{D}$ is our Fourier-domain lensing operator for Cartesian co-ordinates $x,y$ parametrising the sky, $\\mathbf{F}$ and $\\mathbf{F}^{-1}$ are Fourier and inverse Fourier transforms, $k_{x}$ and $k_{y}$ are the Fourier frequencies and $\\epsilon\\sim\\mathcal{CN}(0,\\Sigma)$ with $\\epsilon\\in\\mathbb{C}^{m}$ , where $\\Sigma$ is diagonal. The forward operator, $\\mathbf{A}=\\mathbf{F}^{-1}\\mathbf{DF}$ , is almost full-rank since only the DC Fourier mode is unobservable. For more detail on weak gravitational lensing and mass-mapping, see [ 4 , 16 ] . The classical approach to solving ( 2 ) is known as Kaiser-Squires [ 12 ] and involves simply inverting the lensing operator and applying a smoothing operation. Kaiser-Squires leads to poor reconstructions due to amplification of noise in the inversion resulting in loss of small-scale structure when subsequently smoothed. Research into more advanced reconstruction methods is ongoing; modern approaches typically involve wavelet sparsity regularisation [ 13 , 21 , 19 , 22 , 20 , 28 ] and deep learning [ 10 , 26 , 24 , 35 ] . Our method-agnostic UQ framework provides calibrated uncertainty estimations and complements the ongoing research of powerful reconstruction-methods. For the sake of demonstrating our approach, we use the simple but widely adopted Kaiser-Squires method for reconstruction.",
+      "translation": "$\\mathbf D$ 是天空平面坐标对应的傅里叶透镜算子，$\\mathbf F,\\mathbf F^{-1}$ 分别为傅里叶与逆变换，噪声为对角协方差 $\\Sigma$ 的复高斯噪声。$\\mathbf A=\\mathbf F^{-1}\\mathbf D\\mathbf F$ 几乎满秩，只有DC傅里叶模不可观测。经典Kaiser–Squires[12]先反演透镜算子再平滑；反演放大噪声，平滑又损失小尺度结构。现代方法采用小波稀疏正则[13,21,19,22,20,28]或深度学习[10,26,24,35]。为展示与重建方法无关的UQ，本文采用简单且常用的Kaiser–Squires。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B021",
+      "html_id": "S1.SS1.p2.2"
+    },
+    {
+      "id": "S022",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "order": 22,
+      "original_text": "2. Methodology",
+      "translation": "2. 方法",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B022",
+      "html_id": "S2"
+    },
+    {
+      "id": "S023",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 23,
+      "original_text": "We propose a UQ framework for inverse imaging problems that generates statistically rigorous per-image measures of uncertainty via a self-supervised conformalisation step.",
+      "translation": "作者提出通过自监督保形步骤，为成像逆问题生成具有统计依据的逐图不确定性度量。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B023",
+      "html_id": "S2.p1.1"
+    },
+    {
+      "id": "S024",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 24,
+      "original_text": "By considering a bootstrapping approach, in a method-agnostic framework we can generate compact heuristic per-image uncertainties without requiring training data. Straightforward parametric bootstrapping explores the variability of a reconstruction model for a given image reconstruction. Given some observation ${y}$ , we generate an estimate ${\\hat{x}(y)}$ using our reconstruction method of choice. Then, we generate a set of $N_{B}$ bootstrap observations $\\{{\\tilde{y}_{i}(\\hat{x})}\\}^{N_{B}}_{i=1}$ from our estimator by passing it through the stochastic process $y\\sim P(\\mathbf{A}x^{\\star})$ described by ( 1 ), where $P(\\cdot)$ represents the noise distribution. We pass the bootstrap observations through our chosen reconstruction method to generate $N_{B}$ bootstrap samples $\\{{\\tilde{x}(\\tilde{y}_{i})}\\}^{N_{B}}_{i=1}$ . We then compute a set of non-conformity scores $\\{s({\\tilde{x}}_{i},{\\hat{x}(y)})\\}^{N_{B}}_{i=1}$ between each bootstrap sample and estimator, e.g. whole-image statistics such as the MSE or pixel-wise residuals. By considering the region for which the top $\\alpha$ -quantile has a score $s$ less than $q_{\\alpha}$ , we construct confidence regions $\\mathcal{C}_{\\alpha}({\\hat{x}})=\\{x:s(x,\\hat{x}(y))<q_{\\alpha}\\}$ for $x^{\\star}$ . This serves as a measure of uncertainty for our reconstruction $\\hat{x}(y)$ .",
+      "translation": "采用自助法，可以在不依赖重建方法、无需训练数据的框架内生成紧凑的逐图启发式不确定性。直接参数自助法探索给定图像重建的模型变异。给定观测 ${y}$，用所选重建器得到 ${\\hat{x}(y)}$；再把该估计送入式(1)的随机过程 $y\\sim P(\\mathbf A x^\\star)$，生成 $N_B$ 个自助观测 $\\{\\tilde y_i(\\hat x)\\}_{i=1}^{N_B}$，其中 $P(\\cdot)$ 是噪声分布。把这些观测送入同一重建器，得到 $N_B$ 个自助样本 $\\{\\tilde x(\\tilde y_i)\\}_{i=1}^{N_B}$。计算各自助样本与估计之间的non-conformity scores $\\{s(\\tilde x_i,\\hat x(y))\\}_{i=1}^{N_B}$，例如整图MSE或逐像素残差。取分数低于 $q_\\alpha$ 的顶部 $\\alpha$ 分位区域，构造真图像的置信区域 $\\mathcal C_\\alpha(\\hat x)=\\{x:s(x,\\hat x(y))<q_\\alpha\\}$，作为重建 $\\hat x(y)$ 的不确定性度量。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B024",
+      "html_id": "S2.p2.1"
+    },
+    {
+      "id": "S025",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "order": 25,
+      "original_text": "However, parametric bootstrapping has poor performance in imaging settings due to the bias inherent in bootstrapping from a point estimate, particularly in ill-posed settings. Therefore, we adopt an approach tuned to imaging settings. Equivariant bootstrapping [ 31 ] adapts the parametric approach by leveraging symmetries in the imaging problem, leading to more performant imaging UQ when the problem is ill-posed. Given a set of signals $\\mathcal{X}$ , for which ${x}^{\\star}\\in\\mathcal{X}$ , equivariant bootstrapping exploits the set of invertible transformations $\\mathcal{G}$ that leave $\\mathcal{X}$ invariant, while typically the forward operator $\\mathbf{A}$ or the reconstruction method $\\hat{x}(y)$ are not $\\mathcal{G}$ -equivariant. Transformations $T_{g_{i}}$ are randomly sampled from $\\mathcal{G}$ and applied to our estimator ${\\hat{x}}(y)$ in the process of obtaining a realisation of a bootstrap observation ${\\tilde{y}}_{i}\\sim P(\\mathbf{A}T_{g_{i}}{\\hat{x}})$ . Bootstrap samples are then recovered as ${\\tilde{x}}_{i}=T^{-1}_{g_{i}}{\\hat{x}}({\\tilde{y}}_{i})$ . If $\\mathbf{A}$ is not $\\mathcal{G}$ -equivariant, the transformed forward operators $\\mathbf{A}T_{g_{i}}$ have overlapping but distinct nullspaces, allowing the bootstrap to probe uncertainty beyond what $\\mathbf{A}$ alone can constrain. This requires careful selection of the transformations $\\mathcal{G}$ for the problem at hand. We note that in our self-supervised implementation that follows, we measure error only in the subspace constrained by the forward operator, excluding components in the nullspace of $\\mathbf{A}$ that are unobservable from the measurements. This is not in line with the original motivations behind equivariant bootstrapping to produce UQ inclusive of the nullspace of the forward operator. However, we argue that equivariant bootstrapping exposes the non-equivariance of the chosen reconstruction model under transformations $\\mathcal{G}$ , and thus generates variability in ( 6 ) that better reflects uncertainty than parametric bootstrapping otherwise would.",
+      "translation": "普通参数自助法围绕有偏点估计重复采样，在不适定成像中表现差。等变自助法引入保持信号集合 $\\mathcal X$ 不变的可逆变换集 $\\mathcal G$；前向算子或重建器通常不对此变换等变。随机变换点估计后重新投影与加噪，得 $\\tilde y_i\\sim P(\\mathbf A T_{g_i}\\hat x)$；再重建并逆变换，$\\tilde x_i=T_{g_i}^{-1}\\hat x(\\tilde y_i)$。当 $\\mathbf A$ 不等变时，$\\mathbf A T_{g_i}$ 的零空间重叠但不同，可以探测原算子之外的不确定性，变换须按任务谨慎选择。但作者明确说明：后续自监督分数只测量前向算子约束的子空间，排除了不可观测零空间分量，与等变自助法最初希望覆盖零空间的动机不同。作者认为，暴露重建器的非等变性仍可生成比参数自助法更符合误差的式(6)变异。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B025",
+      "html_id": "S2.p3.1"
+    },
+    {
+      "id": "S026",
+      "page": 3,
+      "pages": [
+        3,
+        4
+      ],
+      "type": "paragraph",
+      "order": 26,
+      "original_text": "To achieve statistically accurate coverages, we calibrate our heuristic confidence regions in a finite-sample setting using Risk-Controlling Prediction Sets (RCPS) [ 5 ] , an advanced conformal prediction method, providing a framework with guaranteed coverage to a user-specified level of error. RCPS has proven successful in previous general imaging applications [ 3 ] and equivariant bootstrapping [ 6 ] . Given some target risk level $\\alpha\\in(0,1)$ and error rate $\\delta\\in(0,1)$ , calibrated prediction sets contain the fraction $1-\\alpha$ of possible predictions with probability $1-\\delta$ . This guarantee requires that calibration and test observations are exchangeable. In our self-supervised setting, where no ground truth is used, this reduces to the requirement that calibration and test observations are drawn from the same measurement distribution. RCPS redefines confidence regions $\\mathcal{C}_{\\alpha}({\\hat{x}})$ obtained from equivariant bootstrapping as $\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}})=\\{x:s(x,{\\hat{x}})<\\lambda q_{\\alpha}\\}$ where $\\lambda\\in\\mathbb{R}_{+}$ is a scalar value adjusted from the RCPS calibration. RCPS seeks to find the smallest $\\lambda$ that scales the prediction set $\\mathcal{C}_{\\lambda;\\alpha}$ to meet its target ( $\\alpha,\\delta$ )-RCPS calibration, that is defined as follows",
+      "translation": "作者以有限样本RCPS[5]校准启发式区域。目标风险 $\\alpha\\in(0,1)$、失败概率 $\\delta\\in(0,1)$ 下，校准集以至少 $1-\\delta$ 的概率实现目标覆盖水平。这需要校准与测试观测可交换；自监督情况下仍要求它们来自相同测量分布。RCPS引入正标量 $\\lambda$，把区域改成 $\\mathcal C_{\\lambda;\\alpha}(\\hat x)=\\{x:s(x,\\hat x)<\\lambda q_\\alpha\\}$，寻找满足下式约束的最小缩放：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B026",
+      "html_id": "S2.p4.1"
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "type": "equation",
+      "order": 27,
+      "equation_number": "3",
+      "latex": "\\mathbb{P}(R(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))\\leq\\alpha)\\geq 1-\\delta,",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B027",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S028",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 28,
+      "original_text": "where $R(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))$ is the risk associated with the set $\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}})$ . This risk is modelled as an expectation of some loss function $R(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))=\\mathbb{E}\\left[L({x}^{\\star},\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))\\right]$ , where the loss $L({x}^{\\star},\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))$ is a monotonic measure of how wrong our prediction sets are. In the case of a whole-image non-conformity score $s({\\cdot,\\hat{x}})$ , such as the MSE, our loss function can be a simple indicator function $L({x}^{\\star},\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))=\\mathds{1}_{x^{\\star}\\notin\\mathcal{C}_{\\lambda;\\alpha}}$ e.g. does the true image lie outside the prediction set $\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}})$ ? An upper confidence bound (UCB) of the risk, $\\widehat{R}^{+}(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))$ , can be estimated from the empirical risk, $\\widehat{R}(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))$ , computed from an empirical distribution of $N_{C}$ losses measured with a set of $N_{C}$ calibration data. Subsequently, $\\lambda$ is tuned to meet the requirement of ( 3 ) via a root-finding algorithm that searches for the smallest $\\lambda$ satisfying the constraint. For a loss that takes binary values $\\{0,1\\}$ , such as ours, the UCB can be precisely derived from an exact binomial result [ 5 , Theorem B.1] , leading to the following UCB",
+      "translation": "风险 $R$ 是损失期望。整图分数可用二值损失 $\\mathds 1_{x^\\star\\notin\\mathcal C_{\\lambda;\\alpha}}$ 表示真图是否落在集合外。由 $N_C$ 个校准损失计算经验风险及其上置信界 $\\widehat R^+$，通过求根搜索满足式(3)的最小 $\\lambda$。二值损失的上界可由精确二项分布结果[5,定理B.1]得到：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B028",
+      "html_id": "S2.p4.2"
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "type": "equation",
+      "order": 29,
+      "equation_number": "4",
+      "latex": "\\widehat{R}^{+}(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))=\\mathrm{sup}\\left\\{R:P\\left(\\mathrm{Binom}(N_{C},R)\\leq\\lceil N_{C}\\widehat{R}(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))\\rceil\\right)\\geq\\delta\\right\\},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B029",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S030",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 30,
+      "original_text": "where $\\lceil\\cdot\\rceil$ denotes the ceiling function. See [ 5 ] for further details on ( 4 ) and UCBs for other loss functions.",
+      "translation": "$\\lceil\\cdot\\rceil$ 表示向上取整；其他损失的UCB及式(4)详见[5]。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B030",
+      "html_id": "S2.p4.3"
+    },
+    {
+      "id": "S031",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 31,
+      "original_text": "By leveraging a generalised form of Stein’s unbiased risk estimate (SURE) [ 29 ] , we can alleviate the requirement of ground truth calibration data for RCPS, yielding an approach for image uncertainty quantification that is fully self-supervised. We consider the non-conformity score",
+      "translation": "借助Stein无偏风险估计（SURE）[29]的广义形式，可以减轻RCPS对真值校准数据的要求，得到完全自监督的图像UQ方法。考虑下面的non-conformity score：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B031",
+      "html_id": "S2.p5.1",
+      "repair_notes": "HTML原始提取含损坏字符“Stein��s”，PDF p4清楚为“Stein’s”。original_text保留提取原样，repair_notes记录这一标点修复；中文不受其影响。"
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "type": "equation",
+      "order": 32,
+      "equation_number": "5",
+      "latex": "s_{\\mathbf{M}}({x}^{\\star},{\\hat{x}}({y}))=\\frac{1}{m}\\|{x}^{\\star}-{\\hat{x}}({y})\\|^{2}_{\\mathbf{M}}=\\frac{1}{m}({x}^{\\star}-{\\hat{x}}({y}))^{\\top}\\mathbf{M}({x}^{\\star}-{\\hat{x}}({y})),",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B032",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S033",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 33,
+      "original_text": "with $\\mathbf{M}$ being a positive semi-definite matrix that allows us to define prediction sets that are more compact and informative for the inverse problem at hand. A natural choice is an approximation of the inverse-covariance of the error ${x}^{\\star}-{\\hat{x}}({y})$ [ 11 ] , such as $\\mathbf{M}=\\mathbf{A}^{\\top}\\mathbf{A}$ , minimising score variability across images and thus yielding compact prediction sets. Consequently, the non-conformity score can be rewritten as",
+      "translation": "半正定矩阵 $\\mathbf M$ 用于让预测集更紧凑且更符合逆问题结构。误差逆协方差的近似[11]是自然选择；文中采用 $\\mathbf M=\\mathbf A^\\top\\mathbf A$，以降低不同图像间分数的变异，于是可改写为：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B033",
+      "html_id": "S2.p5.2"
+    },
+    {
+      "id": "E006",
+      "page": 4,
+      "type": "equation",
+      "order": 34,
+      "equation_number": "6",
+      "latex": "s_{\\mathbf{A}^{\\top}\\mathbf{A}}({x}^{\\star},{\\hat{x}}({y}))=\\frac{1}{m}\\|\\mathbf{A}{x}^{\\star}-\\mathbf{A}{\\hat{x}}({y})\\|^{2}_{2}.",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B034",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S035",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 35,
+      "original_text": "Given our observations are Gaussian distributed $y\\sim\\mathcal{N}(\\mathbf{A}x^{\\star},\\Sigma)$ , we can use the SURE estimator to provide an unbiased estimate of the non-conformity score $s_{\\mathbf{A}^{\\top}\\mathbf{A}}({x}^{\\star},{\\hat{x}}({y}))$ . The SURE expression is the following",
+      "translation": "当观测 $y\\sim\\mathcal N(\\mathbf A x^\\star,\\Sigma)$ 时，作者用下式SURE对式(6)的分数进行无偏估计：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B035",
+      "html_id": "S2.p5.3"
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "type": "equation",
+      "order": 36,
+      "equation_number": "7",
+      "latex": "\\text{SURE}(y)=\\frac{1}{m}\\|y-\\mathbf{A}\\hat{x}(y)\\|_{2}^{2}-\\text{tr}(\\Sigma)+\\frac{2}{m}\\text{tr}\\left(\\Sigma\\frac{\\partial}{\\partial y}\\mathbf{A}\\hat{x}(y)\\right).",
+      "bbox": [
+        160,
+        556,
+        530,
+        585
+      ],
+      "confidence": "high",
+      "image_path": "assets/equations/E007.png",
+      "extraction_id": "B036",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained",
+      "consistency_question": "PDF p4和HTML的式(7)第二项均为-tr(Sigma)，没有1/m；第一项和第三项有1/m，附录式(9)第二项也有1/m。此处保留原式并标为归一化疑点，不擅自修正式子、不声称已核实现。"
+    },
+    {
+      "id": "S037",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 37,
+      "original_text": "The traces in ( 7 ) can be efficiently computed with the Skilling-Hutchinson trace estimator [ 27 , 9 ] , utilising automatic differentiation to compute the necessary gradients in the third term. Additionally, the covariance matrix $\\Sigma$ reduces to a scalar factor $\\sigma^{2}$ outside of the traces when $\\epsilon\\sim\\mathcal{N}(0,\\sigma^{2}\\mathds{1}_{m})$ in our inverse problem ( 1 ), and the trace on the right-hand side becomes a divergence.",
+      "translation": "式(7)迹项可用Skilling–Hutchinson迹估计器[27,9]高效近似，以自动微分计算第三项梯度。各向同性噪声 $\\epsilon\\sim\\mathcal N(0,\\sigma^2\\mathds 1_m)$ 时，$\\sigma^2$ 可移到迹外，右侧迹对应散度。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B037",
+      "html_id": "S2.p5.4"
+    },
+    {
+      "id": "S038",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "order": 38,
+      "original_text": "An alternative is to choose $\\mathbf{M}=\\mathbf{P}=\\mathbf{A}^{\\dagger}\\mathbf{A}$ [ 7 , 30 ] , i.e. the orthogonal projector onto the row space of $\\mathbf{A}$ , where $\\mathbf{A}^{\\dagger}$ denotes the Moore-Penrose pseudoinverse. This score measures error directly in the image-space, while ( 6 ) in the measurement-space. However, for the purpose of conformal prediction whereby we wish to construct prediction sets that are informative and avoid over- and undercoverage, we opt for the score ( 6 ) following [ 8 ] . We provide more detail on this alternative score and its SURE implementation in Appendix A . As noted previously, both scores, approximated with their SURE counterparts, are blind to error in the nullspace of $\\mathbf{A}$ .",
+      "translation": "另一选择为行空间正交投影 $\\mathbf M=\\mathbf P=\\mathbf A^\\dagger\\mathbf A$[7,30]，其中 $\\mathbf A^\\dagger$ 为Moore–Penrose伪逆。它直接测图像空间误差，而式(6)测观测空间误差。为避免过覆盖或欠覆盖并使预测集有信息，作者沿用[8]选式(6)；另一分数与其SURE式见附录A。两个分数及其SURE近似均看不到 $\\mathbf A$ 的零空间误差。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B038",
+      "html_id": "S2.p6.1"
+    },
+    {
+      "id": "S039",
+      "page": 4,
+      "pages": [
+        4,
+        5
+      ],
+      "type": "paragraph",
+      "order": 39,
+      "original_text": "In the context of mass-mapping, shear observations are complex while the SURE formulation ( 7 ) is applicable only to real signals. We thus consider $y=\\gamma\\in\\mathbb{C}^{m}\\mapsto\\mathbb{R}^{2m}$ , i.e. we consider a real field with twice as many dimensions, and $m\\mapsto 2m$ in ( 7 ) accordingly. Additionally, $\\mathbf{A}^{\\top}\\mathbf{A}\\approx\\mathbf{I}$ (up to the unobservable DC mode), so the unnormalised measurement-space score $\\|\\mathbf{A}x^{\\star}-\\mathbf{A}\\hat{x}(y)\\|_{2}^{2}$ is approximately equivalent to the image-space error $\\|x^{\\star}-\\hat{x}(y)\\|^{2}_{2}$ , and the prediction sets constructed from ( 6 ) are approximately equivalent to those constructed from the image-space MSE. In the general setting, our method uses ( 6 ) as the non-conformity score for equivariant bootstrapping and estimates its empirical distribution via SURE ( 7 ) to enable self-supervised RCPS calibration. Our implementation conforms with the DeepInverse library [ 32 ] for easy implementation with other inverse imaging problems and we make our codebase available 1 1 1 https://github.com/astro-informatics/sscb-imaging .",
+      "translation": "在质量制图中，剪切观测为复数，而SURE式(7)只适用于实信号。因此把 $y=\\gamma\\in\\mathbb C^m$ 映到 $\\mathbb R^{2m}$，即使用两倍维数的实场，并在式(7)中以 $2m$ 替换 $m$。此外，除不可观测DC模之外 $\\mathbf A^\\top\\mathbf A\\approx\\mathbf I$，故未归一化观测空间分数 $\\|\\mathbf A x^\\star-\\mathbf A\\hat x(y)\\|_2^2$ 近似图像空间误差 $\\|x^\\star-\\hat x(y)\\|_2^2$，由式(6)构造的集合也近似由图像空间MSE构造的集合。一般情况下，方法用式(6)作为等变自助法的non-conformity score，再用式(7)的SURE估计其经验分布，实现自监督RCPS校准。我们的实现遵循DeepInverse库[32]，方便应用到其他成像逆问题，并公开代码库（原文脚注1）。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B039",
+      "html_id": "S2.p7.1"
+    },
+    {
+      "id": "S040",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "order": 40,
+      "original_text": "3. Experimental Results",
+      "translation": "3. 实验结果",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B040",
+      "html_id": "S3"
+    },
+    {
+      "id": "C001",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "caption",
+      "order": 41,
+      "original_text": "Figure 1: The weak lensing mass-mapping inverse imaging problem. Ground truth corresponds to simulated convergence maps. Noisy shear map observations are visualised in terms of real and imaginary components. The convergence map is reconstructed from the observed shear with Kaiser-Squires.",
+      "translation": "图1：弱透镜质量制图逆问题。真值为模拟会聚图；带噪剪切观测分别显示实部与虚部。由观测剪切用Kaiser–Squires恢复会聚图。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [
+        "F001"
+      ],
+      "extraction_id": "B041",
+      "html_id": "S3.F1"
+    },
+    {
+      "id": "S042",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 42,
+      "original_text": "To demonstrate the approach to weak lensing mass-mapping, we follow the methodology in [ 35 ] to generate a set of $300\\times 300$ pixel mock COSMOS survey [ 25 ] convergence maps based upon the $\\kappa$ TNG suite of convergence map simulations [ 18 ] . We generate mock shear observations by applying the forward process in ( 2 ) to the simulated convergence maps. Rather than following [ 35 ] in applying the realistic spatially varying noise, we simplify our setting and apply a constant Gaussian noise with a standard deviation averaged over the per-pixel standard deviations, and we do not apply the real COSMOS survey mask. Following [ 35 ] , Kaiser-Squires image reconstructions are smoothed with a Gaussian kernel of $\\sigma=1/0.29$ pixels. Our mass-mapping inverse imaging problem is illustrated in Fig. 1 .",
+      "translation": "作者按[35]基于 $\\kappa$TNG模拟库[18]生成 $300\\times300$ 像素的模拟COSMOS巡天[25]会聚图，再用式(2)生成剪切观测。与[35]采用真实空间变化噪声不同，这里以逐像素噪声标准差的均值作为常量高斯噪声标准差，并且不使用真实COSMOS巡天mask。Kaiser–Squires重建按[35]以 $\\sigma=1/0.29$ 像素的高斯核平滑。图1展示该过程。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B042",
+      "html_id": "S3.p1.1"
+    },
+    {
+      "id": "S043",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "order": 43,
+      "original_text": "We follow the implementation of equivariant bootstrapping in [ 6 ] and randomly sample compositions of transformations including vertical and horizontal flips, $90$ degree rotations, and cyclic image shifts of up to 2 pixels in both horizontal and vertical directions. The approach additionally uses low and high frequency shelving filters where frequencies are attenuated to some fixed small fraction of their original value, maintaining the transformation invertibility necessary to recover bootstrap samples. We apply such filters, attenuating frequencies to $5\\%$ of their original amplitude above and below frequency thresholds sampled from a Gaussian distribution tuned to our mass-mapping problem: we sample threshold frequencies centered around $200$ and $350$ , with standard deviations of $50$ . We include a constraint to prevent the low frequency threshold being larger than the high frequency threshold. The geometric transformations leave the convergence field invariant, justified by the statistical isotropy and homogeneity of the field in the flat-sky setting, while the forward operator is not equivariant under these transformations due to its directional dependence. The shelving filters, while relaxing the strict invariance requirement, complement the geometric transformations by probing scale-dependent reconstruction sensitivity and are empirically observed to improve the quality of the generated confidence regions.",
+      "translation": "作者沿用[6]的等变自助实现，随机组合水平/竖直翻转、$90$度旋转和横纵最多2像素的循环平移。还使用高低频shelving filters：把阈值之外的频率衰减为原振幅的 $5\\%$，而非置零，保持变换可逆。低/高阈值分别由中心200/350、标准差50的高斯分布采样，并约束低阈值不大于高阈值。平坦天空近似下的统计各向同性和均匀性支撑几何变换的分布不变性；方向相关的前向算子不等变。频率搁架滤波放宽了严格不变性条件，探测尺度相关重建敏感性；作者经验观察其改善置信区域质量。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B043",
+      "html_id": "S3.p2.1"
+    },
+    {
+      "id": "C002",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "caption",
+      "order": 44,
+      "original_text": "Figure 2: Coverage test performed with and without self-supervised conformalisation with SURE. Unconformalised corresponds to performing only equivariant or parametric bootstrapping.",
+      "translation": "图2：有/无基于SURE的自监督保形校准的覆盖检验。Unconformalised表示仅进行等变或参数自助法。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [
+        "F002"
+      ],
+      "extraction_id": "B044",
+      "html_id": "S3.F2"
+    },
+    {
+      "id": "S045",
+      "page": 5,
+      "pages": [
+        5,
+        6
+      ],
+      "type": "paragraph",
+      "order": 45,
+      "original_text": "We evaluate coverage at confidence levels with increments of 0.01, whereby the proportion of test samples lying within the predicted confidence regions are measured. We randomly select $1000$ mock shear observations to generate $1000$ convergence reconstructions. Our equivariant bootstrapping implementation generates $100$ bootstrap samples per image reconstruction to generate heuristic confidence regions with respect to the non-conformity score ( 6 ), which are then conformalised with RCPS using SURE and error rate $\\delta=0.1$ . The scaling factors $\\lambda$ generated by RCPS for a given confidence level are then tested on a separate test set of $1000$ mock observations. The results of the coverage test are shown in Fig. 2 . The conformalised regions closely track the ideal coverage diagonal. This is notable given that calibration was performed entirely without ground truth data. Deviation above and below the diagonal is permitted by our RCPS formulation ( 3 ), and can be attributed to finite calibration and test set sizes, along with estimator noise inherent to SURE. In the unconformalised setting, equivariant bootstrapping outperforms parametric bootstrapping, which provides negligible coverage across all confidence levels, reflecting its inability to capture adequate reconstruction variability.",
+      "translation": "我们以0.01为步长改变置信水平，测量落在预测区域中的测试样本比例。随机选择1000个模拟剪切观测并产生1000幅会聚重建；每图生成100个等变自助样本，以式(6)得到启发式区域，再用SURE和 $\\delta=0.1$ 的RCPS进行保形校准。对给定置信水平得到的缩放 $\\lambda$，在另1000个模拟观测的测试集上检验。图2展示覆盖检验结果：校准后的区域紧跟理想覆盖对角线，尽管整个校准不使用真值。式(3)的RCPS表述允许曲线偏离对角线上下；偏离可归因于有限校准/测试集和SURE固有估计噪声。未校准时，等变自助法优于在所有置信水平几乎没有覆盖的参数自助法，说明后者不能捕获足够的重建变异。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B045",
+      "html_id": "S3.p3.1"
+    },
+    {
+      "id": "S046",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "heading",
+      "order": 46,
+      "original_text": "4. Conclusion",
+      "translation": "4. 结论",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B046",
+      "html_id": "S4"
+    },
+    {
+      "id": "S047",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "paragraph",
+      "order": 47,
+      "original_text": "We present a general method for performing calibrated UQ in inverse imaging problems that is entirely self-supervised, alleviating the need to rely on ground truth data that may be simulated or difficult to acquire, and agnostic to the choice of reconstruction method. Therefore, our framework not only generates statistically accurate confidence regions but avoids risk of distribution shift between calibration data and observation data. This is achieved by utilising equivariant bootstrapping, which exploits data symmetries to generate heuristic uncertainties, thus avoiding any data-driven approach, and is then calibrated in a self-supervised manner with Stein’s unbiased risk estimate. Our framework differs from [ 8 ] in that our bootstrapping approach generates bootstrap quantiles that vary per-image, providing more compact prediction sets. We demonstrate accurate coverage results for weak gravitational lensing mass-mapping, a cosmological inverse imaging problem used to constrain cosmological parameters. Existing UQ methods in this domain either rely on simulated data tied to specific cosmological models or parameters, or are uncalibrated, and therefore lack robustness when deployed.",
+      "translation": "我们提出一种完全自监督的成像逆问题校准UQ方法，减少对模拟或难以获取真值的依赖，并不绑定重建方法。因此，框架既生成统计准确的置信区域，又避免校准数据与观测数据之间的分布偏移风险。为此，先用数据对称性的等变自助法生成启发式不确定性，从而避免数据驱动方法；再借Stein无偏风险估计进行自监督校准。与[8]不同，本方法的自助分位数因图而异，产生更紧凑的集合。弱引力透镜质量制图实验展示了准确覆盖；该宇宙学逆问题用于约束宇宙学参数。该领域现有UQ方法依赖特定宇宙学模型/参数的模拟，或者未经校准，因此部署时缺少稳健性。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B047",
+      "html_id": "S4.p1.1"
+    },
+    {
+      "id": "S048",
+      "page": 6,
+      "pages": [
+        6,
+        7
+      ],
+      "type": "paragraph",
+      "order": 48,
+      "original_text": "Our approach has several limitations that should guide future work. The calibration step requires access to multiple observations that are exchangeable under the underlying distribution. In our demonstration we assumed access to such observations, whereas in real settings weak lensing mass-mapping will prefer the use of one complete observation of the sky to account for large-scale structures. While shear emulations can be generated from a single observation, such emulations are not necessarily exchangeable with independent samples from the true cosmological distribution, and the impact of this violation on the coverage guarantee warrants further investigation. Furthermore, the framework quantifies uncertainty at the image level (MSE), while existing supervised mass-mapping UQ approaches often provide per-pixel residual uncertainty estimates. More generally, our SURE formulation is blind to error in the nullspace of the forward operator. Therefore, as the rank-deficiency of the forward operator grows, there is greater possibility of underestimating the error in our reconstructions. This is not an issue for mass-mapping where our forward operator is almost full-rank, however in other inverse imaging problems this can become a more significant issue. A self-supervised framework for UQ in severely rank-deficient settings must address the insensitivity of the score to error in the nullspace. Additionally, the computational cost of generating many bootstrap samples favours fast reconstruction techniques, but conversely highlights the importance of continuing the development of efficient reconstruction algorithms. Beyond these limitations, the framework could be extended to support other noise models using generalized SURE formulations [ 7 ] .",
+      "translation": "作者列出限制。校准仍需多个在底层分布下可交换的观测；真实弱透镜通常希望用一整片天空以保留大尺度结构，从同一天区仿制观测未必与独立宇宙学样本可交换，其对保证的影响待研究。框架目前量化整图MSE，不是监督方法常用的逐像素残差。SURE看不到前向算子零空间误差，秩亏越大，低估总重建误差的机会越大；质量制图几乎满秩，因此此例不突出这一问题，其他逆问题可能更严重。严重秩亏下的自监督UQ必须处理该盲区。大量自助样本还使框架偏向快速重建器；其他噪声模型可考虑广义SURE[7]。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B048",
+      "html_id": "S4.p2.1"
+    },
+    {
+      "id": "S049",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "heading",
+      "order": 49,
+      "original_text": "Appendix A Image-space Score",
+      "translation": "附录A 图像空间分数",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B049",
+      "html_id": "A1"
+    },
+    {
+      "id": "S050",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 50,
+      "original_text": "Choosing $\\mathbf{M}=\\mathbf{P}=\\mathbf{A}^{\\dagger}\\mathbf{A}$ , since $\\mathbf{P}$ is an orthogonal projector ( $\\mathbf{P}^{2}=\\mathbf{P}$ , $\\mathbf{P}^{\\top}=\\mathbf{P}$ ), the non-conformity score can be rewritten as",
+      "translation": "取 $\\mathbf M=\\mathbf P=\\mathbf A^\\dagger\\mathbf A$。因 $\\mathbf P$ 为正交投影，即 $\\mathbf P^2=\\mathbf P$ 且 $\\mathbf P^\\top=\\mathbf P$，分数可改写如下：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B050",
+      "html_id": "A1.p1.1"
+    },
+    {
+      "id": "E008",
+      "page": 7,
+      "type": "equation",
+      "order": 51,
+      "equation_number": "8",
+      "latex": "s_{\\mathbf{P}}({x}^{\\star},{\\hat{x}}({y}))=\\frac{1}{m}\\|\\mathbf{P}{x}^{\\star}-\\mathbf{P}{\\hat{x}}({y})\\|^{2}_{2}=\\frac{1}{m}\\|\\mathbf{A}^{\\dagger}\\mathbf{A}{x}^{\\star}-\\mathbf{A}^{\\dagger}\\mathbf{A}{\\hat{x}}({y})\\|^{2}_{2},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B051",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S052",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 52,
+      "original_text": "leading to the SURE expression",
+      "translation": "由此得到如下SURE表达式：",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B052",
+      "html_id": "A1.p1.2"
+    },
+    {
+      "id": "E009",
+      "page": 7,
+      "type": "equation",
+      "order": 53,
+      "equation_number": "9",
+      "latex": "\\text{SURE}(y)=\\frac{1}{m}\\|\\mathbf{A}^{\\dagger}(\\mathbf{A}\\hat{x}(y)-y)\\|^{2}_{2}-\\frac{1}{m}\\text{tr}\\left((\\mathbf{A}^{\\dagger})^{\\top}\\mathbf{A}^{\\dagger}\\Sigma\\right)+\\frac{2}{m}\\text{tr}\\left(\\Sigma\\frac{\\partial}{\\partial y}((\\mathbf{A}^{\\dagger})^{\\top}\\mathbf{A}^{\\dagger}\\mathbf{A}\\hat{x}(y))\\right).",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B053",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "S054",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "order": 54,
+      "original_text": "In the context of mass-mapping, our forward operator $\\mathbf{A}=\\mathbf{F}^{-1}\\mathbf{DF}$ has pseudoinverse $\\mathbf{A}^{\\dagger}=\\mathbf{A}^{\\ast}$ . Otherwise, if no closed-form solution exists, $\\mathbf{A}^{\\dagger}$ may be computed using singular vector decomposition, or its operation can be formulated as an optimisation problem. Additionally, the adjoint $(\\mathbf{A}^{\\dagger})^{\\top}$ can be computed via automatic differentiation 2 2 2 As implemented in the DeepInverse library: https://deepinv.github.io/deepinv/api/stubs/deepinv.physics.adjoint_function.html .",
+      "translation": "质量制图的 $\\mathbf A=\\mathbf F^{-1}\\mathbf D\\mathbf F$ 满足 $\\mathbf A^\\dagger=\\mathbf A^\\ast$。其他算子若无闭式伪逆，可用奇异值分解计算，或把伪逆作用写成优化问题；其伴随 $(\\mathbf A^\\dagger)^\\top$ 可用自动微分计算。作者脚注指向DeepInverse的adjoint_function文档。",
+      "confidence": "high",
+      "bbox": null,
+      "refs": [],
+      "extraction_id": "B054",
+      "html_id": "A1.p1.3"
+    },
+    {
+      "id": "R001",
+      "page": 7,
+      "type": "note",
+      "order": 55,
+      "original_text": "[1] A. N. Angelopoulos, R. F. Barber, and S. Bates (2024) Theoretical foundations of conformal prediction . arXiv preprint arXiv:2411.11824 . Cited by: §1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 106
+    },
+    {
+      "id": "R002",
+      "page": 7,
+      "type": "note",
+      "order": 56,
+      "original_text": "[2] A. N. Angelopoulos and S. Bates (2022) A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification . arXiv preprint arXiv:2107.07511 . External Links: Document Cited by: §1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 186
+    },
+    {
+      "id": "R003",
+      "page": 7,
+      "type": "note",
+      "order": 57,
+      "original_text": "[3] A. N. Angelopoulos, A. P. Kohli, S. Bates, M. Jordan, J. Malik, T. Alshaabi, S. Upadhyayula, and Y. Romano (2022) Image-to-Image Regression with Distribution-Free Uncertainty Quantification and Applications in Imaging . In Proceedings of the 39th International Conference on Machine Learning , pp. 717–730 . External Links: ISSN 2640-3498 Cited by: §1 , §1 , §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 334
+    },
+    {
+      "id": "R004",
+      "page": 7,
+      "type": "note",
+      "order": 58,
+      "original_text": "[4] M. Bartelmann and P. Schneider (2001) Weak Gravitational Lensing . Physics Reports 340 ( 4-5 ), pp. 291–472 . External Links: astro-ph/9912508 , ISSN 03701573 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 0
+    },
+    {
+      "id": "R005",
+      "page": 8,
+      "type": "note",
+      "order": 59,
+      "original_text": "[5] S. Bates, A. Angelopoulos, L. Lei, J. Malik, and M. Jordan (2021) Distribution-free, Risk-controlling Prediction Sets . Association for Computing Machinery 68 ( 6 ), pp. 43:1–43:34 . External Links: ISSN 0004-5411 , Document Cited by: §1 , §2 , §2 , §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 85
+    },
+    {
+      "id": "R006",
+      "page": 7,
+      "type": "note",
+      "order": 60,
+      "original_text": "[6] M. Cherif, T. I. Liaudat, J. Kern, C. Kervazo, and J. Bobin (2024) Uncertainty quantification for fast reconstruction methods using augmented equivariant bootstrap: Application to radio interferometry . In NEURIPS 2024 ML4PS : Machine Learning and the Physical Sciences Workshop , Cited by: §1 , §1 , §1 , §2 , §3 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 297
+    },
+    {
+      "id": "R007",
+      "page": 9,
+      "type": "note",
+      "order": 61,
+      "original_text": "[7] Y. C. Eldar (2009) Generalized SURE for Exponential Families: Applications to Regularization . IEEE Transactions on Signal Processing 57 ( 2 ), pp. 471–481 . External Links: ISSN 1941-0476 , Document Cited by: §2 , §4 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 140
+    },
+    {
+      "id": "R008",
+      "page": 7,
+      "type": "note",
+      "order": 62,
+      "original_text": "[8] J. M. Everink, B. T. Amougou, and M. Pereyra (2025) Self-supervised Conformal Prediction for Uncertainty Quantification in Imaging Problems . In Scale Space and Variational Methods in Computer Vision , pp. 108–118 . External Links: Document , ISBN 978-3-031-92366-1 Cited by: §1 , §2 , §4 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 221
+    },
+    {
+      "id": "R009",
+      "page": 9,
+      "type": "note",
+      "order": 63,
+      "original_text": "[9] M.F. Hutchinson (1989) A Stochastic Estimator of the Trace of the Influence Matrix for Laplacian Smoothing Splines . Communications in Statistics - Simulation and Computation 18 ( 3 ), pp. 1059–1076 . External Links: ISSN 0361-0918 , Document Cited by: §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 188
+    },
+    {
+      "id": "R010",
+      "page": 8,
+      "type": "note",
+      "order": 64,
+      "original_text": "[10] N. Jeffrey, F. Lanusse, O. Lahav, and J. Starck (2020) Deep learning dark matter map reconstructions from DES SV weak lensing data . Monthly Notices of the Royal Astronomical Society 492 ( 4 ), pp. 5023–5029 . External Links: ISSN 0035-8711 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 164
+    },
+    {
+      "id": "R011",
+      "page": 9,
+      "type": "note",
+      "order": 65,
+      "original_text": "[11] C. Johnstone and B. Cox (2021) Conformal uncertainty sets for robust optimization . In Proceedings of the Tenth Symposium on Conformal and Probabilistic Prediction and Applications , pp. 72–90 . External Links: ISSN 2640-3498 Cited by: §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 149
+    },
+    {
+      "id": "R012",
+      "page": 8,
+      "type": "note",
+      "order": 66,
+      "original_text": "[12] N. Kaiser and G. Squires (1993) Mapping the Dark Matter with Weak Gravitational Lensing . The Astrophysical Journal 404 , pp. 441 . External Links: ISSN 0004-637X , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 85
+    },
+    {
+      "id": "R013",
+      "page": 8,
+      "type": "note",
+      "order": 67,
+      "original_text": "[13] F. Lanusse, J.-L. Starck, A. Leonard, and S. Pires (2016) High resolution weak lensing mass mapping combining shear and flexion . Astronomy & Astrophysics 591 , pp. A2 . External Links: ISSN 0004-6361, 1432-0746 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 135
+    },
+    {
+      "id": "R014",
+      "page": 7,
+      "type": "note",
+      "order": 68,
+      "original_text": "[14] H. Leterme, J. Fadili, and J.-L. Starck (2025) Distribution-free uncertainty quantification for inverse problems: Application to weak lensing mass mapping . Astronomy & Astrophysics 694 , pp. A267 . External Links: ISSN 0004-6361, 1432-0746 , Document Cited by: §1 , §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 126
+    },
+    {
+      "id": "R015",
+      "page": 8,
+      "type": "note",
+      "order": 69,
+      "original_text": "[15] H. Leterme, A. Tersenov, J. Fadili, and J. Starck (2026) A plug-and-play approach with fast uncertainty quantification for weak lensing mass mapping . arXiv . External Links: 2603.22006 , Document Cited by: §1 , §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 134
+    },
+    {
+      "id": "R016",
+      "page": 8,
+      "type": "note",
+      "order": 70,
+      "original_text": "[16] R. Mandelbaum (2018) Weak Lensing for Precision Cosmology . Annual Review of Astronomy and Astrophysics 56 , pp. 393–433 . External Links: ISSN 0066-4146 , Document Cited by: §1.1 , §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 73
+    },
+    {
+      "id": "R017",
+      "page": 7,
+      "type": "note",
+      "order": 71,
+      "original_text": "[17] G. Ongie, A. Jalal, C. A. Metzler, R. G. Baraniuk, A. G. Dimakis, and R. Willett (2020) Deep Learning Techniques for Inverse Problems in Imaging . IEEE Journal on Selected Areas in Information Theory 1 ( 1 ), pp. 39–56 . External Links: ISSN 2641-8770 , Document Cited by: §1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 176
+    },
+    {
+      "id": "R018",
+      "page": 9,
+      "type": "note",
+      "order": 72,
+      "original_text": "[18] K. Osato, J. Liu, and Z. Haiman (2021) $\\kappa$ TNG: effect of baryonic processes on weak lensing with IllustrisTNG simulations . Monthly Notices of the Royal Astronomical Society 502 ( 4 ), pp. 5593–5602 . External Links: ISSN 0035-8711 , Document Cited by: §3 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 151
+    },
+    {
+      "id": "R019",
+      "page": 8,
+      "type": "note",
+      "order": 73,
+      "original_text": "[19] M. A. Price, X. Cai, J. D. McEwen, M. Pereyra, T. D. Kitching, and LSST Dark Energy Science Collaboration (2020) Sparse Bayesian mass mapping with uncertainties: local credible intervals . Monthly Notices of the Royal Astronomical Society 492 ( 1 ), pp. 394–404 . External Links: ISSN 0035-8711 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 209
+    },
+    {
+      "id": "R020",
+      "page": 8,
+      "type": "note",
+      "order": 74,
+      "original_text": "[20] M. A. Price, J. D. McEwen, X. Cai, T. D. Kitching, C. G. R. Wallis, and (for the LSST Dark Energy Science Collaboration) (2021) Sparse Bayesian mass mapping with uncertainties: hypothesis testing of structure . Monthly Notices of the Royal Astronomical Society 506 ( 3 ), pp. 3678–3690 . External Links: ISSN 0035-8711, 1365-2966 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 239
+    },
+    {
+      "id": "R021",
+      "page": 8,
+      "type": "note",
+      "order": 75,
+      "original_text": "[21] M. A. Price, J. D. McEwen, X. Cai, and T. D. Kitching (for the LSST Dark Energy Science Collaboration) (2019) Sparse Bayesian mass mapping with uncertainties: peak statistics and feature locations . Monthly Notices of the Royal Astronomical Society 489 ( 3 ), pp. 3236–3250 . External Links: ISSN 0035-8711, 1365-2966 , Document Cited by: §1.1 , §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 241
+    },
+    {
+      "id": "R022",
+      "page": 8,
+      "type": "note",
+      "order": 76,
+      "original_text": "[22] M. A. Price, J. D. McEwen, L. Pratley, and T. D. Kitching (2020) Sparse Bayesian mass-mapping with uncertainties: Full sky observations on the celestial sphere . Monthly Notices of the Royal Astronomical Society 500 ( 4 ), pp. 5436–5452 . External Links: ISSN 0035-8711, 1365-2966 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 223
+    },
+    {
+      "id": "R023",
+      "page": 7,
+      "type": "note",
+      "order": 77,
+      "original_text": "[23] R. Laureijs et al. (2011) Euclid Definition Study Report . arXiv . External Links: 1110.3193 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "low",
+      "refs": [],
+      "page_match_score": 0
+    },
+    {
+      "id": "R024",
+      "page": 8,
+      "type": "note",
+      "order": 78,
+      "original_text": "[24] B. Remy, F. Lanusse, N. Jeffrey, J. Liu, J.-L. Starck, K. Osato, and T. Schrabback (2023) Probabilistic mass-mapping with neural score estimation . Astronomy & Astrophysics 672 , pp. A51 . External Links: ISSN 0004-6361, 1432-0746 , Document Cited by: §1.1 , §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 124
+    },
+    {
+      "id": "R025",
+      "page": 9,
+      "type": "note",
+      "order": 79,
+      "original_text": "[25] N. Scoville, R. G. Abraham, H. Aussel, J. E. Barnes, A. Benson, A. W. Blain, D. Calzetti, A. Comastri, P. Capak, C. Carilli, J. E. Carlstrom, C. M. Carollo, J. Colbert, E. Daddi, R. S. Ellis, M. Elvis, S. P. Ewald, M. Fall, A. Franceschini, M. Giavalisco, W. Green, R. E. Griffiths, L. Guzzo, G. Hasinger, C. Impey, J.-P. Kneib, J. Koda, A. Koekemoer, O. Lefevre, S. Lilly, C. T. Liu, H. J. McCracken, R. Massey, Y. Mellier, S. Miyazaki, B. Mobasher, J. Mould, C. Norman, A. Refregier, A. Renzini, J. Rhodes, M. Rich, D. B. Sanders, D. Schiminovich, E. Schinnerer, M. Scodeggio, K. Sheth, P. L. Shopbell, Y. Taniguchi, N. D. Tyson, C. M. Urry, L. Van Waerbeke, P. Vettolani, S. D. M. White, and L. Yan (2007) COSMOS: Hubble Space Telescope Observations . The Astrophysical Journal Supplement Series 172 ( 1 ), pp. 38–45 . External Links: ISSN 0067-0049 , Document Cited by: §3 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 697
+    },
+    {
+      "id": "R026",
+      "page": 8,
+      "type": "note",
+      "order": 80,
+      "original_text": "[26] M. Shirasaki, K. Moriwaki, T. Oogi, N. Yoshida, S. Ikeda, and T. Nishimichi (2021) Noise reduction for weak lensing mass mapping: an application of generative adversarial networks to Subaru Hyper Suprime-Cam first-year data . Monthly Notices of the Royal Astronomical Society 504 ( 2 ), pp. 1825–1839 . External Links: ISSN 0035-8711, 1365-2966 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 316
+    },
+    {
+      "id": "R027",
+      "page": 9,
+      "type": "note",
+      "order": 81,
+      "original_text": "[27] J. Skilling (1989) The Eigenvalues of Mega-dimensional Matrices . In Maximum Entropy and Bayesian Methods: Cambridge, England, 1988 , J. Skilling (Ed.) , pp. 455–466 . External Links: Document , ISBN 978-94-015-7860-8 Cited by: §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 146
+    },
+    {
+      "id": "R028",
+      "page": 8,
+      "type": "note",
+      "order": 82,
+      "original_text": "[28] J.-L. Starck, K. E. Themelis, N. Jeffrey, A. Peel, and F. Lanusse (2021) Weak-lensing mass reconstruction using sparsity and a Gaussian random field . Astronomy & Astrophysics 649 , pp. A99 . External Links: ISSN 0004-6361, 1432-0746 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 161
+    },
+    {
+      "id": "R029",
+      "page": 7,
+      "type": "note",
+      "order": 83,
+      "original_text": "[29] C. M. Stein (1981) Estimation of the Mean of a Multivariate Normal Distribution . The Annals of Statistics 9 ( 6 ), pp. 1135–1151 . External Links: ISSN 0090-5364, 2168-8966 , Document Cited by: §1 , §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 99
+    },
+    {
+      "id": "R030",
+      "page": 9,
+      "type": "note",
+      "order": 84,
+      "original_text": "[30] J. Tachella, M. Davies, and L. Jacques (2025) UNSURE: self-supervised learning with Unknown Noise level and Stein’s Unbiased Risk Estimate . arXiv preprint arXiv:2409.01985 . External Links: Document Cited by: §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 163
+    },
+    {
+      "id": "R031",
+      "page": 8,
+      "type": "note",
+      "order": 85,
+      "original_text": "[31] J. Tachella and M. Pereyra (2024) Equivariant Bootstrapping for Uncertainty Quantification in Imaging Inverse Problems: 27th International Conference on Artificial Intelligence and Statistics 2024 . Proceedings of Machine Learning Research 238 , pp. 4141–4149 . Cited by: §1 , §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 261
+    },
+    {
+      "id": "R032",
+      "page": 9,
+      "type": "note",
+      "order": 86,
+      "original_text": "[32] J. Tachella, M. Terris, S. Hurault, A. Wang, L. Davy, J. Scanvic, V. Sechaud, R. Vo, T. Moreau, T. Davies, D. Chen, N. Laurent, B. Monroy, J. Dong, Z. Hu, M. Nguyen, F. Sarron, P. Weiss, P. Escande, M. Massias, T. Modrzyk, B. Levac, T. I. Liaudat, M. Song, J. Hertrich, S. Neumayer, and G. Schramm (2025) DeepInverse: a python package for solving imaging inverse problems with deep learning . Journal of Open Source Software 10 ( 115 ), pp. 8923 . External Links: Document , Link Cited by: §2 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 399
+    },
+    {
+      "id": "R033",
+      "page": 7,
+      "type": "note",
+      "order": 87,
+      "original_text": "[33] B. Tamo Amougou, M. Pereyra, and B. Pascal (2025) Self-supervised conformal prediction for uncertainty quantification in Poisson imaging problems . In Proceedings of IEEE Statistical Signal Processing Workshop , Cited by: §1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 196
+    },
+    {
+      "id": "R034",
+      "page": 7,
+      "type": "note",
+      "order": 88,
+      "original_text": "[34] D. Y. W. Thong, C. K. Mbakam, and M. Pereyra (2024) Do Bayesian imaging methods report trustworthy probabilities? . arXiv preprint arXiv:2405.08179 . External Links: Document Cited by: §1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 131
+    },
+    {
+      "id": "R035",
+      "page": 8,
+      "type": "note",
+      "order": 89,
+      "original_text": "[35] J. J. Whitney, T. I. Liaudat, M. A. Price, M. Mars, and J. D. McEwen (2025) Generative modelling for mass-mapping with fast uncertainty quantification . Monthly Notices of the Royal Astronomical Society 542 ( 3 ), pp. 2464–2479 . External Links: ISSN 0035-8711 , Document Cited by: §1.1 , §1.1 , §3 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 177
+    },
+    {
+      "id": "R036",
+      "page": 8,
+      "type": "note",
+      "order": 90,
+      "original_text": "[36] N. Wiener (1949) Extrapolation, Interpolation, and Smoothing of Stationary Time Series: With Engineering Applications . The MIT Press . External Links: Document , ISBN 978-0-262-25719-0 Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 119
+    },
+    {
+      "id": "R037",
+      "page": 8,
+      "type": "note",
+      "order": 91,
+      "original_text": "[37] Ž. Ivezić et al. (2019) LSST: from Science Drivers to Reference Design and Anticipated Data Products . The Astrophysical Journal 873 ( 2 ), pp. 111 . External Links: 0805.2366 , ISSN 0004-637X, 1538-4357 , Document Cited by: §1.1 .",
+      "translation": "书目专名保留原文。",
+      "confidence": "high",
+      "refs": [],
+      "page_match_score": 112
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "E001",
+        "S007",
+        "S008",
+        "S009",
+        "S010"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S010",
+        "S011",
+        "S012",
+        "S013",
+        "S014",
+        "S015",
+        "S016",
+        "S017",
+        "S018"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S018",
+        "S019",
+        "E002",
+        "S021",
+        "S022",
+        "S023",
+        "S024",
+        "S025",
+        "S026"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S026",
+        "E003",
+        "S028",
+        "E004",
+        "S030",
+        "S031",
+        "E005",
+        "S033",
+        "E006",
+        "S035",
+        "E007",
+        "S037",
+        "S038",
+        "S039"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S039",
+        "S040",
+        "C001",
+        "S042",
+        "S043",
+        "S045"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "C002",
+        "S045",
+        "S046",
+        "S047",
+        "S048"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S048",
+        "S049",
+        "S050",
+        "E008",
+        "S052",
+        "E009",
+        "S054",
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R006",
+        "R008",
+        "R014",
+        "R017",
+        "R023",
+        "R029",
+        "R033",
+        "R034"
+      ]
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "R005",
+        "R010",
+        "R012",
+        "R013",
+        "R015",
+        "R016",
+        "R019",
+        "R020",
+        "R021",
+        "R022",
+        "R024",
+        "R026",
+        "R028",
+        "R031",
+        "R035",
+        "R036",
+        "R037"
+      ]
+    },
+    {
+      "page": 9,
+      "block_ids": [
+        "R007",
+        "R009",
+        "R011",
+        "R018",
+        "R025",
+        "R027",
+        "R030",
+        "R032"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 1,
+      "type": "equation",
+      "order": 6,
+      "equation_number": "1",
+      "latex": "{y}=\\mathbf{A}{x^{\\star}}+{\\epsilon},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B006",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "type": "equation",
+      "order": 20,
+      "equation_number": "2",
+      "latex": "{\\gamma}=\\mathbf{F}^{-1}\\mathbf{DF}{\\kappa}+{\\epsilon}\\qquad\\text{where}\\qquad\\mathbf{D}=\\frac{k_{x}^{2}-k_{y}^{2}+2ik_{x}k_{y}}{k_{x}^{2}+k_{y}^{2}}.",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B020",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "type": "equation",
+      "order": 27,
+      "equation_number": "3",
+      "latex": "\\mathbb{P}(R(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))\\leq\\alpha)\\geq 1-\\delta,",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B027",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "type": "equation",
+      "order": 29,
+      "equation_number": "4",
+      "latex": "\\widehat{R}^{+}(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))=\\mathrm{sup}\\left\\{R:P\\left(\\mathrm{Binom}(N_{C},R)\\leq\\lceil N_{C}\\widehat{R}(\\mathcal{C}_{\\lambda;\\alpha}({\\hat{x}}))\\rceil\\right)\\geq\\delta\\right\\},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B029",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "type": "equation",
+      "order": 32,
+      "equation_number": "5",
+      "latex": "s_{\\mathbf{M}}({x}^{\\star},{\\hat{x}}({y}))=\\frac{1}{m}\\|{x}^{\\star}-{\\hat{x}}({y})\\|^{2}_{\\mathbf{M}}=\\frac{1}{m}({x}^{\\star}-{\\hat{x}}({y}))^{\\top}\\mathbf{M}({x}^{\\star}-{\\hat{x}}({y})),",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B032",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E006",
+      "page": 4,
+      "type": "equation",
+      "order": 34,
+      "equation_number": "6",
+      "latex": "s_{\\mathbf{A}^{\\top}\\mathbf{A}}({x}^{\\star},{\\hat{x}}({y}))=\\frac{1}{m}\\|\\mathbf{A}{x}^{\\star}-\\mathbf{A}{\\hat{x}}({y})\\|^{2}_{2}.",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B034",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "type": "equation",
+      "order": 36,
+      "equation_number": "7",
+      "latex": "\\text{SURE}(y)=\\frac{1}{m}\\|y-\\mathbf{A}\\hat{x}(y)\\|_{2}^{2}-\\text{tr}(\\Sigma)+\\frac{2}{m}\\text{tr}\\left(\\Sigma\\frac{\\partial}{\\partial y}\\mathbf{A}\\hat{x}(y)\\right).",
+      "bbox": [
+        160,
+        556,
+        530,
+        585
+      ],
+      "confidence": "high",
+      "image_path": "assets/equations/E007.png",
+      "extraction_id": "B036",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained",
+      "consistency_question": "PDF p4和HTML的式(7)第二项均为-tr(Sigma)，没有1/m；第一项和第三项有1/m，附录式(9)第二项也有1/m。此处保留原式并标为归一化疑点，不擅自修正式子、不声称已核实现。"
+    },
+    {
+      "id": "E008",
+      "page": 7,
+      "type": "equation",
+      "order": 51,
+      "equation_number": "8",
+      "latex": "s_{\\mathbf{P}}({x}^{\\star},{\\hat{x}}({y}))=\\frac{1}{m}\\|\\mathbf{P}{x}^{\\star}-\\mathbf{P}{\\hat{x}}({y})\\|^{2}_{2}=\\frac{1}{m}\\|\\mathbf{A}^{\\dagger}\\mathbf{A}{x}^{\\star}-\\mathbf{A}^{\\dagger}\\mathbf{A}{\\hat{x}}({y})\\|^{2}_{2},",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B051",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    },
+    {
+      "id": "E009",
+      "page": 7,
+      "type": "equation",
+      "order": 53,
+      "equation_number": "9",
+      "latex": "\\text{SURE}(y)=\\frac{1}{m}\\|\\mathbf{A}^{\\dagger}(\\mathbf{A}\\hat{x}(y)-y)\\|^{2}_{2}-\\frac{1}{m}\\text{tr}\\left((\\mathbf{A}^{\\dagger})^{\\top}\\mathbf{A}^{\\dagger}\\Sigma\\right)+\\frac{2}{m}\\text{tr}\\left(\\Sigma\\frac{\\partial}{\\partial y}((\\mathbf{A}^{\\dagger})^{\\top}\\mathbf{A}^{\\dagger}\\mathbf{A}\\hat{x}(y))\\right).",
+      "bbox": null,
+      "confidence": "high",
+      "image_path": null,
+      "extraction_id": "B053",
+      "verification": "Official HTML LaTeX compared visually with PDF pages 1,3,4,7; original equation retained"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 5,
+      "caption_id": "C001",
+      "image_path": "assets/F001.png",
+      "bbox": [
+        70,
+        74,
+        529,
+        178
+      ],
+      "placed_after": "S042",
+      "alt_text": "弱透镜模拟观测与重建",
+      "crop_status": "PDF crop; contact-sheet visually inspected; axes, legends and labels complete"
+    },
+    {
+      "id": "F002",
+      "page": 6,
+      "caption_id": "C002",
+      "image_path": "assets/F002.png",
+      "bbox": [
+        153,
+        76,
+        445,
+        363
+      ],
+      "placed_after": "S045",
+      "alt_text": "预测置信水平与经验覆盖",
+      "crop_status": "PDF crop; contact-sheet visually inspected; axes, legends and labels complete"
+    }
+  ],
+  "tables": [],
+  "glossary": [
+    {
+      "term": "uncertainty quantification (UQ)",
+      "translation": "不确定性量化",
+      "note": "表示估计不确定程度；解决只给点预测的问题。可由样本/集合表达；去掉后无风险说明，先验共同错时仍可能虚假确信。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "equivariant bootstrapping",
+      "translation": "等变自助法",
+      "note": "变换点估计、重新测量/重建、逆变换；用任务对称性揭示重建器敏感性。去变换退化为参数自助；变换不保分布或生成器共同偏差时失败。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "conformal prediction",
+      "translation": "保形预测",
+      "note": "以校准分数选集合阈值；弥补未经检验的不确定性。去校准只剩启发式集合；分布不交换、分数漏掉目标误差时失效。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "Risk-Controlling Prediction Sets (RCPS)",
+      "translation": "风险控制预测集",
+      "note": "用经验风险上界选缩放，使校准样本随机性下风险受控。上界依赖损失与真实风险的对应，不能把平均分数无偏当事件风险保证。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "Stein's Unbiased Risk Estimator (SURE)",
+      "translation": "Stein无偏风险估计",
+      "note": "以观测残差、噪声扣除和散度补偿估计二次误差期望。无需完整真值但依赖正确高斯噪声及正则性；零空间误差不可见。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "non-conformity score",
+      "translation": "非一致性分数",
+      "note": "把偏差变成标量供排序/校准；本文主要测投影误差。去掉无阈值依据，定义错时集合覆盖错误目标。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "nullspace",
+      "translation": "零空间",
+      "note": "不同信号经A得到同观测的方向；不是噪声。本文分数忽略它，隐藏拓扑可在此变化而分数不动。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "exchangeability",
+      "translation": "可交换性",
+      "note": "校准/测试的联合分布不随次序改变。支持有限样本校准；同一天区相关裁块或部署遮挡变化可能破坏。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "Skilling-Hutchinson trace estimator",
+      "translation": "随机迹估计器",
+      "note": "以随机向量与雅可比向量积估迹，避免构造巨大矩阵。去掉需显式迹或其他近似；有限探针增方差。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "shelving filter",
+      "translation": "搁架滤波器",
+      "note": "将某频段降至5%而非清零以保持可逆；探查尺度敏感性。删除会少探尺度变化，使用则放宽严格分布不变前提。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "Kaiser-Squires",
+      "translation": "Kaiser-Squires反演",
+      "note": "傅里叶反演再平滑的快速重建器；使100次自助可行。平滑损失小尺度，UQ不会自动恢复这些结构。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    },
+    {
+      "term": "Moore-Penrose pseudoinverse",
+      "translation": "Moore-Penrose伪逆",
+      "note": "只在可辨识方向求逆；附录形成行空间投影。不是补齐零空间，小奇异值可放大噪声。",
+      "variants": [],
+      "decision": "retain author canonical English"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-08",
+  "deep_read": [
+    "arxiv:2605.18655"
+  ],
+  "browse": [
+    "arxiv:2510.00929",
+    "arxiv:2612.02928",
+    "arxiv:2602.16061",
+    "arxiv:2609.23504",
+    "arxiv:2503.06300"
+  ],
+  "status": "2025-2026 gate passed; all transfer experiments unrun",
+  "files": [
+    "docs/md/2026-12-08.md",
+    "docs/html/2026-12-08.html",
+    "docs/md/longform/2026-12/sscb.md",
+    "docs/html/longform/2026-12/sscb.html",
+    "docs/html/longform/2026-12/sscb-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-08.json",
+    "research/selection-log/2026-12-08.json",
+    "research/aris/2026-12-08.json",
+    "research/aris/2026-12-08-trace.json",
+    "research/audit/2026-12-08.json",
+    "research/evidence/2026-12-08/primary-sources.json",
+    "docs/md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+    "docs/md/longform/2026-12/sscb-reader/assets/F001.png",
+    "docs/md/longform/2026-12/sscb-reader/assets/F002.png",
+    "docs/md/longform/2026-12/sscb-reader/paper.md",
+    "docs/md/longform/2026-12/sscb-reader/source_map.json",
+    "docs/md/longform/2026-12/sscb-reader/translation_notes.md"
+  ]
+}

@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "essays": [
     {
-      "slug": "omnilatent",
-      "title": "OmniLatent: Unified Latent for 3D Part Modeling",
-      "path": "docs/md/longform/2026-12/omnilatent.md",
-      "reader": "docs/md/longform/2026-12/omnilatent-reader/paper.md",
-      "html": "docs/html/longform/2026-12/omnilatent.html",
+      "slug": "sscb",
+      "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
+      "path": "docs/md/longform/2026-12/sscb.md",
+      "reader": "docs/md/longform/2026-12/sscb-reader/paper.md",
+      "html": "docs/html/longform/2026-12/sscb.html",
       "status": "source-grounded; transfer unrun; independent review degraded"
     }
   ]

@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-08",
+  "processed_at": "2026-12-08T22:59:55.938622+08:00",
+  "workflow": {
+    "effort": "balanced/lite",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary_synthesis",
+    "review_status": "independent ideation/review degraded",
+    "gpu_started": false,
+    "pilots": "all unrun"
+  },
+  "retrieval": {
+    "priority": "Zotero read-only/local first, official arXiv API/metadata/full HTML; deep PDF only",
+    "orientation": {
+      "repository": "D:\\CV-Literature\\commen",
+      "zotero_database": "C:\\Users\\华硕\\Zotero\\zotero.sqlite",
+      "zotero_search_matches": {},
+      "standard_local_libraries": {},
+      "note": "Zotero read-only metadata inspected; no PDFs in standard papers/literature directories.",
+      "arxiv_api": {
+        "status": "success",
+        "bytes": 12002,
+        "url": "https://export.arxiv.org/api/query?search_query=all:equivariant&start=0&max_results=5&sortBy=submittedDate&sortOrder=descending"
+      }
+    },
+    "web_tool": "empty web.run payloads; official HTTPS snapshots used, no invented citation IDs",
+    "semantic_scholar": "not final factual evidence",
+    "dedup_key": "canonical arXiv ID",
+    "search_snapshots": [
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\search-active-perception-affordance-occlusion.html",
+        "sha256": "828f70e55339b0c7733910d1477599ccd246b7c7e76616ba688785d0ec443296"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\search-active-perception-shape-hypotheses-verification.html",
+        "sha256": "76b1debd077e771cfc3c1bc8fec71ae64aeb7bed39806cde898bf20597ff6156"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\search-affordance-next-best-view-planning.html",
+        "sha256": "c8790407c8f2296b23dbea5af4c259def7173fd04ec236025b451e903753f332"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\search-occluded-geometry-robot-uncertainty.html",
+        "sha256": "abd8e5300d039285a377f58a513dd8d5e8190bcaea752575c1ddd693b41f0520"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-08\\search-TOSC-Task-oriented-shape-completion.html",
+        "sha256": "aa4e4efa19ca71c134602de35e429ed256189dbb459e04e0e1b0cf54cb7d246d"
+      }
+    ]
+  },
+  "secondary_attempts": [
+    {
+      "task": "Astra idea lenses",
+      "result": "repeated unusable/missing payload"
+    },
+    {
+      "task": "GPT55 fallback",
+      "result": "unsupported model 404; no independent review claimed"
+    },
+    {
+      "task": "robot and missingness/physics source shards",
+      "result": "source notes used; not a separate outcome validation"
+    }
+  ],
+  "evidence": "research/evidence/2026-12-08/primary-sources.json",
+  "retrieved_candidates": [
+    {
+      "id": "2503.06300",
+      "citation": {
+        "citation_title": [
+          "Efficient Gradient-Based Inference for Manipulation Planning in Contact Factor Graphs"
+        ],
+        "citation_author": [
+          "Lee, Jeongmin",
+          "Park, Sunkyung",
+          "Lee, Minji",
+          "Lee, Dongjun"
+        ],
+        "citation_date": [
+          "2025/03/08"
+        ],
+        "citation_online_date": [
+          "2025/03/08"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2503.06300"
+        ],
+        "citation_arxiv_id": [
+          "2503.06300"
+        ],
+        "citation_abstract": [
+          "This paper presents a framework designed to tackle a range of planning problems arise in manipulation, which typically involve complex geometric-physical reasoning related to contact and dynamic constraints. We introduce the Contact Factor Graph (CFG) to graphically model these diverse factors, enabling us to perform inference on the graphs to approximate the distribution and sample appropriate solutions. We propose a novel approach that can incorporate various phenomena of contact manipulation as differentiable factors, and develop an efficient inference algorithm for CFG that leverages this differentiability along with the conditional probabilities arising from the structured nature of contact. Our results demonstrate the capability of our framework in generating viable samples and approximating posterior distributions for various manipulation scenarios."
+        ]
+      },
+      "history": "Submission history From: Jeongmin  Lee [ view email ] [v1] Sat, 8 Mar 2025 18:25:26 UTC (2,502 KB)",
+      "html_url": "https://arxiv.org/html/2503.06300v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2510.00929",
+      "citation": {
+        "citation_title": [
+          "Equivariant Splitting: Self-supervised learning from incomplete data"
+        ],
+        "citation_author": [
+          "Sechaud, Victor",
+          "Scanvic, Jérémy",
+          "Barthélemy, Quentin",
+          "Abry, Patrice",
+          "Tachella, Julián"
+        ],
+        "citation_date": [
+          "2025/10/01"
+        ],
+        "citation_online_date": [
+          "2026/05/12"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2510.00929"
+        ],
+        "citation_arxiv_id": [
+          "2510.00929"
+        ],
+        "citation_abstract": [
+          "Self-supervised learning for inverse problems allows to train a reconstruction network from noise and/or incomplete data alone. These methods have the potential of enabling learning-based solutions when obtaining ground-truth references for training is expensive or even impossible. In this paper, we propose a new self-supervised learning strategy devised for the challenging setting where measurements are observed via a single incomplete observation model. We introduce a new definition of equivariance in the context of reconstruction networks, and show that the combination of self-supervised splitting losses and equivariant reconstruction networks results in unbiased estimates of the supervised loss. Through a series of experiments on image inpainting, accelerated magnetic resonance imaging, sparse-view computed tomography, and compressive sensing, we demonstrate that the proposed loss achieves state-of-the-art performance in settings with highly rank-deficient forward models. The code is available at https://github.com/vsechaud/Equivariant-Splitting"
+        ]
+      },
+      "history": "Submission history From: Jérémy Scanvic [ view email ] [v1] Wed, 1 Oct 2025 14:08:17 UTC (1,197 KB) [v2] Thu, 2 Oct 2025 15:27:28 UTC (1,197 KB) [v3] Fri, 3 Oct 2025 17:59:18 UTC (1,198 KB) [v4] Sat, 13 Dec 2025 22:02:37 UTC (2,924 KB) [v5] Tue, 10 Mar 2026 23:10:52 UTC (2,925 KB) [v6] Tue, 12 May 2026 20:08:27 UTC (2,925 KB)",
+      "html_url": "https://arxiv.org/html/2510.00929v6",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2601.05499",
+      "citation": {
+        "citation_title": [
+          "TOSC: Task-Oriented Shape Completion for Open-World Dexterous Grasp Generation from Partial Point Clouds"
+        ],
+        "citation_author": [
+          "Wu, Weishang",
+          "Shi, Yifei",
+          "Cai, Zhiping"
+        ],
+        "citation_doi": [
+          "10.1609/aaai.v40i13.38053"
+        ],
+        "citation_date": [
+          "2026/01/09"
+        ],
+        "citation_online_date": [
+          "2026/01/09"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2601.05499"
+        ],
+        "citation_arxiv_id": [
+          "2601.05499"
+        ],
+        "citation_abstract": [
+          "Task-oriented dexterous grasping remains challenging in robotic manipulations of open-world objects under severe partial observation, where significant missing data invalidates generic shape completion. In this paper, to overcome this limitation, we study Task-Oriented Shape Completion, a new task that focuses on completing the potential contact regions rather than the entire shape. We argue that shape completion for grasping should be explicitly guided by the downstream manipulation task. To achieve this, we first generate multiple task-oriented shape completion candidates by leveraging the zero-shot capabilities of object functional understanding from several pre-trained foundation models. A 3D discriminative autoencoder is then proposed to evaluate the plausibility of each generated candidate and optimize the most plausible one from a global perspective. A conditional flow-matching model named FlowGrasp is developed to generate task-oriented dexterous grasps from the optimized shape. Our method achieves state-of-the-art performance in task-oriented dexterous grasping and task-oriented shape completion, improving the Grasp Displacement and the Chamfer Distance over the state-of-the-art by 16.17\\% and 55.26%, respectively. In particular, it shows good capabilities in grasping objects with severe missing data. It also demonstrates good generality in handling open-set categories and tasks."
+        ]
+      },
+      "history": "Submission history From: Weishang Wu [ view email ] [v1] Fri, 9 Jan 2026 03:03:02 UTC (1,639 KB)",
+      "html_url": "https://arxiv.org/html/2601.05499v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2602.16061",
+      "citation": {
+        "citation_title": [
+          "AI-Generated Measurements for Identification and Inference with Missing Data: A Weak Shadow Variable Approach"
+        ],
+        "citation_author": [
+          "Chen, Hongyu",
+          "Simchi-Levi, David",
+          "Xiong, Ruoxuan"
+        ],
+        "citation_date": [
+          "2026/02/17"
+        ],
+        "citation_online_date": [
+          "2026/08/28"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2602.16061"
+        ],
+        "citation_arxiv_id": [
+          "2602.16061"
+        ],
+        "citation_abstract": [
+          "Across business and social science applications, outcomes are often missing in ways that depend on the unobserved outcomes themselves. In service systems, for example, whether a customer submits a rating depends on the rating they would have provided. Such missing-not-at-random (MNAR) mechanisms make population quantities difficult to identify without strong assumptions on the observation process. Meanwhile, rich unstructured data, such as customer interaction histories, are increasingly available and can be used to construct structured measurements using tools such as large language models (LLMs). In this work, we develop an assumption-lean partial identification framework that uses such measurements as weak shadow variables, defined as outcome-informative proxies that are conditionally independent of missingness given the true outcome and observed covariates. Importantly, they need not accurately predict missing outcomes or satisfy the completeness requirement in the classical shadow variable literature. For identification, we characterize sharp bounds on population quantities through a pair of linear programs. For estimation and inference, we propose a localized penalized estimator that remains feasible under sampling error, and a subsampling algorithm for constructing confidence intervals. In semi-synthetic experiments using real customer-service dialogues, weak-shadow-variable intervals are about 89\\% narrower than those without auxiliary information, while their midpoints have around 41\\% lower estimation error than classical MNAR methods."
+        ]
+      },
+      "history": "Submission history From: Hongyu Chen [ view email ] [v1] Tue, 17 Feb 2026 22:18:27 UTC (103 KB) [v2] Mon, 8 Jun 2026 12:56:50 UTC (188 KB) [v3] Fri, 28 Aug 2026 19:20:35 UTC (200 KB)",
+      "html_url": "https://arxiv.org/html/2602.16061v3",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2604.15556",
+      "citation": {
+        "citation_title": [
+          "Learning Affine-Equivariant Proximal Operators"
+        ],
+        "citation_author": [
+          "Savir, Oriel",
+          "Fang, Zhenghan",
+          "Sulam, Jeremias"
+        ],
+        "citation_date": [
+          "2026/04/16"
+        ],
+        "citation_online_date": [
+          "2026/04/16"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2604.15556"
+        ],
+        "citation_arxiv_id": [
+          "2604.15556"
+        ],
+        "citation_abstract": [
+          "Proximal operators are fundamental across many applications in signal processing and machine learning, including solving ill-posed inverse problems. Recent work has introduced Learned Proximal Networks (LPNs), providing parametric functions that compute exact proximals for data-driven and potentially non-convex regularizers. However, in many settings it is important to include additional structure to these regularizers--and their corresponding proximals--such as shift and scale equivariance. In this work, we show how to obtain learned functions parametrized by neural networks that provably compute exact proximal operators while being equivariant to shifts and scaling, which we dub Affine-Equivariant Learned Proximal Networks (AE-LPNs). We demonstrate our results on synthetic, constructive examples, and then on real data via denoising in out-of-distribution settings. Our equivariant learned proximals enhance robustness to noise distributions and affine shifts far beyond training distributions, improving the practical utility of learned proximal operators"
+        ]
+      },
+      "history": "Submission history From: Oriel Savir [ view email ] [v1] Thu, 16 Apr 2026 22:18:18 UTC (4,691 KB)",
+      "html_url": "https://arxiv.org/html/2604.15556v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2605.18655",
+      "citation": {
+        "citation_title": [
+          "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification"
+        ],
+        "citation_author": [
+          "Aldridge, Henry J.",
+          "Liaudat, Tobías I.",
+          "Pereyra, Marcelo",
+          "McEwen, Jason D."
+        ],
+        "citation_date": [
+          "2026/05/18"
+        ],
+        "citation_online_date": [
+          "2026/05/18"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2605.18655"
+        ],
+        "citation_arxiv_id": [
+          "2605.18655"
+        ],
+        "citation_abstract": [
+          "Inverse problems are ubiquitous in modern scientific studies and involve recovering an underlying signal from noisy observations often transformed by a measurement operator. These problems are frequently ill-posed, particularly in imaging, leading to multiple plausible solutions and considerable uncertainty in reconstructed images. In fields like the physical and biological sciences, accurate uncertainty quantification (UQ) is critical for trustworthy scientific analyses and confident diagnoses. Current UQ methods for imaging often fall short; they can be inaccurate, or require unavailable or difficult-to-acquire ground truth data for calibration, which can introduce hidden biases due to distribution shifts between calibration and observed data. We introduce a UQ approach that leverages equivariant bootstrapping to generate heuristic coverages by exploiting data symmetries. We then refine these coverages through a conformal prediction calibration step, while crucially employing a self-supervised approach to avoid the need for ground truth calibration data. We demonstrate this method with weak lensing mass-mapping, where we aim to reconstruct the convergence field from shear measurements of distant galaxies weakly-lensed by gravitational fields. Mass-mapping in particular benefits from the self-supervised approach, as simulating calibration data is expensive and relies on specific cosmological models that could introduce biases in downstream cosmological inference tasks."
+        ]
+      },
+      "history": "Submission history From: Henry Aldridge [ view email ] [v1] Mon, 18 May 2026 17:00:40 UTC (4,170 KB)",
+      "html_url": "https://arxiv.org/html/2605.18655v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2606.19091",
+      "citation": {
+        "citation_title": [
+          "GCNGrasp-VP: Affordance-Guided View Planning for Efficient Task-Oriented Grasping"
+        ],
+        "citation_author": [
+          "Tong, Zanjia",
+          "Dong, Wenlong",
+          "Zhang, Chengjie",
+          "Zhang, Hong"
+        ],
+        "citation_date": [
+          "2026/06/17"
+        ],
+        "citation_online_date": [
+          "2026/06/17"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2606.19091"
+        ],
+        "citation_arxiv_id": [
+          "2606.19091"
+        ],
+        "citation_abstract": [
+          "Task-oriented grasping performance degrades significantly when object views suffer from occlusions. Existing task-oriented grasping methods typically assume task-relevant regions are visible in the initial frame, while view planning approaches enable active perception but often ignore task semantics and rely on time-consuming scene reconstruction. To address these limitations, we present GCNGrasp-VP, an efficient framework integrating affordance field prediction with active view planning. Central to this framework is GCNGrasp-v2, a task-oriented grasp model that simultaneously supports grasp evaluation and affordance field prediction, achieving constant-time inference complexity. Leveraging this capability, our Affordance-guided View Planner (Affordance-VP) utilizes the affordance field as an information gain metric to guide camera observation of task-relevant regions without requiring scene reconstruction. View planning results show that our method significantly outperforms scene-uncertainty-driven baselines with only one view adjustment. Real-world validation further confirms substantial improvements in grasp success rates for single-object scenarios while maintaining millisecond-level computational latency. Code and models are available at https://github.com/Instinct323/GCNGrasp-VP."
+        ]
+      },
+      "history": "Submission history From: Zanjia Tong [ view email ] [v1] Wed, 17 Jun 2026 13:59:19 UTC (4,029 KB)",
+      "html_url": "https://arxiv.org/html/2606.19091v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2609.23504",
+      "citation": {
+        "citation_title": [
+          "Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes"
+        ],
+        "citation_author": [
+          "Cui, Jingzhi",
+          "Liu, Xuefeng",
+          "Han, Feng",
+          "Liu, Xinyu",
+          "Chen, Wei",
+          "Niu, Jianwei"
+        ],
+        "citation_date": [
+          "2026/09/20"
+        ],
+        "citation_online_date": [
+          "2026/09/20"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2609.23504"
+        ],
+        "citation_arxiv_id": [
+          "2609.23504"
+        ],
+        "citation_abstract": [
+          "Task-oriented grasping (TOG) requires robots to grasp functional parts of objects (e.g., the handle of a mug for pouring), yet these affordance regions are frequently occluded in cluttered scenes. Active perception via next-best-view (NBV) planning can resolve such occlusions by moving the camera for more informative observations. However, existing NBV methods typically optimize viewpoints for grasping the target object as a whole without distinguishing which part is task-relevant. A naive adaptation, fully scanning the target object before predicting the affordance, wastes most of the viewpoint budget on task-irrelevant surfaces (e.g., the mug body for pouring). To address this, we propose ATAP, an Affordance-Targeted Active Perception framework that shifts viewpoint planning from exhaustive target scanning to targeted affordance verification. ATAP hypothesizes the occluded target geometry via a generative shape prior and predicts the affordance distribution over the imagined complete surface. In cluttered scenes, severe occlusion can make the location of the hidden affordance ambiguous, leaving multiple locations plausible given the partial observation. ATAP therefore introduces an uncertainty-aware viewpoint planner that jointly optimizes expected entropy reduction over these competing hypotheses and expected affordance verification gain from real observations. This process iterates until the affordance is sufficiently verified for grasp execution. Experiments in simulation and real-world cluttered scenes show that ATAP substantially improves the functional grasp success rate over fixed-view TOG baselines, and outperforms reconstruction-based active perception with over 57% fewer NBV steps."
+        ]
+      },
+      "history": "Submission history From: Jingzhi Cui [ view email ] [v1] Sun, 20 Sep 2026 09:42:38 UTC (13,137 KB)",
+      "html_url": "https://arxiv.org/html/2609.23504v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2610.30460",
+      "citation": {
+        "citation_title": [
+          "Equivariant Experience Replay for Continual Learning in Imaging Inverse Problems"
+        ],
+        "citation_author": [
+          "Xu, Guixian",
+          "Zhu, Jin",
+          "Li, Jinglai",
+          "Tang, Junqi"
+        ],
+        "citation_date": [
+          "2026/10/21"
+        ],
+        "citation_online_date": [
+          "2026/11/30"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2610.30460"
+        ],
+        "citation_arxiv_id": [
+          "2610.30460"
+        ],
+        "citation_abstract": [
+          "In this work, we propose Equivariant Experience Replay, a new paradigm for achieving continual learning of deep networks for solving ill-posed imaging inverse problems. Inspired by recent advances on unsupervised learning methods such as equivariant imaging/splitting, we find the exploitation of group-symmetry structure is particularly relevant and effective in continual learning setting for ill-posed inversion tasks. We therefore propose this new experience replay scheme, which is tailored for such inverse problems. Our numerical study demonstrates the superiority of our method compared to existing continual learning methods for inverse problems in medical imaging and image processing."
+        ]
+      },
+      "history": "Submission history From: Junqi (Billy) Tang [ view email ] [v1] Wed, 21 Oct 2026 21:15:37 UTC (3,422 KB) [v2] Mon, 30 Nov 2026 20:40:50 UTC (3,975 KB)",
+      "html_url": "https://arxiv.org/html/2610.30460v2",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.02928",
+      "citation": {
+        "citation_title": [
+          "Conformal Prediction with Nested Modality Masks"
+        ],
+        "citation_author": [
+          "Moayedikia, Alireza"
+        ],
+        "citation_date": [
+          "2026/12/02"
+        ],
+        "citation_online_date": [
+          "2026/12/02"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.02928"
+        ],
+        "citation_arxiv_id": [
+          "2612.02928"
+        ],
+        "citation_abstract": [
+          "Multimodal classifiers with incomplete inputs need prediction sets that are valid conditionally on which modalities are present. Mondrian calibration by modality-presence mask provides this but splits the calibration data across exponentially many masks, leaving rare masks with unstable or trivial thresholds. We study calibration that pools scores across masks ordered by inclusion of their observed modalities. If removing modalities never lowers the conformity-score quantile at the target level, a condition we call quantile dominance, then calibrating a mask on scores pooled from masks with fewer modalities is training-conditionally valid for every mask simultaneously with no assumption on the missingness mechanism; when the condition fails, the coverage loss is bounded by a one-sided discrepancy between the relevant quantiles. A data-driven pooling set, chosen without sample splitting, satisfies an oracle inequality and is never worse than mask-wise calibration. A minimax lower bound shows that per-mask sharpness over the dominance class is still governed by the calibration points carrying the exact mask, so dominance makes validity cheap while sharpness is attainable only adaptively. In synthetic experiments the bounds held in every setting, and under label-dependent missingness that preserves dominance, methods that re-mask calibration points under-covered while nested pooling remained valid. On three multimodal benchmarks with an evidential score, the condition held on two datasets once the score included a vacuity term; with this score, nested pooling kept per-mask coverage valid across calibration samples on all three datasets, unlike every method with an averaged or group-level guarantee, at the cost of larger prediction sets."
+        ]
+      },
+      "history": "Submission history From: Alireza Moayedikia [ view email ] [v1] Wed, 2 Dec 2026 00:27:02 UTC (187 KB)",
+      "html_url": "https://arxiv.org/html/2612.02928v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    }
+  ],
+  "candidates": [
+    {
+      "paper": "arxiv:2605.18655",
+      "dedup_key": "arxiv:2605.18655:1",
+      "title": "SURE无偏能否替代失败事件",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.18655",
+      "dedup_key": "arxiv:2605.18655:2",
+      "title": "同观测不同背面",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.18655",
+      "dedup_key": "arxiv:2605.18655:3",
+      "title": "带来源的分层形状集合",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2510.00929",
+      "dedup_key": "arxiv:2510.00929:1",
+      "title": "变换是否真的增加约束方向",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2510.00929",
+      "dedup_key": "arxiv:2510.00929:2",
+      "title": "随机mask成功是否掩盖真实遮挡",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2510.00929",
+      "dedup_key": "arxiv:2510.00929:3",
+      "title": "用真实互补射线替代自造背面",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.02928",
+      "dedup_key": "arxiv:2612.02928:1",
+      "title": "真实遮挡下分位数是否单调",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.02928",
+      "dedup_key": "arxiv:2612.02928:2",
+      "title": "覆盖是否仅靠返回所有候选",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.02928",
+      "dedup_key": "arxiv:2612.02928:3",
+      "title": "有限完整形状候选的模态校准",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2602.16061",
+      "dedup_key": "arxiv:2602.16061:1",
+      "title": "辅助量是否偷偷预测遮挡机制",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2602.16061",
+      "dedup_key": "arxiv:2602.16061:2",
+      "title": "区间更窄是否反而删掉真部件",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2602.16061",
+      "dedup_key": "arxiv:2602.16061:3",
+      "title": "选择偏差下的可撤销候选频率",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.23504",
+      "dedup_key": "arxiv:2609.23504:1",
+      "title": "真实拓扑不在候选集时，低熵还可信吗？",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.23504",
+      "dedup_key": "arxiv:2609.23504:2",
+      "title": "看到它不等于量到它：代理信息增益的噪声反事实",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.23504",
+      "dedup_key": "arxiv:2609.23504:3",
+      "title": "功能区域预算与完整结构预算是否根本不同？",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2503.06300",
+      "dedup_key": "arxiv:2503.06300:1",
+      "title": "力消元是否掩盖几何错误",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2503.06300",
+      "dedup_key": "arxiv:2503.06300:2",
+      "title": "更物理却更不真实",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2503.06300",
+      "dedup_key": "arxiv:2503.06300:3",
+      "title": "选择能反驳候选的触点",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    }
+  ],
+  "candidate_count": 18,
+  "selected_count": 18,
+  "objective_gate": "Mechanism proposals retained as unvalidated hypotheses; no GPU pilot or accepted research contribution"
+}

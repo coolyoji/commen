@@ -1,0 +1,554 @@
+{
+  "date": "2026-12-09",
+  "processed_at": "2026-12-09T23:23:20.283767+08:00",
+  "workflow": {
+    "effort": "balanced/lite",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary_synthesis",
+    "review_status": "source-note assistance; ideas not independently validated",
+    "gpu_started": false,
+    "pilots": "all unrun"
+  },
+  "retrieval": {
+    "priority": "Zotero read-only/local first, official arXiv API/metadata/full HTML; deep PDF only",
+    "orientation": {
+      "repository": "D:\\CV-Literature\\commen",
+      "zotero_database": "C:\\Users\\华硕\\Zotero\\zotero.sqlite",
+      "zotero_search_matches": {
+        "922": {
+          "title": "Amodal Completion and Size Constancy in Natural Scenes",
+          "url": "https://doi.org/10.1109/ICCV.2015.23"
+        },
+        "923": {
+          "title": "Amodal Instance Segmentation",
+          "url": "https://doi.org/10.1007/978-3-319-46475-6_42"
+        },
+        "924": {
+          "title": "Semantic Amodal Segmentation",
+          "url": "https://doi.org/10.1109/CVPR.2017.320"
+        },
+        "925": {
+          "title": "Amodal Instance Segmentation With KINS Dataset",
+          "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Qi_Amodal_Instance_Segmentation_With_KINS_Dataset_CVPR_2019_paper.html"
+        },
+        "927": {
+          "title": "Amodal Panoptic Segmentation",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Mohan_Amodal_Panoptic_Segmentation_CVPR_2022_paper.html"
+        },
+        "929": {
+          "title": "Coarse-to-Fine Amodal Segmentation with Shape Prior",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Gao_Coarse-to-Fine_Amodal_Segmentation_with_Shape_Prior_ICCV_2023_paper.html"
+        },
+        "932": {
+          "title": "Amodal Ground Truth and Completion in the Wild",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Zhan_Amodal_Ground_Truth_and_Completion_in_the_Wild_CVPR_2024_paper.html"
+        },
+        "933": {
+          "title": "Towards Efficient Foundation Model for Zero-shot Amodal Segmentation",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Towards_Efficient_Foundation_Model_for_Zero-shot_Amodal_Segmentation_CVPR_2025_paper.html"
+        },
+        "934": {
+          "title": "Using Diffusion Priors for Video Amodal Segmentation",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Using_Diffusion_Priors_for_Video_Amodal_Segmentation_CVPR_2025_paper.html"
+        },
+        "901": {
+          "title": "Open-World Amodal Appearance Completion",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Ao_Open-World_Amodal_Appearance_Completion_CVPR_2025_paper.html"
+        },
+        "935": {
+          "title": "TACO: Taming Diffusion for in-the-wild Video Amodal Completion",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lu_TACO_Taming_Diffusion_for_in-the-wild_Video_Amodal_Completion_ICCV_2025_paper.html"
+        },
+        "936": {
+          "title": "PHAC: Promptable Human Amodal Completion",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Noh_PHAC_Promptable_Human_Amodal_Completion_CVPR_2026_paper.pdf"
+        },
+        "937": {
+          "title": "Image Guides Images: Consistent Video Amodal Completion with Rectified In-Context Exemplar Guidance",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kong_Image_Guides_Images_Consistent_Video_Amodal_Completion_with_Rectified_In-Context_CVPR_2026_paper.pdf"
+        },
+        "967": {
+          "title": "Amodal Completion via Progressive Mixed Context Diffusion",
+          "url": "https://ieeexplore.ieee.org/document/10656240/"
+        },
+        "1003": {
+          "title": "Integrating Multimodal Large Language Model Knowledge into Amodal Completion",
+          "url": "http://arxiv.org/abs/2603.28333",
+          "archiveID": "arXiv:2603.28333"
+        },
+        "1007": {
+          "title": "pix2gestalt: Amodal Segmentation by Synthesizing Wholes",
+          "url": "http://arxiv.org/abs/2401.14398",
+          "archiveID": "arXiv:2401.14398"
+        },
+        "1034": {
+          "title": "NOVA3R: Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction",
+          "url": "https://arxiv.org/abs/2603.04179"
+        },
+        "1035": {
+          "title": "Chen et al. - 2026 - NOVA3R Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction.pdf",
+          "url": "https://arxiv.org/pdf/2603.04179"
+        },
+        "1361": {
+          "title": "MUVA: A New Large-Scale Benchmark for Multi-view Amodal Instance Segmentation in the Shopping Scenario",
+          "url": "https://ieeexplore.ieee.org/document/10376771/"
+        },
+        "1363": {
+          "title": "Amodal Depth Anything: Amodal Depth Estimation in the Wild",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.html"
+        },
+        "1364": {
+          "title": "Li et al. - 2025 - Amodal Depth Anything.pdf",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.pdf"
+        },
+        "1374": {
+          "title": "OccJEPA: Occlusion as Masking for Amodal Video Segmentation",
+          "archiveID": "2610.29061",
+          "url": "https://arxiv.org/abs/2610.29061"
+        },
+        "1376": {
+          "title": "RelaxFlow: Text-Driven Amodal 3D Generation",
+          "archiveID": "2603.05425",
+          "url": "https://arxiv.org/abs/2603.05425"
+        },
+        "1681": {
+          "title": "Tuning-Free Amodal Segmentation via the Occlusion-Free Bias of Inpainting Models",
+          "url": "https://arxiv.org/abs/2503.18947",
+          "archiveID": "2503.18947"
+        },
+        "1797": {
+          "title": "Amodal3R: Amodal 3D Reconstruction from Occluded 2D Images",
+          "url": "http://arxiv.org/abs/2503.13439",
+          "archiveID": "arXiv:2503.13439"
+        },
+        "1816": {
+          "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
+          "archiveID": "2605.18655",
+          "url": "https://arxiv.org/abs/2605.18655"
+        }
+      },
+      "standard_local_libraries": {},
+      "note": "Zotero read-only metadata searched; no standard papers/literature collection found; no connector exposed.",
+      "arxiv_api": {
+        "status": "success",
+        "url": "https://export.arxiv.org/api/query?search_query=all:amodal&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending",
+        "bytes": 24492
+      }
+    },
+    "web_tool": "empty web.run payloads; official HTTPS snapshots used, no invented citation IDs",
+    "semantic_scholar": "not final factual evidence",
+    "dedup_key": "canonical arXiv ID",
+    "search_snapshots": [
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\search-active-perception-information-gain.html",
+        "sha256": "79df9f815df4cf03155327d6b8f54839a5b53e000a038f9f57c81030ea784373"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\search-contact-inverse-physics-shape.html",
+        "sha256": "6abc6ba3f7399766780aa9f11134cc2c068e52d2d5261d50382727eb49c3d01b"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\search-missing-not-at-random.html",
+        "sha256": "b1089741ea8b1de2473a6d308039b5e71155f1887b8b835a17e3774c1f726551"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\search-symmetry-equivariant-learning.html",
+        "sha256": "5c0c3944a81e7827f94a9f20478279969c8e8f19318037c84debbe1e35d25092"
+      }
+    ]
+  },
+  "secondary_attempts": [
+    {
+      "task": "dec09_stats_methods",
+      "result": "MNAR/RePS source notes used for verification, not independent idea validation"
+    },
+    {
+      "task": "dec09_cross_methods",
+      "result": "relevance explanation returned, not independent technical research validation"
+    }
+  ],
+  "evidence": "research/evidence/2026-12-09/primary-sources.json",
+  "retrieved_candidates": [
+    {
+      "id": "2502.21276",
+      "citation": {
+        "citation_title": [
+          "Boosting prediction with data missing not at random"
+        ],
+        "citation_author": [
+          "Bian, Yuan",
+          "Yi, Grace Y.",
+          "He, Wenqing"
+        ],
+        "citation_doi": [
+          "10.1080/10618600.2025.2541012"
+        ],
+        "citation_date": [
+          "2025/02/28"
+        ],
+        "citation_online_date": [
+          "2026/02/16"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2502.21276"
+        ],
+        "citation_arxiv_id": [
+          "2502.21276"
+        ],
+        "citation_abstract": [
+          "Boosting has emerged as a useful machine learning technique over the past three decades, attracting increased attention. Most advancements in this area, however, have primarily focused on numerical implementation procedures, often lacking rigorous theoretical justifications. Moreover, these approaches are generally designed for datasets with fully observed data, and their validity can be compromised by the presence of missing observations. In this paper, we employ semiparametric estimation approaches to develop boosting prediction methods for data with missing responses. We explore two strategies for adjusting the loss functions to account for missingness effects. The proposed methods are implemented using a functional gradient descent algorithm, and their theoretical properties, including algorithm convergence and estimator consistency, are rigorously established. Numerical studies demonstrate that the proposed methods perform well in finite sample settings."
+        ]
+      },
+      "history": "Submission history From: Yuan Bian [ view email ] [v1] Fri, 28 Feb 2025 17:52:34 UTC (739 KB) [v2] Fri, 18 Jul 2025 22:59:06 UTC (535 KB) [v3] Mon, 16 Feb 2026 19:42:39 UTC (725 KB)",
+      "html_url": "https://arxiv.org/html/2502.21276v3",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2510.09676",
+      "citation": {
+        "citation_title": [
+          "Coupled Data and Measurement Space Dynamics for Enhanced Diffusion Posterior Sampling"
+        ],
+        "citation_author": [
+          "Hamidi, Shayan Mohajer",
+          "Yang, En-Hui",
+          "Liang, Ben"
+        ],
+        "citation_date": [
+          "2025/10/08"
+        ],
+        "citation_online_date": [
+          "2026/01/14"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2510.09676"
+        ],
+        "citation_arxiv_id": [
+          "2510.09676"
+        ],
+        "citation_abstract": [
+          "Inverse problems, where the goal is to recover an unknown signal from noisy or incomplete measurements, are central to applications in medical imaging, remote sensing, and computational biology. Diffusion models have recently emerged as powerful priors for solving such problems. However, existing methods either rely on projection-based techniques that enforce measurement consistency through heuristic updates, or they approximate the likelihood $p(\\boldsymbol{y} \\mid \\boldsymbol{x})$, often resulting in artifacts and instability under complex or high-noise conditions. To address these limitations, we propose a novel framework called \\emph{coupled data and measurement space diffusion posterior sampling} (C-DPS), which eliminates the need for constraint tuning or likelihood approximation. C-DPS introduces a forward stochastic process in the measurement space $\\{\\boldsymbol{y}_t\\}$, evolving in parallel with the data-space diffusion $\\{\\boldsymbol{x}_t\\}$, which enables the derivation of a closed-form posterior $p(\\boldsymbol{x}_{t-1} \\mid \\boldsymbol{x}_t, \\boldsymbol{y}_{t-1})$. This coupling allows for accurate and recursive sampling based on a well-defined posterior distribution. Empirical results demonstrate that C-DPS consistently outperforms existing baselines, both qualitatively and quantitatively, across multiple inverse problem benchmarks."
+        ]
+      },
+      "history": "Submission history From: Shayan Mohajer Hamidi [ view email ] [v1] Wed, 8 Oct 2025 18:59:16 UTC (1,810 KB) [v2] Wed, 14 Jan 2026 17:17:22 UTC (1,807 KB)",
+      "html_url": "https://arxiv.org/html/2510.09676v2",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2511.20705",
+      "citation": {
+        "citation_title": [
+          "Solving Diffusion Inverse Problems with Restart Posterior Sampling"
+        ],
+        "citation_author": [
+          "Ahmed, Bilal",
+          "Makin, Joseph G."
+        ],
+        "citation_date": [
+          "2025/11/24"
+        ],
+        "citation_online_date": [
+          "2025/11/24"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2511.20705"
+        ],
+        "citation_arxiv_id": [
+          "2511.20705"
+        ],
+        "citation_abstract": [
+          "Inverse problems are fundamental to science and engineering, where the goal is to infer an underlying signal or state from incomplete or noisy measurements. Recent approaches employ diffusion models as powerful implicit priors for such problems, owing to their ability to capture complex data distributions. However, existing diffusion-based methods for inverse problems often rely on strong approximations of the posterior distribution, require computationally expensive gradient backpropagation through the score network, or are restricted to linear measurement models. In this work, we propose Restart for Posterior Sampling (RePS), a general and efficient framework for solving both linear and non-linear inverse problems using pre-trained diffusion models. RePS builds on the idea of restart-based sampling, previously shown to improve sample quality in unconditional diffusion, and extends it to posterior inference. Our method employs a conditioned ODE applicable to any differentiable measurement model and introduces a simplified restart strategy that contracts accumulated approximation errors during sampling. Unlike some of the prior approaches, RePS avoids backpropagation through the score network, substantially reducing computational cost. We demonstrate that RePS achieves faster convergence and superior reconstruction quality compared to existing diffusion-based baselines across a range of inverse problems, including both linear and non-linear settings."
+        ]
+      },
+      "history": "Submission history From: Bilal Ahmed [ view email ] [v1] Mon, 24 Nov 2025 20:42:33 UTC (23,193 KB)",
+      "html_url": "https://arxiv.org/html/2511.20705v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2610.19091",
+      "citation": {
+        "citation_title": [
+          "DiffGIPC: Differentiable Mixed-Coordinate Contact Mechanics on GPU"
+        ],
+        "citation_author": [
+          "Huang, Kemeng",
+          "Ren, Bowen",
+          "Lu, Xinyu",
+          "Li, Minchen",
+          "komura, Taku"
+        ],
+        "citation_date": [
+          "2026/10/13"
+        ],
+        "citation_online_date": [
+          "2026/10/31"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2610.19091"
+        ],
+        "citation_arxiv_id": [
+          "2610.19091"
+        ],
+        "citation_abstract": [
+          "Contact-rich inverse problems require efficient gradients and reliable enforcement of non-penetration. Existing differentiable methods provide fast simulation and rigid-deformable coupling, but contact treatments based on penalties or velocity-level constraints can permit penetration or positional drift. Incremental Potential Contact (IPC) maintains non-penetration through geometric barriers and {continuous collision detection (CCD)}. However, repeated forward and backward evaluations remain costly in full-space finite-element (FEM) implementations, particularly when nearly rigid components retain many vertex {degrees of freedom (DoFs)}. We present DiffGIPC, a GPU-accelerated differentiable IPC framework for optimizing interacting deformable and nearly rigid bodies. Our affine-body derivatives enable {rest-shape} design, initial-state optimization, and articulated control while retaining only twelve motion DoFs per affine body. These gradients account for how changes in geometry, placement, and actuation affect other objects through collision and friction. We preserve these interactions in one coupled FEM-affine adjoint system per frame, reducing the backward-system size without discarding the dependencies that drive the inverse problem. GPU-optimized backward computation further reduces the cost of repeated gradient evaluations. A reusable PyTorch interface connects supported physical parameters to user-defined parameter maps and losses across design, identification, motion, placement, and articulated control. Experiments demonstrate peak speedups over DiffIPC of approximately 150.0x with full-space FEM and 4133.3x with affine bodies for combined forward simulation and backward differentiation."
+        ]
+      },
+      "history": "Submission history From: Kemeng Huang [ view email ] [v1] Tue, 13 Oct 2026 19:29:49 UTC (6,887 KB) [v2] Sat, 31 Oct 2026 05:12:49 UTC (6,982 KB)",
+      "html_url": "https://arxiv.org/html/2610.19091v2",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.02346",
+      "citation": {
+        "citation_title": [
+          "Learned Handed Frames for Chirality-Aware Equivariant Molecular Diffusion"
+        ],
+        "citation_author": [
+          "Zhang, Chengyi",
+          "Zhang, Xuanxi",
+          "Wang, Weizhou"
+        ],
+        "citation_date": [
+          "2026/12/01"
+        ],
+        "citation_online_date": [
+          "2026/12/01"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.02346"
+        ],
+        "citation_arxiv_id": [
+          "2612.02346"
+        ],
+        "citation_abstract": [
+          "Equivariant diffusion models are widely used to generate three-dimensional molecular structures because they respect the rotational symmetry of molecular geometry. Two properties of chiral molecules remain difficult for them: the relative configuration of stereocenters, which sparse message passing struggles to keep consistent across a structure, and the enantiomeric ratio, which reflection-equivariant generation with reflection-invariant inputs forces to be racemic. We introduce learned handed frames (LHF), which condition an equivariant denoiser on a learned right-handed orthonormal frame represented by three ordered auxiliary nodes connected to every atom. The frame lets reflection-equivariant backbones respond to handedness and adds two-hop paths between atoms, while the backbone, its edge rule, and its diffusion objective stay unchanged. A linear-time encoder learns the frame from clean conformations jointly with the denoiser. Generation fixes the frame to the identity without evaluating the encoder, which preserves the data distribution of every rotation-invariant observable. On Chignolin with 30\\% of conformations reflected into the D-enantiomer, LHF improves homochirality and geometric validity over edge-matched controls for all five backbones tested. For EGNN, the homochiral fraction rises from 45.6\\% to 85.2\\% and validity from 12.0\\% to 70.3\\%. All LHF models give L fractions of 67.3--70.6\\% among homochiral samples against a 70\\% target, whereas the reflection-equivariant baselines are nearly racemic."
+        ]
+      },
+      "history": "Submission history From: Xuanxi Zhang [ view email ] [v1] Tue, 1 Dec 2026 18:07:37 UTC (32 KB)",
+      "html_url": "https://arxiv.org/html/2612.02346v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.08660",
+      "citation": {
+        "citation_title": [
+          "SpatialNav: Revisit-Aware Spatial Exploration with Active Viewpoint Generation for Zero-Shot Object Navigation"
+        ],
+        "citation_author": [
+          "Huang, Jingzhi",
+          "Huang, Junkai",
+          "Peng, Yuhang",
+          "Mu, Keyu",
+          "Huang, Hailong",
+          "Yang, Haoyang",
+          "Luo, Renbo",
+          "Li, Haoang",
+          "Wang, Yi"
+        ],
+        "citation_date": [
+          "2026/12/05"
+        ],
+        "citation_online_date": [
+          "2026/12/05"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.08660"
+        ],
+        "citation_arxiv_id": [
+          "2612.08660"
+        ],
+        "citation_abstract": [
+          "Zero-shot Object Navigation (ZSON) requires an agent to locate target objects in unseen environments without task-specific training. Recent advances in vision-language model (VLM) and large language model (LLM) have enabled open-vocabulary perception and semantic reasoning, motivating a growing body of work on hierarchical semantic memory maps and semantics-driven exploration. Despite their progress, existing approaches exhibit two common limitations: First, their exploration decisions depend heavily on semantic scores that can be misleading. Second, waypoint-centric navigation often treats movement toward a waypoint as a passive process, overlooking informative observations available along the trajectory. We introduce SpatialNav, a spatially grounded navigation framework comprising two components: (1) a revisit-aware exploration policy that selects waypoints for exploring unseen regions and revisiting previously observed ones based on a Spatial Exploration Score Map, without relying on additional VLMs or LLMs, and (2) an active viewpoint generation policy that balances expected spatial information gain against observation cost to determine when and in which direction the agent should look along its navigation trajectory. SpatialNav achieves state-of-the-art performance on both the HM3D and MP3D benchmarks, outperforming the strongest baseline for each metric by 4.7 and 2.7 percentage points in SR and SPL on HM3D and by 4.4 and 0.5 percentage points on MP3D, respectively. Ablation studies verify the contribution of each component, while real-world experiments on a Unitree Go2 quadruped robot demonstrate effective transfer from sim2real."
+        ]
+      },
+      "history": "Submission history From: Junkai Huang [ view email ] [v1] Sat, 5 Dec 2026 07:41:44 UTC (5,970 KB)",
+      "html_url": "https://arxiv.org/html/2612.08660v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.10420",
+      "citation": {
+        "citation_title": [
+          "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair"
+        ],
+        "citation_author": [
+          "Fan, Hongxing",
+          "Huang, Zhe",
+          "Wang, Xiaofan",
+          "Hu, Chaoyan",
+          "Sheng, Lu"
+        ],
+        "citation_date": [
+          "2026/12/07"
+        ],
+        "citation_online_date": [
+          "2026/12/07"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.10420"
+        ],
+        "citation_arxiv_id": [
+          "2612.10420"
+        ],
+        "citation_abstract": [
+          "Amodal 3D completion aims to recover the complete 3D geometry of a partially occluded object from a single image. For parts in an assembly, visual plausibility alone is insufficient: when the hidden region contains the mating interface, even small geometric errors can prevent two parts from fitting together. We formulate amodal 3D completion for assembly, where the completed part must both match the visible evidence and fit a mating part whose complete 3D geometry is given. We propose AmodalMate, an agentic framework that uses the mating part to recover the hidden interface rather than relying solely on generic shape priors. It first generates a 3D candidate with pretrained 2D amodal completion and image-to-3D models. AmodalMate then performs mating-guided interface repair by diagnosing the candidate against the mating part, deciding whether to create, reshape, or reposition the interface, or to correct the upstream stage that introduced the error, implementing the repair as a geometry program, and verifying the fit by trial assembly. To avoid solving recurring defects from scratch, it distills verified repair programs into a reusable skill library and adapts them to new parts without updating model weights. We further construct a benchmark of mechanical part pairs with partially to completely occluded mating interfaces. Experiments show that AmodalMate substantially improves both reconstruction quality and assembly success over pipelines that combine existing amodal 3D completion and assembly methods, while nearly eliminating interpenetration between the assembled parts. Project page: https://huanngzhe.github.io/AmodalMate/."
+        ]
+      },
+      "history": "Submission history From: Hongxing Fan [ view email ] [v1] Mon, 7 Dec 2026 06:21:02 UTC (9,168 KB)",
+      "html_url": "https://arxiv.org/html/2612.10420v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    }
+  ],
+  "candidates": [
+    {
+      "paper": "arxiv:2612.10420",
+      "dedup_key": "arxiv:2612.10420:1",
+      "title": "让配合约束本身可被否决",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.10420",
+      "dedup_key": "arxiv:2612.10420:2",
+      "title": "相同症状不同源头的回退实验",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.10420",
+      "dedup_key": "arxiv:2612.10420:3",
+      "title": "从已知配件到可显露证据的多解修复",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2502.21276",
+      "dedup_key": "arxiv:2502.21276:1",
+      "title": "选择机制究竟可否估准",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2502.21276",
+      "dedup_key": "arxiv:2502.21276:2",
+      "title": "同可见异隐藏的泄漏测试",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2502.21276",
+      "dedup_key": "arxiv:2502.21276:3",
+      "title": "扫描分组的隐藏长度监督",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2511.20705",
+      "dedup_key": "arxiv:2511.20705:1",
+      "title": "重启保留模式还是只选峰",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2511.20705",
+      "dedup_key": "arxiv:2511.20705:2",
+      "title": "可见拟合与隐藏真实性脱钩",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2511.20705",
+      "dedup_key": "arxiv:2511.20705:3",
+      "title": "证据分层的SDF重启",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2610.19091",
+      "dedup_key": "arxiv:2610.19091:1",
+      "title": "几何和材料能否分开",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2610.19091",
+      "dedup_key": "arxiv:2610.19091:2",
+      "title": "接触切换与零梯度压力测试",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2610.19091",
+      "dedup_key": "arxiv:2610.19091:3",
+      "title": "主动接触裁减隐藏形状解集",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.02346",
+      "dedup_key": "arxiv:2612.02346:1",
+      "title": "帧稳定性与可见证据泄漏",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.02346",
+      "dedup_key": "arxiv:2612.02346:2",
+      "title": "比例正确但实例错误",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.02346",
+      "dedup_key": "arxiv:2612.02346:3",
+      "title": "旋转与镜像分开的部件补全",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.08660",
+      "dedup_key": "arxiv:2612.08660:1",
+      "title": "次数真的等于新信息吗",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.08660",
+      "dedup_key": "arxiv:2612.08660:2",
+      "title": "预测视图写入证据的污染测试",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.08660",
+      "dedup_key": "arxiv:2612.08660:3",
+      "title": "为后腿分歧选视角",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    }
+  ],
+  "candidate_count": 18,
+  "selected_count": 18,
+  "objective_gate": "Mechanism proposals retained as unvalidated hypotheses; no GPU pilot or accepted research contribution"
+}

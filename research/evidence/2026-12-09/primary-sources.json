@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-09",
+  "dedup_key": "canonical arXiv ID; versions merged",
+  "entries": [
+    {
+      "id": "arxiv:2612.10420",
+      "first_public_date": "2026-12-07",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.10420",
+        "citation": {
+          "citation_title": [
+            "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair"
+          ],
+          "citation_author": [
+            "Fan, Hongxing",
+            "Huang, Zhe",
+            "Wang, Xiaofan",
+            "Hu, Chaoyan",
+            "Sheng, Lu"
+          ],
+          "citation_date": [
+            "2026/12/07"
+          ],
+          "citation_online_date": [
+            "2026/12/07"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.10420"
+          ],
+          "citation_arxiv_id": [
+            "2612.10420"
+          ],
+          "citation_abstract": [
+            "Amodal 3D completion aims to recover the complete 3D geometry of a partially occluded object from a single image. For parts in an assembly, visual plausibility alone is insufficient: when the hidden region contains the mating interface, even small geometric errors can prevent two parts from fitting together. We formulate amodal 3D completion for assembly, where the completed part must both match the visible evidence and fit a mating part whose complete 3D geometry is given. We propose AmodalMate, an agentic framework that uses the mating part to recover the hidden interface rather than relying solely on generic shape priors. It first generates a 3D candidate with pretrained 2D amodal completion and image-to-3D models. AmodalMate then performs mating-guided interface repair by diagnosing the candidate against the mating part, deciding whether to create, reshape, or reposition the interface, or to correct the upstream stage that introduced the error, implementing the repair as a geometry program, and verifying the fit by trial assembly. To avoid solving recurring defects from scratch, it distills verified repair programs into a reusable skill library and adapts them to new parts without updating model weights. We further construct a benchmark of mechanical part pairs with partially to completely occluded mating interfaces. Experiments show that AmodalMate substantially improves both reconstruction quality and assembly success over pipelines that combine existing amodal 3D completion and assembly methods, while nearly eliminating interpenetration between the assembled parts. Project page: https://huanngzhe.github.io/AmodalMate/."
+          ]
+        },
+        "history": "Submission history From: Hongxing Fan [ view email ] [v1] Mon, 7 Dec 2026 06:21:02 UTC (9,168 KB)",
+        "html_url": "https://arxiv.org/html/2612.10420v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.10420",
+        "https://arxiv.org/html/2612.10420v1",
+        "https://huanngzhe.github.io/AmodalMate/",
+        "https://github.com/huanngzhe/AmodalMate"
+      ],
+      "evidence_boundary": "16页全文/公式/表格已核；100对合成CAD和给定完整B；连续指标共同完成子集，消融30对，骨干10对成功集；未本地运行，普通自然场景迁移及18idea均为假设。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.10420-abs.html",
+          "sha256": "f9ed3cfa5d6376f99261f738f8c28b16a56a1e1a0a60dcc79888d4cc14169d48"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.10420.html",
+          "sha256": "05fe0b8c17d2eeaac5fd094b6d5f3366712fbe559552a594b7a0cefcb732c92b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.10420-metadata.json",
+          "sha256": "96810bfa6d7068dbf51836c34c4caa8138d45d356da8c21bb70b921942e66d62"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.10420-extracted.json",
+          "sha256": "00455849f6cb06d6fc0ec809d41eeba255981ecac76e42910d6e8092a0ece721"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.10420.txt",
+          "sha256": "bfcc21533f1e5206f71d93bada6f9494520854058945ff2a47149bc4e1506830"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2502.21276",
+      "first_public_date": "2025-02-28",
+      "version": "v3",
+      "metadata": {
+        "id": "2502.21276",
+        "citation": {
+          "citation_title": [
+            "Boosting prediction with data missing not at random"
+          ],
+          "citation_author": [
+            "Bian, Yuan",
+            "Yi, Grace Y.",
+            "He, Wenqing"
+          ],
+          "citation_doi": [
+            "10.1080/10618600.2025.2541012"
+          ],
+          "citation_date": [
+            "2025/02/28"
+          ],
+          "citation_online_date": [
+            "2026/02/16"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2502.21276"
+          ],
+          "citation_arxiv_id": [
+            "2502.21276"
+          ],
+          "citation_abstract": [
+            "Boosting has emerged as a useful machine learning technique over the past three decades, attracting increased attention. Most advancements in this area, however, have primarily focused on numerical implementation procedures, often lacking rigorous theoretical justifications. Moreover, these approaches are generally designed for datasets with fully observed data, and their validity can be compromised by the presence of missing observations. In this paper, we employ semiparametric estimation approaches to develop boosting prediction methods for data with missing responses. We explore two strategies for adjusting the loss functions to account for missingness effects. The proposed methods are implemented using a functional gradient descent algorithm, and their theoretical properties, including algorithm convergence and estimator consistency, are rigorously established. Numerical studies demonstrate that the proposed methods perform well in finite sample settings."
+          ]
+        },
+        "history": "Submission history From: Yuan Bian [ view email ] [v1] Fri, 28 Feb 2025 17:52:34 UTC (739 KB) [v2] Fri, 18 Jul 2025 22:59:06 UTC (535 KB) [v3] Mon, 16 Feb 2026 19:42:39 UTC (725 KB)",
+        "html_url": "https://arxiv.org/html/2502.21276v3",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2502.21276",
+        "https://arxiv.org/html/2502.21276v3",
+        "https://doi.org/10.1080/10618600.2025.2541012"
+      ],
+      "evidence_boundary": "官方v3全文已读；补充证明/代码未核；目标迁移未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2502.21276-abs.html",
+          "sha256": "13f92f87d87f6549b77e226dd6aab6431c9bffa0851de805161c67ca9eceaabc"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2502.21276.html",
+          "sha256": "8f22775698cdd95d0564f80a5a69673ebbd6a544cc220ce4f74a7488a0ba6927"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2502.21276-metadata.json",
+          "sha256": "62d3d49eac0fd3d31f8048e024f45bff34b0bf304c2c307f8a1e69219e550d11"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2502.21276-extracted.json",
+          "sha256": "2dbb93b3537984016c410eedfb56a1b35b9d8545bde93678041fe299000d38c5"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2502.21276.txt",
+          "sha256": "158bcb9206c5760686551a3d623e9e270112c7171eb8fa11888e006c44976228"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2511.20705",
+      "first_public_date": "2025-11-24",
+      "version": "v1",
+      "metadata": {
+        "id": "2511.20705",
+        "citation": {
+          "citation_title": [
+            "Solving Diffusion Inverse Problems with Restart Posterior Sampling"
+          ],
+          "citation_author": [
+            "Ahmed, Bilal",
+            "Makin, Joseph G."
+          ],
+          "citation_date": [
+            "2025/11/24"
+          ],
+          "citation_online_date": [
+            "2025/11/24"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2511.20705"
+          ],
+          "citation_arxiv_id": [
+            "2511.20705"
+          ],
+          "citation_abstract": [
+            "Inverse problems are fundamental to science and engineering, where the goal is to infer an underlying signal or state from incomplete or noisy measurements. Recent approaches employ diffusion models as powerful implicit priors for such problems, owing to their ability to capture complex data distributions. However, existing diffusion-based methods for inverse problems often rely on strong approximations of the posterior distribution, require computationally expensive gradient backpropagation through the score network, or are restricted to linear measurement models. In this work, we propose Restart for Posterior Sampling (RePS), a general and efficient framework for solving both linear and non-linear inverse problems using pre-trained diffusion models. RePS builds on the idea of restart-based sampling, previously shown to improve sample quality in unconditional diffusion, and extends it to posterior inference. Our method employs a conditioned ODE applicable to any differentiable measurement model and introduces a simplified restart strategy that contracts accumulated approximation errors during sampling. Unlike some of the prior approaches, RePS avoids backpropagation through the score network, substantially reducing computational cost. We demonstrate that RePS achieves faster convergence and superior reconstruction quality compared to existing diffusion-based baselines across a range of inverse problems, including both linear and non-linear settings."
+          ]
+        },
+        "history": "Submission history From: Bilal Ahmed [ view email ] [v1] Mon, 24 Nov 2025 20:42:33 UTC (23,193 KB)",
+        "html_url": "https://arxiv.org/html/2511.20705v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2511.20705",
+        "https://arxiv.org/html/2511.20705v1"
+      ],
+      "evidence_boundary": "v1二维全文；best-of-4与调参边界；代码未核，3D未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2511.20705-abs.html",
+          "sha256": "9ead93de0194f49f60204a1b48b853f90684e8d222b9130927b8c2fa368f2ab1"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2511.20705.html",
+          "sha256": "88adef5a3f3acfb44bde1bb2d0e8e4fb0860cd00aa624e2682b31ba744e04155"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2511.20705-metadata.json",
+          "sha256": "06065fe9e1ded4932319ae3482d439796b3ec8d5e6e3f841b6193b0a26efdbaf"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2511.20705-extracted.json",
+          "sha256": "9d8122c7809ed39f96deacbd770266d29893f88e3ab4d3cce9b99d7f2442b2ef"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2511.20705.txt",
+          "sha256": "bbe583672ce727104055b449cc8f94850a57146ed3d2e691ce0c1c63ae089476"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2610.19091",
+      "first_public_date": "2026-10-13",
+      "version": "v2",
+      "metadata": {
+        "id": "2610.19091",
+        "citation": {
+          "citation_title": [
+            "DiffGIPC: Differentiable Mixed-Coordinate Contact Mechanics on GPU"
+          ],
+          "citation_author": [
+            "Huang, Kemeng",
+            "Ren, Bowen",
+            "Lu, Xinyu",
+            "Li, Minchen",
+            "komura, Taku"
+          ],
+          "citation_date": [
+            "2026/10/13"
+          ],
+          "citation_online_date": [
+            "2026/10/31"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2610.19091"
+          ],
+          "citation_arxiv_id": [
+            "2610.19091"
+          ],
+          "citation_abstract": [
+            "Contact-rich inverse problems require efficient gradients and reliable enforcement of non-penetration. Existing differentiable methods provide fast simulation and rigid-deformable coupling, but contact treatments based on penalties or velocity-level constraints can permit penetration or positional drift. Incremental Potential Contact (IPC) maintains non-penetration through geometric barriers and {continuous collision detection (CCD)}. However, repeated forward and backward evaluations remain costly in full-space finite-element (FEM) implementations, particularly when nearly rigid components retain many vertex {degrees of freedom (DoFs)}. We present DiffGIPC, a GPU-accelerated differentiable IPC framework for optimizing interacting deformable and nearly rigid bodies. Our affine-body derivatives enable {rest-shape} design, initial-state optimization, and articulated control while retaining only twelve motion DoFs per affine body. These gradients account for how changes in geometry, placement, and actuation affect other objects through collision and friction. We preserve these interactions in one coupled FEM-affine adjoint system per frame, reducing the backward-system size without discarding the dependencies that drive the inverse problem. GPU-optimized backward computation further reduces the cost of repeated gradient evaluations. A reusable PyTorch interface connects supported physical parameters to user-defined parameter maps and losses across design, identification, motion, placement, and articulated control. Experiments demonstrate peak speedups over DiffIPC of approximately 150.0x with full-space FEM and 4133.3x with affine bodies for combined forward simulation and backward differentiation."
+          ]
+        },
+        "history": "Submission history From: Kemeng Huang [ view email ] [v1] Tue, 13 Oct 2026 19:29:49 UTC (6,887 KB) [v2] Sat, 31 Oct 2026 05:12:49 UTC (6,982 KB)",
+        "html_url": "https://arxiv.org/html/2610.19091v2",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2610.19091",
+        "https://arxiv.org/html/2610.19091v2"
+      ],
+      "evidence_boundary": "v2全文；性能分母不同；代码未核，目标实验未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2610.19091-abs.html",
+          "sha256": "42c077613d52ba443495cd24372449c2ff7bac9e61b5896dd872a59e954e9187"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2610.19091.html",
+          "sha256": "f4cbe1a4e9b4eeb7d768798a65d8a6c732a8d8f260776badffa95e7c2429aa2b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2610.19091-metadata.json",
+          "sha256": "94763001d25a8fd1b38c1ecdfdaf27ffd554a37c7b1338f3bc5da58d31f759a1"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2610.19091-extracted.json",
+          "sha256": "2421babd091cd36f104847cb99c82eff22f42343c930d396248a386e197b3ee7"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2610.19091.txt",
+          "sha256": "1583edee0a5e38ea0beb59cf71e37829e9255c11931b9211ac10d533f38d9ab7"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.02346",
+      "first_public_date": "2026-12-01",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.02346",
+        "citation": {
+          "citation_title": [
+            "Learned Handed Frames for Chirality-Aware Equivariant Molecular Diffusion"
+          ],
+          "citation_author": [
+            "Zhang, Chengyi",
+            "Zhang, Xuanxi",
+            "Wang, Weizhou"
+          ],
+          "citation_date": [
+            "2026/12/01"
+          ],
+          "citation_online_date": [
+            "2026/12/01"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.02346"
+          ],
+          "citation_arxiv_id": [
+            "2612.02346"
+          ],
+          "citation_abstract": [
+            "Equivariant diffusion models are widely used to generate three-dimensional molecular structures because they respect the rotational symmetry of molecular geometry. Two properties of chiral molecules remain difficult for them: the relative configuration of stereocenters, which sparse message passing struggles to keep consistent across a structure, and the enantiomeric ratio, which reflection-equivariant generation with reflection-invariant inputs forces to be racemic. We introduce learned handed frames (LHF), which condition an equivariant denoiser on a learned right-handed orthonormal frame represented by three ordered auxiliary nodes connected to every atom. The frame lets reflection-equivariant backbones respond to handedness and adds two-hop paths between atoms, while the backbone, its edge rule, and its diffusion objective stay unchanged. A linear-time encoder learns the frame from clean conformations jointly with the denoiser. Generation fixes the frame to the identity without evaluating the encoder, which preserves the data distribution of every rotation-invariant observable. On Chignolin with 30\\% of conformations reflected into the D-enantiomer, LHF improves homochirality and geometric validity over edge-matched controls for all five backbones tested. For EGNN, the homochiral fraction rises from 45.6\\% to 85.2\\% and validity from 12.0\\% to 70.3\\%. All LHF models give L fractions of 67.3--70.6\\% among homochiral samples against a 70\\% target, whereas the reflection-equivariant baselines are nearly racemic."
+          ]
+        },
+        "history": "Submission history From: Xuanxi Zhang [ view email ] [v1] Tue, 1 Dec 2026 18:07:37 UTC (32 KB)",
+        "html_url": "https://arxiv.org/html/2612.02346v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.02346",
+        "https://arxiv.org/html/2612.02346v1"
+      ],
+      "evidence_boundary": "v1分子全文；理论非相机条件后验，目标未验证",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.02346-abs.html",
+          "sha256": "2acc07d1ee3f01d55795f470aec83523ca92f0e56a9e6fcc013e05981e3228a9"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.02346.html",
+          "sha256": "b7a3fe1d5cf75a29c8a4edd8ef7a1f155591757026b13550fe342c824dbfb442"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.02346-metadata.json",
+          "sha256": "657cd1083bceb184ac938ca07fdd197b9d3274a0b94d2af723f1a085f5a36c4f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.02346-extracted.json",
+          "sha256": "6ff45d8b6a37024e11d95d6c58d1c4eb9eb3a0609e4a00570317477fcb2c1f9e"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.02346.txt",
+          "sha256": "78c19b107b907150ed962add8abd8488947fa43829a6c5e1a8a3d23a0c1cd70f"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.08660",
+      "first_public_date": "2026-12-05",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.08660",
+        "citation": {
+          "citation_title": [
+            "SpatialNav: Revisit-Aware Spatial Exploration with Active Viewpoint Generation for Zero-Shot Object Navigation"
+          ],
+          "citation_author": [
+            "Huang, Jingzhi",
+            "Huang, Junkai",
+            "Peng, Yuhang",
+            "Mu, Keyu",
+            "Huang, Hailong",
+            "Yang, Haoyang",
+            "Luo, Renbo",
+            "Li, Haoang",
+            "Wang, Yi"
+          ],
+          "citation_date": [
+            "2026/12/05"
+          ],
+          "citation_online_date": [
+            "2026/12/05"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.08660"
+          ],
+          "citation_arxiv_id": [
+            "2612.08660"
+          ],
+          "citation_abstract": [
+            "Zero-shot Object Navigation (ZSON) requires an agent to locate target objects in unseen environments without task-specific training. Recent advances in vision-language model (VLM) and large language model (LLM) have enabled open-vocabulary perception and semantic reasoning, motivating a growing body of work on hierarchical semantic memory maps and semantics-driven exploration. Despite their progress, existing approaches exhibit two common limitations: First, their exploration decisions depend heavily on semantic scores that can be misleading. Second, waypoint-centric navigation often treats movement toward a waypoint as a passive process, overlooking informative observations available along the trajectory. We introduce SpatialNav, a spatially grounded navigation framework comprising two components: (1) a revisit-aware exploration policy that selects waypoints for exploring unseen regions and revisiting previously observed ones based on a Spatial Exploration Score Map, without relying on additional VLMs or LLMs, and (2) an active viewpoint generation policy that balances expected spatial information gain against observation cost to determine when and in which direction the agent should look along its navigation trajectory. SpatialNav achieves state-of-the-art performance on both the HM3D and MP3D benchmarks, outperforming the strongest baseline for each metric by 4.7 and 2.7 percentage points in SR and SPL on HM3D and by 4.4 and 0.5 percentage points on MP3D, respectively. Ablation studies verify the contribution of each component, while real-world experiments on a Unitree Go2 quadruped robot demonstrate effective transfer from sim2real."
+          ]
+        },
+        "history": "Submission history From: Junkai Huang [ view email ] [v1] Sat, 5 Dec 2026 07:41:44 UTC (5,970 KB)",
+        "html_url": "https://arxiv.org/html/2612.08660v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.08660",
+        "https://arxiv.org/html/2612.08660v1"
+      ],
+      "evidence_boundary": "v1导航全文；LLM措辞冲突未解；SR/SPL不是形状指标，目标未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.08660-abs.html",
+          "sha256": "c2ea5d8361637263a313ee970dd4d38b1c3ea4b51ded2f481793776b5d28a087"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.08660.html",
+          "sha256": "5558c80903bca9afe756e0d599d4b2ee59573c8406380ef637588a9eff110e3f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.08660-metadata.json",
+          "sha256": "c543143360a3e1fedd455801aa3088b9e602217c2314601ad411a4b9b7b02bb7"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.08660-extracted.json",
+          "sha256": "e15b306615145383e01ab819ad69a890fe03124157d4a3c254eb6636fe0f117d"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-09\\2612.08660.txt",
+          "sha256": "641c91ffede3ba11f7d2500c7a3527518335c3741159861ab76294e835636a2a"
+        }
+      ]
+    }
+  ],
+  "code_checks": {
+    "repository": "https://github.com/huanngzhe/AmodalMate",
+    "revision": "3e5d04ad0037fca5510fcb1ea8f82aa3c33db51e",
+    "license": "MIT own code only",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"
+      },
+      {
+        "path": "README.md",
+        "sha256": "89d29ec9dbd7ab027dd459223523fa86e2092ea2f5920ce520c0ca9a8bef8d45"
+      },
+      {
+        "path": "docs/resources.md",
+        "sha256": "53a1783a4cdfcee0ffc1332c8d7dd0d60d33825398be27b2ab5eead20890873f"
+      },
+      {
+        "path": "configs/example_defaults.json",
+        "sha256": "1a989c5515f797a87354523da50c19b829e7dad06089ffc7462c0ec41f171ed1"
+      },
+      {
+        "path": "runtime/core/pipeline_core/staged_repair.py",
+        "sha256": "d7643577c5f4b9796afcb96354cfa2c9c5f4d08c00df4c38694187f1a61f57c1"
+      },
+      {
+        "path": "runtime/core/pipeline_core/solid_preparation.py",
+        "sha256": "83a2bd86a8cbe4368517f6dfbfc1ecd78afca29ddb7316d838539ab64b5628d8"
+      },
+      {
+        "path": "runtime/core/pipeline_core/execution_loop.py",
+        "sha256": "f9ac67aab7cbf6641b02cd0de1a56784a6b2a2c8ad910b3b366d4e747d77631f"
+      },
+      {
+        "path": "runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/assembly_compute_v1.py",
+        "sha256": "17e5a34a7bd2cbaa18f8550d23436ea436bc9afb421591bef0560ebc933ab915"
+      }
+    ],
+    "status": "public repository and selected source inspected; dependencies, weights and execution unverified",
+    "executed": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-09",
+  "deep_read": [
+    "arxiv:2612.10420"
+  ],
+  "browse": [
+    "arxiv:2502.21276",
+    "arxiv:2511.20705",
+    "arxiv:2610.19091",
+    "arxiv:2612.02346",
+    "arxiv:2612.08660"
+  ],
+  "status": "2025-2026 gate passed; all transfer experiments unrun",
+  "files": [
+    "docs/md/2026-12-09.md",
+    "docs/html/2026-12-09.html",
+    "docs/md/longform/2026-12/amodalmate.md",
+    "docs/html/longform/2026-12/amodalmate.html",
+    "docs/html/longform/2026-12/amodalmate-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-09.json",
+    "research/selection-log/2026-12-09.json",
+    "research/aris/2026-12-09.json",
+    "research/aris/2026-12-09-trace.json",
+    "research/audit/2026-12-09.json",
+    "research/evidence/2026-12-09/primary-sources.json",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/F002.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/F005.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/F011.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/T001.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/T002.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/T003.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/T005.png",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/T007.png",
+    "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+    "docs/md/longform/2026-12/amodalmate-reader/source_map.json",
+    "docs/md/longform/2026-12/amodalmate-reader/translation_notes.md"
+  ]
+}

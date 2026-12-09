@@ -61,6 +61,19 @@
       "reading_month": "2026-12",
       "date": "2026-12-08",
       "path": "docs/md/longform/2026-12/sscb.md"
+    },
+    {
+      "id": "arxiv:2612.10420",
+      "title": "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair",
+      "slug": "amodalmate",
+      "original_source": "https://arxiv.org/abs/2612.10420",
+      "first_public_date": "2026-12-07",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "venue_date": null,
+      "reading_month": "2026-12",
+      "date": "2026-12-09",
+      "path": "docs/md/longform/2026-12/amodalmate.md"
     }
   ]
 }

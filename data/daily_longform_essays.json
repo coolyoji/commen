@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "essays": [
     {
-      "slug": "sscb",
-      "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
-      "path": "docs/md/longform/2026-12/sscb.md",
-      "reader": "docs/md/longform/2026-12/sscb-reader/paper.md",
-      "html": "docs/html/longform/2026-12/sscb.html",
-      "status": "source-grounded; transfer unrun; independent review degraded"
+      "slug": "amodalmate",
+      "title": "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair",
+      "path": "docs/md/longform/2026-12/amodalmate.md",
+      "reader": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+      "html": "docs/html/longform/2026-12/amodalmate.html",
+      "status": "source-grounded; transfer unrun; novelty unconfirmed"
     }
   ]
 }

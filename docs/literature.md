@@ -1,3 +1,9 @@
+## 2026-12-09
+
+精读 **AmodalMate**（首发2026-12-07）：[长文](md/longform/2026-12/amodalmate.md)、[Nature Reader双语释义伴读](html/longform/2026-12/amodalmate-reader.html)。16页章节、3式、3图/5表裁剪；Zotero月份附件与哈希已核。已知准确配件约束隐藏接口；可装配不能证明非接触区真形状。公开代码修订已查看，未运行。
+
+五篇泛读：Boosting MNAR（2025-02）、RePS（2025-11）、DiffGIPC（2026-10）、Learned Handed Frames（2026-12）、SpatialNav（2026-12），覆盖五种机制。[六篇分析与18个未运行idea](md/2026-12-09.md) · [网页](html/2026-12-09.html) · [ARIS](../research/aris/2026-12-09.json)。迁移未运行，未独立验证，新颖性未确认。
+
 ## 2026-12-08
 
 精读 **SSCB**（首发2026-05-18）：[长文](md/longform/2026-12/sscb.md)、[Nature Reader](html/longform/2026-12/sscb-reader.html)。9页全文、2图、9式；Zotero月份附件及哈希已核。观测空间校准不能认证隐藏几何；代码API404、式7归一化疑点保留。

@@ -443,13 +443,17 @@
     "checked_at": "2026-12-09T23:29:48.272009+08:00"
   },
   "git": {
-    "status": "validated_pending_commit_and_push",
+    "status": "content_commit_push_verified",
     "remote": "https://github.com/coolyoji/commen.git",
     "branch": "main",
     "base_commit": "b89484b6dcebec86f3e0e89081717cb8b5d6a66e",
-    "connectivity": "Use existing local HTTP proxy per command if direct HTTPS fails; no global Git configuration changed"
+    "connectivity": "Use existing local HTTP proxy per command if direct HTTPS fails; no global Git configuration changed",
+    "content_commit": "519c975d3041190ede1b32b160cf1dd7e481c06e",
+    "observed_remote_main": "519c975d3041190ede1b32b160cf1dd7e481c06e",
+    "verified_at": "2026-12-09T23:31:28.413131+08:00",
+    "scope": "Content commit verified on origin/main. Audit committed separately; final audit commit equality checked read-only in this task."
   },
-  "completion_status": "validated_pending_commit_and_push",
+  "completion_status": "completed_source_grounded_code_inspected_not_executed_transfer_unrun",
   "automation_policy": "Repository and cv automation require all six earliest public versions >=2025; 2025-2026 prioritized; classics background only.",
   "artifact_sha256": {
     "docs/md/2026-12-09.md": "9d36a7a2b276f4f2066ce4a9971434c428ef8bf9d17dc8fc65ad5bee2baa9597",
@@ -484,5 +488,5 @@
     "docs/md/longform/2026-12/amodalmate-reader/source_map.json": "6e0a0e755af54a125aab9366e8e49e50ea1813b243b395ddba17243ac7141192",
     "docs/md/longform/2026-12/amodalmate-reader/translation_notes.md": "01a655c85f52530ff59aeaf2a59abe104275eecedd07632f72c645a99033a861"
   },
-  "last_audit_update": "2026-12-09T23:29:48.272009+08:00"
+  "last_audit_update": "2026-12-09T23:31:28.413131+08:00"
 }

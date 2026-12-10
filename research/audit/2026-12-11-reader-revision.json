@@ -447,9 +447,13 @@
     }
   ],
   "git": {
-    "status": "pending content commit and push",
+    "status": "content_commit_push_verified",
     "branch": "main",
-    "base_commit": "ce523eb3c235504495d84073ed2f68fa47b06549"
+    "base_commit": "ce523eb3c235504495d84073ed2f68fa47b06549",
+    "content_commit": "aab61e31718a0018c17e92823f2c170c9b433fe5",
+    "observed_remote_main": "aab61e31718a0018c17e92823f2c170c9b433fe5",
+    "verified_at": "2026-12-11T03:28:40+08:00",
+    "scope": "Content commit verified on origin/main. This audit update is committed separately; final audit commit equality is checked read-only in the current chat."
   },
   "artifact_sha256": {
     "data/daily_batches/2026-12-09.json": "aab28a49dcf33fa66168ba1947a55d7f94321737c8d93a7b739a19dea7883925",

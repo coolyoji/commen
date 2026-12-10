@@ -34,16 +34,20 @@
     "source_format": "pdf-text",
     "pages": 16,
     "aligned_blocks": 28,
-    "english_paraphrase_chinese_pairs": 28,
+    "english_paraphrase_chinese_pairs": 36,
     "equations": 3,
-    "figures": 3,
+    "figures": 4,
     "tables": 5,
-    "reader_mode": "all-section bilingual paraphrased study companion, not full original translation",
+    "reader_mode": "independently written bilingual explanatory companion; not a full original translation",
     "missing_body_pages": [],
     "license": "arXiv nonexclusive-distrib; not CC BY; selected crops for research discussion",
     "math_validation": "validate_reader_math.py --strict passed",
-    "visual_audit": "All 16 PDF pages checked; F002/F005/F011 and T001/T002/T003/T005/T007 tight crops inspected; desktop/mobile screenshots inspected",
-    "limitations": "not full paragraph translation; bibliography and omitted visuals point to PDF; scale implementation/dependencies/weights/execution unverified"
+    "visual_audit": "Original publication audit retained; revised layout and interactions recorded in revision audit",
+    "limitations": "not full paragraph translation; bibliography and omitted visuals point to PDF; scale implementation/dependencies/weights/execution unverified",
+    "caption_pairs": 9,
+    "figure_images_with_details": 6,
+    "revision_date": "2026-12-11",
+    "revision_audit": "research/audit/2026-12-11-reader-revision.json"
   },
   "zotero": {
     "status": "verified",
@@ -488,5 +492,29 @@
     "docs/md/longform/2026-12/amodalmate-reader/source_map.json": "6e0a0e755af54a125aab9366e8e49e50ea1813b243b395ddba17243ac7141192",
     "docs/md/longform/2026-12/amodalmate-reader/translation_notes.md": "01a655c85f52530ff59aeaf2a59abe104275eecedd07632f72c645a99033a861"
   },
-  "last_audit_update": "2026-12-09T23:31:28.413131+08:00"
+  "last_audit_update": "2026-12-09T23:31:28.413131+08:00",
+  "reader_revision_history": [
+    {
+      "revision_date": "2026-12-11",
+      "prior_nature_reader": {
+        "path": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+        "html": "docs/html/longform/2026-12/amodalmate-reader.html",
+        "source_format": "pdf-text",
+        "pages": 16,
+        "aligned_blocks": 28,
+        "english_paraphrase_chinese_pairs": 28,
+        "equations": 3,
+        "figures": 3,
+        "tables": 5,
+        "reader_mode": "all-section bilingual paraphrased study companion, not full original translation",
+        "missing_body_pages": [],
+        "license": "arXiv nonexclusive-distrib; not CC BY; selected crops for research discussion",
+        "math_validation": "validate_reader_math.py --strict passed",
+        "visual_audit": "All 16 PDF pages checked; F002/F005/F011 and T001/T002/T003/T005/T007 tight crops inspected; desktop/mobile screenshots inspected",
+        "limitations": "not full paragraph translation; bibliography and omitted visuals point to PDF; scale implementation/dependencies/weights/execution unverified"
+      },
+      "revision_audit": "research/audit/2026-12-11-reader-revision.json"
+    }
+  ],
+  "historical_validation_scope": "validation, git and artifact_sha256 describe the original 2026-12-09 publication. Revised-reader checks and hashes are in research/audit/2026-12-11-reader-revision.json."
 }

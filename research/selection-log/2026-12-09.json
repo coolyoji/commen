@@ -361,7 +361,22 @@
         "executed": false
       },
       "code_revision": "3e5d04ad0037fca5510fcb1ea8f82aa3c33db51e",
-      "venue_note": "arXiv preprint; formal publication not independently verified"
+      "venue_note": "arXiv preprint; formal publication not independently verified",
+      "reader_revision": {
+        "date": "2026-12-11",
+        "html": "docs/html/longform/2026-12/amodalmate-reader.html",
+        "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+        "audit": "research/audit/2026-12-11-reader-revision.json",
+        "source_units": 28,
+        "bilingual_paragraph_pairs": 36,
+        "bilingual_caption_pairs": 9,
+        "source_figures": 4,
+        "figure_images_with_details": 6,
+        "tables": 5,
+        "equations": 3,
+        "reason": "Expanded explanation, aligned prose, figure walkthroughs, readable experiments and task-specific transfer",
+        "mode": "independently written bilingual explanatory companion; not a full original translation"
+      }
     }
   ],
   "browse": [

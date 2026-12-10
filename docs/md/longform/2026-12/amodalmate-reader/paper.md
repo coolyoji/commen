@@ -1,539 +1,784 @@
-# AmodalMate｜中文精读与 English paraphrase
+# AmodalMate：从被遮住的孔，到可以检验的三维补全
 
-首发2026-12-07；阅读2026-12-09；16页PDF。原始出处：[arXiv v1](https://arxiv.org/html/2612.10420v1)。
+**Amodal 3D Completion for Assembly via Mating-Guided Interface Repair**
 
-**阅读范围与版权**：这是覆盖摘要、正文及附录A–F的双语释义式伴读，不是原文逐段翻译。英文均为重新组织的 paraphrase，中文区分【论文事实】【解释】【我们的推断】；不转载整篇原文。源文件未提供CC BY许可，代码MIT不等于论文MIT。图表仅保留研究讨论所需关键局部，完整图注和书目请见原PDF。
+首发：2026-12-07 · 阅读：2026-12-09 · 本次重写：2026-12-11 · 所读版本：arXiv v1，PDF 16页。作者：Hongxing Fan、Zhe Huang、Xiaofan Wang、Chaoyan Hu、Lu Sheng。正式会议或期刊日期尚未核实。
 
-**证据边界**：作者实验未复现；代码仓库公开、选定修订已检查，但依赖/权重/执行未核。PDF16页均可提取，关键图表经页面图像核验，未发现缺页；不能把阅读核验写成实验复现。原HTML自动页码误配已以PDF校正；跨页段落标示跨度。
+[论文全文](https://arxiv.org/html/2612.10420v1) · [原始PDF](https://arxiv.org/pdf/2612.10420v1) · [研究分析长文](../amodalmate.md) · [作者代码](https://github.com/huanngzhe/AmodalMate)
 
-页面：[p1](#page-1) · [p2](#page-2) · [p3](#page-3) · [p4](#page-4) · [p5](#page-5) · [p6](#page-6) · [p7](#page-7) · [p8](#page-8) · [p9](#page-9) · [p10](#page-10) · [p11](#page-11) · [p12](#page-12) · [p13](#page-13) · [p14](#page-14) · [p15](#page-15) · [p16](#page-16)
+这篇论文最值得你读的地方，是它怎样用**图像以外的几何证据，发现并修正隐藏部分的错误**。它的目标是机械零件的三维非模态补全（amodal completion）：既补出被遮住的部分，又让零件与一个已知配件装得上。已知配件是额外输入，也是迁移到普通自然物体时最大的条件差异。
 
-## 公式索引
+**双语说明：** 下文English是依据原文重新组织的释义，中文与这段英文逐段对应；随后单列“讲解”展开推理。这是覆盖摘要、引言、方法、实验和附录A–F的独立图文伴读，并非原文全文翻译。论文事实、我们的解释与未运行的迁移假设分别标明。图表数字为作者报告，本地没有复现实验。
 
-[Eq.1](#E001) · [Eq.2](#E002) · [Eq.3](#E003)
+## 阅读目录
 
+[1. 问题与直觉](#problem) · [2. 输入与流程](#pipeline) · [3. 候选与尺度](#generation) · [4. 修复与验收](#repair) · [5. 实验怎么读](#experiments) · [6. 附录与失败](#appendix) · [7. 你的任务怎么用](#transfer) · [8. 术语与诊断](#glossary)
+
+### 公式索引
+
+[式1：轮廓与尺度](#E001) · [式2：限定修改区域](#E002) · [式3：装配位姿](#E003)
+
+原PDF页码：[1](#page-1) · [2](#page-2) · [3](#page-3) · [4](#page-4) · [5](#page-5) · [6](#page-6) · [7](#page-7) · [8](#page-8) · [9–10](#page-9) · [11](#page-11) · [12](#page-12) · [13](#page-13) · [14](#page-14) · [15](#page-15) · [16](#page-16)
+
+<a id="problem"></a>
 <a id="page-1"></a>
-
-## p1
-
 <a id="S001"></a>
 
-### 摘要 / Abstract
+## 1. 摘要：补全得像，为什么仍然不能用？
 
-**Source:** p.1 S001；HTML blocks B002
+**出处：** p.1，摘要；原文块B002。
 
-**English paraphrase:** The method combines image-based completion with a known counterpart to recover mechanically usable hidden interfaces. Executable edits and trial assemblies turn compatibility into a checkable constraint; a frozen repair library reuses verified procedures.
+**English:** Imagine reconstructing a bracket whose socket is hidden. An image-conditioned model may produce a convincing bracket, yet its socket can be too narrow or point in the wrong direction. AmodalMate starts with a generated shape and uses the known mating part to diagnose and repair the hidden interface.
 
-**中文:** 【论文事实】任务同时要求可见部分一致和与已知配件兼容。冻结生成模型先给候选，几何程序再诊断、修复并试装；经验库复用通过核验的程序，无需更新模型权重。摘要的重建和装配收益只针对作者协议，未证明全隐藏形状真实。
+**中文：** 设想要重建一个插口被挡住的支架。图像条件生成模型可能造出一个很像支架的物体，但插口可能过窄，也可能朝向错误。AmodalMate先生成形状，再利用已知配件诊断并修复隐藏接口。
+
+**English:** The system writes executable geometry edits, checks a trial assembly, and returns to an earlier generation stage when local repair is insufficient. Verified procedures can be reused through a frozen library; the completion models themselves are not retrained.
+
+**中文：** 系统把修复写成可执行的几何编辑程序，再检查一次试装。如果局部修补解决不了，就回到更早的生成阶段重做。通过核验的过程可以从冻结的经验库中复用，补全模型本身不重新训练。
+
+**讲解：先把两种“正确”分开。** “形状正确”问的是预测几何是否接近真实零件；“装配正确”问的是它能否在正确接口、正确方向上就位。一个孔很小，却可能决定整件能不能用。全局外形分数即使不错，也可能掩盖孔位误差。反过来，造出一个能插上的替代件，也没有证明它的整个背面就是原零件的真实形状。
+
+本文的新增信息是一个已知完整配件。图像看不到孔内壁，但配件的轴径、肩部、槽形能限制孔的某些参数。后面的流程都围绕这条信息如何变成可检查的约束展开。实验支持的是这一条件任务，不能直接改写为“只靠一张图恢复全部未知几何”。
 
 <a id="page-2"></a>
-
-## p2
-
 <a id="S002"></a>
 
-### 引言：为什么接口值得单独研究
+### 1.1 第一层与第二层根因
 
-**Source:** p.2 S002；HTML blocks B005, B006
+**出处：** p.2，引言；B005–B006。
 
-**English paraphrase:** A plausible complete object can still have a hole or socket with unusable dimensions. Pose prediction cannot repair missing material or an incorrect cavity. A fixed mate adds constraints that generic image-conditioned shape priors do not supply.
+**English:** Hidden interfaces are not measured by the visible image. A generic shape prior supplies details that may look typical without matching the particular counterpart. A pose estimator can rotate and translate a shape, but it cannot change a wrong bore diameter or restore an omitted cavity.
 
-**中文:** 【论文事实】小到孔径、槽位的错误都可能使机械件不能装配；位姿变换不能把错的几何变成对的几何。【解释】第一层问题是隐藏接口没有像素证据；第二层是生成目标偏向外观而不是公差。固定配件提供额外几何信息，因此任务比严格单图补全多了一个强条件。
+**中文：** 可见图像没有量到隐藏接口。通用形状先验只能补出一些“通常如此”的细节，未必匹配当前配件。位姿估计器能够旋转和平移形状，却不能修改错误孔径，也不能补回遗漏空腔。
+
+**讲解：为什么换一个更强的模型还不够？** 第一层是几何参数错了：孔径、位置、接合面不相容。第二层是信息和目标的问题：当前视角可能对应多个隐藏形状，而常见外形不等价于当前零件的精密配合要求。更强的先验可能更会猜，仍没有增加这件物体的实测信息。
+
+两个物体正面完全一样，后方一个有圆孔、一个有方槽。若那里完全不可见，单图无法唯一判别。配件若有方形截面，会排除部分圆孔假设；但仍未必确定非接触区域的壁厚或背面加强筋。**额外约束缩小解集，不保证解集只剩一个元素。** 这是本文与你的完整三维amodal任务的关键共同点。
 
 <a id="S003"></a>
 
-### 引言：为何不能只做布尔减法
+### 1.2 为什么不直接把配件从目标里“减掉”？
 
-**Source:** p.2 S003；HTML blocks B006, B007, B008
+**出处：** p.2，引言；B006–B008。
 
-**English paraphrase:** The repair policy depends on the defect: create a missing interface, change its dimensions, move it, or regenerate an upstream representation. A single subtraction rule cannot fill oversized cavities or repair duplicated shells.
+**English:** A subtraction can carve space for a counterpart only after its placement is known. It cannot add material to close an oversized hole, and it does not repair a duplicated shell. The system therefore chooses between creating a feature, reshaping it, moving it, and correcting its upstream source.
 
-**中文:** 【论文事实】作者区分缺失、尺寸错误、位置错误和结构损坏。减去配件只会减材，不能填回过大的孔；姿态错误时还会挖坏可见面。闭环把错误类型连接到不同编辑和回退路径。【解释】贡献应从新增证据如何改变推理来理解，而不是从代理数量理解。
+**中文：** 只有先知道配件放在哪里，减法才能沿正确位置挖出空间。它不能加回材料来缩小过大的孔，也修不好重复内壳。因此，系统要在创建特征、改形、移位和修正上游错误之间选择。
+
+**讲解：布尔操作就是对实体做集合运算。** “差”相当于挖走材料，“并”相当于补入材料。孔太窄可以挖大；孔太宽要补料后重建；孔中心错了，要填旧孔再开新孔。若整个壳体被生成成两层，反复挖孔可能掩盖症状，却没有修好表示本身。
+
+| 缺陷 | 必须改变什么 | 只预测位姿为何不够 | 处理方向 |
+| --- | --- | --- | --- |
+| 接口不存在 | 局部拓扑或材料 | 搬动实体不会凭空出现孔或肋 | Create，创建 |
+| 接口尺寸错 | 局部尺寸 | 刚体变换不改变尺寸 | Reshape，增材或减材 |
+| 接口位置错 | 特征在零件内部的位置 | 整体平移会让其他部位一起跑掉 | Reposition，填回并重建 |
+| 壳体重复或深度塌陷 | 生成阶段的结构 | 修孔不能可靠纠正整个坏壳 | Rollback，返回错误源头 |
+
+这张表解释原文设计，没有给出完美的症状分类器。相似外观可能由不同源头造成，错误诊断仍会导致错误修复。
 
 <a id="S004"></a>
 
-### 相关工作 / Related work
+### 1.3 相关工作缺的到底是哪一环？
 
-**Source:** p.2 S004；HTML blocks B009, B010, B011, B012, B013, B014, B015, B016, B017, B018, B019, B020
+**出处：** p.2–3，§2；B015、B017、B019。
 
-**English paraphrase:** The paper distinguishes image completion, complete-shape assembly, connector design, missing-part generation, and tool-using agents. These settings use different evidence and permit different changes to geometry.
+**English:** Recovering a complete object, placing complete parts, designing a connector, and generating a missing part are related tasks. They differ in what is observed, which geometry is fixed, and what the algorithm may change. The paper combines visible-target evidence with a fixed mate and bounded edits.
 
-**中文:** 【论文定位，§2，p2–3】amodal生成常不使用固定配件；装配通常假设完整几何已对；连接器设计允许改造连接件，未必恢复原目标；缺失件生成又未必保留图像证据。本文将这些条件组合起来。这里只复核作者的定位及所列方法族，未对每一篇参考文献独立全文审计，不能当作穷尽查新。
+**中文：** 完整物体恢复、完整零件摆放、连接器设计和缺失件生成是相关任务，但看到什么、固定哪些几何、算法允许改什么，并不相同。本文结合当前目标的可见证据、固定配件与受限编辑。
 
+| 方法类别 | 已有能力 | 本文认为仍缺的能力 |
+| --- | --- | --- |
+| Amodal3R、SAM 3D Objects等 | 从图像与mask产生完整候选 | 不自动保证与固定配件精密相容 |
+| RPF、CMNet等位姿估计 | 决定给定零件如何摆放 | 搬动已有形状，不能直接改正错孔 |
+| 连接器设计 | 设计新的连接几何 | 可自由设计连接，不一定恢复原目标 |
+| PhysPart一类缺件生成 | 从其他物体和物理条件生成缺件 | 条件与保留当前可见图像的要求不同 |
+| 工具驱动的几何编辑 | 以程序和视觉反馈修改模型 | 还需连通配件量测、受限修复和试装 |
+
+**讲解：这是任务条件比较。** 不能仅凭本文引用，就认为上述论文都在本次独立复现或全面审计过。关键组合是保留目标可见证据、固定另一件几何，再允许有边界的修复；不意味着其他方法在所有重建任务上都无效。
+
+<a id="pipeline"></a>
 <a id="page-3"></a>
-
-## p3
-
 <a id="S005"></a>
 
-### 任务变量与总流程
+## 2. 输入与输出：先认清谁是已知量
 
-**Source:** p.3 S005；HTML blocks B023, B025
+**出处：** p.3，§3；B023、B025；流程图见p.4。
 
-**English paraphrase:** The inputs are a calibrated image, visible and occluder masks, and a complete metric mesh of the mate. The outputs are a target solid and a rigid placement in the mate frame. Stage agents handle completion, shape, and assembly under a coordinator.
+**English:** Inputs include a calibrated image, a visible-target mask, an occluder mask, and a complete mating mesh with metric scale. Outputs include both the completed target solid and a rigid transform placing it in the mate's coordinate frame.
 
-**中文:** 【论文事实】I是校准图像，Mvis是可见mask，M是遮挡mask；B是自身坐标系中的固定、有真实尺度的完整配件。输出完整实体A及刚体T，兼顾可见证据和装配。协调器监督2D、3D、装配三个阶段；不是仅凭一张RGB恢复所有隐藏形状。
+**中文：** 输入包括校准图像、目标可见区域mask、遮挡物mask，以及有真实尺度的完整配件网格。输出同时包含补全后的目标实体，以及把它放入配件坐标系的刚体变换。
+
+| 符号 | 白话含义 | 提供的信息 |
+| --- | --- | --- |
+| $I$ | 被遮挡目标的校准图像 | 可见外观与轮廓，没有直接看见隐藏接口 |
+| $M_{\text{vis}}$ | 属于目标且当前可见的像素 | 哪些区域应保持一致 |
+| $M$ | 遮挡物的像素区域 | 哪些像素不能直接用于目标轮廓拟合 |
+| $\mathcal{B}$ | 已知完整、有尺度的配件 | 接口与尺寸约束，不能随意改造 |
+| $\bar{\mathcal{A}}$ | 归一化生成网格 | 形状候选，单位尚非直接可用的毫米 |
+| $\mathcal{A}$、$\mathcal{A}'$ | 修复前、后的目标实体 | 可进行量测与布尔运算的三维表示 |
+| $\Omega$ | 获准修改的三维区域 | 本次编辑的空间边界 |
+| $T$ | 旋转加平移 | 装配摆放，不改变尺寸 |
+
+**讲解：有两个不同坐标问题。** 将网格投影回输入图像需要相机视角；将网格装在配件上需要装配变换。先让网格在相机里看着对，不等于它已经在配件坐标系中摆对。
 
 <a id="F002"></a>
 
-### Fig. 2｜三阶段生成、修复与回退
+### Fig. 2：沿图里的箭头走一遍
 
-**Placed near:** S005；**Source:** p.4, B021；裁剪坐标以PDF点为单位。
+**出处：** 原Fig.2，p.4，图注B021；放在任务变量之后。
 
-![Fig. 2: 三阶段生成、修复与回退](assets/F002.png)
+![Fig.2：候选生成、接口定位、受限修复、位姿与试装](assets/F002.png)
 
-**Caption paraphrase:** Generation and repair form a staged loop with independent checks.
+**English caption paraphrase:** The upper-left route creates a candidate. The lower route tests an interface hypothesis, edits a bounded region, estimates a pose, and inspects the assembly. Structural failures can return to an earlier stage.
 
-**中文图注与阅读注释:** 总流程图：先构造可操作实体，再以配件诊断接口，允许局部编辑及上游回退；不是端到端训练网络。
+**中文图注释义：** 左上产生候选，下方检验接口假设、限制区域编辑、估计位姿并检查装配；结构失败可以回到更早阶段。
 
+**第一步看左上。** 遮挡图像经过2D补全，再经TRELLIS.2升维。此时隐藏几何主要来自先验，箭头只表示产生了一个可检查的假设。
+
+**第二步看左下蓝色和金色实体。** 蓝色是待修目标，金色是给定配件；剖面显示内部接合形状。Interface localization提出“哪一面对应哪一面”的假设，再用截面等操作量测。
+
+**第三步看虚线框 $\Omega$。** 它限制可改区域。图中48.48 mm与85.00 mm是示例量测，不是整体性能分数。改好之后仍要试不同摆放，再检查区域外体积变化、刚体合法性、参考件不变等条件。
+
+**第四步看回退箭头和经验库。** 回退针对源头，经验库复用带前提程序；二者都不构成新的物理观测。当前图像、配件与执行检查决定复用是否适用。
+
+<a id="F002-detail"></a>
+
+![Fig.2下半部放大：量测、允许编辑区域与试装核验](assets/F002-detail.png)
+
+**局部放大说明：** 同一原图的下半部，便于分辨量测、修复和核验。绿色勾是系统内部接受决定，不能与后面的独立人工Acc混用。
+
+### 把整条流程走完：一个看不见的插口
+
+**English:** Consider a teaching example, not an experiment reported in the paper. A bracket's front face is visible, its socket is occluded, and the supplied mate has a 4 mm shaft. A generated bracket with a 3 mm socket is a candidate, not a measurement. After scale calibration, the system must identify the intended socket, measure it, authorize a local edit, enlarge it according to the mating requirements, and test the assembled pose. If the candidate contains a duplicated inner wall, changing only the socket diameter may not solve the obstruction; the system must revisit the faulty geometry. Passing a trial assembly still leaves the bracket's unconstrained back surface uncertain.
+
+**中文：** 下面是教学例子，不是原文报告的实验：支架正面可见、插口被遮挡，给定配件有一根直径4 mm的轴。生成器产出一个孔径3 mm的支架，这只是候选，并不是测量。完成尺度校准后，系统还要认出真正的配合孔、测量孔径、批准局部编辑范围、按配合要求扩孔，再检查试装位姿。如果候选内部有重复壳层，只改孔径可能仍然插不进去，需要回查生成几何。通过试装后，没有约束到的支架背面仍然不确定。
+
+沿这个例子看，**信息在每一步都有不同身份**。正面像素是观测；生成孔径是先验给出的假设；轴径是来自另一零件的额外证据；“孔需要多大”还取决于配合方式和公差，不能自动宣布孔径必须恰好等于4 mm。系统把这些信息放进同一流程，并不意味着它们具有同等可信度。
+
+**检查顺序也有原因。** 若尺度错了，3 mm和4 mm就没有比较意义；若选错孔，扩得再准也无效；若孔已经合适而方向摆反，再挖材料只会破坏形状。因此要先检查尺度和对应，再修改几何，最后搜索摆放并验收。后面三个公式分别约束其中一部分，不能互相替代。
+
+<a id="generation"></a>
 <a id="S006"></a>
 
-### 候选生成与尺度
+## 3. 图像变成网格之后，还缺什么？
 
-**Source:** p.3 S006；HTML blocks B028, B030
+**出处：** p.3，§3.1；B028、B030；式1。
 
-**English paraphrase:** A pretrained inpainting stage receives qualitative structural hints from the mate; a frozen image-to-3D model lifts the image. Mesh cleanup, silhouette fitting, and solidification prepare a metric solid for later operations.
+**English:** Visible structure and qualitative hints from the mate guide image inpainting. A frozen image-to-3D model creates a normalized mesh; cleanup, silhouette fitting, and solidification prepare it for metric measurement and editing.
 
-**中文:** 【论文事实，§3.1】B在2D提示阶段只作定性语义指导；TRELLIS.2输出归一化网格，随后清理、轮廓拟合尺度并实体化。【证据边界】式1是投影误差目标；若视角包含自由深度，尺度与距离仍可能耦合。本次没有独立审计完整标定实现，不据此宣布绝对尺度可辨识。
+**中文：** 可见结构和配件的定性提示引导图像修复。冻结的图像到三维模型产生归一化网格，再经清理、轮廓拟合和实体化，用于有尺度的量测与编辑。
+
+**讲解：定性提示不等于精确量测。** 2D阶段可以提示“这里可能有槽”，但原文说此时配件只作定性语义指导；不能说轴径已经以精确毫米注入图像模型。精确配合主要由后续量测与程序处理。
+
+实体化解决的是操作基础：面片需要能稳定界定材料内外，才可做体积与布尔运算。封闭实体也可能有通孔，封闭指材料边界没有破洞，不是把所有空腔堵死。这个处理可能伤细孔或薄壁，表示合法仍不等于隐藏几何正确。
 
 <a id="E001"></a>
 
-**Source:** p.3 E001 / Eq. (1)
+### 式1：用可见轮廓校准尺度
+
+**出处：** p.3，Eq.(1)，B029；保留原记号。
 
 $$
-s^{*}=\arg\min_{s>0}\min_{V}\;\mathcal{L}_{\text{sil}}\!\big(\Pi_{V}(s\bar{\mathcal{A}})\setminus M,\;M_{\text{vis}}\big),
+\begin{aligned}
+s^{*}&=\arg\min_{s>0}\min_{V}\;\mathcal{L}_{\text{sil}}\!\big(\\
+&\qquad\Pi_{V}(s\bar{\mathcal{A}})\setminus M,\;M_{\text{vis}}\big).
+\end{aligned}
 $$
 
-**中文说明:** s为尺度、V为视角、Π为校准投影；去掉遮挡后匹配Mvis。最小化投影差不直接监督隐藏孔径，也不单独证明尺度/距离可分。
+**English:** The objective compares the candidate's projection with the visible target silhouette, excluding occluder pixels. It fits uniform scale and view at inference time. It does not train the generator or directly supervise a hidden bore.
+
+**中文：** 目标比较候选投影与目标可见轮廓，排除遮挡物像素，在推理时拟合统一尺度和视角。它不训练生成器，也不直接监督隐藏孔。
+
+**逐项拆开。** $s\bar{\mathcal{A}}$ 是整体放大或缩小；$\Pi_V$ 是从视角 $V$ 投影；$\setminus M$ 去掉落在遮挡物区域的部分；$\mathcal{L}_{\text{sil}}$ 衡量剩余投影与 $M_{\text{vis}}$ 的轮廓差异；$\arg\min$ 寻找误差更小的尺度。原式没有给出可擅自展开的固定轮廓损失实现，不能自行补成某种交叉熵。
+
+**数值直觉，以下为教学例子。** 固定视角时，当前投影宽100像素，目标宽120像素，增大尺度可能减小误差。但不能宣布物体因此宽120毫米：像素不是毫米。如果拟合视角能改变距离，大物体放远、小物体放近可能有相似投影。公式本身不消除所有尺度/距离歧义，本次没有独立验证完整标定实现。
+
+**能修什么？** 它帮助对齐外部可见轮廓，不能因为外轮廓对了就判隐藏孔径对了。不同后孔可以有同一正面投影。删掉拟合会让后续尺度不一致；过度相信拟合，又会把没有观测支持的内部形状当真。
 
 <a id="S007"></a>
 
-### 基本几何规整
+### 3.1 为什么先修平面，再量孔？
 
-**Source:** p.3 S007；HTML blocks B032
+**出处：** p.3–4，§3.1；B032。
 
-**English paraphrase:** Visible-supported lines, ellipses, planes, and cylinders are regularized before metric fitting to the mate. Bounded programs and renewed inspection are used to avoid accepting arbitrary shape changes.
+**English:** Before fitting interfaces to mate dimensions, the agents regularize visible-supported lines, ellipses, planes, and cylinders. Programs correct distorted primitives or remove spurious layers, followed by a new single-part inspection.
 
-**中文:** 【论文事实】2D可拟合锚定可见边缘的多边形/椭圆，3D可修平面、圆柱和伪附着层；这一阶段先不迎合B尺寸。【解释】规整使后续测量稳定，但它引入机械基本形状偏置，真实不规则结构、薄壁或错误对称假设会被抹掉，不能把规整本身当新观测。
+**中文：** 在按配件尺寸修接口前，代理先规整有可见支持的直线、椭圆、平面和圆柱。程序纠正基本几何变形或移除伪层，再对单独零件重新检查。
 
+**讲解：量测依赖表示质量。** 起伏板面会使截面孔宽不稳定；重复内壳可能让探孔碰到错层。第一层是测量不稳，第二层是生成表示没有保持机械基本结构。规整为后续量测提供更可靠对象。
+
+它也引入平面、圆柱和对称等归纳偏置：若真实目标不规则，强制规整可能抹掉真细节。因此原文要求可见支持，不能为了迎合配件先随意改主体。**规整处理候选，没有增加传感器证据。**
+
+**模块因果链：** 可见边缘与网格→基本几何与实体→可见支持、程序和轮廓约束→清理规整→稳定量测→错误对称假设、薄结构损坏或伪壳未识别时失效。无新增权重训练。
+
+<a id="repair"></a>
 <a id="page-4"></a>
-
-## p4
-
 <a id="S008"></a>
 
-### 接口定位与诊断
+## 4. 接口诊断：先问修哪里，再问怎么修
 
-**Source:** p.4 S008；HTML blocks B034, B036
+**出处：** p.4，§3.2；B034、B036。
 
-**English paraphrase:** Candidate correspondences are ranked using visual and geometric cues. Measurements such as sections and bore probes distinguish missing, mis-sized, misplaced, and structurally malformed interfaces; alternative correspondences remain available.
+**English:** The agent proposes correspondences between candidate and mate features, ranks them using image and geometry evidence, and measures the active hypothesis. Alternatives remain available. A compatible candidate can proceed directly to pose estimation.
 
-**中文:** 【论文事实，§3.2】先提出接口对应，再按联合证据排名；切片和轴向探孔将症状转成尺寸/结构诊断。相容候选可跳过编辑。若对应错了，后面准确测量仍会修错部位，因此保留备选对应很关键；原文没有证明排名覆盖所有真实对应。
+**中文：** 代理提出候选与配件特征的对应，结合图像与几何证据排序，再测量当前假设，同时保留备选。已相容的候选可以直接进入位姿估计。
+
+**讲解：对应错和尺寸错不同。** 配件有一根轴、目标有两个疑似插孔，即使把其中一个孔量得很准，也不能证明选中了正确接口。对应错了，精确修复也会在错误位置制造新孔。保留备选方便失败后换解释，不保证真对应必然被列出。
+
+轴向探孔可理解为沿候选轴逐段查看内壁；截面切片像在固定高度切开实体，看孔形、跨度和层数。这些操作把“装不上”转成可量差异，再决定创建、改形、移位或回退。诊断输出直接决定允许改变什么。
 
 <a id="S009"></a>
 
-### 受限区域编辑
+### 4.1 怎样防止为了装配把主体改坏？
 
-**Source:** p.4 S009；HTML blocks B038, B040
+**出处：** p.4，§3.2；B038、B040；式2。
 
-**English paraphrase:** The coordinator approves an edit region. Programs add or remove material using measurements from the mate, while the executor checks unchanged geometry outside the region, valid solids, and fixed mate and scale.
+**English:** The assembly agent proposes a bounded edit region, approved by the coordinator. Mate measurements parameterize additions and subtractions inside it. An executor reruns the program and checks unchanged geometry outside the region, a valid solid, fixed mate geometry, and fixed scale.
 
-**中文:** 【论文事实】Ω内可增材、减材、填孔再重建；θ(B)来自配件实测。执行器重跑程序并检查Ω外不变、封闭网格以及B和尺度不变。【解释】Ω外不变不等于所有可见面不变：Ω可能包含可见点，必须另做相机下的可见保持检查。
+**中文：** 装配代理提出有边界的编辑区域，协调器批准；配件量测决定区域内增减材料的参数。执行器重跑程序，核验区域外几何不变、实体合法、配件和尺度固定。
 
 <a id="E002"></a>
 
-**Source:** p.4 E002 / Eq. (2)
+### 式2：允许局部修复，同时限制修改范围
+
+**出处：** p.4，Eq.(2)，B039。
 
 $$
-\mathcal{A}^{\prime}=\mathcal{F}_{\text{edit}}\!\big(\mathcal{A},\,\Omega;\,\theta(\mathcal{B})\big)\quad\text{s.t.}\quad\mathcal{A}^{\prime}\setminus\Omega=\mathcal{A}\setminus\Omega,
+\begin{aligned}
+\mathcal{A}^{\prime}&=\mathcal{F}_{\text{edit}}\!\big(\mathcal{A},\,\Omega;\,\theta(\mathcal{B})\big)\\
+\text{s.t.}\quad&\mathcal{A}^{\prime}\setminus\Omega=\mathcal{A}\setminus\Omega.
+\end{aligned}
 $$
 
-**中文说明:** Fedit是几何程序，θ(B)来自配件，Ω外不变。增材/减材改变局部几何；若Ω含可见面，仍需独立可见保持检查。这是编辑约束，不是训练loss。
+**English:** The edit uses the current solid, a permitted region, and dimensions from the mate. The equality freezes the region outside the edit. It is a constraint on an executable program, not an end-to-end training objective.
+
+**中文：** 编辑使用当前实体、允许区域及配件尺寸；右侧等式冻结编辑区之外。它约束可执行程序，不是端到端训练目标。
+
+**符号怎么对应操作？** $\mathcal{F}_{\text{edit}}$ 是具体程序，$\theta(\mathcal{B})$ 是孔径、宽度或偏移等参数，$\Omega$ 是获准修改区域。区域外相等防止靠缩小整个零件、改变主体或移动无关特征取巧。
+
+孔过大时，要先填料再重开小孔。简单减去配件不能加回材料；式2允许增材与减材，但改动必须留在区域内。执行器核验实际结果，不仅听程序声称自己“只改了局部”。
+
+**易误读点：区域外不变，不等于可见面全部不变。** 三维 $\Omega$ 并非天然等同于图像遮挡区。若包含已看到的孔边，那里仍可能被改，所以后续还需回到相机下检查可见几何。
+
+**模块因果链：** 配件量测与接口假设→缺陷类别及区域→区域外不变、固定配件/尺度→增减材料或重建→局部相容→错配件、误对应、误划区域或坏拓扑时失败。
 
 <a id="S010"></a>
 
-### 位姿与剩余自由度
+### 4.2 几何修好了，为什么还要搜索位姿？
 
-**Source:** p.4 S010；HTML blocks B042, B044
+**出处：** p.4–5，§3.2；B042、B044；式3。
 
-**English paraphrase:** Feature alignment determines only constrained components of the pose. Residual symmetries, such as rotation about a bore axis, require an additional search before trial assembly.
+**English:** Feature alignment may leave motion unconstrained. Matching two bore axes need not determine rotation about their shared axis. The pose program resolves the remaining freedom before testing an assembly.
 
-**中文:** 【论文事实，p4–5】对齐匹配特征之后，还需在剩余自由群中解析姿态。轴对称孔配轴未必确定绕轴转角。【解释】精确几何也可能留下多姿态；试装成功不代表找到了唯一GT姿态，评估只接受规定的精确对称。
+**中文：** 特征对齐后仍可能有未约束运动。两孔轴重合，不一定确定绕共同轴的转角；位姿程序还要处理剩余自由度再试装。
 
 <a id="E003"></a>
 
-**Source:** p.4 E003 / Eq. (3)
+### 式3：已确定的对齐，加上尚未锁定的自由度
+
+**出处：** p.4，Eq.(3)，B043；解释延续至p.5。
 
 $$
-T=T_{\text{align}}(f_{\mathcal{A}^{\prime}},f_{\mathcal{B}})\circ G,\qquad G\in\mathcal{G}_{\text{free}}\subseteq\mathrm{SE}(3),
+\begin{aligned}
+T&=T_{\text{align}}(f_{\mathcal{A}^{\prime}},f_{\mathcal{B}})\circ G,\\
+G&\in\mathcal{G}_{\text{free}}\subseteq\mathrm{SE}(3).
+\end{aligned}
 $$
 
-**中文说明:** Talign对齐接口特征，G在剩余自由群内搜索。孔轴对齐仍可能绕轴自由转；单图不能随意消除真实不可辨识自由度。
+**English:** Feature alignment determines the constrained part of the transform. The residual transform is chosen from motions still allowed by those features. A rigid transform preserves shape and therefore cannot fix an incompatible hole diameter.
+
+**中文：** 特征对齐确定已经约束的变换部分，剩余变换从特征仍允许的运动中选择。刚体变换保持形状，因此不能修正不相容孔径。
+
+**符号与直觉。** $f_{\mathcal{A}'}$ 与 $f_{\mathcal{B}}$ 是匹配特征；$T_{\text{align}}$ 对齐它们；$G$ 是剩余运动；$\circ$ 是组合；$\mathrm{SE}(3)$ 是三维旋转和平移集合。“剩余自由群”可先理解成现有证据还没锁死的那些摆法。
+
+圆轴穿圆孔可能仍能绕轴转；非圆截面可能进一步固定转角，并非所有接口都留同一种自由度。若遮挡还使配合端不确定，找到了看似接触良好的摆法，也不代表找到了真实方向。
 
 <a id="page-5"></a>
-
-## p5
-
 <a id="S011"></a>
 
-### 验收、诊断渲染与回退
+### 4.3 验收失败之后，应该回到哪一步？
 
-**Source:** p.5 S011；HTML blocks B046
+**出处：** p.5，§3.2；B046。
 
-**English paraphrase:** Deterministic checks precede two visual reviews. Unclear views trigger more renders. Local failures revisit correspondence, pose, or edits; upstream structural faults return to the responsible generation stage within a bounded budget.
+**English:** Program checks precede two inspections of global and close-up renders. Inconclusive views trigger additional renders. Local failures revisit pose, correspondence, or the edit; structural failures can return to 2D completion or 3D processing.
 
-**中文:** 【论文事实】验收检查刚体、网格、固定B和候选一致性，再看整体/接口图的就位、接合和可见保持。协调器与装配代理均须通过；不清楚时补渲染。局部不匹配重试T/对应/Ω，上游坏壳则回2D或3D。【证据边界】双评审仍可能共同漏检，附录E正给出反例。
+**中文：** 程序检查后，两个角色分别查看整体和接口近景；视图不足就补渲染。局部失败重查位姿、对应或编辑，结构失败可返回2D补全或3D处理。
+
+**讲解：回退要匹配错误源头。** 孔在2D补全图就消失了，继续修三维坏壳可能很浪费；2D图正常而升维复制内壳，应在3D纠错；实体正常只是摆反，则无需重生整个模型。回退不是泛泛地让模型再想一遍。
+
+**验收不是真值。** 确定性检查只能证明满足已写出的条件。两位视觉评审仍可能共享盲区，漏掉浅穿透或错误就位。内部“通过”与独立人工Acc不同；附录给出的正是内部审核漏错反例。
+
+**模块因果链：** 编辑实体与试装视图→检查与故障解释→合法刚体、可见保持、接合/就位要求→接受、补视图或按来源回退→可检查输出→审核盲区、路由错或预算耗尽时失效。
 
 <a id="S012"></a>
 
-### 经验库 / Skill library
+### 4.4 经验库复用的是什么？
 
-**Source:** p.5 S012；HTML blocks B048, B050, B052
+**出处：** p.5，§3.3；B048、B050、B052；开发设置见p.6。
 
-**English paraphrase:** Verified procedures are stored with stage, prerequisites, exclusion rules, and parameters. Failed routes become negative records. Retrieval filters by applicability and rechecks every adapted edit on the current geometry.
+**English:** An entry records the stage, procedure, prerequisites, exclusions, and parameters. Retrieval matches issue codes and filters applicability; dimensions and locations are rebound to the current parts. Every adapted program is checked again.
 
-**中文:** 【论文事实，§3.3】症状归一到问题编码，用倒排索引检索；阶段和排除规则过滤后再看前提。参数重绑定到当前B和A，仍须重新执行验证。50对独立开发集蒸馏后冻结库。【解释】相似症状可能不同根因；没有前提核验，复用会把旧错误放大。
+**中文：** 条目记录阶段、过程、前提、排除条件和参数。检索匹配问题编码并筛适用性，尺寸和位置重新绑定到当前零件；每个改造程序仍要重新核验。
 
+**English:** Failed attempts become negative records. The library is distilled on 50 separate development pairs and frozen before evaluation. Reuse means transferring a conditional procedure, not treating a previous successful shape as a new answer.
+
+**中文：** 失败尝试成为负例。库从50对独立开发样本提炼，测试前冻结。复用是迁移有条件的程序，不是拿上次成功形状直接回答新样本。
+
+**讲解：同症状未必同根因。** 探孔不通可能是孔太小、探轴错、重复内壳或接口选错。只按关键词复用“扩大孔”很可能修坏。前提/排除规则先筛，当前量测与重执行再验证。删库不代表不能修，而是更多从头搜索；平均效率收益仍需匹配样本成本比较。
+
+**模块因果链：** 当前症状→分阶段编码与程序候选→前提及实例量测→重参数化和核验→减少重复搜索→歧义症状或不可靠前提时复用失败。测试时冻结避免悄悄积累答案。
+
+<a id="experiments"></a>
 <a id="S013"></a>
 
-### 基准与指标设计
+## 5. 看数字之前，先分清指标在问什么
 
-**Source:** p.5 S013；HTML blocks B057, B059, B061, B063, B065
+**出处：** p.5–6，§4.1–4.2；B057、B059、B061、B063、B065。
 
-**English paraphrase:** The synthetic CAD benchmark evaluates geometry and assembly separately. Reconstruction alignment removes placement error, while assembly metrics use the submitted pose. Human accuracy and collision rate cover all pairs; continuous metrics use a shared completed subset.
+**English:** The benchmark uses 100 synthetic CAD pairs with occlusion placed over interfaces. Reconstruction metrics align the target to its reference; assembly metrics retain the submitted pose. They test different errors and should not substitute for each other.
 
-**中文:** 【论文事实，§4.1–4.2，p5–6】100对无初始穿透、封闭CAD；遮挡针对接口。固定种子采10万表面点，距离按GT对角线L归一；CD-R/F-R经刚体ICP看形状，CD-A/F-A在提交T下同时看姿态。Acc有人审正确接口/方向/就位，IPR是超过阈值的非接触重叠比例。全100对和共同完成子集的分母不同，不能混为一谈。
+**中文：** 基准使用100组合成CAD，遮挡专门放在接口上。重建指标把目标与参考对齐，装配指标保留提交位姿；它们检验不同错误，不能替代。
+
+| 指标 | 怎么测、好坏方向 | 能回答什么 | 盲区 |
+| --- | --- | --- | --- |
+| CD-R | 刚体ICP对齐后的双向表面距离，越小越好 | 排除装配摆放后，整体形状多接近GT | 平均值稀释小接口错误 |
+| F-R | 对齐后，阈值为GT对角线1%的表面F-score，越大越好 | 多少表面在容差内匹配 | 全局尺度与阈值影响细节敏感性 |
+| IoU、NC | 体积交并比、法向一致性，越大越好 | 体积及局部朝向是否相符 | 不保证正确接合 |
+| CD-A、F-A | 不对齐，在提交装配姿态下计算 | 形状与位姿共同误差 | 差分数可能有不同来源 |
+| Acc | 匿名化多视角人工判断，越大越好 | 接口、方向、就位是否正确，是否有阻碍装配的干涉 | 与内部接受不同，限于规定任务 |
+| IVR | 平均相交体积占两件总体积的比例，越小越好 | 重叠总体量 | 薄干涉比值很小仍可能影响就位 |
+| IPR | 非接触重叠超过较小件体积0.01%的案例比例，越小越好 | 多少案例超过穿透阈值 | 完全分离也不穿透 |
+
+**量纲与分母。** 距离按GT目标包围盒对角线 $L$ 归一，CD显示值再乘 $10^3$；17.84不能念成17.84毫米。作者用 $10^5$ 个面积均匀表面点。Acc/IPR覆盖全部样本，连续网格指标使用各方法共同完成子集，本伴读不补造该子集确切数量。
+
+把目标摆到很远处，IPR可为零，却没发生接合；ICP对齐降低CD-R，也不意味着原装配位姿正确。要联读形状、就位和穿透，不能挑最好看的数字代表全部能力。
 
 <a id="page-6"></a>
-
-## p6
-
 <a id="S014"></a>
 
-### 实验设置与冻结条件
+### 5.1 六个基线控制了什么？
 
-**Source:** p.6 S014；HTML blocks B068, B070
+**出处：** p.6，§4.3；B068、B070；附录B。
 
-**English paraphrase:** Six generator–assembler combinations serve as controls. The full system uses frozen completion models, fixed seeds, bounded requests and retries, and a repair library frozen before evaluation.
+**English:** Three reconstruction routes are paired with two pose estimators. Within each generator row the same shape is provided to both estimators, and neither repairs it. The full system additionally diagnoses and edits geometry using frozen generation models.
 
-**中文:** 【论文事实，§4.3】Amodal3R、SAM 3D Objects、2D-then-3D各配RPF/CMNet；换生成器或装配器不等于加入几何修复。原系统用GPT-6 Astra，开发50对与测试分开。本文没有端到端学习loss，本地也没有运行其模型或付费请求。图3位于p6，是6对定性例，不是全样本统计。
+**中文：** 三条重建路线搭配两个位姿估计器。同一生成器行内，两摆放器接收同一形状，都不修几何；完整系统在冻结生成模型之外增加诊断和编辑。
+
+三条路线为Amodal3R、SAM 3D Objects、2D补全后TRELLIS.2升维，两个摆放器为RPF与CMNet。该设计便于看只换生成器或摆放器的局限，但完整系统还多工具、反馈和计算，主表不单独隔离各机制贡献。
+
+原系统使用GPT-6 Astra，固定种子、每例请求/token/重试预算，经验库在独立开发集产生。没有一个新增端到端训练loss可直接抄到你的网络。更接近机制控制的是后面的同预算消融。
 
 <a id="page-7"></a>
-
-## p7
-
 <a id="S015"></a>
 
-### 主结果：形状与功能分别看
+### 5.2 主结果：改善体现在哪里？
 
-**Source:** p.7 S015；HTML blocks B072, B075, B078
+**出处：** p.7，§4.4，表1；B072、B075、B078。
 
-**English paraphrase:** On the reported benchmark, the full pipeline improves both shape scores and assembly success. The gain over a 2D-then-3D control shows that plausible geometry plus pose prediction is insufficient under the given setup.
+**English:** The complete system reports higher accuracy and less interpenetration than the tested completion-assembly combinations. Shape scores also improve, but their changes differ in magnitude. These results support the system with a known mate, not universal recovery of hidden geometry.
 
-**中文:** 【作者报告，表1】2D-then-3D+RPF的CD-R22.82、F-R0.5531、IoU0.4340、Acc12%、IPR59%；完整方法17.84、0.5664、0.4628、59%、3%。这支持给定B下修复闭环有用，不支持“隐藏形状全真实”。图3/4可帮助定位错孔、漂浮和穿透，不能替代统计或严格因果拆分。
+**中文：** 完整系统报告的准确率更高、穿透更少，形状分数也改善，但变化幅度不同。它支持已知配件条件下的系统，不证明通用隐藏几何恢复。
 
 <a id="T001"></a>
 
-### Table 1｜重建和装配主比较
+### Table 1：先读装配，再读形状
 
-**Placed near:** S015；**Source:** p.7, B072；裁剪坐标以PDF点为单位。
+**出处：** 原表1，p.7，B072。
 
-![Table 1: 重建和装配主比较](assets/T001.png)
+![表1：重建和装配完整主比较](assets/T001.png)
 
-**Caption paraphrase:** The table separates reconstruction from submitted-pose assembly quality.
+**English caption paraphrase:** Reconstruction scores remove predicted-placement error; assembly scores retain it. Preferred directions are marked by arrows, and the metrics do not all use the same denominator.
 
-**中文图注与阅读注释:** Acc/IPR用全100对，连续指标用共同完成子集；牢记分母差异。数值为作者报告，非本地结果。
+**中文图注释义：** 重建分数排除预测摆放误差，装配分数保留；箭头标明好坏方向，各指标并非同分母。
+
+下面摘录同一表三行，避免缩小后读不清。其余行可在上图核对。
+
+| 作者报告 | CD-R ↓ | F-R ↑ | IoU ↑ | Acc ↑ | IPR ↓ |
+| --- | --- | --- | --- | --- | --- |
+| 2D→3D + RPF | 22.82 | 0.5531 | 0.4340 | 12% | 59% |
+| 2D→3D + CMNet | 22.82 | 0.5531 | 0.4340 | 1% | 77% |
+| AmodalMate | 17.84 | 0.5664 | 0.4628 | 59% | 3% |
+
+**只换摆放器够吗？** 前两行重建相同，所以形状分数一样，装配却不同；两者均未解决接口相容。不能把该条件下CMNet失败推广到所有任务。
+
+**只是视觉看上去更好吗？** Acc从RPF对照12%到59%，IPR从59%到3%，功能与穿透共同改善；CD-R与IoU也更好，表明并非只有摆放评价变化。但F-R仅从0.5531到0.5664，不能把所有指标描述成等幅飞跃。
+
+**为何还不能说背面真实？** 全局与装配指标没有分开统计隐藏接口和隐藏非接触区误差。接触外仍可能有多个兼容形状；你的完整三维amodal任务正需要额外测这一部分。
 
 <a id="page-8"></a>
-
-## p8
-
 <a id="S016"></a>
 
-### 消融：低穿透为何不够
+### 5.3 消融：哪个环节有证据，证据多强？
 
-**Source:** p.8 S016；HTML blocks B076, B081
+**出处：** p.8，§4.5，表2；B076、B081。
 
-**English paraphrase:** The same-budget 30-pair ablation tests repair, primitive regularization, rollback, and library reuse. Removing rollback can preserve low overlap while losing correct seating and shape.
+**English:** On the same first 30 pairs with identical per-case budgets, removing any of four components lowers accuracy. The variant without upstream correction has lower IPR than the full system, but worse accuracy and assembly distance.
 
-**中文:** 【作者报告，表2】完整Acc66.67%；无修复43.33%、无规整46.67%、无回退43.33%、无库53.33%。无回退仍只有3.33% IPR，却不能正确装配许多样本。这是对“无碰撞即可证明补全正确”的直接反例；完整与变体同30对同预算，比不同cohort耗时更适合因果解释。
+**中文：** 同一前30对、同每例预算下，移除四个组件中的任一个都降低Acc。无上游纠错版本甚至比完整系统IPR更低，却准确率与装配距离更差。
 
 <a id="T002"></a>
 
-### Table 2｜同30对同预算消融
+### Table 2：低穿透不足以证明补全对了
 
-**Placed near:** S016；**Source:** p.8, B076；裁剪坐标以PDF点为单位。
+**出处：** 原表2，p.8，B076。
 
-![Table 2: 同30对同预算消融](assets/T002.png)
+![表2：相同30对、相同预算的组件消融](assets/T002.png)
 
-**Caption paraphrase:** Component removal changes fit, overlap, and reconstruction differently.
+**English caption paraphrase:** Each variant removes a specified part of the pipeline. Metrics can move in opposite directions, so collision alone cannot determine whether a component helps the task.
 
-**中文图注与阅读注释:** 无回退低穿透但Acc仍低，适合反证单一碰撞评分。
+**中文图注释义：** 各版本移除流程中特定部分；指标可能反向变化，不能只用碰撞判断组件价值。
+
+| 设置 | Acc | IPR | CD-A | 实际删掉什么 |
+| --- | --- | --- | --- | --- |
+| 完整 | 66.67% | 6.67% | 184.15 | 对照 |
+| 无配合引导修复 | 43.33% | 40% | 276.65 | 局部编辑和回退都关闭 |
+| 无基本几何规整 | 46.67% | 40% | 207.88 | 跳过2D/3D规整，保留清理、尺度和实体化 |
+| 无上游纠错 | 43.33% | 3.33% | 294.40 | 保留局部编辑，禁止上游回退 |
+| 无经验库 | 53.33% | 6.67% | 235.04 | 程序从头产生，仍有修复能力 |
+
+**关键行是无上游纠错。** 30例中约13例正确，完整约20例；但前者IPR更低。局部调整可以减少相交，却留下坏主体或错误就位。定性例中的塌陷框架就是不能靠局部修孔彻底解决的结构问题。
+
+**证据边界。** 消融支持组件在本系统与这些样本上的作用；但“无修复”同时关闭编辑与回退，差值不能全归给布尔操作。一组固定种子、30对也不能确定所有分布下的稳定收益。作者报告不等于本地因果复现。
 
 <a id="S017"></a>
 
-### 应用、结论与作者局限
+### 5.4 打印和破损恢复说明什么？
 
-**Source:** p.8 S017；HTML blocks B082, B085, B087, B089, B091
+**出处：** p.8，§4.6、§5；B082、B085、B087、B089、B091。
 
-**English paraphrase:** The paper illustrates fracture restoration and fabrication. Its stated scope remains provided masks, synthetic evaluation, and rigid two-part fits with a complete counterpart; broader scenes and compliant assemblies remain future work.
+**English:** Fabrication and damaged-part examples illustrate physical usefulness. They do not replace a large real-world evaluation. The formulation still assumes provided masks, synthetic benchmarking, and rigid pairwise fits with a complete counterpart.
 
-**中文:** 【论文事实】破损区域可作未知mask，固定配件约束缺失结构；图5展示修复件和3D打印。作者明确局限是已给mask、合成评估、完整配件和双刚体。【解释】少量打印展示不是野外场景、自然物体、柔性件、多部件任务的大规模验证。
+**中文：** 打印和破损件例子展示物理用途，却不能代替大规模真实评估。任务仍主要假设给定mask、合成基准，以及完整配件下的双刚体配合。
 
 <a id="F005"></a>
 
-### Fig. 5｜修复件和打印应用
+### Fig. 5：哪个零件是生成的？
 
-**Placed near:** S017；**Source:** p.8, B082；裁剪坐标以PDF点为单位。
+**出处：** 原Fig.5，p.8，B082。
 
-![Fig. 5: 修复件和打印应用](assets/F005.png)
+![Fig.5：破损恢复和实物打印](assets/F005.png)
 
-**Caption paraphrase:** Printed examples illustrate restoration and physical fitting.
+**English caption paraphrase:** The upper examples concern restoration; lower examples concern fabrication. Orange distinguishes restored or generated parts, with white counterparts in the fabrication examples.
 
-**中文图注与阅读注释:** 这是应用展示，不是大规模真实场景统计；橙色修复件与白色配件区分。
+**中文图注释义：** 上方是恢复，下方是制作；橙色区分恢复或生成件，下方白色为实体配件。
+
+**讲解：功能证据与实例恢复证据分开。** 插入、贴合是功能证据；背面不同的另一件若也能插入，照片不能区分哪一个是真实背面。少量打印也不足以外推到所有公差、柔性材料或野外遮挡。局限必须与成功图一起读。
 
 <a id="page-9"></a>
-
-## p9
-
 <a id="S018"></a>
 
-### 参考文献 / References I
+### 参考文献页：怎样继续追证据
 
-**Source:** p.9 S018；HTML blocks PDF bibliography
+**出处：** p.9–10，参考文献。
 
-**English paraphrase:** The bibliography provides the method's cited context. Entries are retained in the source PDF rather than reproduced here; citation presence does not establish that a competing result has been independently verified.
+**English:** A bibliography provides routes to earlier evidence. Citation in this paper does not establish that a method has been independently checked in this companion.
 
-**中文:** 【出处导航，p9–10】参考文献留在原PDF，不整段转载；本阅读器不逐条复述书目。正文的相关工作定位来自所读版本，未声称全部参考文献真实有效且已独立审计。经典背景不会占当天六篇名额。
+**中文：** 书目提供早期证据入口，被本文引用不等于在本伴读独立核验过。
+
+要复用生成器，追mask、尺度和输出表示；要复用装配器，追姿态与接口；要复用程序库，追前提和执行检查。不要只扩背景论文列表，掩盖“当前配件能提供哪些实例证据”的核心问题。原书目保留在PDF，不重复出版完整参考文献。
 
 <a id="page-10"></a>
-
-## p10
-
 <a id="S019"></a>
 
-### 参考文献 / References II
+**English:** Earlier work can explain a mechanism without qualifying as a new selected paper. Reading date, first public release, and venue date are different metadata.
 
-**Source:** p.10 S019；HTML blocks PDF bibliography
+**中文：** 旧工作可解释机制，但不因此成为新选文。阅读日期、最早公开日期和会议日期是不同元数据。
 
-**English paraphrase:** The remaining references can be checked on this source page. Claims in this reader are anchored to the present paper, not automatically to all works it cites.
+本篇核验的首发为2026-12-07，阅读归档2026-12；最早非arXiv版本未穷尽排查，正式发表日期未核。经典背景不占每日六篇名额。书目页导航不冒充新的方法分析。
 
-**中文:** 【出处导航】需验证某个基线或骨干的具体机制时，应另读它的原文和实现；当前不把一次引用当作独立证据。没有将参考文献段落误判为新方法正文，也未缺失p10。
-
+<a id="appendix"></a>
 <a id="page-11"></a>
-
-## p11
-
 <a id="S020"></a>
 
-### 附录A：数据分组与结构相关遮挡
+## 6. 附录A：遮挡怎样构造？
 
-**Source:** p.11 S020；HTML blocks B094, B096, B099
+**出处：** p.11，附录A；B094、B096、B099；表3在p.12。
 
-**English paraphrase:** The 100 pairs come from 48 test and 52 mix-test cases; a separate development set builds the library. Interface coverage is controlled at 20%, 65%, and 100%, with 40, 40, and 20 assigned pairs.
+**English:** The 100 pairs include 48 test and 52 mix-test cases. Occlusion is measured over the projected interface, not the whole object. Low, Medium, and Full contain 40, 40, and 20 assigned pairs at 20%, 65%, and 100% interface coverage.
 
-**中文:** 【论文事实】关节类型67刚性、21转动、8滑动、3圆柱、1平面。接口几何组57平面安装、10腔体插入、8非圆插口、3开放槽、3角座、2轴孔，17未分组。选择可见主体及接口的相机，单连通遮挡不沿接口轮廓描边。【解释】这是接口中心合成缺失，不能当作任意真实遮挡分布。图6/7在p11。
+**中文：** 100对含48对test与52对mix-test。遮挡率相对于投影接口而非整个物体。Low、Medium、Full分别有40、40、20对，接口覆盖率20%、65%、100%。
+
+**讲解：Full不是整个目标不可见。** 它指接口全挡住，主体仍部分可见。作者先选可看主体与接口的视角，再放一个连通遮挡物，不沿接口轮廓描边。这样检验的是功能关键区缺失，而不是随便遮角落。
+
+这是结构相关的合成缺失，不等于真实邻近物体遮挡、自遮挡和感知错误。接口分布也不均衡：57平面安装、10腔体插入、8非圆插口、3开放槽、3角座、2轴孔、17未分组；不能把它当各类接口均衡覆盖。
 
 <a id="S021"></a>
 
-### 附录B：推理与基线预算
+### 6.1 附录B：预算与复现边界
 
-**Source:** p.11 S021；HTML blocks B103, B105, B106, B107
+**出处：** p.11–12，附录B；B103、B105–B107。
 
-**English paraphrase:** The controller shares a per-case request and token budget and restricts upstream recoveries. Baseline assemblers receive the same generated shape within each row; generation and placement settings are specified separately.
+**English:** Four agents share 150 requests per case, with a seven-million reported-token threshold checked between actions. Recovery allows at most three upstream returns overall, two for one issue, and one return to 2D completion. Generation begins at seed 42.
 
-**中文:** 【论文事实，p11–12】150请求/例、行动间检查700万报告token阈值，最多3次上游恢复，同问题最多2次、回2D最多1次；种子42。基线同一行共享重建，RPF50 Euler步，CMNet使用作者所述预训练checkpoint；TRELLIS.2为512→1024级联。不能据此认定端到端算力与所有基线严格相同。
+**中文：** 四代理共享每例150请求，行动间检查700万报告token阈值；上游恢复总计最多三次，同问题两次，回2D一次；生成种子42。
+
+**English:** The 2D-to-3D route uses a 512-to-1024 cascade. RPF and CMNet independently pose the generated part. These describe the authors' setup, not a locally reproduced run.
+
+**中文：** 2D到3D采用512到1024级联，RPF与CMNet分别摆放生成件。这是作者设置，不是本地复现运行。
+
+**讲解：有限额不等于算力相同。** 完整系统反复测量、渲染、修复；普通生成加摆放没有同闭环。表2的系统内消融预算控制，与主表所有方法的端到端成本匹配，是两件事。代码公开也不等于本机已可复现：依赖、权重、完整执行未全部核验。
 
 <a id="page-12"></a>
-
-## p12
-
 <a id="S022"></a>
 
-### 附录A/C：全遮挡与成本
+### 6.2 接口全不可见，为何还有55%？
 
-**Source:** p.12 S022；HTML blocks B100, B101, B108, B113
+**出处：** p.12，表3；B100、B101。
 
-**English paraphrase:** Known mating geometry remains informative when the interface is fully occluded. Runtime averages compare separate assigned cohorts, whereas selected qualitative examples show individual reuse benefits.
+**English:** The Full-interface group reports 55% accuracy and zero IPR on 20 assigned pairs. The complete mate remains an input. This demonstrates benefit under that constraint, not recovery from image evidence alone.
 
-**中文:** 【作者报告，表3】20对Full接口遮挡中Acc55%、IPR0，输入仍有B，不能改说纯图像恢复成功。【表5】完整21.34分钟/例、1.87M报告token；无库27.26分钟、1.79M，来自不同cohort，均含提早停止案例。图8补基线，图9给具体例；均值差不能当严格配对耗时因果效应。
+**中文：** 全接口遮挡组20对报告55%Acc、零IPR，完整配件仍是输入。这支持给定约束下的作用，不是仅凭图像恢复。
 
 <a id="T003"></a>
 
-### Table 3｜按接口遮挡等级分解
+### Table 3：不同组不是同对象的难度曲线
 
-**Placed near:** S022；**Source:** p.12, B100；裁剪坐标以PDF点为单位。
+**出处：** 原表3，p.12，B100。
 
-![Table 3: 按接口遮挡等级分解](assets/T003.png)
+![表3：分接口遮挡组的装配表现](assets/T003.png)
 
-**Caption paraphrase:** Performance is reported separately for assigned occlusion groups.
+**English caption paraphrase:** Accuracy and IPR use the assigned cases in each group; distance metrics retain their completed-mesh condition.
 
-**中文图注与阅读注释:** Full20对仍有固定B，55%Acc和0%IPR不能解释成纯单图的真实恢复。
+**中文图注释义：** Acc/IPR按组内分配案例计，距离仍受完成网格条件限制。
+
+| 组 | 样本 | AmodalMate Acc | AmodalMate IPR |
+| --- | --- | --- | --- |
+| Low，20% | 40 | 52.5% | 0% |
+| Medium，65% | 40 | 67.5% | 7.5% |
+| Full，100% | 20 | 55% | 0% |
+
+**Medium为何比Low高？** 不同样本分组不能证明遮挡越多越容易。形状、接口类别和样本量可影响结果；要测遮挡因果曲线，应在同批对象上改变遮挡作配对比较。Full约11/20正确，零穿透并未让余下9例自动成功。
 
 <a id="page-13"></a>
-
-## p13
-
 <a id="S023"></a>
 
-### 附录C：单代理比较的边界
+### 6.3 附录C：速度与多代理收益该怎样表述？
 
-**Source:** p.13 S023；HTML blocks B110, B112, B116
+**出处：** p.12–14，附录C；表5–6；B110、B112、B113、B116。
 
-**English paraphrase:** The standalone agent receives the same image and mate but different tools and compute. It solves fewer of the 30 cases, yet the comparison does not isolate the causal effect of agent count.
+**English:** Reported mean runtime is 21.34 minutes for the full system and 27.26 without the library, but these means use separate cohorts. Individual faster-reuse examples do not establish a paired average speedup.
 
-**中文:** 【作者报告，表6 p14，解释p13】完整20/30，独立单代理12/30。单代理至多12轮、每轮6000输出token，未给完整候选/历史/库；原文明说工具与算力不匹配。因此只能比较这两条端到端系统，不能说“多代理本身提高26.7个百分点”。
+**中文：** 完整系统平均21.34分钟、无库27.26分钟，但来自不同样本组。个例复用更快，不能确定配对平均加速。
 
 <a id="T005"></a>
 
-### Table 5｜不同cohort的平均成本
+### Table 5：先看是不是同一批样本
 
-**Placed near:** S023；**Source:** p.13, B110；裁剪坐标以PDF点为单位。
+**出处：** 原表5，p.13，B110。
 
-![Table 5: 不同cohort的平均成本](assets/T005.png)
+![表5：每例平均用时与报告token](assets/T005.png)
 
-**Caption paraphrase:** Average runtime and reported tokens include early-stopped cases.
+**English caption paraphrase:** Each setting averages 30 assigned cases, including early-stopped runs. Full and no-library runtime cohorts differ.
 
-**中文图注与阅读注释:** 两组各30例但不同cohort，不能把均值差当配对加速效应。
+**中文图注释义：** 每设置30例，含提前停止；完整与无库计时样本组不同。
+
+**English:** On the same 30 ablation pairs the full pipeline solves 20 cases, versus 12 for an isolated agent. Tools and compute differ, so this compares complete systems rather than isolating agent count.
+
+**中文：** 同30对消融样本，完整系统装对20例，独立代理12例；工具和计算不同，比较的是完整系统，不是隔离代理数量。
+
+**讲解：念完整数字。** “20对对12对”描述作者设置下系统表现；“多代理本身提高26.7个百分点”省略了工具、候选历史、经验库与预算差异。单代理最多12轮、每轮6000输出token，也没有完整系统中间结果。要验证角色分工本身，应匹配这些条件再比较，本次未运行该实验。
 
 <a id="S024"></a>
 
-### 附录D：可量测的局部修复
+### 6.4 附录D：修复到底改了哪些几何？
 
-**Source:** p.13 S024；HTML blocks B119, B120, B121, B122
+**出处：** p.13–14，附录D；B119–B122；图11在p.14。
 
-**English paraphrase:** Examples separately add a rib, enlarge a bore, and move bores. Before-and-after depth coloring identifies altered surfaces rather than interpenetration.
+**English:** The examples add a rib, enlarge a bore, and reposition bores. Their before-and-after coloring marks changes in visible surface depth, not collision with the mate.
 
-**中文:** 【作者实例，图11 p14】5mm宽肋使中点内半径22.29→7.00mm；z=-1.3mm切片的孔x跨度2.14→4.50mm；一孔中心偏移1.025→0.002mm。橙色是可见表面深度变化超过0.05mm，不能误读成穿透。【解释】这些量是局部编辑证据，不是所有未知表面恢复率。
+**中文：** 实例添加肋、扩大孔、移动孔，前后着色表示可见表面深度变化，不是配件碰撞。
+
+**讲解：这里的可见有特定视角。** 指固定诊断渲染中看得到的表面，不能直接等同于最初输入图像中的已观测表面。橙色阈值为深度变化超过0.05 mm，定位改动，不是穿透热图，也不能仅凭橙色宣布原可见证据被破坏。
 
 <a id="page-14"></a>
-
-## p14
-
 <a id="S025"></a>
-
-### 附录C/D：比较和修复可视化
-
-**Source:** p.14 S025；HTML blocks B111, B114, B115
-
-**English paraphrase:** The supplement pairs an isolated-agent comparison with concrete edit visualizations. These figures make the operations inspectable but retain the evaluation and budget limits of their associated experiments.
-
-**中文:** 【图表导航】表6和图10展示系统比较；图11展示create/reshape/reposition。图中局部改动应与Ω、可见保持、整体形状同时读，不能只看最终两件贴在一起。本阅读器保留图11裁剪，并将全部其他图表列入出处覆盖清单。
-
 <a id="F011"></a>
 
-### Fig. 11｜创建、改形与移位
+### Fig. 11：按列比较，再按行比较
 
-**Placed near:** S025；**Source:** p.14, B115；裁剪坐标以PDF点为单位。
+**出处：** 原Fig.11，p.14，图注B115；量测B119–B122。
 
-![Fig. 11: 创建、改形与移位](assets/F011.png)
+**English:** Figure 11 makes the editing operations inspectable. Its examples add material to create a rib, remove material to enlarge a bore, and relocate holes without translating the entire part. The reported measurements quantify those local changes; they do not establish that all unobserved geometry is correct.
 
-**Caption paraphrase:** Localized operations modify measurable interface geometry.
+**中文：** 图11让几何编辑的具体操作可以被检查：三个例子分别加料形成肋、去料扩大孔，以及在不平移整个零件的情况下移动孔位。作者给出的量测刻画了这些局部改动，但没有证明所有未观测几何都正确。
 
-**中文图注与阅读注释:** 橙色标可见深度改变，不是碰撞；应同时检查已观测面有没有被改坏。
+![Fig.11：创建、改形、移位的前后及装配](assets/F011.png)
+
+**English caption paraphrase:** The columns show creation, reshaping, and repositioning. Compare the original and edited target in each column before examining the assembled result below.
+
+**中文图注释义：** 三列分别创建、改形、移位；每列先比较原目标与修改后目标，再看下方装配。
+
+**左列Create。** 恒定内半径半壳增加5 mm宽肋；肋中点内半径22.29降至7.00 mm。这是加料形成阶梯，说明创建接口可能需要增加材料。
+
+**中列Reshape。** 在 $z=-1.3$ mm截面，孔沿 $x$ 跨度从2.14增至4.50 mm。这是孔尺寸变化。固定切片量测比只看最终似乎插入，更能说明改动。
+
+**右列Reposition。** 移动四孔，不平移整件；正 $x$、正 $y$ 的孔在 $z=0$ 中心偏差1.025降至0.002 mm。刚体变换做不到只移孔、保持主体不动。
+
+<a id="F011-detail"></a>
+
+![Fig.11中列放大：孔扩大前后与装配](assets/F011-detail.png)
+
+**局部放大说明：** 从上到下依次为修改前、修改后和装配；前两排右侧是左侧方框处的细节。先对照前两排确认孔变大，再看最下面轴是否穿入。三个挑选的成功案例证明存在这些操作，不代替全部失败和非接触区误差统计。
 
 <a id="page-15"></a>
-
-## p15
-
 <a id="S026"></a>
 
-### 附录E：方向与就位失败
+### 6.5 附录E：过了核验，为什么还装错？
 
-**Source:** p.15 S026；HTML blocks B118, B124, B125
+**出处：** p.14–15，附录E；B118、B124、B125；图12在p.15。
 
-**English paraphrase:** A visually reviewed output can use the wrong mating end or flatten depth and seat on the wrong side. Small overlap can evade inspection; single-view evidence also leaves orientation ambiguous.
+**English:** One failure uses the wrong mating end and orientation. Another flattens the target and places it on the wrong side, while shallow overlap escapes inspection. Correspondence, upstream geometry, and verification contribute different errors.
 
-**中文:** 【论文事实，图12与附录E p14–15】一个例子轴向和配合端错，另一个目标过平、放在配件另一侧，IVR0.1444%的浅重叠漏过视觉评审。【解释】第一类是对应/不可观测多解，第二类是上游表示塌陷叠加审核盲区；应分别做反事实诊断，不能统称遮挡难。
+**中文：** 一例选错配合端和方向；另一例生成过平目标、放错一侧，浅重叠逃过检查。对应、上游几何与验收分别有不同错误。
+
+<a id="F012"></a>
+
+### Fig. 12：成功图之外，盯住这两种失败
+
+**出处：** 原Fig.12，p.15，B118。
+
+![Fig.12：方向错误与深度塌陷后的就位错误](assets/F012.png)
+
+**English caption paraphrase:** Each row compares the reference, submitted assembly, and a detail. The upper row concerns orientation; the lower row concerns seating.
+
+**中文图注释义：** 每行是参考、提交装配和细节；上排方向，下排就位。
+
+**上排先看长轴。** GT近乎共线，预测却接到另一端，接近直角。第一层是方向错误；第二层是单视角遮挡下端点身份与轴向不充分可辨识。量孔再精确也不自动补足端点信息。
+
+**下排看厚度与所在侧。** 目标更平，位于另一侧，浅重叠IVR为0.1444%。第一层是形状/就位错误；第二层是上游深度塌陷叠加审核对小体积干涉的盲区。仅写“遮挡困难”会漏掉不同纠错路径。
+
+**对你的启发是诊断。** 分开未知多解、错误对应、错误几何与错误验收，再分别测试新视角、对应干预、结构回退与独立评测。原文未证明加一个视觉评审就能消除失败。
 
 <a id="S027"></a>
 
-### 附录F：替换代理骨干
+### 6.6 附录F：换骨干也100%，为何要保留条件？
 
-**Source:** p.15 S027；HTML blocks B127, B129, B130, B131
+**出处：** p.15，表7、附录F；B127、B129–B131。
 
-**English paraphrase:** An alternative backbone uses the same geometry tools and 502-skill frozen library. The ten selected pairs come from the reference system's successes, so retained accuracy is conditional on that cohort.
+**English:** A second backbone reuses the geometry tools and a frozen 502-skill library. Both variants obtain 100% accuracy on ten pairs selected from the reference system's successes. This is a conditional transfer test, not all-benchmark robustness.
 
-**中文:** 【作者报告，表7】4 Low/4 Medium/2 Full，两骨干均100% Acc，IPR10%、IVR≤0.0054%。样本来自参考管线成功集，不能外推成全测试100%或普适骨干鲁棒。Gemini自行生成几何/T、不看原预测；本次没有运行任何骨干。
+**中文：** 第二骨干复用几何工具与502条冻结经验；两版本在参考系统成功集挑出的10对上均为100%。这是有条件迁移测试，不是全基准鲁棒性。
 
 <a id="T007"></a>
 
-### Table 7｜成功集中的骨干替换
+### Table 7：100%的分母和选样方式一起说
 
-**Placed near:** S027；**Source:** p.15, B127；裁剪坐标以PDF点为单位。
+**出处：** 原表7，p.15，B127。
 
-![Table 7: 成功集中的骨干替换](assets/T007.png)
+![表7：成功集中10对骨干替换比较](assets/T007.png)
 
-**Caption paraphrase:** Both backbones are evaluated on a small success-selected cohort.
+**English caption paraphrase:** These ten matched cases come from the reference pipeline's success set. Human accuracy and overlap statistics describe this selected cohort.
 
-**中文图注与阅读注释:** 10对来自原管线成功集，不能当全基准的鲁棒性保证。
+**中文图注释义：** 十例来自参考管线成功集，人工准确率与重叠统计仅描述所选样本组。
+
+在原系统能解决的10例上，Gemini 4 Carbon保留工具和库，也能找到解，且不看原预测、自行生成几何姿态。它未检验原系统主测试失败能否被另一骨干解决，也未证明所有骨干普适。
+
+两行Acc均100%，IPR却均10%，显示人工功能判断与阈值穿透统计不是同一事件。不能为了讲得整齐而抹去这些差别。
 
 <a id="page-16"></a>
-
-## p16
-
 <a id="S028"></a>
 
-### 附录F：定性结果与未解决问题
+### 6.7 图13与尚未解决的问题
 
-**Source:** p.16 S028；HTML blocks B128
+**出处：** p.16，Fig.13，B128；局限见p.8。
 
-**English paraphrase:** Matched views show successful assemblies from both backbones. The examples leave unresolved unknown counterpart identity, scale error, perceptual masks, real occlusion, and geometry away from contact.
+**English:** Matched views help compare the backbones' successful assemblies, but they do not identify all hidden geometry. Uncertain mate identity, metric errors, real perception, and non-contact geometry remain outside the demonstrated conclusion.
 
-**中文:** 【图13】同视角/尺度/裁剪方便比较成功例。【我们的推断】错配件会产生很强的错误约束；接口相同而背面不同的物体都能试装，非接触区仍不可辨识。真正值得迁移的是可反证约束与局部更新，不是把功能兼容改写为实例真形状恢复。
+**中文：** 匹配视角便于比较骨干成功装配，却不识别全部隐藏几何。配件身份不确定、尺度错误、真实感知与非接触几何仍超出已建立结论。
 
-## 全部图表的覆盖与未复制项
+全文最有用的是把候选变成可量、可改、可反复检查的对象。实验支持给定完整配件的机械任务，没有把代理验收升级成任意场景的完整实例真值认证。
 
-复制关键图2/5/11及表1/2/3/5/7作讨论，其余不重复出版；以下每项均给原PDF页码，未复制不等于原图不存在。
+<a id="transfer"></a>
 
-| 原图表 | 页码 | 作用与限制 |
+## 7. 与你的三条任务线怎么连接？
+
+以下为**我们的迁移分析，未运行，新颖性未确认**。判断的是信息链可以保留什么、必须重做什么，不把作者Acc搬到目标任务。
+
+| 目标 | 可保留机制 | 必须改造条件 | 不能声称 |
+| --- | --- | --- | --- |
+| 二维完整mask / 隐藏外观 | 可见证据保持，下游矛盾触发2D回退 | 几何约束投影到图像，外观单独建模 | 配件尺寸不能决定隐藏颜色纹理 |
+| 可见三维重建 | 相机、尺度、对应核查和观测面保护 | 用实测深度/多视角作证据 | 迎合接触而改坏测量，不是恢复更真 |
+| 完整三维amodal | 候选→独立证据反驳→局部更新/回退 | 无配件时用新视角、深度或可信接触；保留未知多解 | 可装配、无穿透不等于全实例真形状 |
+
+### 7.1 一把被桌子挡住后腿的椅子
+
+输入RGB-D、相机、实例mask，以及后续两个可能显露后腿的视角。固定生成器给8个完整SDF候选。候选数是建议实验设置，不是原文设置。
+
+1. **证据分层。** 深度邻域是surface，射线前段是free-space，其余是unknown。unknown不是空，也不能用生成结果给自己制造真值。
+2. **配准同一实例。** 相机、尺度、身份和刚体假设要可靠；动态变化或对象串了先诊断，不能把对应错误当形状证据。
+3. **生成器之后插约束模块。** 各候选渲染深度，查surface残差和free-space冲突。更新限于未观测区及独立证据确认的错误邻域，保护已测表面。
+4. **排除或局部修复。** 新视角真的量到后腿位置，才据此改腿；没触达的背部继续多解。可靠接触能约束穿透或支撑，但不等价于完整配件网格。
+5. **按源头回退。** 实例边界错查mask，视角深度不合先查配准，整根腿丢失才考虑重生结构；不能都交给局部平滑。
+
+**监督与成本。** 可用实测深度鲁棒残差、自由空间占据惩罚、已测表面保护与局部几何正则。这是目标改造，不是原文训练loss。独立完整GT用于评测，实测unknown不赋伪真值；额外8候选渲染、配准和搜索要计入同预算比较。
+
+### 7.2 最强反例：两个都装得上，哪个是真的？
+
+正面与接口相同，背面一个有筋、一个无筋，同一配件都可试装。现有证据无法区分，系统输出常见背面可能功能正确而实例错误。另若给的是外观相似的错配件，系统可能非常精确地把孔修成假尺寸。更多优化只会更好满足错误条件。
+
+因此不可辨识区应保留多解，可疑约束应允许拒绝或撤销。这是后续研究方向，不是原文已验证能力。
+
+### 7.3 三个可以反驳的idea
+
+**Idea 1：让约束本身受检验。** 固定20–30对CAD和初始候选，加入错配件与±1/3/5%尺度扰动。比较原式修复、带观测冲突拒绝、去拒绝；匹配候选/编辑/时间。阳性需错配下减少真形状损伤且正确配件仍获益；阴性是仍修假孔或全部拒绝；无信号是扰动未触及可观测或接触区。贡献指向可撤销条件推断，风险是完全隐藏时无冲突也识别不了错配。它挑战原文准确配件前提。
+
+**Idea 2：相同症状，不同源头。** 对同CAD注入2D缺孔、3D重复壳与姿态错配，使表面症状相近。比较正确/打乱回退和仅局部修；固定预算与候选分布，测隐藏误差、可见改变量和重复操作。阳性是正确路由更好且打乱退化；阴性是随机重试同样好；无信号是所有错误都容易局部修。贡献是错误源头干预，风险是人工错误不代表自然失败。它深化原文回退消融。
+
+**Idea 3：只更新新证据触达的自由度。** 椅子8候选，比较直接输出、独立观测修复、去独立观测但同搜索次数；所有组同视角、参数和总预算。测新显露面误差、旧观测损伤、未显露候选覆盖与成本。阳性是触达区更准、未触达区不错误收窄；阴性是接触好而真几何更差；无信号是新视角看不到争议处。贡献是有来源的解集更新，风险是配准错误和初始候选无真解。它迁移验证机制，不是已完成自然场景实验。
+
+**推荐：** 已知准确CAD配件可优先验证局部机制；普通单图自然物体优先借鉴证据保护和失败诊断，不宜直接用整套系统作无需改造的baseline。先验证最小机制，再决定是否投入更复杂闭环。
+
+<a id="glossary"></a>
+
+## 8. 术语：在流程里做什么？
+
+| English / 中文 | 直觉与根因 | 作用、删掉后与失败 |
 | --- | --- | --- |
-| Fig.1 | 1 | 任务与多个装配展示；没有建立自然场景统计 |
-| Fig.2 | 4 | 本伴读F002：生成/修复/回退 |
-| Fig.3 | 6 | 六对基线定性比较；不是全100对 |
-| Fig.4 | 7 | 四对消融图，对应表2 |
-| Fig.5 | 8 | 本伴读F005：打印和破损修复 |
-| Fig.6–7 | 11 | 接口类型、固定视角遮挡等级 |
-| Fig.8 | 12 | 补充基线；无穿透也可能装错 |
-| Fig.9 | 13 | 有/无库个例，不是配对全cohort计时 |
-| Fig.10–11 | 14 | 单代理对比与本伴读F011局部修复 |
-| Fig.12 | 15 | 方向和就位失败；视觉验收会漏错 |
-| Fig.13 | 16 | 骨干成功例；不能外推全基准 |
-| Table1–2 | 7–8 | 本伴读T001/T002 |
-| Table3 | 12 | 本伴读T003：40/40/20遮挡组 |
-| Table4–5 | 13 | 六种管线配置；T005成本不同cohort |
-| Table6 | 14 | 工具/算力不匹配的系统比较 |
-| Table7 | 15 | 本伴读T007：10对成功集条件结果 |
-
-## 术语表：直觉、根因、作用和失败
-
-| Term | 中文解释 |
-| --- | --- |
-| mating constraint（配合约束） | 不是物体看起来挨着，而是固定两实体接口的尺寸/形状/姿态兼容；根因是图像不提供隐藏接口量测。作用于θ(B)、编辑和试装，删掉退化为通用先验；错B/公差/材质时最易强迫假形状。 |
-| watertight solid（封闭实体） | 网格能界定内外体积，使布尔并差有意义；解决破洞/多壳使体积运算失效。用于修复表示和体积指标，删掉可能布尔失败；薄壁、真实开口被错误封口或体素化时失败。 |
-| Ω局部不变约束 | 把允许动的区域与冻结几何分开，防止为接口拟合全局篡改；它作用于程序验收而非学习loss。删掉会以改主体换配合；Ω本身划错或含可见面时仍损伤证据。 |
-| residual free subgroup（剩余自由群） | 对齐孔轴后仍可绕轴转，说明几何约束尚不唯一；作用于位姿搜索，删掉可能随意选姿；轴对称和端点不可见时无法从同证据辨识真姿态。 |
-| rollback（上游回退） | 不是不断重试同一局部编辑，而是发现错误由2D或3D阶段产生后重新生成相关中间结果；作用于推理路径。删掉会在坏壳上补孔；错误诊断/预算不足时回退也可能重复同偏差。 |
-| IPR与CD-R/CD-A | IPR计超过体积阈值的穿透案例，CD-R先对齐看形状，CD-A在预测装配姿态同时看形状/位姿；解决不同失败被单个分数掩盖。删分项难定位；不穿透却未接合、ICP掩姿态误差、共同完成子集选择偏差是盲区。 |
-
-## 与你的任务的直接联系
-
-【论文事实】本文直接处理完整三维amodal中的隐藏接口，输入比单图自然物体多一个完整准确配件。对二维完整mask/隐藏纹理主要提供上游修正思路，对可见三维重建主要提供保持观测面和定位错误的流程；最直接相关的是完整三维补全的可检验局部。
-
-【迁移推断，未运行】把已知B替换为可靠深度/后续显露视角：生成多个完整形状候选→明确surface/free-space/unknown→对违反独立观测的候选局部修复或淘汰→回查2D/3D/配准错误。未被新证据触达的背面仍保留多解。不能用语言先验或无穿透替代真实观测。
-
-【最强反例】同可见面、同接口但背面加强筋不同，两者都能试装；功能兼容不能决定哪一个是真实隐藏形状。错配件还可能逼出准确但错误的孔径。建议先做固定候选、同预算的独立观测约束消融，再决定是否引入整套代理系统。
+| Amodal completion / 非模态补全 | 从部分可见推完整，观测本身缺失 | 提候选；只重建可见面不含隐藏推断；歧义区不保证唯一 |
+| Mating interface / 配合接口 | 真正接合的孔槽面，不是所有近邻面 | 决定量哪；错对应会精确修错 |
+| Metric mesh / 有尺度网格 | 单位对应物理尺度 | 让尺寸可比较；尺度错使约束失真 |
+| Watertight solid / 封闭实体 | 材料边界可界定内外 | 用于布尔/体积；不等于堵住所有通孔；实体化可能伤薄壁 |
+| Boolean union/difference / 布尔并/差 | 加或减材料 | 填料、挖孔；只有差不能缩小过大孔；错位会挖坏主体 |
+| Primitive regularization / 基本几何规整 | 有支持的平面圆柱便于量测 | 无它量测不稳；过强会删真细节；没有新增观测 |
+| Residual free subgroup / 剩余自由群 | 对齐后还允许的运动 | 限定搜索；不处理会乱选，真对称仍无法唯一识别 |
+| Rollback / 上游回退 | 到引错阶段重做 | 避免在坏壳补孔；错诊断和预算不足使它无效 |
+| Skill library / 带前提经验库 | 程序及正负经验 | 少重复搜索；相似症状不同根因会误用 |
+| ICP / 迭代最近点对齐 | 刚体配准后比较形状 | 分离形状/位姿；低CD-R不代表原姿态对 |
+| IPR / IVR | 超阈值案例比例 / 平均相交量 | 联读Acc；无碰撞的漂浮物也会失败 |
+| Surface / free-space / unknown | 已测表面 / 已知空域 / 未观测 | 目标改造中区分证据与先验；unknown不是空或伪真值 |
 
 ## 深层诊断卡
 
 | 字段 | 诊断 |
 | --- | --- |
-| 表面症状 | 补全外观合理但孔/槽不配合；低穿透仍可能装错方向或座面。 |
-| 第一层根因 | 生成几何与固定配件尺寸/位置不相容，或上游深度/拓扑已坏。 |
-| 第二层根因 | 隐藏不可观测、多解，通用生成目标不保证精密功能，位姿变换不能改变形状。 |
-| 方法作用点 | B量测→接口诊断→Ω内程序修复/上游回退→试装，冻结模型外的推理闭环。 |
-| 隐含前提 | B正确完整且同尺度，mask/相机可靠，局部对应覆盖真实接口，评审能发现关键错误。 |
-| 失败触发器 | 错配件/尺度、公差或材质变化、对称多解、Ω误划、坏壳、浅穿透漏检、预算耗尽。 |
-| 迁移必要条件 | 替代B的证据必须是可靠独立几何信息；保护可见/自由空间、保留未辨识多解并独立评估隐藏GT。 |
-| 反证实验 | 同接口异背面、错B/尺度与错误源干预；匹配预算比较直接/改造/去关键机制，分别测真实隐藏形状与兼容性。 |
-| 证据边界 | 16页全文/公式/表格已核；100对合成CAD和给定完整B；连续指标共同完成子集，消融30对，骨干10对成功集；未本地运行，普通自然场景迁移及18idea均为假设。 |
+| 表面症状 | 外形像但孔槽不配；无穿透仍方向、接口或就位错。 |
+| 第一层根因 | 尺寸/位置不容、对应错，或上游深度拓扑损坏。 |
+| 第二层根因 | 不可观测多解、生成与功能目标错配、刚体不能改形、审核/平均指标盲区。 |
+| 方法作用点 | 配件量测→接口假设→受限编辑/回退→位姿试装；生成权重冻结。 |
+| 隐含前提 | 配件正确完整、尺度可信，mask、相机、对应、实体与审核可靠。 |
+| 失败触发器 | 错配件/尺度/公差、对称多解、误划区域、坏壳、浅穿透漏检、预算耗尽。 |
+| 迁移必要条件 | 新增独立几何证据与正确对应；分开观测/空域/未知；独立完整GT测隐藏面。 |
+| 反证实验 | 同接口异背面、错B/尺度、同症状异来源、去独立观测；匹配数据/参数/候选/预算。 |
+| 证据边界 | 100组合成CAD、给定配件；连续指标共同完成子集，消融30对、骨干10对成功集；未本地复现，迁移与idea未运行。 |
+
+## 图表出处与覆盖
+
+| 原对象 | 页 | 处理 |
+| --- | --- | --- |
+| Fig.1 | 1 | 任务依据，原图见PDF |
+| Fig.2 | 4 | 全图与局部放大，逐区解释 |
+| Fig.3–4 | 6–7 | 定性基线/消融结合表分析，原图见PDF |
+| Fig.5 | 8 | 打印/恢复，分开用途与真值 |
+| Fig.6–7 | 11 | 接口类别与遮挡构造已解释，原图见PDF |
+| Fig.8–10 | 12–14 | 基线、计时个例、单代理比较条件已解释，原图见PDF |
+| Fig.11 | 14 | 全图与中列放大，逐列核量测与颜色 |
+| Fig.12 | 15 | 原图、方向与就位的两层根因 |
+| Fig.13 | 16 | 骨干成功图边界，原图见PDF |
+| Table1–2 | 7–8 | 原表与清晰摘录、对照和结论 |
+| Table3 | 12 | 原表及摘录，不混成配对难度曲线 |
+| Table4 | 13 | 六组合设置已解释，原表见PDF |
+| Table5 | 13 | 原表，保留非配对组和提前停止 |
+| Table6 | 14 | 20/30与12/30及预算不匹配已解释，原表见PDF |
+| Table7 | 15 | 原表，保留成功集选样 |
+
+**核验范围：** 复用已下载并哈希核验的16页PDF、官方HTML快照及已查代码记录；公式、关键表和图按PDF页图复核，文本可提取。未复制对象有原页导航。未独立审计各篇书目、完整依赖、权重与执行。保留S001–S028及E001–E003锚点，跨页材料标页范围。

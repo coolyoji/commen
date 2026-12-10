@@ -1,0 +1,481 @@
+{
+  "date": "2026-12-11",
+  "scope": "Rewrite the existing 2026-12-09 AmodalMate bilingual reader after user feedback",
+  "completed_at": "2026-12-11T03:27:04.919532+08:00",
+  "paper": "arxiv:2612.10420v1",
+  "source_pdf_sha256": "bb10099c2e470ba9b165b41279f505045298b50679ee080de78e134d7f19216b",
+  "metadata": {
+    "date": "2026-12-11",
+    "html": "docs/html/longform/2026-12/amodalmate-reader.html",
+    "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+    "audit": "research/audit/2026-12-11-reader-revision.json",
+    "source_units": 28,
+    "bilingual_paragraph_pairs": 36,
+    "bilingual_caption_pairs": 9,
+    "source_figures": 4,
+    "figure_images_with_details": 6,
+    "tables": 5,
+    "equations": 3,
+    "reason": "Expanded explanation, aligned prose, figure walkthroughs, readable experiments and task-specific transfer",
+    "mode": "independently written bilingual explanatory companion; not a full original translation"
+  },
+  "improvements": [
+    "Continuous bracket/socket example",
+    "Matched English and Chinese, separate teaching explanations",
+    "Figure-region, row and column walkthroughs; failure analysis",
+    "Three formulas explained and line-broken for phones",
+    "Readable selected experimental rows, denominators and intervention details",
+    "Concrete RGB-D chair transfer and three falsifiable unrun ideas",
+    "Desktop side-by-side and mobile stacked pairs, language switching, accessible image zoom"
+  ],
+  "validation": {
+    "math": {
+      "ready": true,
+      "strict": true,
+      "summary": {
+        "fail": 0,
+        "warn": 0
+      },
+      "findings": []
+    },
+    "layout": {
+      "status": "passed",
+      "results": [
+        {
+          "viewport": 360,
+          "documentWidth": 360,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 45,
+          "pairColumns": "328px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 38,
+          "overflowingDisplayEquations": 0,
+          "mathErrors": [],
+          "missingAnchorLinks": [],
+          "tables": 11,
+          "unwrappedTables": 0,
+          "pageErrors": [],
+          "chineseMode": true,
+          "zoomOpened": true,
+          "escapeClosed": true,
+          "buttonClosed": true
+        },
+        {
+          "viewport": 390,
+          "documentWidth": 390,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 45,
+          "pairColumns": "358px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 38,
+          "overflowingDisplayEquations": 0,
+          "mathErrors": [],
+          "missingAnchorLinks": [],
+          "tables": 11,
+          "unwrappedTables": 0,
+          "pageErrors": [],
+          "chineseMode": true,
+          "zoomOpened": true,
+          "escapeClosed": true,
+          "buttonClosed": true
+        },
+        {
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 45,
+          "pairColumns": "381px 381px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 38,
+          "overflowingDisplayEquations": 0,
+          "mathErrors": [],
+          "missingAnchorLinks": [],
+          "tables": 11,
+          "unwrappedTables": 0,
+          "pageErrors": [],
+          "chineseMode": true,
+          "zoomOpened": true,
+          "escapeClosed": true,
+          "buttonClosed": true
+        },
+        {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 45,
+          "pairColumns": "527px 527px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 38,
+          "overflowingDisplayEquations": 0,
+          "mathErrors": [],
+          "missingAnchorLinks": [],
+          "tables": 11,
+          "unwrappedTables": 0,
+          "pageErrors": [],
+          "chineseMode": true,
+          "zoomOpened": true,
+          "escapeClosed": true,
+          "buttonClosed": true
+        }
+      ]
+    },
+    "related_page_layout": {
+      "status": "passed",
+      "results": [
+        {
+          "name": "daily",
+          "viewport": 390,
+          "documentWidth": 390,
+          "brokenImages": 0,
+          "mathErrors": 0,
+          "revisedReaderLinks": [
+            "longform/2026-12/amodalmate-reader.html",
+            "longform/2026-12/amodalmate-reader.html"
+          ],
+          "pageErrors": []
+        },
+        {
+          "name": "longform",
+          "viewport": 390,
+          "documentWidth": 390,
+          "brokenImages": 0,
+          "mathErrors": 0,
+          "revisedReaderLinks": [
+            "amodalmate-reader.html"
+          ],
+          "pageErrors": []
+        },
+        {
+          "name": "index",
+          "viewport": 390,
+          "documentWidth": 390,
+          "brokenImages": 0,
+          "mathErrors": 0,
+          "revisedReaderLinks": [
+            "html/longform/2026-12/amodalmate-reader.html"
+          ],
+          "pageErrors": []
+        },
+        {
+          "name": "daily",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "brokenImages": 0,
+          "mathErrors": 0,
+          "revisedReaderLinks": [
+            "longform/2026-12/amodalmate-reader.html",
+            "longform/2026-12/amodalmate-reader.html"
+          ],
+          "pageErrors": []
+        },
+        {
+          "name": "longform",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "brokenImages": 0,
+          "mathErrors": 0,
+          "revisedReaderLinks": [
+            "amodalmate-reader.html"
+          ],
+          "pageErrors": []
+        },
+        {
+          "name": "index",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "brokenImages": 0,
+          "mathErrors": 0,
+          "revisedReaderLinks": [
+            "html/longform/2026-12/amodalmate-reader.html"
+          ],
+          "pageErrors": []
+        }
+      ]
+    },
+    "screenshots_visually_inspected": true,
+    "visual_scope": "New crops plus desktop/mobile opening, flow diagram, equations, experiments and failure layouts",
+    "local_html_links_checked": 136,
+    "json_files_parsed": 10,
+    "source_units": 28,
+    "paragraph_pairs": 36,
+    "caption_pairs": 9,
+    "figures": 4,
+    "figure_images": 6,
+    "table_images": 5,
+    "download_storage_hash_match": true,
+    "existing_zotero_import_reused": true,
+    "zotero_database_modified": false,
+    "source_map_reference_ids_valid": true,
+    "git_diff_check": "passed"
+  },
+  "automation": {
+    "id": "cv",
+    "status": "updated and active",
+    "schedule": "Daily 22:00 Asia/Shanghai",
+    "policy": "docs/deep-reader-quality-policy.md",
+    "persisted_config_verified": true,
+    "prompt_sha256": "28fce92ed5a3a76304f93d5fb962a7a8b5b69339c6f42a5571dd7493513fa03b",
+    "existing_requirements_preserved": "Paths, year gate, paper counts, selection, evidence, ARIS, Zotero, archive and git requirements"
+  },
+  "daily_batch_scope": "No new daily batch produced in this revision; 2026-12-10 and 2026-12-11 are not claimed complete",
+  "evidence_boundaries": [
+    "Official snapshots and previously verified PDF reused; new browser fetch returned no readable text",
+    "Not a full original-text republication or full translation",
+    "Author results not reproduced",
+    "All transfer experiments unrun; novelty unconfirmed; no GPU or paid requests"
+  ],
+  "updated_metadata": [
+    {
+      "path": "data/monthly_deep_reads/2026-12.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "data/daily_deep_read.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "data/daily_longform_essays.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "data/daily_paper_notes.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "data/latest_papers.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "data/daily_batches/2026-12-09.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "research/selection-log/2026-12-09.json",
+      "matched_entries": 1
+    },
+    {
+      "path": "research/aris/2026-12-09.json",
+      "matched_entries": 1
+    }
+  ],
+  "git": {
+    "status": "pending content commit and push",
+    "branch": "main",
+    "base_commit": "ce523eb3c235504495d84073ed2f68fa47b06549"
+  },
+  "artifact_sha256": {
+    "data/daily_batches/2026-12-09.json": "aab28a49dcf33fa66168ba1947a55d7f94321737c8d93a7b739a19dea7883925",
+    "data/daily_deep_read.json": "9e9618b7a2a6f8e5066eebb6363865bebc6955b6c65c57e455277cd36e52f1c3",
+    "data/daily_longform_essays.json": "04350d7fd57586dbb9fd7b5b12fabae5fc30865b137dadf63759048355e1701e",
+    "data/daily_paper_notes.json": "8a79ba6e52280cb07dc7cbbf8099ddafbf610904dea3fb6b8050a58cebd40916",
+    "data/latest_papers.json": "45c88eaaea2f5c60464c9ac464596446111c7513838e9303b738970720e19d6f",
+    "data/monthly_deep_reads/2026-12.json": "22d872ada178f6ca15ec9f930e494b2440244d31665a14358cde63643e1e9a70",
+    "docs/browse-transfer-policy.md": "fee7e1f54078d055268254b64d0a63e94f1137ec172f08e0bb1ba81bfd68d27b",
+    "docs/html/2026-12-09.html": "e7a9a574eee16b994f470432fac5e7b973b712ae42fa0d86ed7de0e36536c8d8",
+    "docs/html/longform/2026-12/amodalmate-reader.html": "f68e53f343222661f306e33b93abcebd745dd61a1ae6ee45aa572a2a2109f2be",
+    "docs/html/longform/2026-12/amodalmate.html": "cbbfc0d3556b2064c4b0f1bd6b93fedb23d77db52ef0eb4b0fbcb54cff42b3e5",
+    "docs/index.html": "29a91b8a9cd7da9c8f41c01930187180b5324b24e0799520120860bbe099d7f0",
+    "docs/literature.md": "139e987323287cb04f8f220447a08e3d0de555bc398ad4318aeb722777cab3cc",
+    "docs/md/2026-12-09.md": "0effc1eaafa92ab402d45a844547d5ba47eab3d31a910678c60289af5995e8ae",
+    "docs/md/longform/2026-12/amodalmate-reader/paper.md": "d7d2937a3b1731fd3bfdb285ceefb9673cd8af251218fea0ac9b98fd16031966",
+    "docs/md/longform/2026-12/amodalmate-reader/source_map.json": "8dcd36f6d26419e0aec6c6b799560f3e1be94d4090ef1be6387c87acfffd9d91",
+    "docs/md/longform/2026-12/amodalmate-reader/translation_notes.md": "67ccca1fd04220311fad347ab4bf032746e6d494e80ad7d40376b08abd5672c6",
+    "docs/md/longform/2026-12/amodalmate.md": "ef9c832f1c6a50fdc241513b705b9b2cb3fb001818a8dace9f9100ac151a6959",
+    "docs/md/longform/2026-12/index.md": "3b3b7e919765bb393a1ce12966165048095411ea9c0954f256559a507eca4772",
+    "research/aris/2026-12-09.json": "9deeb03436b0956707eff92e925c57692895e9fc229e88d4e7061fc0c0152ea2",
+    "research/audit/2026-12-09.json": "e4f32f5d78c3da710bcf8d4a42821770fe989377f7a8571979a342bd7e7fcc89",
+    "research/selection-log/2026-12-09.json": "b17fa57107bda90625098cf3bafded053e39e575475017e8e5d57b8b8ced9b4f",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/F002-detail.png": "c1a3a3ff005a557a835414149017e7c63f3ec9d209718423c3274f605b80e0e3",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/F011-detail.png": "0eec528bc588f118fc5b0d685f2034df895e8a8b0c8f9fe21460ed1fdd3c4d38",
+    "docs/md/longform/2026-12/amodalmate-reader/assets/F012.png": "3da8263c8e780882749e19888885ae50bab63f5ff0cb1194f2b5681e0f0c4076",
+    "docs/deep-reader-quality-policy.md": "f1d451b47c32969b1ecba834bf29c34ac004c0a1bd5475c2af8ee7a3515cb1bb"
+  }
+}

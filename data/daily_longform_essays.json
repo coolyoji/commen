@@ -7,7 +7,22 @@
       "path": "docs/md/longform/2026-12/amodalmate.md",
       "reader": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
       "html": "docs/html/longform/2026-12/amodalmate.html",
-      "status": "source-grounded; transfer unrun; novelty unconfirmed"
+      "status": "source-grounded; transfer unrun; novelty unconfirmed",
+      "reader_revision": {
+        "date": "2026-12-11",
+        "html": "docs/html/longform/2026-12/amodalmate-reader.html",
+        "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+        "audit": "research/audit/2026-12-11-reader-revision.json",
+        "source_units": 28,
+        "bilingual_paragraph_pairs": 36,
+        "bilingual_caption_pairs": 9,
+        "source_figures": 4,
+        "figure_images_with_details": 6,
+        "tables": 5,
+        "equations": 3,
+        "reason": "Expanded explanation, aligned prose, figure walkthroughs, readable experiments and task-specific transfer",
+        "mode": "independently written bilingual explanatory companion; not a full original translation"
+      }
     }
   ]
 }

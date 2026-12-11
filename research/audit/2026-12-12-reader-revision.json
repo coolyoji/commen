@@ -1615,6 +1615,14 @@
     "crop_visually_inspected": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001-inference.png"
   },
   "git_delivery": {
-    "status": "pending_commit_and_push"
+    "status": "content_committed_pushed_and_remote_verified",
+    "content_commit": "5e0b440b84cababa2817c6364770552d7904b174",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "branch": "main",
+    "push_exit_code": 0,
+    "remote_head_after_content_push": "5e0b440b84cababa2817c6364770552d7904b174",
+    "verified_at_utc": "2026-12-11T19:30:20.6443135Z",
+    "verification": "git ls-remote origin refs/heads/main matched the content commit after a successful push",
+    "audit_delivery": "Recorded in a follow-up commit so the content delivery evidence does not require a self-referential commit hash"
   }
 }

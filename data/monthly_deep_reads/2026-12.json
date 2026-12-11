@@ -34,7 +34,22 @@
       "venue_date": null,
       "reading_month": "2026-12",
       "date": "2026-12-06",
-      "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md"
+      "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
+      "reader_revision": {
+        "date": "2026-12-12",
+        "html": "docs/html/longform/2026-12/observation-conditioned-latent-energy-reader.html",
+        "markdown": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/paper.md",
+        "guide": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/guide.md",
+        "audit": "research/audit/2026-12-12-reader-revision.json",
+        "source_units": 93,
+        "bilingual_pairs_including_teaching_and_captions": 68,
+        "rendered_images_including_repeated_guided_figures": 10,
+        "html_text_tables": 6,
+        "equations": 8,
+        "reason": "Concrete input, causal pipeline, aligned bilingual teaching, guided figures, equation roles, experimental controls and three-task transfer",
+        "mode": "full licensed bilingual source text plus teaching guide",
+        "new_experiments_run": false
+      }
     },
     {
       "id": "arxiv:2611.09055",
@@ -47,7 +62,22 @@
       "venue_date": null,
       "reading_month": "2026-12",
       "date": "2026-12-07",
-      "path": "docs/md/longform/2026-12/omnilatent.md"
+      "path": "docs/md/longform/2026-12/omnilatent.md",
+      "reader_revision": {
+        "date": "2026-12-12",
+        "html": "docs/html/longform/2026-12/omnilatent-reader.html",
+        "markdown": "docs/md/longform/2026-12/omnilatent-reader/paper.md",
+        "guide": "docs/md/longform/2026-12/omnilatent-reader/guide.md",
+        "audit": "research/audit/2026-12-12-reader-revision.json",
+        "source_units": 230,
+        "bilingual_pairs_including_teaching_and_captions": 133,
+        "rendered_images_including_repeated_guided_figures": 24,
+        "html_text_tables": 6,
+        "equations": 2,
+        "reason": "Concrete input, causal pipeline, aligned bilingual teaching, guided figures, equation roles, experimental controls and three-task transfer",
+        "mode": "full licensed bilingual source text plus teaching guide",
+        "new_experiments_run": false
+      }
     },
     {
       "id": "arxiv:2605.18655",
@@ -60,7 +90,22 @@
       "venue_date": null,
       "reading_month": "2026-12",
       "date": "2026-12-08",
-      "path": "docs/md/longform/2026-12/sscb.md"
+      "path": "docs/md/longform/2026-12/sscb.md",
+      "reader_revision": {
+        "date": "2026-12-12",
+        "html": "docs/html/longform/2026-12/sscb-reader.html",
+        "markdown": "docs/md/longform/2026-12/sscb-reader/paper.md",
+        "guide": "docs/md/longform/2026-12/sscb-reader/guide.md",
+        "audit": "research/audit/2026-12-12-reader-revision.json",
+        "source_units": 91,
+        "bilingual_pairs_including_teaching_and_captions": 50,
+        "rendered_images_including_repeated_guided_figures": 6,
+        "html_text_tables": 5,
+        "equations": 9,
+        "reason": "Concrete input, causal pipeline, aligned bilingual teaching, guided figures, equation roles, experimental controls and three-task transfer",
+        "mode": "full licensed bilingual source text plus teaching guide",
+        "new_experiments_run": false
+      }
     },
     {
       "id": "arxiv:2612.10420",
@@ -75,20 +120,37 @@
       "date": "2026-12-09",
       "path": "docs/md/longform/2026-12/amodalmate.md",
       "reader_revision": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "html": "docs/html/longform/2026-12/amodalmate-reader.html",
         "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
-        "audit": "research/audit/2026-12-11-reader-revision.json",
+        "guide": "docs/md/longform/2026-12/amodalmate-reader/guide.md",
+        "audit": "research/audit/2026-12-12-reader-revision.json",
         "source_units": 28,
-        "bilingual_paragraph_pairs": 36,
-        "bilingual_caption_pairs": 9,
-        "source_figures": 4,
-        "figure_images_with_details": 6,
-        "tables": 5,
+        "bilingual_pairs_including_teaching_and_captions": 47,
+        "rendered_images_including_repeated_guided_figures": 12,
+        "html_text_tables": 13,
         "equations": 3,
-        "reason": "Expanded explanation, aligned prose, figure walkthroughs, readable experiments and task-specific transfer",
-        "mode": "independently written bilingual explanatory companion; not a full original translation"
-      }
+        "reason": "Concrete input, causal pipeline, aligned bilingual teaching, guided figures, equation roles, experimental controls and three-task transfer",
+        "mode": "independently written bilingual explanatory companion",
+        "new_experiments_run": false
+      },
+      "reader_revision_history": [
+        {
+          "date": "2026-12-11",
+          "html": "docs/html/longform/2026-12/amodalmate-reader.html",
+          "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+          "audit": "research/audit/2026-12-11-reader-revision.json",
+          "source_units": 28,
+          "bilingual_paragraph_pairs": 36,
+          "bilingual_caption_pairs": 9,
+          "source_figures": 4,
+          "figure_images_with_details": 6,
+          "tables": 5,
+          "equations": 3,
+          "reason": "Expanded explanation, aligned prose, figure walkthroughs, readable experiments and task-specific transfer",
+          "mode": "independently written bilingual explanatory companion; not a full original translation"
+        }
+      ]
     }
   ]
 }

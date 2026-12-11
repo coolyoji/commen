@@ -1,44 +1,153 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AmodalMate｜图文双语精读·重写版</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;color:#202826;background:#fff;font:17px/1.85 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:0}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair · 图文双语精读</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:#202826;background:#fff;font:17px/1.9 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:0}
 a{color:#096a70;text-underline-offset:3px}a:hover{color:#104e52}button{font:inherit;cursor:pointer}
-.topbar{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid #d7dfdc;backdrop-filter:blur(8px)}
-.topbar-inner{max-width:1400px;margin:auto;padding:12px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.topbar{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid #d7dfdc}
+.topbar-inner{max-width:1450px;margin:auto;padding:11px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between}
 .topbar-links{display:flex;gap:20px;font-size:14px}.language-switch{display:flex;border:1px solid #b6c5c0;border-radius:4px;overflow:hidden;flex-shrink:0}
 .language-switch button{padding:5px 13px;border:0;background:#fff;font-size:14px;color:#354541}
 .language-switch button[aria-pressed="true"]{background:#135c58;color:#fff}
-.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:215px minmax(0,1fr);gap:40px;padding:28px 24px 80px}
-.contents{position:sticky;top:91px;align-self:start;max-height:calc(100vh - 115px);overflow:auto;font-size:14px;padding-right:12px}
-.contents strong{display:block;margin-bottom:12px;color:#5b6863;font-size:13px}.contents a{display:block;color:#59645f;text-decoration:none;border-left:2px solid transparent;padding:7px 0 7px 13px;line-height:1.6}
-.contents a.active{color:#096a70;border-color:#096a70;background:#f1f8f5}.contents .formulas{border-top:1px solid #dde6e1;margin-top:18px;padding-top:12px}
-main{min-width:0;max-width:1080px;overflow-wrap:break-word}h1{font-size:31px;line-height:1.5;font-weight:700;margin:0 0 14px}
-h2{font-size:25px;line-height:1.55;margin:64px 0 22px;padding-top:20px;border-top:1px solid #c8d7d0}
-h3{font-size:21px;line-height:1.6;margin:42px 0 16px}p{margin:14px 0}li{margin:12px 0}strong{font-weight:700}
+.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:36px;padding:28px 24px 80px}
+.contents{position:sticky;top:89px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;padding-right:10px}
+.contents strong{display:block;margin:12px 0;color:#5b6863;font-size:13px}.contents a{display:block;color:#59645f;text-decoration:none;border-left:2px solid transparent;padding:6px 0 6px 11px;line-height:1.6}
+.contents summary{display:none}
+.contents a.active{color:#096a70;border-color:#096a70;background:#f1f8f5}.contents .source-nav{border-top:1px solid #dde6e1;margin-top:18px;padding-top:8px}
+main{min-width:0;max-width:1160px;overflow-wrap:anywhere}h1{font-size:30px;line-height:1.5;font-weight:700;margin:0 0 14px}
+.reader-intro{font-size:18px;line-height:1.85;color:#36574a;margin:14px 0 18px}
+.provenance{border-bottom:1px solid #dce6df;padding:8px 0 16px;margin-bottom:28px;font-size:15px}
+.provenance summary{cursor:pointer;color:#596d62;font-size:14px}.provenance[open] summary{margin-bottom:18px}
+h2{font-size:25px;line-height:1.55;margin:58px 0 22px;padding-top:20px;border-top:1px solid #c8d7d0}
+h3{font-size:21px;line-height:1.6;margin:36px 0 16px}p{margin:16px 0}li{margin:12px 0}strong{font-weight:700}
 .source{font-size:13px;line-height:1.65;color:#64736c;margin:6px 0 18px}
-.bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;border-top:1px solid #e1e9e4;border-bottom:1px solid #e1e9e4;margin:18px 0 22px;padding:16px 0}
-.bilingual p{margin:0;font-size:16px;line-height:1.85;min-width:0}.bilingual .english{color:#51625b;font-family:Georgia,"Times New Roman",serif;font-size:17px}
-.language-label{display:block;font:12px/1.5 system-ui,sans-serif;letter-spacing:0;color:#76837d;margin-bottom:8px}
+.bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:1px solid #dce6df;border-bottom:1px solid #dce6df;margin:22px 0;padding:18px 0}
+.bilingual p{margin:0;font-size:16px;line-height:1.9;min-width:0}.bilingual .english{color:#485e54;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.language-label{display:block;font:12px/1.5 system-ui,sans-serif;color:#687a71;margin-bottom:9px}
 .chinese-only .bilingual{grid-template-columns:minmax(0,1fr)}.chinese-only .english{display:none}
-.explanation{border-left:3px solid #ba7051;padding:0 0 0 16px;margin-top:24px}
-figure{margin:24px 0 18px;background:#fff}figure img{display:block;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border:1px solid #e2e8e4}
-figure.narrow img{max-width:min(100%,650px)}figcaption{font-size:13px;color:#68766e;padding:8px 0}
-.table-scroll{overflow-x:auto;max-width:100%;margin:20px 0 26px;border-top:2px solid #638c7a;border-bottom:1px solid #cbd8d0}
-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.75}th,td{padding:11px 14px;border-bottom:1px solid #dce5df;text-align:left;vertical-align:top;min-width:100px}
-th{background:#edf5ef;color:#304c3d;font-weight:600}tbody tr:nth-child(even){background:#f8faf8}td:first-child{font-weight:500}
-.math{max-width:100%;overflow-x:auto;padding:8px 0}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}
-dialog{max-width:96vw;max-height:94vh;padding:46px 16px 16px;border:1px solid #b8c4be;border-radius:4px;overflow:auto;background:#fff}dialog::backdrop{background:#15201cd9}
-dialog img{display:block;max-width:none;width:auto;height:auto}dialog .close{position:fixed;right:3vw;top:4vh;background:#fff;border:1px solid #91a296;border-radius:4px;width:38px;height:38px;font-size:25px;line-height:1}
-body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-offset:4px}
-@media(max-width:1100px){.layout{grid-template-columns:170px minmax(0,1fr);gap:24px}.bilingual{gap:20px}.bilingual .english{font-size:16px}}
-@media(max-width:820px){.layout{display:block;padding:20px 20px 60px}.contents{position:static;max-height:none;border-bottom:1px solid #d6e2da;padding-bottom:18px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.contents strong{grid-column:1/-1}.contents .formulas{display:none}.bilingual{grid-template-columns:minmax(0,1fr);gap:18px}.bilingual .chinese{border-top:1px dashed #cfdbd3;padding-top:16px}.chinese-only .bilingual .chinese{border:0;padding:0}h1{font-size:27px}h2{font-size:23px}h3{font-size:20px}}
-@media(max-width:460px){body{font-size:16px}.topbar-inner{padding:10px 14px;gap:10px}.topbar-links{gap:10px;font-size:12px}.topbar-links a:nth-child(2){display:none}.language-switch button{font-size:12px;padding:5px 9px}.layout{padding:18px 16px 50px}h1{font-size:25px}h2{font-size:22px}h3{font-size:19px}.contents{font-size:13px}.bilingual p{font-size:16px}th,td{min-width:115px;padding:9px 11px}.explanation{padding-left:12px}dialog{max-width:98vw}}
+.explanation{border-left:3px solid #ba7051;padding-left:16px;margin-top:24px}
+figure{margin:28px 0 20px;background:#fff}figure img{display:block;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border:1px solid #e2e8e4}
+figcaption{font-size:13px;line-height:1.65;color:#64746a;padding:8px 0}
+.table-scroll{overflow-x:auto;max-width:100%;margin:22px 0 28px;border-top:2px solid #638c7a;border-bottom:1px solid #cbd8d0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.8}th,td{padding:11px 14px;border-bottom:1px solid #dce5df;text-align:left;vertical-align:top;min-width:120px}
+th{background:#edf5ef;color:#304c3d;font-weight:600}tbody tr:nth-child(even){background:#f8faf8}
+.math{max-width:100%;overflow-x:auto;padding:10px 0}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}
+dialog{width:96vw;max-width:1600px;max-height:94vh;padding:52px 16px 16px;border:1px solid #b8c4be;border-radius:4px;overflow:auto;background:#fff}
+dialog::backdrop{background:#15201cd9}dialog img{display:block;max-width:100%;width:auto;height:auto;margin:auto;cursor:zoom-in}
+dialog.native img{max-width:none;margin:0;cursor:zoom-out}dialog .close{position:sticky;float:right;right:0;top:0;margin-top:-43px;background:#fff;border:1px solid #91a296;border-radius:4px;width:38px;height:38px;font-size:25px;line-height:1}
+dialog .zoom-size{position:sticky;float:left;left:0;top:0;margin-top:-43px;background:#fff;border:1px solid #91a296;border-radius:4px;width:38px;height:38px;font-size:23px}
+dialog .image-caption{font-size:14px;line-height:1.6;margin-top:14px}body.zoom-open{overflow:hidden}
+:focus-visible{outline:3px solid #dc9863;outline-offset:4px}pre{overflow:auto}
+@media(max-width:1100px){.layout{grid-template-columns:165px minmax(0,1fr);gap:22px}.bilingual{gap:20px}.bilingual .english{font-size:16px}}
+@media(max-width:820px){.layout{display:block;padding:20px 20px 60px}.contents{position:static;max-height:none;border-bottom:1px solid #d6e2da;padding-bottom:12px;margin-bottom:22px}
+.contents summary{display:list-item;cursor:pointer;color:#096a70;font-size:14px;padding:2px 0}.contents .toc-body{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.contents strong{grid-column:1/-1}.contents .source-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.contents .source-nav strong{grid-column:1/-1}
+.bilingual{grid-template-columns:minmax(0,1fr);gap:18px}.bilingual .chinese{border-top:1px dashed #cfdbd3;padding-top:16px}.chinese-only .bilingual .chinese{border:0;padding:0}h1{font-size:27px}h2{font-size:23px}h3{font-size:20px}}
+@media(max-width:460px){body{font-size:16px}.topbar-inner{padding:10px 14px;gap:10px}.topbar-links{gap:10px;font-size:12px}.topbar-links a:nth-child(3){display:none}
+.language-switch button{font-size:12px;padding:5px 9px}.layout{padding:18px 16px 50px}h1{font-size:25px}h2{font-size:22px}h3{font-size:19px}.contents{font-size:13px}
+.bilingual p{font-size:16px}th,td{min-width:125px;padding:9px 11px}.explanation{padding-left:12px}dialog{width:98vw}}
 @media print{.topbar,.contents,dialog{display:none}.layout{display:block;padding:0}h2{break-after:avoid}figure,.bilingual{break-inside:avoid}a{color:inherit}.table-scroll{overflow:visible}}
-</style><script>MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><div class="topbar"><div class="topbar-inner"><div class="topbar-links"><a href="../../../index.html">文献归档</a><a href="amodalmate.html">研究长文</a><a href="https://arxiv.org/html/2612.10420v1">原论文</a></div><div class="language-switch" role="group" aria-label="阅读语言"><button data-mode="both" aria-pressed="true">中英对照</button><button data-mode="chinese" aria-pressed="false">中文</button></div></div></div><div class="layout"><aside class="contents"><strong>AMODALMATE / 精读</strong><a href="#problem">1. 问题与直觉</a><a href="#pipeline">2. 输入与总体流程</a><a href="#generation">3. 候选与尺度</a><a href="#repair">4. 修复与验收</a><a href="#experiments">5. 实验怎么读</a><a href="#appendix">6. 附录与失败</a><a href="#transfer">7. 与你任务的联系</a><a href="#glossary">8. 术语与诊断</a><div class="formulas"><strong>三个公式</strong><a href="#E001">式1 · 尺度拟合</a><a href="#E002">式2 · 受限编辑</a><a href="#E003">式3 · 剩余位姿</a></div></aside><main><h1>AmodalMate：从被遮住的孔，到可以检验的三维补全</h1>
+</style><script>MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]],macros:{mathds:["\\mathbb{#1}",1]}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><div class="topbar"><div class="topbar-inner"><div class="topbar-links"><a href="../../../index.html">文献归档</a><a href="amodalmate.html">研究长文</a><a href="https://arxiv.org/html/2612.10420v1">原论文</a></div><div class="language-switch" role="group" aria-label="阅读语言"><button data-mode="both" aria-pressed="true">中英对照</button><button data-mode="chinese" aria-pressed="false">中文</button></div></div></div><div class="layout"><aside class="contents" aria-label="阅读目录"><details open><summary>阅读目录与原文页码</summary><div class="toc-body"><strong>教学导读 · 2026-12-12</strong><a href="#guide-start">先跟一个错误走完整流程</a><a href="#problem">问题与根因</a><a href="#pipeline">完整输入</a><a href="#generation">候选与尺度</a><a href="#repair">修复与验收</a><a href="#experiments">实验与对照</a><a href="#transfer">任务迁移与idea</a><div class="source-nav"><strong>按原PDF核对</strong><a href="#page-1">p.1</a><a href="#page-2">p.2</a><a href="#page-3">p.3</a><a href="#page-4">p.4</a><a href="#page-5">p.5</a><a href="#page-6">p.6</a><a href="#page-7">p.7</a><a href="#page-8">p.8</a><a href="#page-9">p.9</a><a href="#page-10">p.10</a><a href="#page-11">p.11</a><a href="#page-12">p.12</a><a href="#page-13">p.13</a><a href="#page-14">p.14</a><a href="#page-15">p.15</a><a href="#page-16">p.16</a></div></div></details></aside><main><h1>AmodalMate：从被遮住的孔，到可以检验的三维补全</h1><p class="reader-intro">从隐藏接口的尺寸错误，理解生成、几何修复、试装与回退怎样串起来。</p><details class="provenance"><summary>原文、作者、许可与版本说明</summary>
 <p><strong>Amodal 3D Completion for Assembly via Mating-Guided Interface Repair</strong></p>
 <p>首发：2026-12-07 · 阅读：2026-12-09 · 本次重写：2026-12-11 · 所读版本：arXiv v1，PDF 16页。作者：Hongxing Fan、Zhe Huang、Xiaofan Wang、Chaoyan Hu、Lu Sheng。正式会议或期刊日期尚未核实。</p>
 <p><a href="https://arxiv.org/html/2612.10420v1">论文全文</a> · <a href="https://arxiv.org/pdf/2612.10420v1">原始PDF</a> · <a href="amodalmate.html">研究分析长文</a> · <a href="https://github.com/huanngzhe/AmodalMate">作者代码</a></p>
 <p>这篇论文最值得你读的地方，是它怎样用<strong>图像以外的几何证据，发现并修正隐藏部分的错误</strong>。它的目标是机械零件的三维非模态补全（amodal completion）：既补出被遮住的部分，又让零件与一个已知配件装得上。已知配件是额外输入，也是迁移到普通自然物体时最大的条件差异。</p>
 <p><strong>双语说明：</strong> 下文English是依据原文重新组织的释义，中文与这段英文逐段对应；随后单列“讲解”展开推理。这是覆盖摘要、引言、方法、实验和附录A–F的独立图文伴读，并非原文全文翻译。论文事实、我们的解释与未运行的迁移假设分别标明。图表数字为作者报告，本地没有复现实验。</p>
+</details><!-- teaching-guide:start -->
+<p><a id="guide-start"></a></p>
+<h2>先跟一个错误走完整流程</h2>
+<p><strong>本次补充：2026-12-12。</strong> 后文2026-12-11重写的28个来源单元、36组释义和图表均保留。本节先用一个数值可跟踪的例子串起各阶段；数字是教学假设，<strong>不是作者量测或新增实验结果</strong>。English与中文对应，额外讲解单列。</p>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Suppose an occluded bracket must receive a known shaft of diameter 4 mm. A generated bracket has a 3 mm socket. Moving the bracket can align the socket centre but cannot enlarge the bore. The error must be assigned to geometry rather than repaired only through pose search.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 假设被遮挡支架要接入一个已知直径4 mm的轴，生成支架的孔径只有3 mm。移动支架可以对齐孔中心，却不能扩大内孔。必须把错误归到几何，不能只靠位姿搜索修复。</p></div>
+
+<p class="explanation"><strong>讲解：这一例先排除尺度混淆。</strong> 只有先将归一化候选转换到可信真实尺度，“3 mm对4 mm”才有意义。若整件都缩小了，直接把孔挖大可能掩盖全局尺度错误，其他尺寸仍错。因此先看<a href="#E001">尺度公式E001</a>与<a href="#generation">生成阶段</a>，不要一见碰撞就立即改孔。</p>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>此刻拿到什么，输出什么</th>
+<th>为什么必须有这一步</th>
+<th>错误传递与回退位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取证据</td>
+<td>校准图像、可见mask、遮挡mask、完整有尺度配件</td>
+<td>区分哪里真看见、哪里未知，以及有哪些外部尺寸约束</td>
+<td>mask错把遮挡物当目标会污染轮廓，先回输入检查</td>
+</tr>
+<tr>
+<td>生成与尺度拟合</td>
+<td>归一化候选 → 与可见轮廓对齐的尺度候选</td>
+<td>生成坐标不等于毫米；轮廓只约束未被挡住的部分</td>
+<td>全局比例错应回尺度/生成，不先修局部孔</td>
+</tr>
+<tr>
+<td>实体检查</td>
+<td>网格 → 可量测、可布尔编辑的目标实体</td>
+<td>重复壳、非实体会破坏碰撞和减材判断</td>
+<td>实体结构错，局部编辑可能反复制造伪修复</td>
+</tr>
+<tr>
+<td>接口量测</td>
+<td>目标孔、轴与候选对应 → 尺寸/方向/位置诊断</td>
+<td>区分3 mm孔太窄、孔中心偏移、孔轴方向错</td>
+<td>对应错会在错误位置开孔，回量测与候选解释</td>
+</tr>
+<tr>
+<td>受限编辑</td>
+<td>诊断 + 获准区域 $\Omega$ → 修复实体</td>
+<td>扩孔需要几何变化，同时保护已见结构</td>
+<td>超出区域或破坏可见面，撤销编辑而非继续试装</td>
+</tr>
+<tr>
+<td>位姿搜索</td>
+<td>修复实体 + 固定配件 → 刚体变换 $T$</td>
+<td>几何合适后仍须摆对；刚体不会改变孔径</td>
+<td>几何正确但位置错，回位姿；孔仍错，回量测/修复</td>
+</tr>
+<tr>
+<td>试装和验收</td>
+<td>几何检查 + 视觉检查 → 接受或rollback</td>
+<td>小碰撞不等于正确接口，需综合检查</td>
+<td>按错误源返回；验收通过也未证明无约束背面真实</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The mate contributes dimensions and contact constraints that the image does not contain. These constraints reduce ambiguity around the interface. They do not determine every non-contact surface of the bracket, so functional assembly success and complete instance recovery remain different evaluation targets.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 配件提供图像中没有的尺寸与接触约束，减少接口附近的歧义。它们不能决定支架每一处非接触表面，因此装配功能成功与完整实例恢复仍是不同评价目标。</p></div>
+
+<h3>读图时，带着这条错误链核对</h3>
+<figure><img alt="F002局部放大：生成、接口修复和验收之间的信息流；来源PDF p.4，完整图与原图注在后文" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png"/><figcaption>F002局部放大：生成、接口修复和验收之间的信息流；来源PDF p.4，完整图与原图注在后文</figcaption></figure>
+<p>先沿候选生成进入几何编辑，再顺着检查反馈看回退箭头。每次问：“这一阶段新增了哪条独立约束？”配件量测是额外几何条件；视觉检查是诊断信号；从经验库取出旧程序只是复用操作，<strong>不是重新测量当前零件</strong>。如果程序能复用但尺寸不再适用，仍应重新量测和验收。</p>
+<p>颜色与框线在这里区分阶段，不是隐藏表面真实概率。图示能说明如何组织流程，是否提高成功率仍要看后文同预算对照。本文没有为这些工具回路增加新的神经网络训练损失；<a href="#E002">E002</a>是空间编辑约束，<a href="#E003">E003</a>描述剩余位姿任务。</p>
+<h3>对你的三条主线，先记住这三句</h3>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>能用到的机制</th>
+<th>必须改造或补充的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>二维完整mask / 隐藏外观</td>
+<td>候选先满足可见证据，再用独立条件否决；三维候选可投影完整mask</td>
+<td>配件不直接约束隐藏RGB；二维任务也未必有已知配件</td>
+</tr>
+<tr>
+<td>可见三维重建</td>
+<td>限制编辑区域，保留高可信可见面，检查尺度和坐标</td>
+<td>mask、相机、深度错误需先修；不让功能约束无边界地覆盖实测</td>
+</tr>
+<tr>
+<td>完整三维amodal</td>
+<td>让接触/装配等外部证据检验隐藏假设；按错误源回退</td>
+<td>完整有尺度配件是强额外条件，非接触背面仍多解</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最小试验，未运行。</strong> 固定候选生成器、候选数、工具调用和总时间，比较直接生成后位姿搜索、带受限接口修复、删掉配件量测或回退的版本。按可见几何保持、正确接口就位、隐藏形状误差与工具成本分别报告。若只是换更强生成器或多给调用，不能归因修复机制；能装上但无约束背面仍错，应如实记为功能阳性、完整恢复未证实。</p>
+<p>下面继续原有图文伴读：每节保留对应英文释义、中文与教学解释，实验分母、失败图和三项可反驳idea在原位置展开。</p>
+<!-- teaching-guide:end -->
 <h2>阅读目录</h2>
 <p><a href="#problem">1. 问题与直觉</a> · <a href="#pipeline">2. 输入与流程</a> · <a href="#generation">3. 候选与尺度</a> · <a href="#repair">4. 修复与验收</a> · <a href="#experiments">5. 实验怎么读</a> · <a href="#appendix">6. 附录与失败</a> · <a href="#transfer">7. 你的任务怎么用</a> · <a href="#glossary">8. 术语与诊断</a></p>
 <h3>公式索引</h3>
@@ -49,9 +158,9 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <a id="S001"></a></p>
 <h2>1. 摘要：补全得像，为什么仍然不能用？</h2>
 <p class="source"><strong>出处：</strong> p.1，摘要；原文块B002。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Imagine reconstructing a bracket whose socket is hidden. An image-conditioned model may produce a convincing bracket, yet its socket can be too narrow or point in the wrong direction. AmodalMate starts with a generated shape and uses the known mating part to diagnose and repair the hidden interface.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 设想要重建一个插口被挡住的支架。图像条件生成模型可能造出一个很像支架的物体，但插口可能过窄，也可能朝向错误。AmodalMate先生成形状，再利用已知配件诊断并修复隐藏接口。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Imagine reconstructing a bracket whose socket is hidden. An image-conditioned model may produce a convincing bracket, yet its socket can be too narrow or point in the wrong direction. AmodalMate starts with a generated shape and uses the known mating part to diagnose and repair the hidden interface.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 设想要重建一个插口被挡住的支架。图像条件生成模型可能造出一个很像支架的物体，但插口可能过窄，也可能朝向错误。AmodalMate先生成形状，再利用已知配件诊断并修复隐藏接口。</p></div>
 
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The system writes executable geometry edits, checks a trial assembly, and returns to an earlier generation stage when local repair is insufficient. Verified procedures can be reused through a frozen library; the completion models themselves are not retrained.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 系统把修复写成可执行的几何编辑程序，再检查一次试装。如果局部修补解决不了，就回到更早的生成阶段重做。通过核验的过程可以从冻结的经验库中复用，补全模型本身不重新训练。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The system writes executable geometry edits, checks a trial assembly, and returns to an earlier generation stage when local repair is insufficient. Verified procedures can be reused through a frozen library; the completion models themselves are not retrained.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 系统把修复写成可执行的几何编辑程序，再检查一次试装。如果局部修补解决不了，就回到更早的生成阶段重做。通过核验的过程可以从冻结的经验库中复用，补全模型本身不重新训练。</p></div>
 
 <p class="explanation"><strong>讲解：先把两种“正确”分开。</strong> “形状正确”问的是预测几何是否接近真实零件；“装配正确”问的是它能否在正确接口、正确方向上就位。一个孔很小，却可能决定整件能不能用。全局外形分数即使不错，也可能掩盖孔位误差。反过来，造出一个能插上的替代件，也没有证明它的整个背面就是原零件的真实形状。</p>
 <p>本文的新增信息是一个已知完整配件。图像看不到孔内壁，但配件的轴径、肩部、槽形能限制孔的某些参数。后面的流程都围绕这条信息如何变成可检查的约束展开。实验支持的是这一条件任务，不能直接改写为“只靠一张图恢复全部未知几何”。</p>
@@ -59,17 +168,17 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <a id="S002"></a></p>
 <h3>1.1 第一层与第二层根因</h3>
 <p class="source"><strong>出处：</strong> p.2，引言；B005–B006。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Hidden interfaces are not measured by the visible image. A generic shape prior supplies details that may look typical without matching the particular counterpart. A pose estimator can rotate and translate a shape, but it cannot change a wrong bore diameter or restore an omitted cavity.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 可见图像没有量到隐藏接口。通用形状先验只能补出一些“通常如此”的细节，未必匹配当前配件。位姿估计器能够旋转和平移形状，却不能修改错误孔径，也不能补回遗漏空腔。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Hidden interfaces are not measured by the visible image. A generic shape prior supplies details that may look typical without matching the particular counterpart. A pose estimator can rotate and translate a shape, but it cannot change a wrong bore diameter or restore an omitted cavity.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 可见图像没有量到隐藏接口。通用形状先验只能补出一些“通常如此”的细节，未必匹配当前配件。位姿估计器能够旋转和平移形状，却不能修改错误孔径，也不能补回遗漏空腔。</p></div>
 
 <p class="explanation"><strong>讲解：为什么换一个更强的模型还不够？</strong> 第一层是几何参数错了：孔径、位置、接合面不相容。第二层是信息和目标的问题：当前视角可能对应多个隐藏形状，而常见外形不等价于当前零件的精密配合要求。更强的先验可能更会猜，仍没有增加这件物体的实测信息。</p>
 <p>两个物体正面完全一样，后方一个有圆孔、一个有方槽。若那里完全不可见，单图无法唯一判别。配件若有方形截面，会排除部分圆孔假设；但仍未必确定非接触区域的壁厚或背面加强筋。<strong>额外约束缩小解集，不保证解集只剩一个元素。</strong> 这是本文与你的完整三维amodal任务的关键共同点。</p>
 <p><a id="S003"></a></p>
 <h3>1.2 为什么不直接把配件从目标里“减掉”？</h3>
 <p class="source"><strong>出处：</strong> p.2，引言；B006–B008。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> A subtraction can carve space for a counterpart only after its placement is known. It cannot add material to close an oversized hole, and it does not repair a duplicated shell. The system therefore chooses between creating a feature, reshaping it, moving it, and correcting its upstream source.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 只有先知道配件放在哪里，减法才能沿正确位置挖出空间。它不能加回材料来缩小过大的孔，也修不好重复内壳。因此，系统要在创建特征、改形、移位和修正上游错误之间选择。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> A subtraction can carve space for a counterpart only after its placement is known. It cannot add material to close an oversized hole, and it does not repair a duplicated shell. The system therefore chooses between creating a feature, reshaping it, moving it, and correcting its upstream source.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 只有先知道配件放在哪里，减法才能沿正确位置挖出空间。它不能加回材料来缩小过大的孔，也修不好重复内壳。因此，系统要在创建特征、改形、移位和修正上游错误之间选择。</p></div>
 
 <p class="explanation"><strong>讲解：布尔操作就是对实体做集合运算。</strong> “差”相当于挖走材料，“并”相当于补入材料。孔太窄可以挖大；孔太宽要补料后重建；孔中心错了，要填旧孔再开新孔。若整个壳体被生成成两层，反复挖孔可能掩盖症状，却没有修好表示本身。</p>
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>缺陷</th>
@@ -109,9 +218,9 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <p><a id="S004"></a></p>
 <h3>1.3 相关工作缺的到底是哪一环？</h3>
 <p class="source"><strong>出处：</strong> p.2–3，§2；B015、B017、B019。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Recovering a complete object, placing complete parts, designing a connector, and generating a missing part are related tasks. They differ in what is observed, which geometry is fixed, and what the algorithm may change. The paper combines visible-target evidence with a fixed mate and bounded edits.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 完整物体恢复、完整零件摆放、连接器设计和缺失件生成是相关任务，但看到什么、固定哪些几何、算法允许改什么，并不相同。本文结合当前目标的可见证据、固定配件与受限编辑。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Recovering a complete object, placing complete parts, designing a connector, and generating a missing part are related tasks. They differ in what is observed, which geometry is fixed, and what the algorithm may change. The paper combines visible-target evidence with a fixed mate and bounded edits.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 完整物体恢复、完整零件摆放、连接器设计和缺失件生成是相关任务，但看到什么、固定哪些几何、算法允许改什么，并不相同。本文结合当前目标的可见证据、固定配件与受限编辑。</p></div>
 
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>方法类别</th>
@@ -153,9 +262,9 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <a id="S005"></a></p>
 <h2>2. 输入与输出：先认清谁是已知量</h2>
 <p class="source"><strong>出处：</strong> p.3，§3；B023、B025；流程图见p.4。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Inputs include a calibrated image, a visible-target mask, an occluder mask, and a complete mating mesh with metric scale. Outputs include both the completed target solid and a rigid transform placing it in the mate's coordinate frame.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 输入包括校准图像、目标可见区域mask、遮挡物mask，以及有真实尺度的完整配件网格。输出同时包含补全后的目标实体，以及把它放入配件坐标系的刚体变换。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Inputs include a calibrated image, a visible-target mask, an occluder mask, and a complete mating mesh with metric scale. Outputs include both the completed target solid and a rigid transform placing it in the mate's coordinate frame.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 输入包括校准图像、目标可见区域mask、遮挡物mask，以及有真实尺度的完整配件网格。输出同时包含补全后的目标实体，以及把它放入配件坐标系的刚体变换。</p></div>
 
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>符号</th>
@@ -211,7 +320,7 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <h3>Fig. 2：沿图里的箭头走一遍</h3>
 <p class="source"><strong>出处：</strong> 原Fig.2，p.4，图注B021；放在任务变量之后。</p>
 <figure><img alt="Fig.2：候选生成、接口定位、受限修复、位姿与试装" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F002.png"/><figcaption>Fig.2：候选生成、接口定位、受限修复、位姿与试装</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The upper-left route creates a candidate. The lower route tests an interface hypothesis, edits a bounded region, estimates a pose, and inspects the assembly. Structural failures can return to an earlier stage.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 左上产生候选，下方检验接口假设、限制区域编辑、估计位姿并检查装配；结构失败可以回到更早阶段。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> The upper-left route creates a candidate. The lower route tests an interface hypothesis, edits a bounded region, estimates a pose, and inspects the assembly. Structural failures can return to an earlier stage.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 左上产生候选，下方检验接口假设、限制区域编辑、估计位姿并检查装配；结构失败可以回到更早阶段。</p></div>
 
 <p><strong>第一步看左上。</strong> 遮挡图像经过2D补全，再经TRELLIS.2升维。此时隐藏几何主要来自先验，箭头只表示产生了一个可检查的假设。</p>
 <p><strong>第二步看左下蓝色和金色实体。</strong> 蓝色是待修目标，金色是给定配件；剖面显示内部接合形状。Interface localization提出“哪一面对应哪一面”的假设，再用截面等操作量测。</p>
@@ -221,7 +330,7 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <figure><img alt="Fig.2下半部放大：量测、允许编辑区域与试装核验" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png"/><figcaption>Fig.2下半部放大：量测、允许编辑区域与试装核验</figcaption></figure>
 <p><strong>局部放大说明：</strong> 同一原图的下半部，便于分辨量测、修复和核验。绿色勾是系统内部接受决定，不能与后面的独立人工Acc混用。</p>
 <h3>把整条流程走完：一个看不见的插口</h3>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Consider a teaching example, not an experiment reported in the paper. A bracket's front face is visible, its socket is occluded, and the supplied mate has a 4 mm shaft. A generated bracket with a 3 mm socket is a candidate, not a measurement. After scale calibration, the system must identify the intended socket, measure it, authorize a local edit, enlarge it according to the mating requirements, and test the assembled pose. If the candidate contains a duplicated inner wall, changing only the socket diameter may not solve the obstruction; the system must revisit the faulty geometry. Passing a trial assembly still leaves the bracket's unconstrained back surface uncertain.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 下面是教学例子，不是原文报告的实验：支架正面可见、插口被遮挡，给定配件有一根直径4 mm的轴。生成器产出一个孔径3 mm的支架，这只是候选，并不是测量。完成尺度校准后，系统还要认出真正的配合孔、测量孔径、批准局部编辑范围、按配合要求扩孔，再检查试装位姿。如果候选内部有重复壳层，只改孔径可能仍然插不进去，需要回查生成几何。通过试装后，没有约束到的支架背面仍然不确定。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Consider a teaching example, not an experiment reported in the paper. A bracket's front face is visible, its socket is occluded, and the supplied mate has a 4 mm shaft. A generated bracket with a 3 mm socket is a candidate, not a measurement. After scale calibration, the system must identify the intended socket, measure it, authorize a local edit, enlarge it according to the mating requirements, and test the assembled pose. If the candidate contains a duplicated inner wall, changing only the socket diameter may not solve the obstruction; the system must revisit the faulty geometry. Passing a trial assembly still leaves the bracket's unconstrained back surface uncertain.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 下面是教学例子，不是原文报告的实验：支架正面可见、插口被遮挡，给定配件有一根直径4 mm的轴。生成器产出一个孔径3 mm的支架，这只是候选，并不是测量。完成尺度校准后，系统还要认出真正的配合孔、测量孔径、批准局部编辑范围、按配合要求扩孔，再检查试装位姿。如果候选内部有重复壳层，只改孔径可能仍然插不进去，需要回查生成几何。通过试装后，没有约束到的支架背面仍然不确定。</p></div>
 
 <p>沿这个例子看，<strong>信息在每一步都有不同身份</strong>。正面像素是观测；生成孔径是先验给出的假设；轴径是来自另一零件的额外证据；“孔需要多大”还取决于配合方式和公差，不能自动宣布孔径必须恰好等于4 mm。系统把这些信息放进同一流程，并不意味着它们具有同等可信度。</p>
 <p><strong>检查顺序也有原因。</strong> 若尺度错了，3 mm和4 mm就没有比较意义；若选错孔，扩得再准也无效；若孔已经合适而方向摆反，再挖材料只会破坏形状。因此要先检查尺度和对应，再修改几何，最后搜索摆放并验收。后面三个公式分别约束其中一部分，不能互相替代。</p>
@@ -229,7 +338,7 @@ body.zoom-open{overflow:hidden}:focus-visible{outline:3px solid #dc9863;outline-
 <a id="S006"></a></p>
 <h2>3. 图像变成网格之后，还缺什么？</h2>
 <p class="source"><strong>出处：</strong> p.3，§3.1；B028、B030；式1。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Visible structure and qualitative hints from the mate guide image inpainting. A frozen image-to-3D model creates a normalized mesh; cleanup, silhouette fitting, and solidification prepare it for metric measurement and editing.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 可见结构和配件的定性提示引导图像修复。冻结的图像到三维模型产生归一化网格，再经清理、轮廓拟合和实体化，用于有尺度的量测与编辑。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Visible structure and qualitative hints from the mate guide image inpainting. A frozen image-to-3D model creates a normalized mesh; cleanup, silhouette fitting, and solidification prepare it for metric measurement and editing.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 可见结构和配件的定性提示引导图像修复。冻结的图像到三维模型产生归一化网格，再经清理、轮廓拟合和实体化，用于有尺度的量测与编辑。</p></div>
 
 <p class="explanation"><strong>讲解：定性提示不等于精确量测。</strong> 2D阶段可以提示“这里可能有槽”，但原文说此时配件只作定性语义指导；不能说轴径已经以精确毫米注入图像模型。精确配合主要由后续量测与程序处理。</p>
 <p>实体化解决的是操作基础：面片需要能稳定界定材料内外，才可做体积与布尔运算。封闭实体也可能有通孔，封闭指材料边界没有破洞，不是把所有空腔堵死。这个处理可能伤细孔或薄壁，表示合法仍不等于隐藏几何正确。</p>
@@ -242,7 +351,7 @@ s^{*}&amp;=\arg\min_{s&gt;0}\min_{V}\;\mathcal{L}_{\text{sil}}\!\big(\\
 &amp;\qquad\Pi_{V}(s\bar{\mathcal{A}})\setminus M,\;M_{\text{vis}}\big).
 \end{aligned}
 $$</div></p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The objective compares the candidate's projection with the visible target silhouette, excluding occluder pixels. It fits uniform scale and view at inference time. It does not train the generator or directly supervise a hidden bore.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 目标比较候选投影与目标可见轮廓，排除遮挡物像素，在推理时拟合统一尺度和视角。它不训练生成器，也不直接监督隐藏孔。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The objective compares the candidate's projection with the visible target silhouette, excluding occluder pixels. It fits uniform scale and view at inference time. It does not train the generator or directly supervise a hidden bore.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 目标比较候选投影与目标可见轮廓，排除遮挡物像素，在推理时拟合统一尺度和视角。它不训练生成器，也不直接监督隐藏孔。</p></div>
 
 <p><strong>逐项拆开。</strong> $s\bar{\mathcal{A}}$ 是整体放大或缩小；$\Pi_V$ 是从视角 $V$ 投影；$\setminus M$ 去掉落在遮挡物区域的部分；$\mathcal{L}_{\text{sil}}$ 衡量剩余投影与 $M_{\text{vis}}$ 的轮廓差异；$\arg\min$ 寻找误差更小的尺度。原式没有给出可擅自展开的固定轮廓损失实现，不能自行补成某种交叉熵。</p>
 <p><strong>数值直觉，以下为教学例子。</strong> 固定视角时，当前投影宽100像素，目标宽120像素，增大尺度可能减小误差。但不能宣布物体因此宽120毫米：像素不是毫米。如果拟合视角能改变距离，大物体放远、小物体放近可能有相似投影。公式本身不消除所有尺度/距离歧义，本次没有独立验证完整标定实现。</p>
@@ -250,7 +359,7 @@ $$</div></p>
 <p><a id="S007"></a></p>
 <h3>3.1 为什么先修平面，再量孔？</h3>
 <p class="source"><strong>出处：</strong> p.3–4，§3.1；B032。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Before fitting interfaces to mate dimensions, the agents regularize visible-supported lines, ellipses, planes, and cylinders. Programs correct distorted primitives or remove spurious layers, followed by a new single-part inspection.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 在按配件尺寸修接口前，代理先规整有可见支持的直线、椭圆、平面和圆柱。程序纠正基本几何变形或移除伪层，再对单独零件重新检查。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Before fitting interfaces to mate dimensions, the agents regularize visible-supported lines, ellipses, planes, and cylinders. Programs correct distorted primitives or remove spurious layers, followed by a new single-part inspection.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 在按配件尺寸修接口前，代理先规整有可见支持的直线、椭圆、平面和圆柱。程序纠正基本几何变形或移除伪层，再对单独零件重新检查。</p></div>
 
 <p class="explanation"><strong>讲解：量测依赖表示质量。</strong> 起伏板面会使截面孔宽不稳定；重复内壳可能让探孔碰到错层。第一层是测量不稳，第二层是生成表示没有保持机械基本结构。规整为后续量测提供更可靠对象。</p>
 <p>它也引入平面、圆柱和对称等归纳偏置：若真实目标不规则，强制规整可能抹掉真细节。因此原文要求可见支持，不能为了迎合配件先随意改主体。<strong>规整处理候选，没有增加传感器证据。</strong></p>
@@ -260,14 +369,14 @@ $$</div></p>
 <a id="S008"></a></p>
 <h2>4. 接口诊断：先问修哪里，再问怎么修</h2>
 <p class="source"><strong>出处：</strong> p.4，§3.2；B034、B036。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The agent proposes correspondences between candidate and mate features, ranks them using image and geometry evidence, and measures the active hypothesis. Alternatives remain available. A compatible candidate can proceed directly to pose estimation.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 代理提出候选与配件特征的对应，结合图像与几何证据排序，再测量当前假设，同时保留备选。已相容的候选可以直接进入位姿估计。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The agent proposes correspondences between candidate and mate features, ranks them using image and geometry evidence, and measures the active hypothesis. Alternatives remain available. A compatible candidate can proceed directly to pose estimation.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 代理提出候选与配件特征的对应，结合图像与几何证据排序，再测量当前假设，同时保留备选。已相容的候选可以直接进入位姿估计。</p></div>
 
 <p class="explanation"><strong>讲解：对应错和尺寸错不同。</strong> 配件有一根轴、目标有两个疑似插孔，即使把其中一个孔量得很准，也不能证明选中了正确接口。对应错了，精确修复也会在错误位置制造新孔。保留备选方便失败后换解释，不保证真对应必然被列出。</p>
 <p>轴向探孔可理解为沿候选轴逐段查看内壁；截面切片像在固定高度切开实体，看孔形、跨度和层数。这些操作把“装不上”转成可量差异，再决定创建、改形、移位或回退。诊断输出直接决定允许改变什么。</p>
 <p><a id="S009"></a></p>
 <h3>4.1 怎样防止为了装配把主体改坏？</h3>
 <p class="source"><strong>出处：</strong> p.4，§3.2；B038、B040；式2。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The assembly agent proposes a bounded edit region, approved by the coordinator. Mate measurements parameterize additions and subtractions inside it. An executor reruns the program and checks unchanged geometry outside the region, a valid solid, fixed mate geometry, and fixed scale.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 装配代理提出有边界的编辑区域，协调器批准；配件量测决定区域内增减材料的参数。执行器重跑程序，核验区域外几何不变、实体合法、配件和尺度固定。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The assembly agent proposes a bounded edit region, approved by the coordinator. Mate measurements parameterize additions and subtractions inside it. An executor reruns the program and checks unchanged geometry outside the region, a valid solid, fixed mate geometry, and fixed scale.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 装配代理提出有边界的编辑区域，协调器批准；配件量测决定区域内增减材料的参数。执行器重跑程序，核验区域外几何不变、实体合法、配件和尺度固定。</p></div>
 
 <p><a id="E002"></a></p>
 <h3>式2：允许局部修复，同时限制修改范围</h3>
@@ -278,7 +387,7 @@ $$</div></p>
 \text{s.t.}\quad&amp;\mathcal{A}^{\prime}\setminus\Omega=\mathcal{A}\setminus\Omega.
 \end{aligned}
 $$</div></p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The edit uses the current solid, a permitted region, and dimensions from the mate. The equality freezes the region outside the edit. It is a constraint on an executable program, not an end-to-end training objective.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 编辑使用当前实体、允许区域及配件尺寸；右侧等式冻结编辑区之外。它约束可执行程序，不是端到端训练目标。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The edit uses the current solid, a permitted region, and dimensions from the mate. The equality freezes the region outside the edit. It is a constraint on an executable program, not an end-to-end training objective.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 编辑使用当前实体、允许区域及配件尺寸；右侧等式冻结编辑区之外。它约束可执行程序，不是端到端训练目标。</p></div>
 
 <p><strong>符号怎么对应操作？</strong> $\mathcal{F}_{\text{edit}}$ 是具体程序，$\theta(\mathcal{B})$ 是孔径、宽度或偏移等参数，$\Omega$ 是获准修改区域。区域外相等防止靠缩小整个零件、改变主体或移动无关特征取巧。</p>
 <p>孔过大时，要先填料再重开小孔。简单减去配件不能加回材料；式2允许增材与减材，但改动必须留在区域内。执行器核验实际结果，不仅听程序声称自己“只改了局部”。</p>
@@ -287,7 +396,7 @@ $$</div></p>
 <p><a id="S010"></a></p>
 <h3>4.2 几何修好了，为什么还要搜索位姿？</h3>
 <p class="source"><strong>出处：</strong> p.4–5，§3.2；B042、B044；式3。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Feature alignment may leave motion unconstrained. Matching two bore axes need not determine rotation about their shared axis. The pose program resolves the remaining freedom before testing an assembly.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 特征对齐后仍可能有未约束运动。两孔轴重合，不一定确定绕共同轴的转角；位姿程序还要处理剩余自由度再试装。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Feature alignment may leave motion unconstrained. Matching two bore axes need not determine rotation about their shared axis. The pose program resolves the remaining freedom before testing an assembly.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 特征对齐后仍可能有未约束运动。两孔轴重合，不一定确定绕共同轴的转角；位姿程序还要处理剩余自由度再试装。</p></div>
 
 <p><a id="E003"></a></p>
 <h3>式3：已确定的对齐，加上尚未锁定的自由度</h3>
@@ -298,7 +407,7 @@ T&amp;=T_{\text{align}}(f_{\mathcal{A}^{\prime}},f_{\mathcal{B}})\circ G,\\
 G&amp;\in\mathcal{G}_{\text{free}}\subseteq\mathrm{SE}(3).
 \end{aligned}
 $$</div></p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Feature alignment determines the constrained part of the transform. The residual transform is chosen from motions still allowed by those features. A rigid transform preserves shape and therefore cannot fix an incompatible hole diameter.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 特征对齐确定已经约束的变换部分，剩余变换从特征仍允许的运动中选择。刚体变换保持形状，因此不能修正不相容孔径。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Feature alignment determines the constrained part of the transform. The residual transform is chosen from motions still allowed by those features. A rigid transform preserves shape and therefore cannot fix an incompatible hole diameter.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 特征对齐确定已经约束的变换部分，剩余变换从特征仍允许的运动中选择。刚体变换保持形状，因此不能修正不相容孔径。</p></div>
 
 <p><strong>符号与直觉。</strong> $f_{\mathcal{A}'}$ 与 $f_{\mathcal{B}}$ 是匹配特征；$T_{\text{align}}$ 对齐它们；$G$ 是剩余运动；$\circ$ 是组合；$\mathrm{SE}(3)$ 是三维旋转和平移集合。“剩余自由群”可先理解成现有证据还没锁死的那些摆法。</p>
 <p>圆轴穿圆孔可能仍能绕轴转；非圆截面可能进一步固定转角，并非所有接口都留同一种自由度。若遮挡还使配合端不确定，找到了看似接触良好的摆法，也不代表找到了真实方向。</p>
@@ -306,7 +415,7 @@ $$</div></p>
 <a id="S011"></a></p>
 <h3>4.3 验收失败之后，应该回到哪一步？</h3>
 <p class="source"><strong>出处：</strong> p.5，§3.2；B046。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Program checks precede two inspections of global and close-up renders. Inconclusive views trigger additional renders. Local failures revisit pose, correspondence, or the edit; structural failures can return to 2D completion or 3D processing.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 程序检查后，两个角色分别查看整体和接口近景；视图不足就补渲染。局部失败重查位姿、对应或编辑，结构失败可返回2D补全或3D处理。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Program checks precede two inspections of global and close-up renders. Inconclusive views trigger additional renders. Local failures revisit pose, correspondence, or the edit; structural failures can return to 2D completion or 3D processing.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 程序检查后，两个角色分别查看整体和接口近景；视图不足就补渲染。局部失败重查位姿、对应或编辑，结构失败可返回2D补全或3D处理。</p></div>
 
 <p class="explanation"><strong>讲解：回退要匹配错误源头。</strong> 孔在2D补全图就消失了，继续修三维坏壳可能很浪费；2D图正常而升维复制内壳，应在3D纠错；实体正常只是摆反，则无需重生整个模型。回退不是泛泛地让模型再想一遍。</p>
 <p><strong>验收不是真值。</strong> 确定性检查只能证明满足已写出的条件。两位视觉评审仍可能共享盲区，漏掉浅穿透或错误就位。内部“通过”与独立人工Acc不同；附录给出的正是内部审核漏错反例。</p>
@@ -314,9 +423,9 @@ $$</div></p>
 <p><a id="S012"></a></p>
 <h3>4.4 经验库复用的是什么？</h3>
 <p class="source"><strong>出处：</strong> p.5，§3.3；B048、B050、B052；开发设置见p.6。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> An entry records the stage, procedure, prerequisites, exclusions, and parameters. Retrieval matches issue codes and filters applicability; dimensions and locations are rebound to the current parts. Every adapted program is checked again.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 条目记录阶段、过程、前提、排除条件和参数。检索匹配问题编码并筛适用性，尺寸和位置重新绑定到当前零件；每个改造程序仍要重新核验。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> An entry records the stage, procedure, prerequisites, exclusions, and parameters. Retrieval matches issue codes and filters applicability; dimensions and locations are rebound to the current parts. Every adapted program is checked again.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 条目记录阶段、过程、前提、排除条件和参数。检索匹配问题编码并筛适用性，尺寸和位置重新绑定到当前零件；每个改造程序仍要重新核验。</p></div>
 
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Failed attempts become negative records. The library is distilled on 50 separate development pairs and frozen before evaluation. Reuse means transferring a conditional procedure, not treating a previous successful shape as a new answer.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 失败尝试成为负例。库从50对独立开发样本提炼，测试前冻结。复用是迁移有条件的程序，不是拿上次成功形状直接回答新样本。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Failed attempts become negative records. The library is distilled on 50 separate development pairs and frozen before evaluation. Reuse means transferring a conditional procedure, not treating a previous successful shape as a new answer.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 失败尝试成为负例。库从50对独立开发样本提炼，测试前冻结。复用是迁移有条件的程序，不是拿上次成功形状直接回答新样本。</p></div>
 
 <p class="explanation"><strong>讲解：同症状未必同根因。</strong> 探孔不通可能是孔太小、探轴错、重复内壳或接口选错。只按关键词复用“扩大孔”很可能修坏。前提/排除规则先筛，当前量测与重执行再验证。删库不代表不能修，而是更多从头搜索；平均效率收益仍需匹配样本成本比较。</p>
 <p><strong>模块因果链：</strong> 当前症状→分阶段编码与程序候选→前提及实例量测→重参数化和核验→减少重复搜索→歧义症状或不可靠前提时复用失败。测试时冻结避免悄悄积累答案。</p>
@@ -324,9 +433,9 @@ $$</div></p>
 <a id="S013"></a></p>
 <h2>5. 看数字之前，先分清指标在问什么</h2>
 <p class="source"><strong>出处：</strong> p.5–6，§4.1–4.2；B057、B059、B061、B063、B065。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The benchmark uses 100 synthetic CAD pairs with occlusion placed over interfaces. Reconstruction metrics align the target to its reference; assembly metrics retain the submitted pose. They test different errors and should not substitute for each other.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 基准使用100组合成CAD，遮挡专门放在接口上。重建指标把目标与参考对齐，装配指标保留提交位姿；它们检验不同错误，不能替代。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The benchmark uses 100 synthetic CAD pairs with occlusion placed over interfaces. Reconstruction metrics align the target to its reference; assembly metrics retain the submitted pose. They test different errors and should not substitute for each other.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 基准使用100组合成CAD，遮挡专门放在接口上。重建指标把目标与参考对齐，装配指标保留提交位姿；它们检验不同错误，不能替代。</p></div>
 
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>指标</th>
@@ -386,7 +495,7 @@ $$</div></p>
 <a id="S014"></a></p>
 <h3>5.1 六个基线控制了什么？</h3>
 <p class="source"><strong>出处：</strong> p.6，§4.3；B068、B070；附录B。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Three reconstruction routes are paired with two pose estimators. Within each generator row the same shape is provided to both estimators, and neither repairs it. The full system additionally diagnoses and edits geometry using frozen generation models.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 三条重建路线搭配两个位姿估计器。同一生成器行内，两摆放器接收同一形状，都不修几何；完整系统在冻结生成模型之外增加诊断和编辑。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Three reconstruction routes are paired with two pose estimators. Within each generator row the same shape is provided to both estimators, and neither repairs it. The full system additionally diagnoses and edits geometry using frozen generation models.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 三条重建路线搭配两个位姿估计器。同一生成器行内，两摆放器接收同一形状，都不修几何；完整系统在冻结生成模型之外增加诊断和编辑。</p></div>
 
 <p>三条路线为Amodal3R、SAM 3D Objects、2D补全后TRELLIS.2升维，两个摆放器为RPF与CMNet。该设计便于看只换生成器或摆放器的局限，但完整系统还多工具、反馈和计算，主表不单独隔离各机制贡献。</p>
 <p>原系统使用GPT-6 Astra，固定种子、每例请求/token/重试预算，经验库在独立开发集产生。没有一个新增端到端训练loss可直接抄到你的网络。更接近机制控制的是后面的同预算消融。</p>
@@ -394,16 +503,16 @@ $$</div></p>
 <a id="S015"></a></p>
 <h3>5.2 主结果：改善体现在哪里？</h3>
 <p class="source"><strong>出处：</strong> p.7，§4.4，表1；B072、B075、B078。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The complete system reports higher accuracy and less interpenetration than the tested completion-assembly combinations. Shape scores also improve, but their changes differ in magnitude. These results support the system with a known mate, not universal recovery of hidden geometry.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 完整系统报告的准确率更高、穿透更少，形状分数也改善，但变化幅度不同。它支持已知配件条件下的系统，不证明通用隐藏几何恢复。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The complete system reports higher accuracy and less interpenetration than the tested completion-assembly combinations. Shape scores also improve, but their changes differ in magnitude. These results support the system with a known mate, not universal recovery of hidden geometry.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 完整系统报告的准确率更高、穿透更少，形状分数也改善，但变化幅度不同。它支持已知配件条件下的系统，不证明通用隐藏几何恢复。</p></div>
 
 <p><a id="T001"></a></p>
 <h3>Table 1：先读装配，再读形状</h3>
 <p class="source"><strong>出处：</strong> 原表1，p.7，B072。</p>
 <figure><img alt="表1：重建和装配完整主比较" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/T001.png"/><figcaption>表1：重建和装配完整主比较</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Reconstruction scores remove predicted-placement error; assembly scores retain it. Preferred directions are marked by arrows, and the metrics do not all use the same denominator.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 重建分数排除预测摆放误差，装配分数保留；箭头标明好坏方向，各指标并非同分母。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> Reconstruction scores remove predicted-placement error; assembly scores retain it. Preferred directions are marked by arrows, and the metrics do not all use the same denominator.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 重建分数排除预测摆放误差，装配分数保留；箭头标明好坏方向，各指标并非同分母。</p></div>
 
 <p>下面摘录同一表三行，避免缩小后读不清。其余行可在上图核对。</p>
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>作者报告</th>
@@ -448,15 +557,15 @@ $$</div></p>
 <a id="S016"></a></p>
 <h3>5.3 消融：哪个环节有证据，证据多强？</h3>
 <p class="source"><strong>出处：</strong> p.8，§4.5，表2；B076、B081。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> On the same first 30 pairs with identical per-case budgets, removing any of four components lowers accuracy. The variant without upstream correction has lower IPR than the full system, but worse accuracy and assembly distance.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 同一前30对、同每例预算下，移除四个组件中的任一个都降低Acc。无上游纠错版本甚至比完整系统IPR更低，却准确率与装配距离更差。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> On the same first 30 pairs with identical per-case budgets, removing any of four components lowers accuracy. The variant without upstream correction has lower IPR than the full system, but worse accuracy and assembly distance.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 同一前30对、同每例预算下，移除四个组件中的任一个都降低Acc。无上游纠错版本甚至比完整系统IPR更低，却准确率与装配距离更差。</p></div>
 
 <p><a id="T002"></a></p>
 <h3>Table 2：低穿透不足以证明补全对了</h3>
 <p class="source"><strong>出处：</strong> 原表2，p.8，B076。</p>
 <figure><img alt="表2：相同30对、相同预算的组件消融" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/T002.png"/><figcaption>表2：相同30对、相同预算的组件消融</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Each variant removes a specified part of the pipeline. Metrics can move in opposite directions, so collision alone cannot determine whether a component helps the task.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 各版本移除流程中特定部分；指标可能反向变化，不能只用碰撞判断组件价值。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> Each variant removes a specified part of the pipeline. Metrics can move in opposite directions, so collision alone cannot determine whether a component helps the task.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 各版本移除流程中特定部分；指标可能反向变化，不能只用碰撞判断组件价值。</p></div>
 
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>设置</th>
@@ -509,25 +618,25 @@ $$</div></p>
 <p><a id="S017"></a></p>
 <h3>5.4 打印和破损恢复说明什么？</h3>
 <p class="source"><strong>出处：</strong> p.8，§4.6、§5；B082、B085、B087、B089、B091。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Fabrication and damaged-part examples illustrate physical usefulness. They do not replace a large real-world evaluation. The formulation still assumes provided masks, synthetic benchmarking, and rigid pairwise fits with a complete counterpart.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 打印和破损件例子展示物理用途，却不能代替大规模真实评估。任务仍主要假设给定mask、合成基准，以及完整配件下的双刚体配合。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Fabrication and damaged-part examples illustrate physical usefulness. They do not replace a large real-world evaluation. The formulation still assumes provided masks, synthetic benchmarking, and rigid pairwise fits with a complete counterpart.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 打印和破损件例子展示物理用途，却不能代替大规模真实评估。任务仍主要假设给定mask、合成基准，以及完整配件下的双刚体配合。</p></div>
 
 <p><a id="F005"></a></p>
 <h3>Fig. 5：哪个零件是生成的？</h3>
 <p class="source"><strong>出处：</strong> 原Fig.5，p.8，B082。</p>
-<figure class="narrow"><img alt="Fig.5：破损恢复和实物打印" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F005.png"/><figcaption>Fig.5：破损恢复和实物打印</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The upper examples concern restoration; lower examples concern fabrication. Orange distinguishes restored or generated parts, with white counterparts in the fabrication examples.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 上方是恢复，下方是制作；橙色区分恢复或生成件，下方白色为实体配件。</p></div>
+<figure><img alt="Fig.5：破损恢复和实物打印" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F005.png"/><figcaption>Fig.5：破损恢复和实物打印</figcaption></figure>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> The upper examples concern restoration; lower examples concern fabrication. Orange distinguishes restored or generated parts, with white counterparts in the fabrication examples.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 上方是恢复，下方是制作；橙色区分恢复或生成件，下方白色为实体配件。</p></div>
 
 <p class="explanation"><strong>讲解：功能证据与实例恢复证据分开。</strong> 插入、贴合是功能证据；背面不同的另一件若也能插入，照片不能区分哪一个是真实背面。少量打印也不足以外推到所有公差、柔性材料或野外遮挡。局限必须与成功图一起读。</p>
 <p><a id="page-9"></a>
 <a id="S018"></a></p>
 <h3>参考文献页：怎样继续追证据</h3>
 <p class="source"><strong>出处：</strong> p.9–10，参考文献。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> A bibliography provides routes to earlier evidence. Citation in this paper does not establish that a method has been independently checked in this companion.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 书目提供早期证据入口，被本文引用不等于在本伴读独立核验过。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> A bibliography provides routes to earlier evidence. Citation in this paper does not establish that a method has been independently checked in this companion.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 书目提供早期证据入口，被本文引用不等于在本伴读独立核验过。</p></div>
 
 <p>要复用生成器，追mask、尺度和输出表示；要复用装配器，追姿态与接口；要复用程序库，追前提和执行检查。不要只扩背景论文列表，掩盖“当前配件能提供哪些实例证据”的核心问题。原书目保留在PDF，不重复出版完整参考文献。</p>
 <p><a id="page-10"></a>
 <a id="S019"></a></p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Earlier work can explain a mechanism without qualifying as a new selected paper. Reading date, first public release, and venue date are different metadata.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 旧工作可解释机制，但不因此成为新选文。阅读日期、最早公开日期和会议日期是不同元数据。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Earlier work can explain a mechanism without qualifying as a new selected paper. Reading date, first public release, and venue date are different metadata.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 旧工作可解释机制，但不因此成为新选文。阅读日期、最早公开日期和会议日期是不同元数据。</p></div>
 
 <p>本篇核验的首发为2026-12-07，阅读归档2026-12；最早非arXiv版本未穷尽排查，正式发表日期未核。经典背景不占每日六篇名额。书目页导航不冒充新的方法分析。</p>
 <p><a id="appendix"></a>
@@ -535,31 +644,31 @@ $$</div></p>
 <a id="S020"></a></p>
 <h2>6. 附录A：遮挡怎样构造？</h2>
 <p class="source"><strong>出处：</strong> p.11，附录A；B094、B096、B099；表3在p.12。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The 100 pairs include 48 test and 52 mix-test cases. Occlusion is measured over the projected interface, not the whole object. Low, Medium, and Full contain 40, 40, and 20 assigned pairs at 20%, 65%, and 100% interface coverage.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 100对含48对test与52对mix-test。遮挡率相对于投影接口而非整个物体。Low、Medium、Full分别有40、40、20对，接口覆盖率20%、65%、100%。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The 100 pairs include 48 test and 52 mix-test cases. Occlusion is measured over the projected interface, not the whole object. Low, Medium, and Full contain 40, 40, and 20 assigned pairs at 20%, 65%, and 100% interface coverage.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 100对含48对test与52对mix-test。遮挡率相对于投影接口而非整个物体。Low、Medium、Full分别有40、40、20对，接口覆盖率20%、65%、100%。</p></div>
 
 <p class="explanation"><strong>讲解：Full不是整个目标不可见。</strong> 它指接口全挡住，主体仍部分可见。作者先选可看主体与接口的视角，再放一个连通遮挡物，不沿接口轮廓描边。这样检验的是功能关键区缺失，而不是随便遮角落。</p>
 <p>这是结构相关的合成缺失，不等于真实邻近物体遮挡、自遮挡和感知错误。接口分布也不均衡：57平面安装、10腔体插入、8非圆插口、3开放槽、3角座、2轴孔、17未分组；不能把它当各类接口均衡覆盖。</p>
 <p><a id="S021"></a></p>
 <h3>6.1 附录B：预算与复现边界</h3>
 <p class="source"><strong>出处：</strong> p.11–12，附录B；B103、B105–B107。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Four agents share 150 requests per case, with a seven-million reported-token threshold checked between actions. Recovery allows at most three upstream returns overall, two for one issue, and one return to 2D completion. Generation begins at seed 42.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 四代理共享每例150请求，行动间检查700万报告token阈值；上游恢复总计最多三次，同问题两次，回2D一次；生成种子42。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Four agents share 150 requests per case, with a seven-million reported-token threshold checked between actions. Recovery allows at most three upstream returns overall, two for one issue, and one return to 2D completion. Generation begins at seed 42.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 四代理共享每例150请求，行动间检查700万报告token阈值；上游恢复总计最多三次，同问题两次，回2D一次；生成种子42。</p></div>
 
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The 2D-to-3D route uses a 512-to-1024 cascade. RPF and CMNet independently pose the generated part. These describe the authors' setup, not a locally reproduced run.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 2D到3D采用512到1024级联，RPF与CMNet分别摆放生成件。这是作者设置，不是本地复现运行。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The 2D-to-3D route uses a 512-to-1024 cascade. RPF and CMNet independently pose the generated part. These describe the authors' setup, not a locally reproduced run.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 2D到3D采用512到1024级联，RPF与CMNet分别摆放生成件。这是作者设置，不是本地复现运行。</p></div>
 
 <p class="explanation"><strong>讲解：有限额不等于算力相同。</strong> 完整系统反复测量、渲染、修复；普通生成加摆放没有同闭环。表2的系统内消融预算控制，与主表所有方法的端到端成本匹配，是两件事。代码公开也不等于本机已可复现：依赖、权重、完整执行未全部核验。</p>
 <p><a id="page-12"></a>
 <a id="S022"></a></p>
 <h3>6.2 接口全不可见，为何还有55%？</h3>
 <p class="source"><strong>出处：</strong> p.12，表3；B100、B101。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The Full-interface group reports 55% accuracy and zero IPR on 20 assigned pairs. The complete mate remains an input. This demonstrates benefit under that constraint, not recovery from image evidence alone.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 全接口遮挡组20对报告55%Acc、零IPR，完整配件仍是输入。这支持给定约束下的作用，不是仅凭图像恢复。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The Full-interface group reports 55% accuracy and zero IPR on 20 assigned pairs. The complete mate remains an input. This demonstrates benefit under that constraint, not recovery from image evidence alone.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 全接口遮挡组20对报告55%Acc、零IPR，完整配件仍是输入。这支持给定约束下的作用，不是仅凭图像恢复。</p></div>
 
 <p><a id="T003"></a></p>
 <h3>Table 3：不同组不是同对象的难度曲线</h3>
 <p class="source"><strong>出处：</strong> 原表3，p.12，B100。</p>
 <figure><img alt="表3：分接口遮挡组的装配表现" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/T003.png"/><figcaption>表3：分接口遮挡组的装配表现</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Accuracy and IPR use the assigned cases in each group; distance metrics retain their completed-mesh condition.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> Acc/IPR按组内分配案例计，距离仍受完成网格条件限制。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> Accuracy and IPR use the assigned cases in each group; distance metrics retain their completed-mesh condition.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> Acc/IPR按组内分配案例计，距离仍受完成网格条件限制。</p></div>
 
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>组</th>
@@ -594,21 +703,21 @@ $$</div></p>
 <a id="S023"></a></p>
 <h3>6.3 附录C：速度与多代理收益该怎样表述？</h3>
 <p class="source"><strong>出处：</strong> p.12–14，附录C；表5–6；B110、B112、B113、B116。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Reported mean runtime is 21.34 minutes for the full system and 27.26 without the library, but these means use separate cohorts. Individual faster-reuse examples do not establish a paired average speedup.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 完整系统平均21.34分钟、无库27.26分钟，但来自不同样本组。个例复用更快，不能确定配对平均加速。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Reported mean runtime is 21.34 minutes for the full system and 27.26 without the library, but these means use separate cohorts. Individual faster-reuse examples do not establish a paired average speedup.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 完整系统平均21.34分钟、无库27.26分钟，但来自不同样本组。个例复用更快，不能确定配对平均加速。</p></div>
 
 <p><a id="T005"></a></p>
 <h3>Table 5：先看是不是同一批样本</h3>
 <p class="source"><strong>出处：</strong> 原表5，p.13，B110。</p>
-<figure class="narrow"><img alt="表5：每例平均用时与报告token" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/T005.png"/><figcaption>表5：每例平均用时与报告token</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Each setting averages 30 assigned cases, including early-stopped runs. Full and no-library runtime cohorts differ.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 每设置30例，含提前停止；完整与无库计时样本组不同。</p></div>
+<figure><img alt="表5：每例平均用时与报告token" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/T005.png"/><figcaption>表5：每例平均用时与报告token</figcaption></figure>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> Each setting averages 30 assigned cases, including early-stopped runs. Full and no-library runtime cohorts differ.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 每设置30例，含提前停止；完整与无库计时样本组不同。</p></div>
 
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> On the same 30 ablation pairs the full pipeline solves 20 cases, versus 12 for an isolated agent. Tools and compute differ, so this compares complete systems rather than isolating agent count.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 同30对消融样本，完整系统装对20例，独立代理12例；工具和计算不同，比较的是完整系统，不是隔离代理数量。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> On the same 30 ablation pairs the full pipeline solves 20 cases, versus 12 for an isolated agent. Tools and compute differ, so this compares complete systems rather than isolating agent count.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 同30对消融样本，完整系统装对20例，独立代理12例；工具和计算不同，比较的是完整系统，不是隔离代理数量。</p></div>
 
 <p class="explanation"><strong>讲解：念完整数字。</strong> “20对对12对”描述作者设置下系统表现；“多代理本身提高26.7个百分点”省略了工具、候选历史、经验库与预算差异。单代理最多12轮、每轮6000输出token，也没有完整系统中间结果。要验证角色分工本身，应匹配这些条件再比较，本次未运行该实验。</p>
 <p><a id="S024"></a></p>
 <h3>6.4 附录D：修复到底改了哪些几何？</h3>
 <p class="source"><strong>出处：</strong> p.13–14，附录D；B119–B122；图11在p.14。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The examples add a rib, enlarge a bore, and reposition bores. Their before-and-after coloring marks changes in visible surface depth, not collision with the mate.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 实例添加肋、扩大孔、移动孔，前后着色表示可见表面深度变化，不是配件碰撞。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> The examples add a rib, enlarge a bore, and reposition bores. Their before-and-after coloring marks changes in visible surface depth, not collision with the mate.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 实例添加肋、扩大孔、移动孔，前后着色表示可见表面深度变化，不是配件碰撞。</p></div>
 
 <p class="explanation"><strong>讲解：这里的可见有特定视角。</strong> 指固定诊断渲染中看得到的表面，不能直接等同于最初输入图像中的已观测表面。橙色阈值为深度变化超过0.05 mm，定位改动，不是穿透热图，也不能仅凭橙色宣布原可见证据被破坏。</p>
 <p><a id="page-14"></a>
@@ -616,28 +725,28 @@ $$</div></p>
 <a id="F011"></a></p>
 <h3>Fig. 11：按列比较，再按行比较</h3>
 <p class="source"><strong>出处：</strong> 原Fig.11，p.14，图注B115；量测B119–B122。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Figure 11 makes the editing operations inspectable. Its examples add material to create a rib, remove material to enlarge a bore, and relocate holes without translating the entire part. The reported measurements quantify those local changes; they do not establish that all unobserved geometry is correct.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 图11让几何编辑的具体操作可以被检查：三个例子分别加料形成肋、去料扩大孔，以及在不平移整个零件的情况下移动孔位。作者给出的量测刻画了这些局部改动，但没有证明所有未观测几何都正确。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Figure 11 makes the editing operations inspectable. Its examples add material to create a rib, remove material to enlarge a bore, and relocate holes without translating the entire part. The reported measurements quantify those local changes; they do not establish that all unobserved geometry is correct.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 图11让几何编辑的具体操作可以被检查：三个例子分别加料形成肋、去料扩大孔，以及在不平移整个零件的情况下移动孔位。作者给出的量测刻画了这些局部改动，但没有证明所有未观测几何都正确。</p></div>
 
 <figure><img alt="Fig.11：创建、改形、移位的前后及装配" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F011.png"/><figcaption>Fig.11：创建、改形、移位的前后及装配</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> The columns show creation, reshaping, and repositioning. Compare the original and edited target in each column before examining the assembled result below.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 三列分别创建、改形、移位；每列先比较原目标与修改后目标，再看下方装配。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> The columns show creation, reshaping, and repositioning. Compare the original and edited target in each column before examining the assembled result below.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 三列分别创建、改形、移位；每列先比较原目标与修改后目标，再看下方装配。</p></div>
 
 <p><strong>左列Create。</strong> 恒定内半径半壳增加5 mm宽肋；肋中点内半径22.29降至7.00 mm。这是加料形成阶梯，说明创建接口可能需要增加材料。</p>
 <p><strong>中列Reshape。</strong> 在 $z=-1.3$ mm截面，孔沿 $x$ 跨度从2.14增至4.50 mm。这是孔尺寸变化。固定切片量测比只看最终似乎插入，更能说明改动。</p>
 <p><strong>右列Reposition。</strong> 移动四孔，不平移整件；正 $x$、正 $y$ 的孔在 $z=0$ 中心偏差1.025降至0.002 mm。刚体变换做不到只移孔、保持主体不动。</p>
 <p><a id="F011-detail"></a></p>
-<figure class="narrow"><img alt="Fig.11中列放大：孔扩大前后与装配" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png"/><figcaption>Fig.11中列放大：孔扩大前后与装配</figcaption></figure>
+<figure><img alt="Fig.11中列放大：孔扩大前后与装配" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png"/><figcaption>Fig.11中列放大：孔扩大前后与装配</figcaption></figure>
 <p><strong>局部放大说明：</strong> 从上到下依次为修改前、修改后和装配；前两排右侧是左侧方框处的细节。先对照前两排确认孔变大，再看最下面轴是否穿入。三个挑选的成功案例证明存在这些操作，不代替全部失败和非接触区误差统计。</p>
 <p><a id="page-15"></a>
 <a id="S026"></a></p>
 <h3>6.5 附录E：过了核验，为什么还装错？</h3>
 <p class="source"><strong>出处：</strong> p.14–15，附录E；B118、B124、B125；图12在p.15。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> One failure uses the wrong mating end and orientation. Another flattens the target and places it on the wrong side, while shallow overlap escapes inspection. Correspondence, upstream geometry, and verification contribute different errors.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 一例选错配合端和方向；另一例生成过平目标、放错一侧，浅重叠逃过检查。对应、上游几何与验收分别有不同错误。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> One failure uses the wrong mating end and orientation. Another flattens the target and places it on the wrong side, while shallow overlap escapes inspection. Correspondence, upstream geometry, and verification contribute different errors.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 一例选错配合端和方向；另一例生成过平目标、放错一侧，浅重叠逃过检查。对应、上游几何与验收分别有不同错误。</p></div>
 
 <p><a id="F012"></a></p>
 <h3>Fig. 12：成功图之外，盯住这两种失败</h3>
 <p class="source"><strong>出处：</strong> 原Fig.12，p.15，B118。</p>
-<figure class="narrow"><img alt="Fig.12：方向错误与深度塌陷后的就位错误" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F012.png"/><figcaption>Fig.12：方向错误与深度塌陷后的就位错误</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Each row compares the reference, submitted assembly, and a detail. The upper row concerns orientation; the lower row concerns seating.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 每行是参考、提交装配和细节；上排方向，下排就位。</p></div>
+<figure><img alt="Fig.12：方向错误与深度塌陷后的就位错误" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/F012.png"/><figcaption>Fig.12：方向错误与深度塌陷后的就位错误</figcaption></figure>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> Each row compares the reference, submitted assembly, and a detail. The upper row concerns orientation; the lower row concerns seating.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 每行是参考、提交装配和细节；上排方向，下排就位。</p></div>
 
 <p><strong>上排先看长轴。</strong> GT近乎共线，预测却接到另一端，接近直角。第一层是方向错误；第二层是单视角遮挡下端点身份与轴向不充分可辨识。量孔再精确也不自动补足端点信息。</p>
 <p><strong>下排看厚度与所在侧。</strong> 目标更平，位于另一侧，浅重叠IVR为0.1444%。第一层是形状/就位错误；第二层是上游深度塌陷叠加审核对小体积干涉的盲区。仅写“遮挡困难”会漏掉不同纠错路径。</p>
@@ -645,13 +754,13 @@ $$</div></p>
 <p><a id="S027"></a></p>
 <h3>6.6 附录F：换骨干也100%，为何要保留条件？</h3>
 <p class="source"><strong>出处：</strong> p.15，表7、附录F；B127、B129–B131。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> A second backbone reuses the geometry tools and a frozen 502-skill library. Both variants obtain 100% accuracy on ten pairs selected from the reference system's successes. This is a conditional transfer test, not all-benchmark robustness.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 第二骨干复用几何工具与502条冻结经验；两版本在参考系统成功集挑出的10对上均为100%。这是有条件迁移测试，不是全基准鲁棒性。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> A second backbone reuses the geometry tools and a frozen 502-skill library. Both variants obtain 100% accuracy on ten pairs selected from the reference system's successes. This is a conditional transfer test, not all-benchmark robustness.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 第二骨干复用几何工具与502条冻结经验；两版本在参考系统成功集挑出的10对上均为100%。这是有条件迁移测试，不是全基准鲁棒性。</p></div>
 
 <p><a id="T007"></a></p>
 <h3>Table 7：100%的分母和选样方式一起说</h3>
 <p class="source"><strong>出处：</strong> 原表7，p.15，B127。</p>
 <figure><img alt="表7：成功集中10对骨干替换比较" loading="lazy" src="../../../md/longform/2026-12/amodalmate-reader/assets/T007.png"/><figcaption>表7：成功集中10对骨干替换比较</figcaption></figure>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> These ten matched cases come from the reference pipeline's success set. Human accuracy and overlap statistics describe this selected cohort.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 十例来自参考管线成功集，人工准确率与重叠统计仅描述所选样本组。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 图注释义</span> These ten matched cases come from the reference pipeline's success set. Human accuracy and overlap statistics describe this selected cohort.</p><p class="chinese"><span class="language-label">中文 · 对应图注</span> 十例来自参考管线成功集，人工准确率与重叠统计仅描述所选样本组。</p></div>
 
 <p>在原系统能解决的10例上，Gemini 4 Carbon保留工具和库，也能找到解，且不看原预测、自行生成几何姿态。它未检验原系统主测试失败能否被另一骨干解决，也未证明所有骨干普适。</p>
 <p>两行Acc均100%，IPR却均10%，显示人工功能判断与阈值穿透统计不是同一事件。不能为了讲得整齐而抹去这些差别。</p>
@@ -659,13 +768,13 @@ $$</div></p>
 <a id="S028"></a></p>
 <h3>6.7 图13与尚未解决的问题</h3>
 <p class="source"><strong>出处：</strong> p.16，Fig.13，B128；局限见p.8。</p>
-<div class="bilingual"><p class="english"><span class="language-label">EN · PARAPHRASE</span> Matched views help compare the backbones' successful assemblies, but they do not identify all hidden geometry. Uncertain mate identity, metric errors, real perception, and non-contact geometry remain outside the demonstrated conclusion.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 匹配视角便于比较骨干成功装配，却不识别全部隐藏几何。配件身份不确定、尺度错误、真实感知与非接触几何仍超出已建立结论。</p></div>
+<div class="bilingual"><p class="english"><span class="language-label">EN · 教学释义</span> Matched views help compare the backbones' successful assemblies, but they do not identify all hidden geometry. Uncertain mate identity, metric errors, real perception, and non-contact geometry remain outside the demonstrated conclusion.</p><p class="chinese"><span class="language-label">中文 · 对应释义</span> 匹配视角便于比较骨干成功装配，却不识别全部隐藏几何。配件身份不确定、尺度错误、真实感知与非接触几何仍超出已建立结论。</p></div>
 
 <p>全文最有用的是把候选变成可量、可改、可反复检查的对象。实验支持给定完整配件的机械任务，没有把代理验收升级成任意场景的完整实例真值认证。</p>
 <p><a id="transfer"></a></p>
 <h2>7. 与你的三条任务线怎么连接？</h2>
 <p>以下为<strong>我们的迁移分析，未运行，新颖性未确认</strong>。判断的是信息链可以保留什么、必须重做什么，不把作者Acc搬到目标任务。</p>
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>目标</th>
@@ -715,7 +824,7 @@ $$</div></p>
 <p><strong>推荐：</strong> 已知准确CAD配件可优先验证局部机制；普通单图自然物体优先借鉴证据保护和失败诊断，不宜直接用整套系统作无需改造的baseline。先验证最小机制，再决定是否投入更复杂闭环。</p>
 <p><a id="glossary"></a></p>
 <h2>8. 术语：在流程里做什么？</h2>
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>English / 中文</th>
@@ -787,7 +896,7 @@ $$</div></p>
 </tbody>
 </table></div>
 <h2>深层诊断卡</h2>
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>字段</th>
@@ -834,7 +943,7 @@ $$</div></p>
 </tbody>
 </table></div>
 <h2>图表出处与覆盖</h2>
-<div class="table-scroll" tabindex="0"><table>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>原对象</th>
@@ -920,25 +1029,33 @@ $$</div></p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>核验范围：</strong> 复用已下载并哈希核验的16页PDF、官方HTML快照及已查代码记录；公式、关键表和图按PDF页图复核，文本可提取。未复制对象有原页导航。未独立审计各篇书目、完整依赖、权重与执行。保留S001–S028及E001–E003锚点，跨页材料标页范围。</p></main></div><dialog id="image-dialog" aria-label="图表原尺寸"><button class="close" aria-label="关闭图表">×</button><img alt=""></dialog><script>
+<p><strong>核验范围：</strong> 复用已下载并哈希核验的16页PDF、官方HTML快照及已查代码记录；公式、关键表和图按PDF页图复核，文本可提取。未复制对象有原页导航。未独立审计各篇书目、完整依赖、权重与执行。保留S001–S028及E001–E003锚点，跨页材料标页范围。</p></main></div><dialog id="image-dialog" aria-label="图表放大"><button class="close" aria-label="关闭图表" title="关闭">×</button><button class="zoom-size" aria-label="切换原始尺寸" title="原始尺寸 / 适合窗口" aria-pressed="false">⊕</button><img alt=""><p class="image-caption"></p></dialog><script>
 const modes=document.querySelectorAll('[data-mode]');
-for(const button of modes) button.addEventListener('click',()=>{
-  const chinese=button.dataset.mode==='chinese';
-  document.body.classList.toggle('chinese-only',chinese);
+const tocPanel=document.querySelector('.contents details');
+const narrow=matchMedia('(max-width:820px)');
+const setToc=()=>{tocPanel.open=!narrow.matches;};
+setToc();narrow.addEventListener('change',setToc);
+for(const button of modes)button.addEventListener('click',()=>{
+  document.body.classList.toggle('chinese-only',button.dataset.mode==='chinese');
   for(const sibling of modes)sibling.setAttribute('aria-pressed',String(sibling===button));
 });
-const dialog=document.querySelector('#image-dialog');
-let opener=null;
+const dialog=document.querySelector('#image-dialog');let opener=null;
+const resize=()=>{dialog.classList.toggle('native');dialog.querySelector('.zoom-size').setAttribute('aria-pressed',String(dialog.classList.contains('native')));};
+dialog.querySelector('.zoom-size').addEventListener('click',resize);
+dialog.querySelector('img').addEventListener('click',resize);
 for(const image of document.querySelectorAll('figure img')){
-  image.tabIndex=0; image.setAttribute('role','button'); image.setAttribute('aria-label',image.alt+'，放大');
-  const open=()=>{opener=image; const zoom=dialog.querySelector('img');zoom.src=image.src;zoom.alt=image.alt;dialog.showModal();document.body.classList.add('zoom-open');};
+  image.tabIndex=0;image.setAttribute('role','button');image.setAttribute('aria-label',image.alt+'，放大');
+  const open=()=>{opener=image;dialog.classList.remove('native');dialog.querySelector('.zoom-size').setAttribute('aria-pressed','false');
+    const zoom=dialog.querySelector('img');zoom.src=image.src;zoom.alt=image.alt;dialog.querySelector('.image-caption').textContent=image.alt;
+    dialog.showModal();document.body.classList.add('zoom-open');};
   image.addEventListener('click',open);
   image.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
 }
-dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
 dialog.addEventListener('close',()=>{document.body.classList.remove('zoom-open');opener?.focus({preventScroll:true});});
-const sectionLinks=[...document.querySelectorAll('.contents a[href]')];
-const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;for(const link of sectionLinks)link.classList.toggle('active',link.hash==='#'+entry.target.id);}}, {rootMargin:'-80px 0px -65% 0px'});
-for(const link of sectionLinks){const section=document.getElementById(link.hash.slice(1));if(section)observer.observe(section);}
+const links=[...document.querySelectorAll('.contents a[href]')];
+for(const link of links)link.addEventListener('click',()=>{if(narrow.matches)tocPanel.open=false;});
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)for(const link of links)link.classList.toggle('active',link.hash==='#'+entry.target.id);}}, {rootMargin:'-80px 0px -65% 0px'});
+for(const link of links){const node=document.getElementById(link.hash.slice(1));if(node)observer.observe(node);}
 </script></body></html>

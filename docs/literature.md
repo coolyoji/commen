@@ -1,6 +1,17 @@
+## 图文双语精读修订 · 2026-12-12
+
+本次优化12月6–9日的四篇既有读本，保留完整中英对照、来源图表、公式和独立研究长文。新增具体输入逐步流程、错误传递、图表带读、训练/推理区别、实际实验对照与三任务改造。英文教学释义与中文对应，额外讲解单列；手机目录可展开，公式按逻辑分行，图片可放大并查看原始尺寸。所有新迁移和最小实验均未运行。
+
+- [Observation-Conditioned Latent Energy](html/longform/2026-12/observation-conditioned-latent-energy-reader.html)：32个SDF测量怎样约束一个完整三维形状。
+- [OmniLatent](html/longform/2026-12/omnilatent-reader.html)：多属性表示、部件token与完整几何条件怎样衔接。
+- [SSCB](html/longform/2026-12/sscb-reader.html)：自助样本、SURE和集合校准各回答什么，为什么不能认证隐藏拓扑。
+- [AmodalMate](html/longform/2026-12/amodalmate-reader.html)：由3 mm孔与4 mm轴的教学反例区分尺度、几何和位姿错误。
+
+本次修订及实际核验：[审计](../research/audit/2026-12-12-reader-revision.json)。不新增每日选文或重复导入Zotero。
+
 ## 2026-12-09
 
-精读 **AmodalMate**（首发2026-12-07）：[长文](md/longform/2026-12/amodalmate.md)、[图文双语精读·2026-12-11重写版](html/longform/2026-12/amodalmate-reader.html)。36组中英对应、9组图表说明、3式、4幅原图及2处放大、5表裁剪；补流程实例、逐图解读、实验对照和具体迁移。Zotero月份附件与哈希已核。已知准确配件约束隐藏接口；可装配不能证明非接触区真形状。公开代码修订已查看，未运行。
+精读 **AmodalMate**（首发2026-12-07）：[长文](md/longform/2026-12/amodalmate.md)、[图文双语精读·2026-12-12修订版](html/longform/2026-12/amodalmate-reader.html)。保留12月11日展开版正文、原图、公式和表格，补孔径错误的因果流程、三任务边界与反证实验；中英逐段对应，图片可放大。Zotero月份附件与哈希已核。已知准确配件约束隐藏接口；可装配不能证明非接触区真形状。公开代码修订已查看，未运行。
 
 五篇泛读：Boosting MNAR（2025-02）、RePS（2025-11）、DiffGIPC（2026-10）、Learned Handed Frames（2026-12）、SpatialNav（2026-12），覆盖五种机制。[六篇分析与18个未运行idea](md/2026-12-09.md) · [网页](html/2026-12-09.html) · [ARIS](../research/aris/2026-12-09.json)。迁移未运行，未独立验证，新颖性未确认。
 

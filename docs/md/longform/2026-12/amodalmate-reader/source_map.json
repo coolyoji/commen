@@ -12,8 +12,8 @@
     "reader_mode": "expanded bilingual explanatory companion; English paraphrase paired with Chinese; not full original translation",
     "revision_date": "2026-12-11",
     "revision_reason": "User requested less compression, understandable explanations, and meaningful integration of text and figures",
-    "reader_revision_date": "2026-12-12",
-    "reader_revision_reason": "Concrete examples, separate bilingual teaching, stage-by-stage causality, guided figures, experiments, and three-task transfer"
+    "reader_revision_date": "2026-12-13",
+    "reader_revision_reason": "Expanded connected pipeline explanations, nearby source-figure details, worked numerical examples and Chinese-first aligned bilingual reading"
   },
   "blocks": [
     {
@@ -1148,6 +1148,66 @@
       "crop_status": "visually inspected against PDF; crop and labels checked",
       "original_caption_reproduced": false,
       "alt_text": "Fig.12：方向错误与深度塌陷后的就位错误"
+    },
+    {
+      "id": "F002-localize",
+      "page": 4,
+      "bbox": [
+        58,
+        164,
+        171,
+        275
+      ],
+      "image_path": "assets/F002-localize.png",
+      "parent_figure": "F002",
+      "placement_hint": "guide-start",
+      "crop_status": "New source-PDF detail; visual inspection recorded separately in the current revision audit",
+      "original_caption_reproduced": false
+    },
+    {
+      "id": "F002-edit",
+      "page": 4,
+      "bbox": [
+        171,
+        164,
+        274,
+        275
+      ],
+      "image_path": "assets/F002-edit.png",
+      "parent_figure": "F002",
+      "placement_hint": "guide-start",
+      "crop_status": "New source-PDF detail; visual inspection recorded separately in the current revision audit",
+      "original_caption_reproduced": false
+    },
+    {
+      "id": "F002-pose",
+      "page": 4,
+      "bbox": [
+        274,
+        164,
+        382,
+        275
+      ],
+      "image_path": "assets/F002-pose.png",
+      "parent_figure": "F002",
+      "placement_hint": "guide-start",
+      "crop_status": "New source-PDF detail; visual inspection recorded separately in the current revision audit",
+      "original_caption_reproduced": false
+    },
+    {
+      "id": "F002-verify",
+      "page": 4,
+      "bbox": [
+        382,
+        164,
+        500,
+        275
+      ],
+      "image_path": "assets/F002-verify.png",
+      "parent_figure": "F002",
+      "placement_hint": "guide-start",
+      "crop_status": "New source-PDF detail; visual inspection recorded separately in the current revision audit",
+      "original_caption_reproduced": false
     }
   ],
   "tables": [
@@ -1357,17 +1417,42 @@
         "E002",
         "E003"
       ],
-      "markdown": "## 先跟一个错误走完整流程\n\n**本次补充：2026-12-12。** 后文2026-12-11重写的28个来源单元、36组释义和图表均保留。本节先用一个数值可跟踪的例子串起各阶段；数字是教学假设，**不是作者量测或新增实验结果**。English与中文对应，额外讲解单列。\n\n**English:** Suppose an occluded bracket must receive a known shaft of diameter 4 mm. A generated bracket has a 3 mm socket. Moving the bracket can align the socket centre but cannot enlarge the bore. The error must be assigned to geometry rather than repaired only through pose search.\n\n**中文：** 假设被遮挡支架要接入一个已知直径4 mm的轴，生成支架的孔径只有3 mm。移动支架可以对齐孔中心，却不能扩大内孔。必须把错误归到几何，不能只靠位姿搜索修复。\n\n**讲解：这一例先排除尺度混淆。** 只有先将归一化候选转换到可信真实尺度，“3 mm对4 mm”才有意义。若整件都缩小了，直接把孔挖大可能掩盖全局尺度错误，其他尺寸仍错。因此先看[尺度公式E001](#E001)与[生成阶段](#generation)，不要一见碰撞就立即改孔。\n\n| 步骤 | 此刻拿到什么，输出什么 | 为什么必须有这一步 | 错误传递与回退位置 |\n| --- | --- | --- | --- |\n| 读取证据 | 校准图像、可见mask、遮挡mask、完整有尺度配件 | 区分哪里真看见、哪里未知，以及有哪些外部尺寸约束 | mask错把遮挡物当目标会污染轮廓，先回输入检查 |\n| 生成与尺度拟合 | 归一化候选 → 与可见轮廓对齐的尺度候选 | 生成坐标不等于毫米；轮廓只约束未被挡住的部分 | 全局比例错应回尺度/生成，不先修局部孔 |\n| 实体检查 | 网格 → 可量测、可布尔编辑的目标实体 | 重复壳、非实体会破坏碰撞和减材判断 | 实体结构错，局部编辑可能反复制造伪修复 |\n| 接口量测 | 目标孔、轴与候选对应 → 尺寸/方向/位置诊断 | 区分3 mm孔太窄、孔中心偏移、孔轴方向错 | 对应错会在错误位置开孔，回量测与候选解释 |\n| 受限编辑 | 诊断 + 获准区域 $\\Omega$ → 修复实体 | 扩孔需要几何变化，同时保护已见结构 | 超出区域或破坏可见面，撤销编辑而非继续试装 |\n| 位姿搜索 | 修复实体 + 固定配件 → 刚体变换 $T$ | 几何合适后仍须摆对；刚体不会改变孔径 | 几何正确但位置错，回位姿；孔仍错，回量测/修复 |\n| 试装和验收 | 几何检查 + 视觉检查 → 接受或rollback | 小碰撞不等于正确接口，需综合检查 | 按错误源返回；验收通过也未证明无约束背面真实 |\n\n**English:** The mate contributes dimensions and contact constraints that the image does not contain. These constraints reduce ambiguity around the interface. They do not determine every non-contact surface of the bracket, so functional assembly success and complete instance recovery remain different evaluation targets.\n\n**中文：** 配件提供图像中没有的尺寸与接触约束，减少接口附近的歧义。它们不能决定支架每一处非接触表面，因此装配功能成功与完整实例恢复仍是不同评价目标。\n\n### 读图时，带着这条错误链核对\n\n![F002局部放大：生成、接口修复和验收之间的信息流；来源PDF p.4，完整图与原图注在后文](assets/F002-detail.png)\n\n先沿候选生成进入几何编辑，再顺着检查反馈看回退箭头。每次问：“这一阶段新增了哪条独立约束？”配件量测是额外几何条件；视觉检查是诊断信号；从经验库取出旧程序只是复用操作，**不是重新测量当前零件**。如果程序能复用但尺寸不再适用，仍应重新量测和验收。\n\n颜色与框线在这里区分阶段，不是隐藏表面真实概率。图示能说明如何组织流程，是否提高成功率仍要看后文同预算对照。本文没有为这些工具回路增加新的神经网络训练损失；[E002](#E002)是空间编辑约束，[E003](#E003)描述剩余位姿任务。\n\n### 对你的三条主线，先记住这三句\n\n| 方向 | 能用到的机制 | 必须改造或补充的条件 |\n| --- | --- | --- |\n| 二维完整mask / 隐藏外观 | 候选先满足可见证据，再用独立条件否决；三维候选可投影完整mask | 配件不直接约束隐藏RGB；二维任务也未必有已知配件 |\n| 可见三维重建 | 限制编辑区域，保留高可信可见面，检查尺度和坐标 | mask、相机、深度错误需先修；不让功能约束无边界地覆盖实测 |\n| 完整三维amodal | 让接触/装配等外部证据检验隐藏假设；按错误源回退 | 完整有尺度配件是强额外条件，非接触背面仍多解 |\n\n**最小试验，未运行。** 固定候选生成器、候选数、工具调用和总时间，比较直接生成后位姿搜索、带受限接口修复、删掉配件量测或回退的版本。按可见几何保持、正确接口就位、隐藏形状误差与工具成本分别报告。若只是换更强生成器或多给调用，不能归因修复机制；能装上但无约束背面仍错，应如实记为功能阳性、完整恢复未证实。\n\n下面继续原有图文伴读：每节保留对应英文释义、中文与教学解释，实验分母、失败图和三项可反驳idea在原位置展开。",
+      "markdown": "## 先跟一个错误走完整流程\n\n**2026-12-13扩写。** 后文2026-12-11重写的28个来源单元、36组释义和图表均保留。本节先用一个数值可跟踪的例子串起各阶段；数字是教学假设，**不是作者量测或新增实验结果**。English与中文对应，额外讲解单列。\n\n**English:** Suppose an occluded bracket must receive a known shaft of diameter 4 mm. A generated bracket has a 3 mm socket. Moving the bracket can align the socket centre but cannot enlarge the bore. The error must be assigned to geometry rather than repaired only through pose search.\n\n**中文：** 假设被遮挡支架要接入一个已知直径4 mm的轴，生成支架的孔径只有3 mm。移动支架可以对齐孔中心，却不能扩大内孔。必须把错误归到几何，不能只靠位姿搜索修复。\n\n**讲解：这一例先排除尺度混淆。** 只有先将归一化候选转换到可信真实尺度，“3 mm对4 mm”才有意义。若整件都缩小了，直接把孔挖大可能掩盖全局尺度错误，其他尺寸仍错。因此先看[尺度公式E001](#E001)与[生成阶段](#generation)，不要一见碰撞就立即改孔。\n\n| 步骤 | 此刻拿到什么，输出什么 | 为什么必须有这一步 | 错误传递与回退位置 |\n| --- | --- | --- | --- |\n| 读取证据 | 校准图像、可见mask、遮挡mask、完整有尺度配件 | 区分哪里真看见、哪里未知，以及有哪些外部尺寸约束 | mask错把遮挡物当目标会污染轮廓，先回输入检查 |\n| 生成与尺度拟合 | 归一化候选 → 与可见轮廓对齐的尺度候选 | 生成坐标不等于毫米；轮廓只约束未被挡住的部分 | 全局比例错应回尺度/生成，不先修局部孔 |\n| 实体检查 | 网格 → 可量测、可布尔编辑的目标实体 | 重复壳、非实体会破坏碰撞和减材判断 | 实体结构错，局部编辑可能反复制造伪修复 |\n| 接口量测 | 目标孔、轴与候选对应 → 尺寸/方向/位置诊断 | 区分3 mm孔太窄、孔中心偏移、孔轴方向错 | 对应错会在错误位置开孔，回量测与候选解释 |\n| 受限编辑 | 诊断 + 获准区域 $\\Omega$ → 修复实体 | 扩孔需要几何变化，同时保护已见结构 | 超出区域或破坏可见面，撤销编辑而非继续试装 |\n| 位姿搜索 | 修复实体 + 固定配件 → 刚体变换 $T$ | 几何合适后仍须摆对；刚体不会改变孔径 | 几何正确但位置错，回位姿；孔仍错，回量测/修复 |\n| 试装和验收 | 几何检查 + 视觉检查 → 接受或rollback | 小碰撞不等于正确接口，需综合检查 | 按错误源返回；验收通过也未证明无约束背面真实 |\n\n**English:** The mate contributes dimensions and contact constraints that the image does not contain. These constraints reduce ambiguity around the interface. They do not determine every non-contact surface of the bracket, so functional assembly success and complete instance recovery remain different evaluation targets.\n\n**中文：** 配件提供图像中没有的尺寸与接触约束，减少接口附近的歧义。它们不能决定支架每一处非接触表面，因此装配功能成功与完整实例恢复仍是不同评价目标。\n\n### 读图时，带着这条错误链核对\n\n![F002局部放大：生成、接口修复和验收之间的信息流；来源PDF p.4，完整图与原图注在后文](assets/F002-detail.png)\n\n先沿候选生成进入几何编辑，再顺着检查反馈看回退箭头。每次问：“这一阶段新增了哪条独立约束？”配件量测是额外几何条件；视觉检查是诊断信号；从经验库取出旧程序只是复用操作，**不是重新测量当前零件**。如果程序能复用但尺寸不再适用，仍应重新量测和验收。\n\n颜色与框线在这里区分阶段，不是隐藏表面真实概率。图示能说明如何组织流程，是否提高成功率仍要看后文同预算对照。本文没有为这些工具回路增加新的神经网络训练损失；[E002](#E002)是空间编辑约束，[E003](#E003)描述剩余位姿任务。\n\n### 第一步：先确认修哪里，而不是立即执行编辑\n\n![F002定位局部，PDF p.4：从图像与配件判断接口位置；窄裁剪须结合上方完整流程阅读](assets/F002-localize.png)\n\n**English:** Localisation converts an image-level suspicion into a geometric region to inspect. In our teaching example, a collision near the socket could arise from a narrow bore, a displaced centre, an incorrect axis, or a global scale error. These diagnoses imply different next actions.\n\n**中文：** 定位把图像上的怀疑转换成待检查的几何区域。在教学例中，孔附近的碰撞可能来自孔太窄、中心偏移、孔轴错误，也可能是整件尺度错误。这些诊断对应不同的后续动作。\n\n**讲解：输入怎样变成下一步可用的记录？** 输入是可见轮廓、遮挡区域、当前候选和有尺度配件；输出应是“哪个接口、在哪个坐标系、怀疑哪种错误”。这里新增的是可检验的错误假设，尚未改变实体。若接口对应错了，后面即使成功执行程序，也只是在错误位置精确开孔。因此要保存诊断依据，允许检查失败后回到这里，而不是继续叠加修改。\n\n### 第二步：修改几何时，同时守住不许修改的部分\n\n![F002编辑局部，PDF p.4：在实体表示上执行接口修改；对应空间编辑约束E002](assets/F002-edit.png)\n\n**English:** Editing changes the solid, whereas localisation only names a region. A local bore enlargement must produce executable geometry and preserve the solid outside the allowed region. A plausible instruction alone is not evidence that this preservation was achieved.\n\n**中文：** 编辑改变实体，定位只是指出区域。局部扩孔必须得到可执行的几何结果，并保留允许区域外的实体。指令听起来合理，本身不能证明保留约束已经满足。\n\n**讲解：为什么要有实体检查？** 图像生成的网格可能有重复壳、自交或不封闭边界；这些问题会使“里面”“外面”和减材含义不稳定。先得到可量测实体，再执行编辑，最后对执行结果核对区域外差异。教学中孔从3 mm变为4.2 mm，是改变局部表面；若可见30 mm主体也变大，就不能称为局部修复。没有新增神经网络训练损失，约束作用在程序执行及验收。\n\n### 第三步：几何合适后，才解决怎样摆放\n\n![F002位姿局部，PDF p.4：修复后的实体进入装配对齐；刚体变换见E003](assets/F002-pose.png)\n\n**English:** Pose search chooses a rotation and translation for the edited part. It can align axes and move the part toward its intended seat. It preserves dimensions, so a remaining diameter error should return to measurement or editing rather than be hidden by more pose trials.\n\n**中文：** 位姿搜索为编辑后零件选择旋转和平移，可以对齐轴线并把零件送到预期就位位置。它保留尺寸，所以剩余孔径错误应回到量测或编辑，不能用更多姿态尝试掩盖。\n\n**讲解：两个失败看起来相近，回退位置却不同。** 孔已足够大但偏心，调整位姿可能有效；孔仍小于轴，位姿不能修好。反过来，把零件移远会让相交体积变小，却完全没有装配。因此优化目标必须同时约束正确接口、接触或就位关系，不能只追求低碰撞。下面的[数值例子](#lesson-geometry-pose)专门把这三种操作分开。\n\n### 第四步：验收信号必须能推翻刚才的判断\n\n![F002验收局部，PDF p.4：几何和视觉检查决定接受还是回退；不是隐藏真实性概率](assets/F002-verify.png)\n\n**English:** Verification checks the executed geometry and the assembly state, then either accepts the result or sends a specific failure back to an earlier stage. Passing a functional check constrains the interface. It does not identify the true shape of every surface that neither the image nor the mate observes.\n\n**中文：** 验收检查执行后几何与装配状态，接受结果，或把具体失败送回前面某一步。通过功能检查约束了接口，却不能确定图像和配件都没有观察到的每一处表面的真实形状。\n\n**讲解：区分三个层次的“对”。** 程序执行成功只表示操作完成；接口正确就位表示功能条件通过；完整隐藏实例恢复还要与独立真值或新显露视角比较。若视觉判断与几何量测冲突，应该保留冲突并回查尺度、接口或编辑，而不是用一句“看起来合理”覆盖量测。经验库复用能省工具调用，但旧案例的成功不能替当前案例完成验收。\n\n### 对你的三条主线，先记住这三句\n\n| 方向 | 能用到的机制 | 必须改造或补充的条件 |\n| --- | --- | --- |\n| 二维完整mask / 隐藏外观 | 候选先满足可见证据，再用独立条件否决；三维候选可投影完整mask | 配件不直接约束隐藏RGB；二维任务也未必有已知配件 |\n| 可见三维重建 | 限制编辑区域，保留高可信可见面，检查尺度和坐标 | mask、相机、深度错误需先修；不让功能约束无边界地覆盖实测 |\n| 完整三维amodal | 让接触/装配等外部证据检验隐藏假设；按错误源回退 | 完整有尺度配件是强额外条件，非接触背面仍多解 |\n\n**最小试验，未运行。** 固定候选生成器、候选数、工具调用和总时间，比较直接生成后位姿搜索、带受限接口修复、删掉配件量测或回退的版本。按可见几何保持、正确接口就位、隐藏形状误差与工具成本分别报告。若只是换更强生成器或多给调用，不能归因修复机制；能装上但无约束背面仍错，应如实记为功能阳性、完整恢复未证实。\n\n下面继续原有图文伴读：每节保留对应英文释义、中文与教学解释，实验分母、失败图和三项可反驳idea在原位置展开。",
       "evidence_status": "Source-grounded interpretation; target adaptations and experiments are explicitly unrun hypotheses"
     }
   ],
   "teaching_revision": {
-    "date": "2026-12-12",
-    "guide": "guide.md",
+    "date": "2026-12-13",
+    "guide": "paper.md#guide-start",
     "original_source_units_preserved": true,
     "source_pdf_reused": true,
     "new_experiments": false,
     "new_metadata_verification": false,
     "source_longform_preserved_sha256": "ef9c832f1c6a50fdc241513b705b9b2cb3fb001818a8dace9f9100ac151a6959"
-  }
+  },
+  "worked_example": {
+    "date": "2026-12-13",
+    "file": "worked_example.md",
+    "anchor": "lesson-geometry-pose",
+    "source_refs": [
+      "E003",
+      "E002"
+    ],
+    "status": "Independent teaching example; invented values explicitly labelled; not author results or executed model output",
+    "new_experiments": false
+  },
+  "teaching_figures": [
+    {
+      "id": "TEACH-assembly",
+      "image_path": "assets/TEACH-assembly.png",
+      "placement": "lesson-geometry-pose",
+      "source_refs": [
+        "E003",
+        "E002"
+      ],
+      "creator": "Independent explanatory illustration for this reader",
+      "evidence_status": "Hypothetical numbers and simplified geometry; not a source-paper figure, author experiment or model output",
+      "sha256": "268595d344743590834bbb240d95d1abba02c8da870c17390a32a54d79bdab51"
+    }
+  ]
 }

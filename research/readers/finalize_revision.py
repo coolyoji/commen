@@ -1,4 +1,4 @@
-"""Verify preservation and record the completed 2026-12-12 reader revision."""
+"""Verify preservation and record the completed 2026-12-13 reader revision."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -9,9 +9,9 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
-from build_readers import ROOT, MONTH, OUTPUT, WORK, SLUGS, sha, save_json, BeautifulSoup
+from build_readers import DATE, ROOT, MONTH, OUTPUT, WORK, SLUGS, sha, save_json, BeautifulSoup
 
-BASE_COMMIT = "f8b6f1c21f5ef4c51bbe80715a77950c34c30933"
+BASE_COMMIT = "c4e5c6cf1a28d663034ae2ccc02b0001229ff3e6"
 PDFS = {
     "observation-conditioned-latent-energy": ".work-2026-12-06/download-cache/Observation-Conditioned-Latent-Energy-Priors-2609.03694v1.pdf",
     "omnilatent": ".work-2026-12-07/download-cache/OmniLatent-2611.09055v1.pdf",
@@ -30,6 +30,7 @@ def original_text(relative):
 
 def prose_fingerprint(text):
     text = re.sub(r"<!-- teaching-guide:start -->[\s\S]*?<!-- teaching-guide:end -->", "", text)
+    text = re.sub(r"<!-- worked-example:start -->[\s\S]*?<!-- worked-example:end -->", "", text)
     text = re.sub(r"\$\$[\s\S]*?\$\$", " DISPLAY_EQUATION ", text)
     return hashlib.sha256(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()
 
@@ -95,7 +96,7 @@ def main():
             "source_pdf_sha256": current_map["paper"]["sha256"],
             "source_units_preserved": len(current_map["blocks"]),
             "source_blocks_tables_glossary_and_canonical_equations_unchanged": True,
-            "original_reader_prose_preserved_except_whitespace_and_equation_layout": True,
+            "existing_reader_prose_preserved_outside_explicit_teaching_regions": True,
             "research_longform_sha256_unchanged": baseline[slug]["research_longform_sha256"],
             "reader_sha256": sha(folder / "paper.md"),
             "html_sha256": sha(html_path),
@@ -110,59 +111,76 @@ def main():
         if slug not in SLUGS:
             continue
         previous = entry.get("reader_revision")
-        if previous and previous["date"] != "2026-12-12":
+        if previous and previous["date"] != DATE:
             history = entry.setdefault("reader_revision_history", [])
             if previous not in history:
                 history.append(previous)
         paper = next(item for item in papers if item["slug"] == slug)
         entry["reader_revision"] = {
-            "date": "2026-12-12",
+            "date": DATE,
             "html": f"docs/html/longform/2026-12/{slug}-reader.html",
             "markdown": f"docs/md/longform/2026-12/{slug}-reader/paper.md",
-            "guide": f"docs/md/longform/2026-12/{slug}-reader/guide.md",
-            "audit": "research/audit/2026-12-12-reader-revision.json",
+            "guide": f"docs/md/longform/2026-12/{slug}-reader/paper.md#guide-start",
+            "worked_example": f"docs/md/longform/2026-12/{slug}-reader/worked_example.md",
+            "audit": f"research/audit/{DATE}-reader-revision.json",
             "source_units": paper["source_units_preserved"],
             "bilingual_pairs_including_teaching_and_captions": paper["bilingual_pairs"],
             "rendered_images_including_repeated_guided_figures": paper["images"],
             "html_text_tables": paper["tables"],
             "equations": len(json.loads((MONTH / f"{slug}-reader/source_map.json").read_text(encoding="utf-8"))["equations"]),
-            "reason": "Concrete input, causal pipeline, aligned bilingual teaching, guided figures, equation roles, experimental controls and three-task transfer",
+            "reason": "Connected input-to-output teaching explanations, nearby source-figure details and hypothetical numerical examples; aligned bilingual paragraphs and explicit evidence boundaries",
             "mode": "full licensed bilingual source text plus teaching guide" if slug != "amodalmate" else "independently written bilingual explanatory companion",
             "new_experiments_run": False,
         }
     save_json(monthly_path, monthly)
+    latest_revision = next(entry["reader_revision"] for entry in monthly["deep_reads"]
+                           if entry["slug"] == "amodalmate")
+    for relative, key in [
+        ("data/daily_deep_read.json", "paper"),
+        ("data/daily_longform_essays.json", "essays"),
+    ]:
+        path = ROOT / relative
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entries = data[key] if isinstance(data[key], list) else [data[key]]
+        for entry in entries:
+            if entry.get("slug") != "amodalmate":
+                continue
+            previous = entry.get("reader_revision")
+            if previous and previous.get("date") != DATE:
+                history = entry.setdefault("reader_revision_history", [])
+                if previous not in history:
+                    history.append(previous)
+            entry["reader_revision"] = latest_revision
+        save_json(path, data)
 
     screenshots = [
         {"path": path.relative_to(ROOT).as_posix(), "sha256": sha(path)}
         for path in sorted(WORK.glob("*.png"))
     ]
-    inspected = [
-        "observation-conditioned-latent-energy-top-1440.png",
-        "observation-conditioned-latent-energy-figure-390.png",
-        "omnilatent-top-390.png",
-        "sscb-equation-390.png",
-        "amodalmate-figure-1440.png",
-        "observation-conditioned-latent-energy-equation-390.png",
-        "omnilatent-figure-1440.png",
-        "sscb-experiment-1440.png",
-        "amodalmate-top-390.png",
-        "amodalmate-zoom-390.png",
-    ]
+    inspection_path = WORK / "visual-inspection.json"
+    inspection = json.loads(inspection_path.read_text(encoding="utf-8"))
+    assert inspection["status"] == "passed"
+    inspected = inspection["screenshots"]
+    for name in inspected:
+        assert (WORK / name).exists(), name
     audit = {
-        "date": "2026-12-12",
+        "date": DATE,
         "completed_at": datetime.now(timezone.utc).isoformat(),
-        "scope": "Improve the four existing illustrated bilingual readers for reading dates 2026-12-06 through 2026-12-09; not a new daily selection batch",
+        "scope": "Rewrite and expand teaching explanations in the four existing illustrated bilingual readers for reading dates 2026-12-06 through 2026-12-09, with nearby figure details and numerical examples beside source equations",
         "base_commit": BASE_COMMIT,
         "papers": papers,
         "improvements": [
-            "Concrete source-task inputs, changing representations, supervision and error propagation",
-            "English teaching paraphrases aligned with Chinese, additional explanations explicitly separate",
-            "Nearby figure walkthroughs, a new legible latent-inference crop, selected numerical experiment rows and claim limits",
-            "Training versus inference equations, term removal, equivalent line breaks; original canonical formulas retained",
-            "Separate 2D masks/hidden RGB, visible 3D reconstruction and full 3D amodal adaptations",
-            "Same-budget falsifiable experiments and strongest counterexamples, all explicitly unrun",
-            "Desktop parallel bilingual columns, mobile stacked text, collapsible contents and provenance",
-            "Accessible image zoom, original-size toggle, Escape/button close and working source navigation",
+            "Weighted candidate scores and a scalar latent-gradient step for conditional energy",
+            "Noise-to-data velocity loss, illustrative integration and an SDF zero-crossing example",
+            "A two-coordinate counterexample separating projected error from true hidden error",
+            "Rigid pose, global scale and local hole editing distinguished with illustrative dimensions",
+            "New bilingual paragraph pairs and clearly separated Chinese teaching explanations",
+            "Teaching values labelled as invented examples, never author results or executed model output",
+            "Connected pipeline narratives explain why each stage exists, representation changes, supervision and error propagation",
+            "OmniLatent representation/generation figure details and four AmodalMate workflow details placed beside their explanations",
+            "Four independent teaching illustrations with provenance distinct from source-paper figures",
+            "New contents links to examples; existing source text, figures, canonical equations and independent research essays preserved",
+            "Fresh desktop/mobile layout, formula, image and interaction validation",
         ],
         "evidence_boundaries": {
             "reused_local_source_pdfs_with_matching_hashes": True,
@@ -171,7 +189,9 @@ def main():
             "new_paper_selection": False,
             "new_model_training_inference_or_gpu_jobs": False,
             "sscb_equation_7_original_normalization_discrepancy_preserved": True,
-            "manual_review": "New teaching paragraph pairs reviewed for semantic alignment; existing source prose and maps verified unchanged. Prior source extraction caveats remain in each translation_notes.md.",
+            "manual_review": "Numerical examples checked by hand, bilingual teaching paragraph pairs reviewed for semantic alignment; original source prose and maps verified unchanged. Prior extraction caveats remain in each translation_notes.md.",
+            "prior_revision": "research/audit/2026-12-12-reader-revision.json",
+            "unrelated_worktree_changes": "The standalone SSCB and AmodalMate guide.md files were already absent during the continued revision; these deletions are excluded from the commit. Their revised teaching content is maintained in paper.md, and the builder follows the source-map embedded-guide reference.",
         },
         "validation": {
             "math": math_results,
@@ -179,11 +199,11 @@ def main():
             "layout": layout,
             "screenshots": screenshots,
             "visually_inspected_screenshots": inspected,
-            "crop_visually_inspected": "docs/md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001-inference.png",
+            "visual_inspection_notes": inspection["notes"],
         },
         "git_delivery": {"status": "pending_commit_and_push"},
     }
-    audit_path = ROOT / "research/audit/2026-12-12-reader-revision.json"
+    audit_path = ROOT / f"research/audit/{DATE}-reader-revision.json"
     if audit_path.exists():
         previous = json.loads(audit_path.read_text(encoding="utf-8"))
         audit["git_delivery"] = previous.get("git_delivery", audit["git_delivery"])

@@ -15,7 +15,7 @@
 <a id="guide-start"></a>
 ## 先跟一个错误走完整流程
 
-**本次补充：2026-12-12。** 后文2026-12-11重写的28个来源单元、36组释义和图表均保留。本节先用一个数值可跟踪的例子串起各阶段；数字是教学假设，**不是作者量测或新增实验结果**。English与中文对应，额外讲解单列。
+**2026-12-13扩写。** 后文2026-12-11重写的28个来源单元、36组释义和图表均保留。本节先用一个数值可跟踪的例子串起各阶段；数字是教学假设，**不是作者量测或新增实验结果**。English与中文对应，额外讲解单列。
 
 **English:** Suppose an occluded bracket must receive a known shaft of diameter 4 mm. A generated bracket has a 3 mm socket. Moving the bracket can align the socket centre but cannot enlarge the bore. The error must be assigned to geometry rather than repaired only through pose search.
 
@@ -45,6 +45,46 @@
 
 颜色与框线在这里区分阶段，不是隐藏表面真实概率。图示能说明如何组织流程，是否提高成功率仍要看后文同预算对照。本文没有为这些工具回路增加新的神经网络训练损失；[E002](#E002)是空间编辑约束，[E003](#E003)描述剩余位姿任务。
 
+### 第一步：先确认修哪里，而不是立即执行编辑
+
+![F002定位局部，PDF p.4：从图像与配件判断接口位置；窄裁剪须结合上方完整流程阅读](assets/F002-localize.png)
+
+**English:** Localisation converts an image-level suspicion into a geometric region to inspect. In our teaching example, a collision near the socket could arise from a narrow bore, a displaced centre, an incorrect axis, or a global scale error. These diagnoses imply different next actions.
+
+**中文：** 定位把图像上的怀疑转换成待检查的几何区域。在教学例中，孔附近的碰撞可能来自孔太窄、中心偏移、孔轴错误，也可能是整件尺度错误。这些诊断对应不同的后续动作。
+
+**讲解：输入怎样变成下一步可用的记录？** 输入是可见轮廓、遮挡区域、当前候选和有尺度配件；输出应是“哪个接口、在哪个坐标系、怀疑哪种错误”。这里新增的是可检验的错误假设，尚未改变实体。若接口对应错了，后面即使成功执行程序，也只是在错误位置精确开孔。因此要保存诊断依据，允许检查失败后回到这里，而不是继续叠加修改。
+
+### 第二步：修改几何时，同时守住不许修改的部分
+
+![F002编辑局部，PDF p.4：在实体表示上执行接口修改；对应空间编辑约束E002](assets/F002-edit.png)
+
+**English:** Editing changes the solid, whereas localisation only names a region. A local bore enlargement must produce executable geometry and preserve the solid outside the allowed region. A plausible instruction alone is not evidence that this preservation was achieved.
+
+**中文：** 编辑改变实体，定位只是指出区域。局部扩孔必须得到可执行的几何结果，并保留允许区域外的实体。指令听起来合理，本身不能证明保留约束已经满足。
+
+**讲解：为什么要有实体检查？** 图像生成的网格可能有重复壳、自交或不封闭边界；这些问题会使“里面”“外面”和减材含义不稳定。先得到可量测实体，再执行编辑，最后对执行结果核对区域外差异。教学中孔从3 mm变为4.2 mm，是改变局部表面；若可见30 mm主体也变大，就不能称为局部修复。没有新增神经网络训练损失，约束作用在程序执行及验收。
+
+### 第三步：几何合适后，才解决怎样摆放
+
+![F002位姿局部，PDF p.4：修复后的实体进入装配对齐；刚体变换见E003](assets/F002-pose.png)
+
+**English:** Pose search chooses a rotation and translation for the edited part. It can align axes and move the part toward its intended seat. It preserves dimensions, so a remaining diameter error should return to measurement or editing rather than be hidden by more pose trials.
+
+**中文：** 位姿搜索为编辑后零件选择旋转和平移，可以对齐轴线并把零件送到预期就位位置。它保留尺寸，所以剩余孔径错误应回到量测或编辑，不能用更多姿态尝试掩盖。
+
+**讲解：两个失败看起来相近，回退位置却不同。** 孔已足够大但偏心，调整位姿可能有效；孔仍小于轴，位姿不能修好。反过来，把零件移远会让相交体积变小，却完全没有装配。因此优化目标必须同时约束正确接口、接触或就位关系，不能只追求低碰撞。下面的[数值例子](#lesson-geometry-pose)专门把这三种操作分开。
+
+### 第四步：验收信号必须能推翻刚才的判断
+
+![F002验收局部，PDF p.4：几何和视觉检查决定接受还是回退；不是隐藏真实性概率](assets/F002-verify.png)
+
+**English:** Verification checks the executed geometry and the assembly state, then either accepts the result or sends a specific failure back to an earlier stage. Passing a functional check constrains the interface. It does not identify the true shape of every surface that neither the image nor the mate observes.
+
+**中文：** 验收检查执行后几何与装配状态，接受结果，或把具体失败送回前面某一步。通过功能检查约束了接口，却不能确定图像和配件都没有观察到的每一处表面的真实形状。
+
+**讲解：区分三个层次的“对”。** 程序执行成功只表示操作完成；接口正确就位表示功能条件通过；完整隐藏实例恢复还要与独立真值或新显露视角比较。若视觉判断与几何量测冲突，应该保留冲突并回查尺度、接口或编辑，而不是用一句“看起来合理”覆盖量测。经验库复用能省工具调用，但旧案例的成功不能替当前案例完成验收。
+
 ### 对你的三条主线，先记住这三句
 
 | 方向 | 能用到的机制 | 必须改造或补充的条件 |
@@ -56,7 +96,6 @@
 **最小试验，未运行。** 固定候选生成器、候选数、工具调用和总时间，比较直接生成后位姿搜索、带受限接口修复、删掉配件量测或回退的版本。按可见几何保持、正确接口就位、隐藏形状误差与工具成本分别报告。若只是换更强生成器或多给调用，不能归因修复机制；能装上但无约束背面仍错，应如实记为功能阳性、完整恢复未证实。
 
 下面继续原有图文伴读：每节保留对应英文释义、中文与教学解释，实验分母、失败图和三项可反驳idea在原位置展开。
-
 
 <!-- teaching-guide:end -->
 
@@ -342,6 +381,47 @@ $$
 **符号与直觉。** $f_{\mathcal{A}'}$ 与 $f_{\mathcal{B}}$ 是匹配特征；$T_{\text{align}}$ 对齐它们；$G$ 是剩余运动；$\circ$ 是组合；$\mathrm{SE}(3)$ 是三维旋转和平移集合。“剩余自由群”可先理解成现有证据还没锁死的那些摆法。
 
 圆轴穿圆孔可能仍能绕轴转；非圆截面可能进一步固定转角，并非所有接口都留同一种自由度。若遮挡还使配合端不确定，找到了看似接触良好的摆法，也不代表找到了真实方向。
+
+<!-- worked-example:start -->
+
+<a id="lesson-geometry-pose"></a>
+### 算一遍：为什么摆正、扩孔和整体缩放不能混为一谈？
+
+**例子身份：** 延续4 mm轴、3 mm孔的教学支架。下列尺寸、公差和计算均为假设，不是作者案例、工程装配建议或新实验结果。原式[E003](#E003)只讨论刚体位姿；允许改几何的边界由[E002](#E002)另行约束。
+
+**English:** A rigid transform rotates and translates every point together. It preserves the distance between any pair of points. Two opposite points on a 3 mm circular bore therefore remain 3 mm apart after any rigid pose change. Searching more poses cannot turn this bore into one that admits a 4 mm shaft.
+
+**中文：** 刚体变换把所有点一起旋转和平移，任意两点间距保持不变。因此，3 mm圆孔上相对的两点，无论怎样改变刚体位姿，间距仍是3 mm。多搜几个姿态，不能把这个孔变成能容纳4 mm轴的孔。
+
+![独立教学图：同轴3 mm孔与4 mm轴的冲突，以及假设4.2 mm孔；不是作者尺寸或工程公差建议](assets/TEACH-assembly.png)
+
+**讲解：按截面读，不要把红色当碰撞概率。** 灰色表示支架材料，绿色圆边是孔壁，蓝色圆边是轴。左图红色环带是轴会占据的支架材料，因此即使同轴仍有冲突；右图扩大孔壁后出现空白间隙。右图只消除了这个理想截面的尺寸冲突，还没有验证三维插入路径与正确就位。
+
+**讲解：这句话能推到哪里？** 它说明的是刚性、已标定、无形变的几何条件。若零件会弹性变形、尺度尚未校准或配合方式不同，问题条件已经改变，不能仍用这一个直径判断全部装配行为。本文把目标当作可编辑实体，几何编辑与刚体摆放因此需要分开。
+
+| 操作 | 在教学支架上实际改了什么 | 能否解决当前错误 |
+| --- | --- | --- |
+| 平移到同轴 | 孔中心位置改变，孔径仍3 mm | 解决偏心，解决不了孔太窄 |
+| 绕轴旋转 | 整个零件朝向改变，孔径仍3 mm | 可能解决方向，解决不了尺寸 |
+| 整体放大1.4倍 | 孔变4.2 mm；原本30 mm的可见正面变42 mm | 能扩大孔，却可能破坏已观测主体 |
+| 在允许区域内局部扩孔 | 示例把孔变4.2 mm，保留区域外主体 | 可消除这个直径冲突，但还须检查孔轴、深度与就位 |
+| 把目标移到很远处 | 两件不相交 | 没有发生正确装配，不能以“零碰撞”验收 |
+
+**English:** For concentric ideal cylinders, the shaft radius is 2 mm and the original bore radius is 1.5 mm. Their cross-sectional material conflict has area pi times (4 minus 2.25), approximately 5.50 square millimetres. This explains why the conflict persists after axis alignment; it is not a reported intersection-volume metric.
+
+**中文：** 对同轴理想圆柱，轴半径为2 mm，原孔半径为1.5 mm。截面上的材料冲突面积为π乘以(4−2.25)，约5.50平方毫米。这个计算解释了轴线对齐后为什么仍有冲突，它不是论文报告的相交体积指标。
+
+**讲解：面积不是体积，更不是成功率。** 上述计算还没有乘接触长度，也没有考虑倒角、间隙、肩部和装入路径。把例子改成4.2 mm孔，只是人为给出0.2 mm直径间隙，便于区别“改尺寸”与“改位置”；论文没有要求所有4 mm轴都配4.2 mm孔。可靠的系统仍应从当前配件、配合要求和实体量测获得参数。
+
+**English:** Even a local edit needs two checks. First, compare the executed solid outside the permitted region with the original solid. Second, render the edited object in the input camera and check the visible evidence. A three-dimensional edit region is not automatically identical to the image's occluded pixels.
+
+**中文：** 即使只做局部编辑，也要两项检查。首先比较执行后的实体与原实体在允许区域外是否相同；其次把编辑后物体渲染回输入相机，检查可见证据。三维编辑区域并不自动等于图像中的遮挡像素。
+
+**讲解：与你的三维amodal联系最具体的地方。** 目标不是让整个候选任意变化直到“某处能插上”，而是把外部几何约束加到证据不足的局部，同时保护可信观测。相同配件可能适配两种不同背面支架；二者都能通过装配，仍不能确定当前实例背面是哪一种。这里借用的是局部可检验约束与错误回退，完整实例恢复还需独立真值或新视角。
+
+**读完应能回答：** 尺度、局部几何、位姿分别改变什么；为什么无碰撞不等于正确就位；为什么能装上仍不等于隐藏表面真实。作者指标的分母与对齐方式继续见[实验部分](#experiments)。
+
+<!-- worked-example:end -->
 
 <a id="page-5"></a>
 <a id="S011"></a>

@@ -4,12 +4,12 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.READER_PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '../..');
-const work = path.join(root, '.work-2026-12-12-reader');
+const work = path.join(root, '.work-2026-12-13-reader');
 const papers = [
-  ['observation-conditioned-latent-energy', 'E003', 'guide-figures', 'guide-results'],
-  ['omnilatent', 'E001', 'guide-completion', 'guide-results'],
-  ['sscb', 'E007', 'guide-figures', 'guide-results'],
-  ['amodalmate', 'E002', 'F002-detail', 'experiments'],
+  ['observation-conditioned-latent-energy', 'E003', 'guide-figures', 'guide-results', 'lesson-energy'],
+  ['omnilatent', 'E001', 'guide-completion', 'guide-results', 'lesson-flow'],
+  ['sscb', 'E007', 'guide-figures', 'guide-results', 'lesson-nullspace'],
+  ['amodalmate', 'E002', 'F002-detail', 'experiments', 'lesson-geometry-pose'],
 ];
 
 (async () => {
@@ -20,7 +20,7 @@ const papers = [
   const context = await browser.newContext({ deviceScaleFactor: 1 });
   const results = [];
   try {
-    for (const [slug, equation, figure, experiment] of papers) {
+    for (const [slug, equation, figure, experiment, lesson] of papers) {
       for (const width of [360, 390, 1024, 1440]) {
         const page = await context.newPage();
         await page.setViewportSize({ width, height: 1000 });
@@ -49,7 +49,7 @@ const papers = [
             pairedLayout: pairs.every(pair => {
               const en = pair.querySelector('.english').getBoundingClientRect();
               const zh = pair.querySelector('.chinese').getBoundingClientRect();
-              return innerWidth > 820 ? zh.left > en.left && Math.abs(zh.top - en.top) < 2 : zh.top >= en.bottom;
+              return innerWidth > 820 ? en.left > zh.left && Math.abs(zh.top - en.top) < 2 : en.top >= zh.bottom;
             }),
             images: [...document.querySelectorAll('figure img')].map(image =>
               ({ src: image.getAttribute('src'), loaded: image.complete && image.naturalWidth > 0 })),
@@ -61,6 +61,8 @@ const papers = [
               .filter(id => id && !document.getElementById(id)),
             tables: document.querySelectorAll('table').length,
             unwrappedTables: document.querySelectorAll('table:not(.table-scroll table)').length,
+            workedExamples: document.querySelectorAll('section.worked-example').length,
+            workedExamplePairs: document.querySelectorAll('section.worked-example .bilingual').length,
           };
         });
         if (width === 390 || width === 1440) {
@@ -68,6 +70,7 @@ const papers = [
           for (const [name, selector] of [
             ['pipeline', '#guide-start'], ['figure', `#${figure}`],
             ['equation', `#${equation}`], ['experiment', `#${experiment}`],
+            ['worked-example', `#${lesson}`],
           ]) {
             const target = page.locator(selector);
             if (await target.count()) {
@@ -95,6 +98,17 @@ const papers = [
           const y = node.getBoundingClientRect().top;
           return y >= 0 && y < innerHeight;
         });
+        if (width <= 820) await page.locator('.contents summary').click();
+        await page.locator(`.contents a[href="#${lesson}"]`).click();
+        await page.waitForFunction(id => location.hash === '#' + id, lesson);
+        await page.waitForFunction(id => {
+          const y = document.getElementById(id).getBoundingClientRect().top;
+          return y >= 0 && y < innerHeight;
+        }, lesson);
+        const workedExampleJump = await page.locator(`#${lesson}`).evaluate(node => {
+          const y = node.getBoundingClientRect().top;
+          return y >= 0 && y < innerHeight;
+        });
         await page.locator('figure img').first().click();
         await page.waitForFunction(() => document.querySelector('dialog img').naturalWidth > 0);
         const zoomOpened = await page.locator('dialog').evaluate(node => node.open);
@@ -106,6 +120,28 @@ const papers = [
         await page.locator('figure img').first().press('Enter');
         await page.locator('dialog .close').click();
         const buttonClosed = await page.locator('dialog').evaluate(node => !node.open);
+        let newFigureInteractions = true;
+        if (width === 390 || width === 1440) {
+          const details = page.locator('figure img[data-detail]');
+          for (let index = 0; index < await details.count(); index++) {
+            const image = details.nth(index);
+            const name = path.basename(await image.getAttribute('src'), '.png');
+            await image.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await page.screenshot({ path: path.join(work, `${slug}-detail-${name}-${width}.png`) });
+            await image.click();
+            await page.waitForFunction(() => document.querySelector('dialog img').naturalWidth > 0);
+            newFigureInteractions &&= await page.locator('dialog').evaluate(node => node.open);
+            await page.keyboard.press('Escape');
+          }
+          const teaching = page.locator('figure img[src*="TEACH-"]');
+          await teaching.click();
+          await page.waitForFunction(() => document.querySelector('dialog img').naturalWidth > 0);
+          await page.locator('.zoom-size').click();
+          newFigureInteractions &&= await page.locator('dialog').evaluate(node =>
+            node.open && node.classList.contains('native') && node.querySelector('img').naturalWidth === 1440);
+          await page.screenshot({ path: path.join(work, `${slug}-teaching-zoom-${width}.png`) });
+          await page.locator('dialog .close').click();
+        }
         const failures = [];
         if (measurements.documentWidth > width + 1) failures.push('page overflow');
         if (measurements.images.some(image => !image.loaded)) failures.push('image loading');
@@ -115,9 +151,10 @@ const papers = [
         if (!measurements.pairedLayout) failures.push('bilingual layout');
         if (measurements.missingAnchorLinks.length || measurements.duplicateIds.length) failures.push('anchors');
         if (measurements.unwrappedTables) failures.push('table wrapping');
-        if (![chineseMode, provenanceOpened, tocJump, zoomOpened, nativeSize, escapeClosed, buttonClosed].every(Boolean)) failures.push('interaction');
+        if (measurements.workedExamples !== 1 || measurements.workedExamplePairs < 3) failures.push('worked example content');
+        if (![chineseMode, provenanceOpened, tocJump, workedExampleJump, zoomOpened, nativeSize, escapeClosed, buttonClosed, newFigureInteractions].every(Boolean)) failures.push('interaction');
         results.push({ slug, ...measurements, pageErrors: errors, chineseMode, tocJump, zoomOpened,
-          provenanceOpened, nativeSize, escapeClosed, buttonClosed, failures });
+          workedExampleJump, provenanceOpened, nativeSize, escapeClosed, buttonClosed, newFigureInteractions, failures });
         console.log(JSON.stringify({ slug, width, failures,
           overflow: measurements.overflowingDisplayEquations, missing: measurements.missingAnchorLinks }));
         await page.close();

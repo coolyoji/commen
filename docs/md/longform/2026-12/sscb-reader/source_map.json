@@ -17,8 +17,8 @@
     "venue": null,
     "venue_note": "PDF header: 44th MaxEnt workshop; formal publication/date not independently verified",
     "sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
-    "reader_revision_date": "2026-12-12",
-    "reader_revision_reason": "Concrete examples, separate bilingual teaching, stage-by-stage causality, guided figures, experiments, and three-task transfer"
+    "reader_revision_date": "2026-12-13",
+    "reader_revision_reason": "Expanded connected pipeline explanations, nearby source-figure details, worked numerical examples and Chinese-first aligned bilingual reading"
   },
   "blocks": [
     {
@@ -1697,14 +1697,14 @@
         "E001",
         "E002"
       ],
-      "markdown": "## 导读一：这篇不生成形状，它检查哪一种“不确定”？\n\n**阅读说明：** 2026-12-12补写。English是独立教学释义，中文逐段对应，“讲解”额外展开。后半部9页原有对照、9式、2图和书目保留。论文事实、解释与未运行迁移分别标记；式7打印疑点保留，未用自行修正版替换原文。代码入口不可用属于历史核验状态，本次没有重新访问或复现实验。\n\n**English:** SSCB wraps an existing reconstructor with uncertainty estimation and calibration. It does not train a new completion model. Its main score measures error after applying the observation operator, so errors invisible to that operator can remain unconstrained.\n\n**中文：** SSCB在已有重建器外增加不确定性估计和校准，并不训练新的补全模型。主要分数衡量经过观测算子之后的误差，因此算子看不到的错误仍可能没有约束。\n\n**讲解：与你任务最重要的关系。** “多次补全结果差不多”可能只是每次都偏向同一种常见椅背；“投影符合深度”也可能只说明正面正确。本文帮助你明确校准对象，避免把可见误差覆盖率宣传成完整三维恢复保证。最接近的目标是已标定可见三维的测量误差；完整mask、隐藏外观和完整三维拓扑都不能直接继承它的结论。出处：[观测模型E001](#E001)、[集合与风险E002–E006](#E002)。",
+      "markdown": "## 导读一：这篇不生成形状，它检查哪一种“不确定”？\n\n**2026-12-13扩写。** English是独立教学释义，中文逐段对应，“讲解”额外展开。后半部9页原有对照、9式、2图和书目保留。论文事实、解释与未运行迁移分别标记；式7打印疑点保留，未用自行修正版替换原文。代码入口不可用属于历史核验状态，本次没有重新访问或复现实验。\n\n**English:** SSCB wraps an existing reconstructor with uncertainty estimation and calibration. It does not train a new completion model. Its main score measures error after applying the observation operator, so errors invisible to that operator can remain unconstrained.\n\n**中文：** SSCB在已有重建器外增加不确定性估计和校准，并不训练新的补全模型。主要分数衡量经过观测算子之后的误差，因此算子看不到的错误仍可能没有约束。\n\n**讲解：与你任务最重要的关系。** “多次补全结果差不多”可能只是每次都偏向同一种常见椅背；“投影符合深度”也可能只说明正面正确。本文帮助你明确校准对象，避免把可见误差覆盖率宣传成完整三维恢复保证。最接近的目标是已标定可见三维的测量误差；完整mask、隐藏外观和完整三维拓扑都不能直接继承它的结论。出处：[观测模型E001](#E001)、[集合与风险E002–E006](#E002)。",
       "evidence_status": "Source-grounded interpretation; target adaptations and experiments are explicitly unrun hypotheses"
     },
     {
       "id": "guide-input",
       "type": "teaching_explanation",
       "source_refs": [],
-      "markdown": "## 导读二：从一幅含噪剪切图，到一个集合\n\n### 1. 先认清输入、真值和重建\n\n源任务是弱引力透镜质量制图。远处星系的形变提供复数剪切观测 $\\gamma$，目标是会聚图 $\\kappa$，它与投影质量分布有关。这里不用掌握全部宇宙学：只要知道观测是由真实信号经过已知算子 $A$ 再加噪得到。论文实验每图300×300，复数可拆成实部、虚部；SURE中的维度须与实际表示一致。\n\n记 $x^\\star$ 为真实图，$y$ 为含噪观测，$\\hat x(y)$ 为固定重建器输出，$\\Sigma$ 为已知高斯噪声协方差。测试真实图用于最后独立检验覆盖；“自监督”指校准不要求完整真值，**不是说输入一张观测就自动拥有无限独立校准样本**。\n\n**English:** A point reconstruction is obtained by Kaiser–Squires inversion and Gaussian smoothing. Smoothing suppresses noise but can also remove small structures. Bootstrapping probes how this fixed reconstruction procedure responds to synthetic perturbations; it does not acquire another sky observation.\n\n**中文：** 点重建由Kaiser–Squires反演和高斯平滑得到。平滑抑制噪声，也可能抹掉小结构。自助法检查这套固定重建程序对合成扰动怎样响应，并没有再采集一次天空观测。\n\n### 2. 普通bootstrap为什么可能低估错误？\n\n假设初始平滑已经抹掉一个小峰。只围绕这幅平滑图反复加噪、重建，所有样本都可能没有这个峰。样本很集中，说明这套程序在当前中心附近稳定；没有证明中心准确。第一层根因是样本共同继承点估计偏差，第二层是你用模型自己产生的观测检验自己，缺少对同一偏差的独立反证。\n\n### 3. 等变bootstrap增加了哪种变化？\n\n对 $\\hat x$ 施加可逆变换 $T$，经 $A$ 前向生成合成观测并加噪；调用同一重建器；再用 $T^{-1}$ 对齐回原坐标。重复100次，得到一组可比较的重建与每图误差分位数 $q$。\n\n原文变换包括翻转、90°旋转、至多2像素循环平移，以及把频段衰减至5%而非清零的shelving滤波。可逆使结果能变回同一坐标；保信号分布则是另一前提。**可逆不等于一定物理合理**，滤波可能改变真实信号统计。任意旋转椅子图却不变换相机/射线，也不是合法的三维证据变换。\n\n### 4. 为什么还要再校准一次？\n\n**English:** The bootstrap quantile provides a heuristic scale for each image. A separate calibration set chooses a shared multiplier, lambda, using the paper's self-supervised risk construction. Enlarging the multiplier enlarges the prediction set; it does not improve the central reconstruction.\n\n**中文：** Bootstrap分位数给每幅图一个启发式尺度。独立校准集通过论文的自监督风险构造选择公共乘数lambda。乘数变大使预测集合变大，并不改善中心重建。\n\n**讲解：完整流程分账。**\n\n| 步骤 | 输入 → 表示 → 输出 | 约束/信号来自哪里 | 删除或出错的后果 |\n| --- | --- | --- | --- |\n| 固定重建 | $y,A$ → 反演和平滑 → $\\hat x$ | 已有重建程序；无新增训练损失 | 平滑偏差被后面所有样本继承 |\n| 等变自助 | $\\hat x,T,A,\\Sigma$ → 合成观测 → 逆变换对齐样本 | 合法变换与噪声模型 | 错变换会把人为失真当不确定性 |\n| 每图尺度 | 100次样本 → 投影差分数 → $q$ | 自助变异 | 共同偏差或零空间误差可能始终未被看见 |\n| 无真值风险估计 | 1000张校准观测 → 残差、噪声迹、散度 → SURE | 已知噪声与正则性前提 | 错协方差、公式/实现问题使尺度估计失真 |\n| 集合校准 | 校准分数和 $q$ → 搜索 $\\lambda$ → 集合 | 风险上界及作者给定的构造 | 变大只是更保守；不能等同更准确 |\n| 独立检验 | 另1000张测试模拟及真值 → 覆盖统计 | 测试真值，不回流调参 | 不测集合大小时，全空间也能虚假显得“覆盖很好” |",
+      "markdown": "## 导读二：从一幅含噪剪切图，到一个集合\n\n### 1. 先认清输入、真值和重建\n\n源任务是弱引力透镜质量制图。远处星系的形变提供复数剪切观测 $\\gamma$，目标是会聚图 $\\kappa$，它与投影质量分布有关。这里不用掌握全部宇宙学：只要知道观测是由真实信号经过已知算子 $A$ 再加噪得到。论文实验每图300×300，复数可拆成实部、虚部；SURE中的维度须与实际表示一致。\n\n记 $x^\\star$ 为真实图，$y$ 为含噪观测，$\\hat x(y)$ 为固定重建器输出，$\\Sigma$ 为已知高斯噪声协方差。测试真实图用于最后独立检验覆盖；“自监督”指校准不要求完整真值，**不是说输入一张观测就自动拥有无限独立校准样本**。\n\n**English:** A point reconstruction is obtained by Kaiser–Squires inversion and Gaussian smoothing. Smoothing suppresses noise but can also remove small structures. Bootstrapping probes how this fixed reconstruction procedure responds to synthetic perturbations; it does not acquire another sky observation.\n\n**中文：** 点重建由Kaiser–Squires反演和高斯平滑得到。平滑抑制噪声，也可能抹掉小结构。自助法检查这套固定重建程序对合成扰动怎样响应，并没有再采集一次天空观测。\n\n### 2. 普通bootstrap为什么可能低估错误？\n\n假设初始平滑已经抹掉一个小峰。只围绕这幅平滑图反复加噪、重建，所有样本都可能没有这个峰。样本很集中，说明这套程序在当前中心附近稳定；没有证明中心准确。第一层根因是样本共同继承点估计偏差，第二层是你用模型自己产生的观测检验自己，缺少对同一偏差的独立反证。\n\n### 3. 等变bootstrap增加了哪种变化？\n\n对 $\\hat x$ 施加可逆变换 $T$，经 $A$ 前向生成合成观测并加噪；调用同一重建器；再用 $T^{-1}$ 对齐回原坐标。重复100次，得到一组可比较的重建与每图误差分位数 $q$。\n\n原文变换包括翻转、90°旋转、至多2像素循环平移，以及把频段衰减至5%而非清零的shelving滤波。可逆使结果能变回同一坐标；保信号分布则是另一前提。**可逆不等于一定物理合理**，滤波可能改变真实信号统计。任意旋转椅子图却不变换相机/射线，也不是合法的三维证据变换。\n\n**讲解：把一次重复拆开。** 从当前重建里取一幅图，先旋转90°，再通过观测算子合成一幅含噪测量；把这幅测量交给同一个重建器，最后逆旋转回原坐标。此时才可以与初始重建比较。若省逆旋转，算出的差异主要可能是位置没对齐；若把合成测量当作另一幅真实天空观测，则把同一模型重复使用误写成新增证据。100次重复扩大的是程序敏感性探测，不能自动暴露初始重建已经抹掉的结构。\n\n**English:** The repeated outputs must first be aligned and scored in the same space. Their quantile becomes a scale for a prediction set, not a new estimate of the missing signal. A tight cluster may indicate stability around a biased answer.\n\n**中文：** 重复输出必须先对齐，并在同一个空间评分。它们的分位数成为预测集合的尺度，不是对缺失信号的一次新估计。一簇很集中的结果，也可能表示程序稳定地停在有偏答案附近。\n\n### 4. 为什么还要再校准一次？\n\n**English:** The bootstrap quantile provides a heuristic scale for each image. A separate calibration set chooses a shared multiplier, lambda, using the paper's self-supervised risk construction. Enlarging the multiplier enlarges the prediction set; it does not improve the central reconstruction.\n\n**中文：** Bootstrap分位数给每幅图一个启发式尺度。独立校准集通过论文的自监督风险构造选择公共乘数lambda。乘数变大使预测集合变大，并不改善中心重建。\n\n**讲解：最后交付的究竟是什么？** 中心仍是最初的重建图，外面增加一个由“分数低于阈值”定义的集合。每图的自助尺度反映这幅图对扰动有多敏感，公共乘数用独立校准样本修正整体尺度。校准没有给每幅图补回真实小峰；它试图让集合的统计含义更可信。若分数只读正面，扩集合也仍可能完全不管背面，详见[零空间手算例](#lesson-nullspace)。这也是它与你的非模态补全最值得借鉴、又最容易被误用的地方。\n\n**讲解：完整流程分账。**\n\n| 步骤 | 输入 → 表示 → 输出 | 约束/信号来自哪里 | 删除或出错的后果 |\n| --- | --- | --- | --- |\n| 固定重建 | $y,A$ → 反演和平滑 → $\\hat x$ | 已有重建程序；无新增训练损失 | 平滑偏差被后面所有样本继承 |\n| 等变自助 | $\\hat x,T,A,\\Sigma$ → 合成观测 → 逆变换对齐样本 | 合法变换与噪声模型 | 错变换会把人为失真当不确定性 |\n| 每图尺度 | 100次样本 → 投影差分数 → $q$ | 自助变异 | 共同偏差或零空间误差可能始终未被看见 |\n| 无真值风险估计 | 1000张校准观测 → 残差、噪声迹、散度 → SURE | 已知噪声与正则性前提 | 错协方差、公式/实现问题使尺度估计失真 |\n| 集合校准 | 校准分数和 $q$ → 搜索 $\\lambda$ → 集合 | 风险上界及作者给定的构造 | 变大只是更保守；不能等同更准确 |\n| 独立检验 | 另1000张测试模拟及真值 → 覆盖统计 | 测试真值，不回流调参 | 不测集合大小时，全空间也能虚假显得“覆盖很好” |",
       "evidence_status": "Source-grounded interpretation; target adaptations and experiments are explicitly unrun hypotheses"
     },
     {
@@ -1741,12 +1741,39 @@
     }
   ],
   "teaching_revision": {
-    "date": "2026-12-12",
-    "guide": "guide.md",
+    "date": "2026-12-13",
+    "guide": "paper.md#guide-start",
     "original_source_units_preserved": true,
     "source_pdf_reused": true,
     "new_experiments": false,
     "new_metadata_verification": false,
     "source_longform_preserved_sha256": "1b971c5db9734ee8ca945bfb8c9d5b22e8150b8d723b5b578885de41a432a627"
-  }
+  },
+  "worked_example": {
+    "date": "2026-12-13",
+    "file": "worked_example.md",
+    "anchor": "lesson-nullspace",
+    "source_refs": [
+      "E006",
+      "S025",
+      "E007"
+    ],
+    "status": "Independent teaching example; invented values explicitly labelled; not author results or executed model output",
+    "new_experiments": false
+  },
+  "teaching_figures": [
+    {
+      "id": "TEACH-nullspace",
+      "image_path": "assets/TEACH-nullspace.png",
+      "placement": "lesson-nullspace",
+      "source_refs": [
+        "E006",
+        "S025",
+        "E007"
+      ],
+      "creator": "Independent explanatory illustration for this reader",
+      "evidence_status": "Hypothetical numbers and simplified geometry; not a source-paper figure, author experiment or model output",
+      "sha256": "ef5fc9af913f5177c871f23e598ba5d7493a329d1389cd04c51b12f5978abcf6"
+    }
+  ]
 }

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / ".work-2026-12-06/pydeps"))
 import markdown
 from bs4 import BeautifulSoup
 import pymupdf as fitz
+from teaching_figures import generate as generate_teaching_figures
 
 SLUGS = [
     "observation-conditioned-latent-energy",
@@ -22,18 +23,40 @@ SLUGS = [
     "sscb",
     "amodalmate",
 ]
-DATE = "2026-12-12"
+DATE = "2026-12-13"
 MONTH = ROOT / "docs/md/longform/2026-12"
 OUTPUT = ROOT / "docs/html/longform/2026-12"
-WORK = ROOT / ".work-2026-12-12-reader"
+WORK = ROOT / f".work-{DATE}-reader"
 MARKER = "<!-- teaching-guide:start -->"
 END = "<!-- teaching-guide:end -->"
+PDFS = {
+    "observation-conditioned-latent-energy": ".work-2026-12-06/download-cache/Observation-Conditioned-Latent-Energy-Priors-2609.03694v1.pdf",
+    "omnilatent": ".work-2026-12-07/download-cache/OmniLatent-2611.09055v1.pdf",
+    "sscb": ".work-2026-12-08/download-cache/SSCB-2605.18655v1.pdf",
+    "amodalmate": ".work-2026-12-09/download-cache/AmodalMate-2612.10420v1.pdf",
+}
+# PDF coordinates, not pixels; retain the complete parent figures in each reader.
+CROPS = {
+    "observation-conditioned-latent-energy": [
+        ("F001-inference", "F001", [364.09, 116, 480, 294], "guide-figures"),
+    ],
+    "omnilatent": [
+        ("F002-vae", "F002", [50, 76, 412, 283], "guide-input"),
+        ("F002-generation", "F002", [413, 76, 562, 283], "guide-input"),
+    ],
+    "amodalmate": [
+        ("F002-localize", "F002", [58, 164, 171, 275], "guide-start"),
+        ("F002-edit", "F002", [171, 164, 274, 275], "guide-start"),
+        ("F002-pose", "F002", [274, 164, 382, 275], "guide-start"),
+        ("F002-verify", "F002", [382, 164, 500, 275], "guide-start"),
+    ],
+}
 
 CSS = """
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;color:#202826;background:#fff;font:17px/1.9 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:0}
 a{color:#096a70;text-underline-offset:3px}a:hover{color:#104e52}button{font:inherit;cursor:pointer}
-.topbar{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid #d7dfdc}
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #d7dfdc}
 .topbar-inner{max-width:1450px;margin:auto;padding:11px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between}
 .topbar-links{display:flex;gap:20px;font-size:14px}.language-switch{display:flex;border:1px solid #b6c5c0;border-radius:4px;overflow:hidden;flex-shrink:0}
 .language-switch button{padding:5px 13px;border:0;background:#fff;font-size:14px;color:#354541}
@@ -50,11 +73,16 @@ main{min-width:0;max-width:1160px;overflow-wrap:anywhere}h1{font-size:30px;line-
 h2{font-size:25px;line-height:1.55;margin:58px 0 22px;padding-top:20px;border-top:1px solid #c8d7d0}
 h3{font-size:21px;line-height:1.6;margin:36px 0 16px}p{margin:16px 0}li{margin:12px 0}strong{font-weight:700}
 .source{font-size:13px;line-height:1.65;color:#64736c;margin:6px 0 18px}
-.bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:1px solid #dce6df;border-bottom:1px solid #dce6df;margin:22px 0;padding:18px 0}
+.bilingual{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;border-top:1px solid #dce6df;border-bottom:1px solid #dce6df;margin:22px 0;padding:18px 0}
 .bilingual p{margin:0;font-size:16px;line-height:1.9;min-width:0}.bilingual .english{color:#485e54;font-family:Georgia,"Times New Roman",serif;font-size:17px}
 .language-label{display:block;font:12px/1.5 system-ui,sans-serif;color:#687a71;margin-bottom:9px}
 .chinese-only .bilingual{grid-template-columns:minmax(0,1fr)}.chinese-only .english{display:none}
 .explanation{border-left:3px solid #ba7051;padding-left:16px;margin-top:24px}
+.worked-example{margin:36px 0;padding:12px 0 24px;border-top:2px solid #4c8780;border-bottom:1px solid #b9d2cd}
+.worked-example h3{margin-top:12px;color:#155a56}.worked-example .bilingual{gap:24px}
+.worked-example>p{max-width:100%}.worked-example table{font-variant-numeric:tabular-nums}
+main>p,main>ol,main>ul{max-width:900px}
+figure:has(img[data-detail]){max-width:660px;margin:26px 0}
 figure{margin:28px 0 20px;background:#fff}figure img{display:block;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border:1px solid #e2e8e4}
 figcaption{font-size:13px;line-height:1.65;color:#64746a;padding:8px 0}
 .table-scroll{overflow-x:auto;max-width:100%;margin:22px 0 28px;border-top:2px solid #638c7a;border-bottom:1px solid #cbd8d0}
@@ -71,7 +99,7 @@ dialog .image-caption{font-size:14px;line-height:1.6;margin-top:14px}body.zoom-o
 @media(max-width:820px){.layout{display:block;padding:20px 20px 60px}.contents{position:static;max-height:none;border-bottom:1px solid #d6e2da;padding-bottom:12px;margin-bottom:22px}
 .contents summary{display:list-item;cursor:pointer;color:#096a70;font-size:14px;padding:2px 0}.contents .toc-body{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
 .contents strong{grid-column:1/-1}.contents .source-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.contents .source-nav strong{grid-column:1/-1}
-.bilingual{grid-template-columns:minmax(0,1fr);gap:18px}.bilingual .chinese{border-top:1px dashed #cfdbd3;padding-top:16px}.chinese-only .bilingual .chinese{border:0;padding:0}h1{font-size:27px}h2{font-size:23px}h3{font-size:20px}}
+.bilingual{grid-template-columns:minmax(0,1fr);gap:18px}.bilingual .english{border-top:1px dashed #cfdbd3;padding-top:16px}h1{font-size:27px}h2{font-size:23px}h3{font-size:20px}}
 @media(max-width:460px){body{font-size:16px}.topbar-inner{padding:10px 14px;gap:10px}.topbar-links{gap:10px;font-size:12px}.topbar-links a:nth-child(3){display:none}
 .language-switch button{font-size:12px;padding:5px 9px}.layout{padding:18px 16px 50px}h1{font-size:25px}h2{font-size:22px}h3{font-size:19px}.contents{font-size:13px}
 .bilingual p{font-size:16px}th,td{min-width:125px;padding:9px 11px}.explanation{padding-left:12px}dialog{width:98vw}}
@@ -149,6 +177,22 @@ def insert_guide(source, guide):
     if not match:
         raise ValueError("Reader has no index")
     return source[:match.start()] + MARKER + "\n\n" + guide + "\n\n" + END + "\n\n" + source[match.start():]
+
+
+def insert_worked_example(source, example, slug):
+    start = "<!-- worked-example:start -->"
+    end = "<!-- worked-example:end -->"
+    block = start + "\n\n" + example.strip() + "\n\n" + end + "\n\n"
+    if start in source:
+        return source.split(start, 1)[0] + block + source.split(end, 1)[1].lstrip("\n")
+    following = {
+        "observation-conditioned-latent-energy": '<a id="S028"></a>',
+        "omnilatent": '<a id="S050"></a>',
+        "sscb": '<a id="S035"></a>',
+        "amodalmate": '<a id="page-5"></a>',
+    }[slug]
+    assert source.count(following) == 1, (slug, following)
+    return source.replace(following, block + following, 1)
 
 
 def linebreak_equations(source, slug):
@@ -336,7 +380,7 @@ def render(source, slug, source_map):
                 raise ValueError(f"Unpaired {slug}: {paragraph.get_text()[:100]}")
             pair = soup.new_tag("div", attrs={"class": "bilingual"})
             paragraph.insert_before(pair)
-            for item, cls, marker_text in [(paragraph, "english", en_label), (chinese, "chinese", zh_label)]:
+            for item, cls, marker_text in [(chinese, "chinese", zh_label), (paragraph, "english", en_label)]:
                 item["class"] = cls
                 item.find("strong", recursive=False).decompose()
                 marker = soup.new_tag("span", attrs={"class": "language-label"})
@@ -356,10 +400,25 @@ def render(source, slug, source_map):
         else:
             image.insert_before(figure)
         image["loading"] = "lazy"
+        if re.search(r"F002-(localize|edit|pose|verify|vae|generation)\.png$", image.get("src", "")):
+            image["data-detail"] = "true"
         figure.append(image.extract())
         caption = soup.new_tag("figcaption")
         caption.string = image.get("alt", "")
         figure.append(caption)
+
+    start = soup.find(string=lambda text: text and str(text).strip() == "worked-example:start")
+    end = soup.find(string=lambda text: text and str(text).strip() == "worked-example:end")
+    if start and end:
+        section = soup.new_tag("section", attrs={"class": "worked-example", "aria-label": "带数值的教学推演"})
+        start.insert_before(section)
+        node = start.next_sibling
+        while node is not end:
+            following = node.next_sibling
+            section.append(node.extract())
+            node = following
+        start.extract()
+        end.extract()
 
     guides = []
     for heading in soup.find_all("h2"):
@@ -380,6 +439,13 @@ def render(source, slug, source_map):
                    ("experiments", "实验与对照"), ("transfer", "任务迁移与idea")]
     else:
         guides.append(("source-reading", "完整逐段对照"))
+    lesson_id = {
+        "observation-conditioned-latent-energy": "lesson-energy",
+        "omnilatent": "lesson-flow",
+        "sscb": "lesson-nullspace",
+        "amodalmate": "lesson-geometry-pose",
+    }[slug]
+    guides.insert(1, (lesson_id, "带数值算一遍"))
 
     title = source_map["paper"]["title"]
     arxiv_url = source_map["paper"].get("source_url") or source_map["paper"]["source_path"].replace("/pdf/", "/html/")
@@ -394,7 +460,7 @@ def render(source, slug, source_map):
     )
     aside = ('<aside class="contents" aria-label="阅读目录"><details open>'
              '<summary>阅读目录与原文页码</summary><div class="toc-body">'
-             '<strong>教学导读 · 2026-12-12</strong>')
+             f'<strong>图文精读 · 修订 {DATE}</strong>')
     aside += "".join(f'<a href="#{anchor}">{html.escape(name)}</a>' for anchor, name in guides)
     pages = source_map["paper"].get("pages") or len(source_map["pages"])
     aside += '<div class="source-nav"><strong>按原PDF核对</strong>'
@@ -421,29 +487,49 @@ def render(source, slug, source_map):
 
 def build():
     baseline = initial_snapshot()
-    crop_folder = MONTH / "observation-conditioned-latent-energy-reader"
-    source_map = json.loads((crop_folder / "source_map.json").read_text(encoding="utf-8"))
-    pdf = ROOT / ".work-2026-12-06/download-cache/Observation-Conditioned-Latent-Energy-Priors-2609.03694v1.pdf"
-    assert sha(pdf) == source_map["paper"]["sha256"]
-    figure = next(f for f in source_map["figures"] if f["id"] == "F001")
-    bbox = list(figure["bbox"])
-    bbox[0] = bbox[0] + (bbox[2] - bbox[0]) * 0.665
-    with fitz.open(pdf) as document:
-        document[figure["page"] - 1].get_pixmap(
-            matrix=fitz.Matrix(5, 5), clip=fitz.Rect(bbox), alpha=False
-        ).save(crop_folder / "assets/F001-inference.png")
-
+    teaching_images = generate_teaching_figures(MONTH)
     results = {}
     for slug in SLUGS:
         folder = MONTH / f"{slug}-reader"
         md_path = folder / "paper.md"
         source_map = json.loads((folder / "source_map.json").read_text(encoding="utf-8"))
-        guide = (folder / "guide.md").read_text(encoding="utf-8")
-        source = insert_guide(md_path.read_text(encoding="utf-8"), guide)
+        assert sha(ROOT / PDFS[slug]) == source_map["paper"]["sha256"]
+        with fitz.open(ROOT / PDFS[slug]) as document:
+            for crop_id, parent_id, bbox, placement in CROPS.get(slug, []):
+                parent = next(f for f in source_map["figures"] if f["id"] == parent_id)
+                assert fitz.Rect(parent["bbox"]).contains(fitz.Rect(bbox)), crop_id
+                document[parent["page"] - 1].get_pixmap(
+                    matrix=fitz.Matrix(5, 5), clip=fitz.Rect(bbox), alpha=False
+                ).save(folder / f"assets/{crop_id}.png")
+                existing = next((f for f in source_map["figures"] if f["id"] == crop_id), None)
+                if existing is None:
+                    existing = {
+                        "id": crop_id, "page": parent["page"], "bbox": bbox,
+                        "image_path": f"assets/{crop_id}.png", "parent_figure": parent_id,
+                        "placement_hint": placement,
+                        "crop_status": "New source-PDF detail; visual inspection recorded separately in the current revision audit",
+                        "original_caption_reproduced": False,
+                    }
+                    source_map["figures"].append(existing)
+                elif crop_id != "F001-inference":
+                    existing["bbox"] = bbox
+        current_source = md_path.read_text(encoding="utf-8")
+        guide_path = folder / "guide.md"
+        embedded_guide = source_map.get("teaching_revision", {}).get("guide") == "paper.md#guide-start"
+        if guide_path.exists() and not embedded_guide:
+            guide = guide_path.read_text(encoding="utf-8")
+            guide_reference = "guide.md"
+        else:
+            assert MARKER in current_source and END in current_source, slug
+            guide = current_source.split(MARKER, 1)[1].split(END, 1)[0].strip()
+            guide_reference = "paper.md#guide-start"
+        example = (folder / "worked_example.md").read_text(encoding="utf-8")
+        source = insert_guide(current_source, guide)
         source = linebreak_equations(source, slug)
+        source = insert_worked_example(source, example, slug)
         md_path.write_text(source, encoding="utf-8")
         source_map["paper"]["reader_revision_date"] = DATE
-        source_map["paper"]["reader_revision_reason"] = "Concrete examples, separate bilingual teaching, stage-by-stage causality, guided figures, experiments, and three-task transfer"
+        source_map["paper"]["reader_revision_reason"] = "Expanded connected pipeline explanations, nearby source-figure details, worked numerical examples and Chinese-first aligned bilingual reading"
         source_map["teaching_blocks"] = [
             {"id": anchor, "type": "teaching_explanation",
              "source_refs": list(dict.fromkeys(re.findall(r"\]\(#([SEFCT]\d+)\)", section))),
@@ -453,20 +539,27 @@ def build():
                 r'<a id="(guide-[^"]+)"></a>([\s\S]*?)(?=<a id="guide-|<a id="source-reading"|$)', guide)
         ]
         source_map["teaching_revision"] = {
-            "date": DATE, "guide": "guide.md",
+            "date": DATE, "guide": guide_reference,
             "original_source_units_preserved": True, "source_pdf_reused": True,
             "new_experiments": False, "new_metadata_verification": False,
             "source_longform_preserved_sha256": baseline[slug]["research_longform_sha256"],
         }
-        if slug == "observation-conditioned-latent-energy":
-            source_map["figures"] = [f for f in source_map["figures"] if f["id"] != "F001-inference"]
-            source_map["figures"].append({
-                "id": "F001-inference", "page": figure["page"], "bbox": bbox,
-                "image_path": "assets/F001-inference.png", "parent_figure": "F001",
-                "placement_hint": "guide-figures",
-                "crop_status": "Visually inspected 2026-12-12: test-time panel and objective legible; full parent figure preserved",
-                "original_caption_reproduced": False,
-            })
+        source_map["worked_example"] = {
+            "date": DATE, "file": "worked_example.md",
+            "anchor": re.search(r'<a id="([^"]+)">', example)[1],
+            "source_refs": list(dict.fromkeys(re.findall(r"\]\(#([SEFCT]\d+)\)", example))),
+            "status": "Independent teaching example; invented values explicitly labelled; not author results or executed model output",
+            "new_experiments": False,
+        }
+        source_map["teaching_figures"] = [{
+            "id": teaching_images[slug].stem,
+            "image_path": f"assets/{teaching_images[slug].name}",
+            "placement": source_map["worked_example"]["anchor"],
+            "source_refs": source_map["worked_example"]["source_refs"],
+            "creator": "Independent explanatory illustration for this reader",
+            "evidence_status": "Hypothetical numbers and simplified geometry; not a source-paper figure, author experiment or model output",
+            "sha256": sha(teaching_images[slug]),
+        }]
         for equation in source_map.get("equations", []):
             match = re.search(r'<a id="' + re.escape(equation["id"]) + r'"></a>[\s\S]*?\$\$([\s\S]*?)\$\$', source)
             if match:
@@ -475,17 +568,21 @@ def build():
         save_json(folder / "source_map.json", source_map)
         notes = folder / "translation_notes.md"
         previous_notes = notes.read_text(encoding="utf-8")
-        revision_heading = "## 2026-12-12 教学与排版修订"
+        revision_heading = f"## {DATE} 数值推演与正文就近讲解"
         if revision_heading not in previous_notes:
             notes.write_text(
                 previous_notes.rstrip() + "\n\n" + revision_heading +
-                "\n\n新增guide.md并嵌入paper.md；English为独立教学释义，与中文逐段对应，"
-                "额外中文解释另列；原有对照、来源单元、图表、书目与独立研究长文保留。"
-                "展开具体输入、表示变化、监督来源、错误传递、公式删项、实验控制和三任务改造。"
+                "\n\n新增worked_example.md，在关键原式之后嵌入数值推演，"
+                "而非只在开头增加导读。English与中文逐段对应，额外中文讲解另列；"
+                "所有示意数值标明为教学假设，不能当作作者数据或实验。"
+                "扩写导读中表示、训练、推理和错误传播的衔接，减少四列表格代替解释；"
+                "AmodalMate流程拆为四个就近局部图，OmniLatent区分表示学习与条件生成图。"
+                "中英模式桌面中文在左，手机中文在前，英文逐段对应；保留纯中文选项。"
+                "保留原有对照、来源单元、图表、书目与独立研究长文。"
                 "复用本地已核源PDF/HTML，没有新核发表元数据、重访代码、重导Zotero或运行模型。"
                 "所有新目标方案和最小实验均未运行。"
                 "长公式仅做等价断行，source_map保留canonical latex；SSCB式7归一化疑点未改。"
-                "桌面/手机截图及交互的本次实际结果见research/audit/2026-12-12-reader-revision.json，"
+                f"桌面/手机截图及交互的本次实际结果见research/audit/{DATE}-reader-revision.json，"
                 "不得把历史核验当本次新验证。\n", encoding="utf-8")
         assert sha(MONTH / f"{slug}.md") == baseline[slug]["research_longform_sha256"]
         current_hash = hashlib.sha256(json.dumps(
@@ -494,6 +591,7 @@ def build():
         assert current_hash == baseline[slug]["source_text_hash"], slug
         results[slug] = render(source, slug, source_map)
         results[slug]["guide_characters"] = len(guide)
+        results[slug]["worked_example_characters"] = len(example)
         results[slug]["research_longform_unchanged"] = True
     save_json(WORK / "build-results.json", results)
     print(json.dumps(results, ensure_ascii=False, indent=2))

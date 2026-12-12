@@ -1975,6 +1975,13 @@
     ]
   },
   "git_delivery": {
-    "status": "pending_commit_and_push"
+    "status": "content_commit_pushed_and_remote_verified",
+    "content_commit": "3238fba0d2180e7149a82f01886e25f5f3c02ca8",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "branch": "main",
+    "push_exit_code": 0,
+    "verified_remote_content_head": "3238fba0d2180e7149a82f01886e25f5f3c02ca8",
+    "verification_method": "git ls-remote origin refs/heads/main matched the local content commit after successful push",
+    "audit_record": "The verified content delivery is recorded in a follow-up audit commit; that commit does not embed its own hash."
   }
 }

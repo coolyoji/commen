@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-14",
+  "processed_at": "2026-12-15T03:44:52.777429+08:00",
+  "workflow": {
+    "effort": "balanced/lite",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary_synthesis",
+    "review_status": "no completed independent idea review",
+    "gpu_started": false,
+    "pilots": "all unrun",
+    "deviations": "Local synthesis only; independent multi-model brainstorm/reviewer and GPU pilots not performed. No verified novelty or experiment result claimed."
+  },
+  "retrieval": {
+    "priority": "Zotero read-only/local first, official arXiv metadata/full HTML; deep PDF only",
+    "orientation": {
+      "repository": "D:\\CV-Literature\\commen",
+      "zotero_database": "C:\\Users\\华硕\\Zotero\\zotero.sqlite",
+      "zotero_search_matches": {
+        "922": {
+          "title": "Amodal Completion and Size Constancy in Natural Scenes",
+          "url": "https://doi.org/10.1109/ICCV.2015.23"
+        },
+        "923": {
+          "title": "Amodal Instance Segmentation",
+          "url": "https://doi.org/10.1007/978-3-319-46475-6_42"
+        },
+        "924": {
+          "title": "Semantic Amodal Segmentation",
+          "url": "https://doi.org/10.1109/CVPR.2017.320"
+        },
+        "925": {
+          "title": "Amodal Instance Segmentation With KINS Dataset",
+          "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Qi_Amodal_Instance_Segmentation_With_KINS_Dataset_CVPR_2019_paper.html"
+        },
+        "927": {
+          "title": "Amodal Panoptic Segmentation",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Mohan_Amodal_Panoptic_Segmentation_CVPR_2022_paper.html"
+        },
+        "929": {
+          "title": "Coarse-to-Fine Amodal Segmentation with Shape Prior",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Gao_Coarse-to-Fine_Amodal_Segmentation_with_Shape_Prior_ICCV_2023_paper.html"
+        },
+        "932": {
+          "title": "Amodal Ground Truth and Completion in the Wild",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Zhan_Amodal_Ground_Truth_and_Completion_in_the_Wild_CVPR_2024_paper.html"
+        },
+        "933": {
+          "title": "Towards Efficient Foundation Model for Zero-shot Amodal Segmentation",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Towards_Efficient_Foundation_Model_for_Zero-shot_Amodal_Segmentation_CVPR_2025_paper.html"
+        },
+        "934": {
+          "title": "Using Diffusion Priors for Video Amodal Segmentation",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Using_Diffusion_Priors_for_Video_Amodal_Segmentation_CVPR_2025_paper.html"
+        },
+        "901": {
+          "title": "Open-World Amodal Appearance Completion",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Ao_Open-World_Amodal_Appearance_Completion_CVPR_2025_paper.html"
+        },
+        "935": {
+          "title": "TACO: Taming Diffusion for in-the-wild Video Amodal Completion",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lu_TACO_Taming_Diffusion_for_in-the-wild_Video_Amodal_Completion_ICCV_2025_paper.html"
+        },
+        "936": {
+          "title": "PHAC: Promptable Human Amodal Completion",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Noh_PHAC_Promptable_Human_Amodal_Completion_CVPR_2026_paper.pdf"
+        },
+        "937": {
+          "title": "Image Guides Images: Consistent Video Amodal Completion with Rectified In-Context Exemplar Guidance",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kong_Image_Guides_Images_Consistent_Video_Amodal_Completion_with_Rectified_In-Context_CVPR_2026_paper.pdf"
+        },
+        "967": {
+          "title": "Amodal Completion via Progressive Mixed Context Diffusion",
+          "url": "https://ieeexplore.ieee.org/document/10656240/"
+        },
+        "1003": {
+          "title": "Integrating Multimodal Large Language Model Knowledge into Amodal Completion",
+          "url": "http://arxiv.org/abs/2603.28333",
+          "archiveID": "arXiv:2603.28333"
+        },
+        "1007": {
+          "title": "pix2gestalt: Amodal Segmentation by Synthesizing Wholes",
+          "url": "http://arxiv.org/abs/2401.14398",
+          "archiveID": "arXiv:2401.14398"
+        },
+        "1034": {
+          "title": "NOVA3R: Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction",
+          "url": "https://arxiv.org/abs/2603.04179"
+        },
+        "1035": {
+          "title": "Chen et al. - 2026 - NOVA3R Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction.pdf",
+          "url": "https://arxiv.org/pdf/2603.04179"
+        },
+        "1361": {
+          "title": "MUVA: A New Large-Scale Benchmark for Multi-view Amodal Instance Segmentation in the Shopping Scenario",
+          "url": "https://ieeexplore.ieee.org/document/10376771/"
+        },
+        "1363": {
+          "title": "Amodal Depth Anything: Amodal Depth Estimation in the Wild",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.html"
+        },
+        "1364": {
+          "title": "Li et al. - 2025 - Amodal Depth Anything.pdf",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.pdf"
+        },
+        "1374": {
+          "title": "OccJEPA: Occlusion as Masking for Amodal Video Segmentation",
+          "archiveID": "2610.29061",
+          "url": "https://arxiv.org/abs/2610.29061"
+        },
+        "1376": {
+          "title": "RelaxFlow: Text-Driven Amodal 3D Generation",
+          "archiveID": "2603.05425",
+          "url": "https://arxiv.org/abs/2603.05425"
+        },
+        "1681": {
+          "title": "Tuning-Free Amodal Segmentation via the Occlusion-Free Bias of Inpainting Models",
+          "url": "https://arxiv.org/abs/2503.18947",
+          "archiveID": "2503.18947"
+        },
+        "1797": {
+          "title": "Amodal3R: Amodal 3D Reconstruction from Occluded 2D Images",
+          "url": "http://arxiv.org/abs/2503.13439",
+          "archiveID": "arXiv:2503.13439"
+        },
+        "1816": {
+          "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
+          "archiveID": "2605.18655",
+          "url": "https://arxiv.org/abs/2605.18655"
+        },
+        "1818": {
+          "title": "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair",
+          "archiveID": "2612.10420",
+          "url": "https://arxiv.org/abs/2612.10420"
+        }
+      },
+      "standard_local_libraries": {},
+      "note": "Zotero read-only metadata searched; no standard papers/literature collection found; no connector exposed.",
+      "arxiv_api": {
+        "status": "failed",
+        "url": "https://export.arxiv.org/api/query?search_query=all:amodal&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending",
+        "error": "The read operation timed out",
+        "fallback": "official abstract and full HTML snapshots"
+      }
+    },
+    "web_tool": "empty web.run payload; saved official HTTPS snapshots used without fabricated web citation IDs",
+    "semantic_scholar": "not final factual evidence",
+    "dedup_key": "canonical arXiv ID",
+    "search_snapshots": [
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\search-active-perception-information-gain.html",
+        "sha256": "79df9f815df4cf03155327d6b8f54839a5b53e000a038f9f57c81030ea784373"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\search-conformal-inverse-problems.html",
+        "sha256": "052ce43e07525742964a81aa6d7e84b69ad974dd25340df673007c546eda309f"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\search-equivariant-symmetry-learning.html",
+        "sha256": "191cb14cd706c9fa8c7d5f273e92680b9730ae13c5098a634fc0fc6b39439566"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\search-missing-not-at-random-imputation.html",
+        "sha256": "5837a213da39a534f039eb779a7956e407f1a7767ef6b4f1bef86df9add5d7bc"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\search-video-memory-tracking.html",
+        "sha256": "af1cc276d39b696a1b4de5fc254c93ae8735e1f4fe4d3521011644fefe0d8280"
+      }
+    ]
+  },
+  "evidence": "research/evidence/2026-12-14/primary-sources.json",
+  "retrieved_candidates": [
+    {
+      "id": "2504.07943",
+      "citation": {
+        "citation_title": [
+          "HoloPart: Generative 3D Part Amodal Segmentation"
+        ],
+        "citation_author": [
+          "Yang, Yunhan",
+          "Guo, Yuan-Chen",
+          "Huang, Yukun",
+          "Zou, Zi-Xin",
+          "Yu, Zhipeng",
+          "Li, Yangguang",
+          "Cao, Yan-Pei",
+          "Liu, Xihui"
+        ],
+        "citation_date": [
+          "2025/04/10"
+        ],
+        "citation_online_date": [
+          "2025/04/10"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2504.07943"
+        ],
+        "citation_arxiv_id": [
+          "2504.07943"
+        ],
+        "citation_abstract": [
+          "3D part amodal segmentation--decomposing a 3D shape into complete, semantically meaningful parts, even when occluded--is a challenging but crucial task for 3D content creation and understanding. Existing 3D part segmentation methods only identify visible surface patches, limiting their utility. Inspired by 2D amodal segmentation, we introduce this novel task to the 3D domain and propose a practical, two-stage approach, addressing the key challenges of inferring occluded 3D geometry, maintaining global shape consistency, and handling diverse shapes with limited training data. First, we leverage existing 3D part segmentation to obtain initial, incomplete part segments. Second, we introduce HoloPart, a novel diffusion-based model, to complete these segments into full 3D parts. HoloPart utilizes a specialized architecture with local attention to capture fine-grained part geometry and global shape context attention to ensure overall shape consistency. We introduce new benchmarks based on the ABO and PartObjaverse-Tiny datasets and demonstrate that HoloPart significantly outperforms state-of-the-art shape completion methods. By incorporating HoloPart with existing segmentation techniques, we achieve promising results on 3D part amodal segmentation, opening new avenues for applications in geometry editing, animation, and material assignment."
+        ]
+      },
+      "history": "Submission history From: Yunhan Yang [ view email ] [v1] Thu, 10 Apr 2025 17:53:31 UTC (19,708 KB)",
+      "html_url": "https://arxiv.org/html/2504.07943v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2611.36912",
+      "citation": {
+        "citation_title": [
+          "Symmetry Slippage in Equivariant ML: Creation, Computation, and Corrections"
+        ],
+        "citation_author": [
+          "Hume, Jacob",
+          "Bamberger, Jacob",
+          "Bronstein, Michael"
+        ],
+        "citation_date": [
+          "2026/11/27"
+        ],
+        "citation_online_date": [
+          "2026/11/27"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.36912"
+        ],
+        "citation_arxiv_id": [
+          "2611.36912"
+        ],
+        "citation_abstract": [
+          "Symmetry-based inductive biases are prevalent throughout machine learning for science and beyond. Often, the symmetries realized by an architecture differ from those prescribed. This mismatch can occur in two ways: when prescribed symmetries are not realized (under-equivariance) and when non-prescribed symmetries are realized; we call this symmetry slippage. Although famous examples of symmetry slippage abound, a systematic study of its origin, estimation, and corrections has yet to exist. This work aims to initiate such a study. We formulate symmetry slippage in terms of subarchitectural decompositions, and use this framing to identify three common mechanisms by which contemporary techniques can unintentionally create it. These creation mechanisms recover the familiar examples, theoretically ground popular heuristics, and identify symmetry slippage across nine active research areas. While we find that guaranteeing an absence of symmetry slippage is hard in general, we prove conditions under which our decomposition framing is exact. We use this result to exactly compute, for the first time, the realized symmetries of a classical family subsuming e.g. convolutional architectures. Finally, we study grippage encodings (GEs), simple symmetry-correcting features that restore expressivity. We find that GEs improve empirical performance across our nine case studies."
+        ]
+      },
+      "history": "Submission history From: Jacob Hume [ view email ] [v1] Fri, 27 Nov 2026 05:20:31 UTC (2,000 KB)",
+      "html_url": "https://arxiv.org/html/2611.36912v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2612.05289",
+      "citation": {
+        "citation_title": [
+          "Act like Humans: Building Proactive Response Ability of Video Multimodal Large Language Models via Training-free Information Estimation"
+        ],
+        "citation_author": [
+          "Lai, Bokai",
+          "Liu, Yuqi",
+          "Zeng, Jiahao",
+          "Wu, Qiong",
+          "Peng, Jun",
+          "Chang, Chao",
+          "Zhou, Yiyi"
+        ],
+        "citation_date": [
+          "2026/12/03"
+        ],
+        "citation_online_date": [
+          "2026/12/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.05289"
+        ],
+        "citation_arxiv_id": [
+          "2612.05289"
+        ],
+        "citation_abstract": [
+          "How to make multimodal large language models (MLLMs) act like humans in online video interaction remains a daunting challenge, primarily due to their lack of proactive response capability. In this paper, we propose a novel and plug-and-play approach for MLLMs, termed Cumulative Information based Active response (CIAct). Motivated by human behaviors, CIAct formulates it as a problem of cumulative information estimation, i.e., allowing the MLLM to respond to questions when it feels that sufficient relevant information has been accumulated. This definition not only allows CIAct to leverage existing lightweight vision-language models to help perceive query-related information, but also avoids the expensive MLLM-based video watching and dedicated SFT tuning. Moreover, CIAct is also equipped with a carefully designed memory replay scheme, helping it to cope with different online QA tasks efficiently, such as backward tracing, real-time perception, and forward active responding. To validate CIAct, we apply it to two representative offline MLLMs and compare it with a set of proactive response models and methods on both online and offline benchmarks. The experimental results not only show that it outperforms existing methods on streaming benchmarks, e.g., +4.04% on OVO-Bench, but also confirm its great benefits for existing offline MLLMs. For instance, CIAct helps LLaVA-OneVision save about 27% of video-watching time on LVBench while obtaining a +1.3% performance gain."
+        ]
+      },
+      "history": "Submission history From: Bokai Lai [ view email ] [v1] Thu, 3 Dec 2026 09:06:02 UTC (6,288 KB)",
+      "html_url": "https://arxiv.org/html/2612.05289v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2605.20566",
+      "citation": {
+        "citation_title": [
+          "Conflict-Aware Active Perception and Control in 3D Gaussian Splatting Fields via Control Barrier Functions"
+        ],
+        "citation_author": [
+          "Khass, Amirhossein Mollaei",
+          "Cosse, Athanasios",
+          "Pandey, Vivek",
+          "Motee, Nader"
+        ],
+        "citation_date": [
+          "2026/05/19"
+        ],
+        "citation_online_date": [
+          "2026/05/19"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2605.20566"
+        ],
+        "citation_arxiv_id": [
+          "2605.20566"
+        ],
+        "citation_abstract": [
+          "Active perception in uncertain environments requires robots to navigate safely while acquiring informative observations to reduce map uncertainty. These objectives inherently conflict, as informative viewpoints often lie near uncertain regions with higher collision risk. To address this challenge, we develop a conflict-aware active perception and control framework for robotic systems operating in environments represented by 3D Gaussian Splatting (3DGS). Safety is enforced using a Control Barrier Function (CBF) derived from an Average Value-at-Risk AV@R collision-risk metric that accounts for geometric uncertainty and guarantees forward invariance of a safe set. To improve perception, we propose a risk-aware Expected Information Gain (EIG) formulation for selecting the next-best-view and introduce perception barrier functions that align the camera orientation with the local information-ascent direction. To obtain a tractable formulation for these conflicting safety and perception objectives, we propose a unified safety-critical, perception-aware quadratic program that enforces safety as a hard constraint while relaxing perception constraints through slack variables. Simulation results demonstrate that the proposed method improves both safety and information acquisition compared to existing 3DGS-based approaches."
+        ]
+      },
+      "history": "Submission history From: Amirhossein Mollaei Khass [ view email ] [v1] Tue, 19 May 2026 23:51:23 UTC (1,622 KB)",
+      "html_url": "https://arxiv.org/html/2605.20566v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2611.05202",
+      "citation": {
+        "citation_title": [
+          "Empirical Bayes Flow Matching for Continuous Cryo-EM Heterogeneity"
+        ],
+        "citation_author": [
+          "Aibinder, Daniel",
+          "Haider, Azmi",
+          "Rosenbaum, Dan"
+        ],
+        "citation_date": [
+          "2026/11/03"
+        ],
+        "citation_online_date": [
+          "2026/11/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.05202"
+        ],
+        "citation_arxiv_id": [
+          "2611.05202"
+        ],
+        "citation_abstract": [
+          "We address the problem of learning generative priors over high-dimensional latent variables from indirect, noisy observations, with a focus on continuous heterogeneity in cryo-electron microscopy (cryo-EM). In this setting, 3D atomic structures $x \\in \\mathbb{R}^{3N_a}$ are never directly observed and must be inferred from 2D projection images $y$ generated by a complex, non-linear forward operator. We propose Empirical Bayes Flow Matching (EB-FM), a method that learns a flow matching prior $p_\\theta(x)$ directly from observations using a Monte Carlo stochastic approximation Expectation-Maximization framework. EB-FM alternates between an E-step that performs approximate posterior sampling from $p_\\theta(x \\mid y)$ via guided flow-based generation while maintaining persistent latent estimates through stochastic approximation, and an M-step that updates the flow model using these stabilized latent variables as training targets. This approach eliminates the need for pretraining on clean data and naturally accommodates non-linear forward models. We validate our method on controlled inverse problems using two-moons and MNIST data, and demonstrate its effectiveness on simulated cryo-EM data with known poses, showing that EB-FM can recover continuous distributions of protein conformations directly in atomic-coordinate space."
+        ]
+      },
+      "history": "Submission history From: Daniel Aibinder [ view email ] [v1] Tue, 3 Nov 2026 16:51:30 UTC (4,789 KB)",
+      "html_url": "https://arxiv.org/html/2611.05202v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2612.15781",
+      "citation": {
+        "citation_title": [
+          "Longitudinal Prediction-Powered Inference"
+        ],
+        "citation_author": [
+          "Li, Kexin",
+          "Chen, Xingran",
+          "Wu, Zhenke"
+        ],
+        "citation_date": [
+          "2026/12/09"
+        ],
+        "citation_online_date": [
+          "2026/12/09"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.15781"
+        ],
+        "citation_arxiv_id": [
+          "2612.15781"
+        ],
+        "citation_abstract": [
+          "Machine learning models trained on external data increasingly impute intermittently missing longitudinal outcomes. Treating predictions of unknown quality as observed outcomes can invalidate inference. Existing prediction-based methods, designed to gain precision from predictions while preserving validity, treat visits or subjects as units of analysis: the first ignores within-subject dependence and history-dependent missingness; the second relies on complete trajectories. We turn this dichotomy into a spectrum. Under sequential missingness at random, we exploit visit-set additivity in general Z-estimation, keeping subjects as independent units but weighting data and using predictions on visit sets. At one end, single-visit analysis, when feasible, uses every observed outcome; at the other, whole-trajectory analysis recovers existing subject-level methods. We show that weights formed from products of per-visit observation probabilities along the realized history recover full-data expectations, so incomplete trajectories contribute. Prediction contrasts, centered for any prediction quality, augment a prediction-free base estimator. The resulting estimator is asymptotically normal and, with optimal augmentation, never less efficient than the base estimator. We provide its augmented inverse-probability-weighted representation and a doubly robust extension. Simulations show near-nominal coverage and shorter intervals with better predictions and finer visit sets. An application examines depressive symptom changes in US first-year physicians."
+        ]
+      },
+      "history": "Submission history From: Kexin Li [ view email ] [v1] Wed, 9 Dec 2026 20:55:11 UTC (513 KB)",
+      "html_url": "https://arxiv.org/html/2612.15781v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    }
+  ],
+  "candidates": [
+    {
+      "paper": "arxiv:2504.07943",
+      "dedup_key": "arxiv:2504.07943:1",
+      "title": "先判定错误发生在生成还是提取盒",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2504.07943",
+      "dedup_key": "arxiv:2504.07943:2",
+      "title": "同观测双GT揭露单候选的不可辨识性",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2504.07943",
+      "dedup_key": "arxiv:2504.07943:3",
+      "title": "三态可见性条件的部件级真实RGB-D补全",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.36912",
+      "dedup_key": "arxiv:2611.36912:1",
+      "title": "先测归一化是否抹掉隐藏接口线索",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.36912",
+      "dedup_key": "arxiv:2611.36912:2",
+      "title": "把未知多解和编码碰撞分开",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.36912",
+      "dedup_key": "arxiv:2611.36912:3",
+      "title": "部件根与尺度保真条件",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05289",
+      "dedup_key": "arxiv:2612.05289:1",
+      "title": "相关性累计究竟是不是新增信息",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05289",
+      "dedup_key": "arxiv:2612.05289:2",
+      "title": "错误记忆的身份交换",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.05289",
+      "dedup_key": "arxiv:2612.05289:3",
+      "title": "用候选排除率调度补全",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.20566",
+      "dedup_key": "arxiv:2605.20566:1",
+      "title": "splat协方差是不是物理风险",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.20566",
+      "dedup_key": "arxiv:2605.20566:2",
+      "title": "不可达判别视角的诚实停止",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.20566",
+      "dedup_key": "arxiv:2605.20566:3",
+      "title": "安全约束内优先区分隐藏候选",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.05202",
+      "dedup_key": "arxiv:2611.05202:1",
+      "title": "一个持久均值何时不再代表合法形状",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.05202",
+      "dedup_key": "arxiv:2611.05202:2",
+      "title": "错相机下低残差是否更快强化假形状",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.05202",
+      "dedup_key": "arxiv:2611.05202:3",
+      "title": "由独立新视角更新完整部件多模式状态",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.15781",
+      "dedup_key": "arxiv:2612.15781:1",
+      "title": "真实遮挡审计是否满足MAR",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.15781",
+      "dedup_key": "arxiv:2612.15781:2",
+      "title": "相同补全输出怎样因帧伪独立变得过度自信",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.15781",
+      "dedup_key": "arxiv:2612.15781:3",
+      "title": "固定扫描预算的隐藏几何群体审计",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    }
+  ],
+  "candidate_count": 18,
+  "selected_count": 18,
+  "objective_gate": "Retained as unvalidated proposals; no GPU pilot, outcome ranking or accepted contribution"
+}

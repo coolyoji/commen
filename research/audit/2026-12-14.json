@@ -1,0 +1,1054 @@
+{
+  "date": "2026-12-14",
+  "processed_at": "2026-12-15T03:44:52.777429+08:00",
+  "repository": "D:\\CV-Literature\\commen",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "date_attribution": "Late delivery of the December 14 Shanghai 22:00 scheduled batch; no backfill of December 10-13.",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "year_filter": {
+    "minimum": 2025,
+    "maximum": 2026,
+    "basis": "earliest verified official arXiv release",
+    "all_selected_pass": true
+  },
+  "paperforge": {
+    "twelve_part_notes": true,
+    "deep_diagnostic_cards": 6
+  },
+  "aris": {
+    "path": "research/aris/2026-12-14.json",
+    "entries": 6,
+    "ideas_per_entry": 3,
+    "gpu_started": false,
+    "status": "primary synthesis; independent idea review not completed",
+    "novelty": "unconfirmed",
+    "trace": "research/aris/2026-12-14-trace.json"
+  },
+  "nature_reader": {
+    "path": "docs/md/longform/2026-12/holopart-reader/paper.md",
+    "html": "docs/html/longform/2026-12/holopart-reader.html",
+    "source_format": "pdf-text",
+    "pages": 18,
+    "equations": 7,
+    "figures": 15,
+    "tables": 4,
+    "reader_mode": "CC BY 4.0 original and paragraph-aligned Chinese translation; separate teaching notes",
+    "missing_body_pages": [],
+    "bibliography": "pp9-11 source PDF navigation, not reprinted",
+    "license": "CC BY 4.0, author/source attribution retained",
+    "math_validation": "strict validator passed",
+    "visual_audit": "all 19 crops inspected; desktop/mobile key views inspected",
+    "limitations": "Source t interval, DiT/UNet, CFG7/7.5, Table2/3 protocol and omitted success rows unresolved; not replicated",
+    "source_map_blocks": 108,
+    "prose_and_caption_blocks": 79,
+    "bilingual_headings": 22,
+    "rendered_bilingual_pairs": 101,
+    "reader_characters": 70136,
+    "longform_characters": 11716,
+    "corrections": [
+      "Rendered nearby teaching Markdown as real headings and paragraphs",
+      "Wrapped long equations for mobile and retained original expressions",
+      "Expanded clipped figure margins and visually inspected all 19 crops",
+      "Separated Figure 2 drawn paths from the training path reconstructed from caption/equation 7",
+      "Corrected Figure 6 labels to a/b/c; animation video remains unverified",
+      "Corrected Figure 9 to filtered mesh examples rather than a distribution plot",
+      "Added matched-budget and success-conditioned-metric limitations"
+    ]
+  },
+  "zotero": {
+    "status": "verified",
+    "closed_before_backup_and_import": true,
+    "backup_method": "SQLite Connection.backup; quick_check and foreign keys verified before mutation",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-14\\backups\\zotero.pre-HoloPart-20261214T191455Z.sqlite",
+    "backup_sha256": "a7cbd18a42d6459137ffbe257bffa5b8de5c67edc43510fa75aef081f9ec3449",
+    "collection": "每日精读论文/2026/12",
+    "collection_id": 27,
+    "top_level_item_id": 1820,
+    "item_key": "H7J48MF2",
+    "attachment_id": 1821,
+    "attachment_key": "5HE5D7K4",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\5HE5D7K4\\Yang et al. - 2025 - HoloPart.pdf",
+    "download_sha256": "08b055124c1f9799703a52a3f019d79e033c2a4568388e4cee948c80ee1844dc",
+    "storage_sha256": "08b055124c1f9799703a52a3f019d79e033c2a4568388e4cee948c80ee1844dc",
+    "independent_download_sha256": "08b055124c1f9799703a52a3f019d79e033c2a4568388e4cee948c80ee1844dc",
+    "creators": [
+      "Yang, Yunhan",
+      "Guo, Yuan-Chen",
+      "Huang, Yukun",
+      "Zou, Zi-Xin",
+      "Yu, Zhipeng",
+      "Li, Yangguang",
+      "Cao, Yan-Pei",
+      "Liu, Xihui"
+    ],
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "source_content": "six primary full HTML snapshots; deep 18-page PDF",
+  "evidence": "research/evidence/2026-12-14/primary-sources.json",
+  "code_evidence": {
+    "repository": "https://github.com/VAST-AI-Research/HoloPart",
+    "revision": "48dd632c9a7412e6688573bb4f153e0ade7e7325",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "3db49cf6018500134778302389dc3bd0408fba61292cc60ba157f2bd8550a728"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "0fc2acd0176b345d3da59f466861ad09b78698de4200739aeaa2ffc9ae7a6842"
+      },
+      {
+        "path": "holopart/inference_utils.py",
+        "sha256": "01941748670bab9a655ddbd7daed91f8a41df3e0dece70bbd7ca8e07e636bbeb"
+      },
+      {
+        "path": "holopart/models/attention_processor.py",
+        "sha256": "4f68e021b51f36eda087e3c70b95c99d3e3ea1505876a48c896a7ef22700edb6"
+      },
+      {
+        "path": "holopart/models/autoencoders/__init__.py",
+        "sha256": "9b698430cfcbe6389bc751d743578a87579cc97c8ac4effd5e062726e8e45087"
+      },
+      {
+        "path": "holopart/models/autoencoders/autoencoder_kl_triposg.py",
+        "sha256": "d413b987836db1cedff656dcf585efa18021b6b5f9fd502c500af71b70883ddb"
+      },
+      {
+        "path": "holopart/models/autoencoders/vae.py",
+        "sha256": "8b303d1d283a2a16fab8a2c29424b239783dbbadd1193e51066fbc7c47e74eb4"
+      },
+      {
+        "path": "holopart/models/embeddings.py",
+        "sha256": "fd5ef3792bf1620b0f41a0001e229f39eb91f6d7ea3b4a25a828e5c9e004e343"
+      },
+      {
+        "path": "holopart/models/part_encoders.py",
+        "sha256": "f477fd27b6155033b05886c02afe7ad2dc22d4b48dbef6ea16f078e74e022abc"
+      },
+      {
+        "path": "holopart/models/transformers/__init__.py",
+        "sha256": "eefada69afd3376d631cded7b44a40c1c5861737a0c227843ec3c77115ab4ba1"
+      },
+      {
+        "path": "holopart/models/transformers/modeling_outputs.py",
+        "sha256": "a73a4375f2341af4a3cbfddb67204bae81ebd53e6e8f4f951064879bbc68eee4"
+      },
+      {
+        "path": "holopart/models/transformers/triposg_transformer.py",
+        "sha256": "15102725f828302e68e6ed8877c8ff789b811903a5aafbb594aad02c932bd671"
+      },
+      {
+        "path": "holopart/pipelines/pipeline_holopart.py",
+        "sha256": "76a731ef6dac6fce68942689d01d78f70375d56dc7066cc33d3f07cac618541c"
+      },
+      {
+        "path": "holopart/pipelines/pipeline_holopart_output.py",
+        "sha256": "14bddc2002caa2254b174bd49184f46b855db4c877651a0d07f61416fbf4af5c"
+      }
+    ],
+    "status": "Public author repository pinned; selected source inspected; dependencies/weights/execution unverified",
+    "executed": false
+  },
+  "files_written": [
+    "docs/md/2026-12-14.md",
+    "docs/html/2026-12-14.html",
+    "docs/md/longform/2026-12/holopart.md",
+    "docs/html/longform/2026-12/holopart.html",
+    "docs/html/longform/2026-12/holopart-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-14.json",
+    "research/selection-log/2026-12-14.json",
+    "research/aris/2026-12-14.json",
+    "research/aris/2026-12-14-trace.json",
+    "research/audit/2026-12-14.json",
+    "research/evidence/2026-12-14/primary-sources.json",
+    "docs/md/longform/2026-12/holopart-reader/assets/F001.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F002.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F003.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F004.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F005.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F006.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F007.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F008.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F009.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F010.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F011.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F012.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F013.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F014.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/F015.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/T001.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/T002.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/T003.png",
+    "docs/md/longform/2026-12/holopart-reader/assets/T004.png",
+    "docs/md/longform/2026-12/holopart-reader/paper.md",
+    "docs/md/longform/2026-12/holopart-reader/source_map.json",
+    "docs/md/longform/2026-12/holopart-reader/translation_notes.md"
+  ],
+  "validation": {
+    "status": "passed",
+    "date": "2026-12-14",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "first_release_years": [
+      2025,
+      2026,
+      2026,
+      2026,
+      2026,
+      2026
+    ],
+    "official_metadata_rechecks": [
+      {
+        "id": "arxiv:2504.07943",
+        "snapshot_history": "verified",
+        "fresh_metadata": "verified",
+        "http_status": 200,
+        "abstract_sha256": "49de7f230753592b3d1a8325a63fb856e3e49451f2f6d1ab0d1b5d780ed00362"
+      },
+      {
+        "id": "arxiv:2611.36912",
+        "snapshot_history": "verified",
+        "fresh_metadata": "verified",
+        "http_status": 200,
+        "abstract_sha256": "4eacb780ffe307f30b8be1e9c20f9a9ee7f6b4e9313492819e496df004b9c57f"
+      },
+      {
+        "id": "arxiv:2612.05289",
+        "snapshot_history": "verified",
+        "fresh_metadata": "verified",
+        "http_status": 200,
+        "abstract_sha256": "c1ee1e7ef58fc9dbc4fc90725bd6d544f03cc84d5308f31311fa4ce5273db105"
+      },
+      {
+        "id": "arxiv:2605.20566",
+        "snapshot_history": "verified",
+        "fresh_metadata": "verified",
+        "http_status": 200,
+        "abstract_sha256": "eab0e1a5ca3bf2cba4ab97d58c98a079c7632e48f576dcffba0d9397b207ca60"
+      },
+      {
+        "id": "arxiv:2611.05202",
+        "snapshot_history": "verified",
+        "fresh_metadata": "verified",
+        "http_status": 200,
+        "abstract_sha256": "01a972af8d70ef869515a59e5d70c28693ceb75213da04dc767e5195c426f753"
+      },
+      {
+        "id": "arxiv:2612.15781",
+        "snapshot_history": "verified",
+        "fresh_metadata": "verified",
+        "http_status": 200,
+        "abstract_sha256": "d65a170c22f3be3e6971ad5742e4e09ea91ac9b7ca0d0db7629bf6c8c8748911"
+      }
+    ],
+    "analysis_sections": 72,
+    "ideas": 18,
+    "ideas_status": "all unrun; no independent review; novelty unconfirmed",
+    "diagnostic_cards": 6,
+    "json_files_parsed": 14,
+    "local_html_links_checked": 112,
+    "html_tables": 37,
+    "archive_other_dates": "unchanged",
+    "selected_cross_day_duplicates": 0,
+    "source_map_blocks": 108,
+    "source_prose_and_captions": 79,
+    "source_headings": 22,
+    "reader_pages": 18,
+    "reader_equations": 7,
+    "reader_figures": 15,
+    "reader_tables": 4,
+    "reader_math": "strict validator passed",
+    "reader_viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "reader_interactions": "language toggles, zoom/native-size/close, anchors and nearby Markdown passed",
+    "reader_actual_navigation": "clicked desktop/mobile contents links; mobile menu collapse and table horizontal scroll passed",
+    "reader_visuals": "all 19 crops inspected; desktop/mobile key views inspected",
+    "daily_longform_viewports": "360/1440; images/math/overflow checks passed",
+    "download_storage_hash_match": true,
+    "zotero_authors": 8,
+    "zotero_parent_attachment_collection": "verified; read-only recheck",
+    "pre_import_backup": "hash/integrity/foreign keys/imported-item absence verified",
+    "browse_pdfs_downloaded": 0,
+    "gpu_started": false,
+    "code": {
+      "revision": "48dd632c9a7412e6688573bb4f153e0ade7e7325",
+      "selected_file_hashes": 14,
+      "executed": false
+    }
+  },
+  "git": {
+    "status": "pending_commit_and_push",
+    "remote": "https://github.com/coolyoji/commen.git"
+  },
+  "completion_status": "validated_pending_commit_and_push",
+  "finalized_at": "2026-12-15T03:54:35.040867+08:00",
+  "delivery_date": "2026-12-15",
+  "delivery_scope": {
+    "scheduled_batch": "2026-12-14",
+    "deep_paper": "HoloPart: Generative 3D Part Amodal Segmentation",
+    "rewritten_reader": "docs/html/longform/2026-12/holopart-reader.html",
+    "prior_reader_revisions": "December 6-9 revisions are earlier deliveries, not claimed in this batch",
+    "backfill": "No December 10-13 backfill"
+  },
+  "browser_evidence": {
+    "reader": [
+      {
+        "width": 360,
+        "documentWidth": 360,
+        "pairs": 101,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F009.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F011.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F012.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F013.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F014.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F015.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 102,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "lessons": [
+          {
+            "text": "带读图2：先找证据从哪里进，再看监督从哪里来\n\n先看左边输入：整体物体与颜色mask共同进入context路径；颜色表示哪一片是当前部件，不是深度、不确定度或碰撞热图。沿上方箭头，目标残片的query",
+            "headings": 1
+          },
+          {
+            "text": "式1—2为什么先压缩再查询\n\n点云顶点数量会变，直接让生成器输出固定长三角网格很难；VAE先把完整形状压成固定数量token。式1中FPS选分散query位置，全点云提供key/value。query",
+            "headings": 1
+          },
+          {
+            "text": "就着式3—4手算：网络预测的是速度，不是最终网格\n\n直线路径从干净潜码z0到噪声ε，求时间导数就得到ε−z0，因此训练目标不需要凭空发明。先按归一化时间演示：一个潜坐标z0=2、ε=−1、t=.4，则",
+            "headings": 1
+          },
+          {
+            "text": "式5—7：两路条件改变哪一部分，没改变哪一部分\n\n式5中M与整体点X拼接：让网络不仅知道“有一张椅子”，还知道“现在补左前腿”。query来自目标残片S0，避免把整体所有点无区别压到一个向量。式6让相",
+            "headings": 1
+          },
+          {
+            "text": "监督来自哪里：把“内部不可见”制造成训练对\n\n训练原资产有组件几何，合并后的整体只保留外表面。射线移除不可见面、UDF重网格，再通过最近部件面赋mask，就得到“整体外表面+部件mask→完整部件”配",
+            "headings": 1
+          },
+          {
+            "text": "指标手算：好看的成功样本均值可能隐藏什么\n\n【教学数字】方法A处理10例，只成功2例，成功样本平均CD=.01；B成功10例，平均CD=.03。只看CD会说A更好，但它对八例根本没有结果。原文另报su",
+            "headings": 1
+          },
+          {
+            "text": "表3先读行，再读列，不要只看加粗的3.5\n\n从左到右是scale1.5/3.5/5/7.5。CD为.059/.057/.058/.089，IoU为.590/.618/.614/.514，F为.718/",
+            "headings": 1
+          },
+          {
+            "text": "图7的“细节更多”用了多少表示资源\n\n先比较左侧整物体重建与右侧拆成部件后的细节：一个部件得到与整个物体相同的512个token，细结构有更高局部容量。若一个对象有8个部件，每个512，总计4096个",
+            "headings": 1
+          },
+          {
+            "text": "包围盒1.3倍为什么可能把正确潜场截坏\n\n设残片沿x只观测到[0,1]，中心.5，长度1；1.3倍居中扩张得到[−.15,1.15]。如果隐藏端延伸到1.4，查询域没有覆盖它，marching cub",
+            "headings": 1
+          },
+          {
+            "text": "给你的具体改造：两帧RGB-D下的部分椅子\n\n【研究假设，未运行】输入为两帧已标定RGB-D、同一椅子身份及左前腿残片。先融合实测面，用射线区分surface、已知free-space与unknown",
+            "headings": 1
+          }
+        ],
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "documentWidth": 390,
+        "pairs": 101,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F009.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F011.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F012.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F013.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F014.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F015.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 102,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "lessons": [
+          {
+            "text": "带读图2：先找证据从哪里进，再看监督从哪里来\n\n先看左边输入：整体物体与颜色mask共同进入context路径；颜色表示哪一片是当前部件，不是深度、不确定度或碰撞热图。沿上方箭头，目标残片的query",
+            "headings": 1
+          },
+          {
+            "text": "式1—2为什么先压缩再查询\n\n点云顶点数量会变，直接让生成器输出固定长三角网格很难；VAE先把完整形状压成固定数量token。式1中FPS选分散query位置，全点云提供key/value。query",
+            "headings": 1
+          },
+          {
+            "text": "就着式3—4手算：网络预测的是速度，不是最终网格\n\n直线路径从干净潜码z0到噪声ε，求时间导数就得到ε−z0，因此训练目标不需要凭空发明。先按归一化时间演示：一个潜坐标z0=2、ε=−1、t=.4，则",
+            "headings": 1
+          },
+          {
+            "text": "式5—7：两路条件改变哪一部分，没改变哪一部分\n\n式5中M与整体点X拼接：让网络不仅知道“有一张椅子”，还知道“现在补左前腿”。query来自目标残片S0，避免把整体所有点无区别压到一个向量。式6让相",
+            "headings": 1
+          },
+          {
+            "text": "监督来自哪里：把“内部不可见”制造成训练对\n\n训练原资产有组件几何，合并后的整体只保留外表面。射线移除不可见面、UDF重网格，再通过最近部件面赋mask，就得到“整体外表面+部件mask→完整部件”配",
+            "headings": 1
+          },
+          {
+            "text": "指标手算：好看的成功样本均值可能隐藏什么\n\n【教学数字】方法A处理10例，只成功2例，成功样本平均CD=.01；B成功10例，平均CD=.03。只看CD会说A更好，但它对八例根本没有结果。原文另报su",
+            "headings": 1
+          },
+          {
+            "text": "表3先读行，再读列，不要只看加粗的3.5\n\n从左到右是scale1.5/3.5/5/7.5。CD为.059/.057/.058/.089，IoU为.590/.618/.614/.514，F为.718/",
+            "headings": 1
+          },
+          {
+            "text": "图7的“细节更多”用了多少表示资源\n\n先比较左侧整物体重建与右侧拆成部件后的细节：一个部件得到与整个物体相同的512个token，细结构有更高局部容量。若一个对象有8个部件，每个512，总计4096个",
+            "headings": 1
+          },
+          {
+            "text": "包围盒1.3倍为什么可能把正确潜场截坏\n\n设残片沿x只观测到[0,1]，中心.5，长度1；1.3倍居中扩张得到[−.15,1.15]。如果隐藏端延伸到1.4，查询域没有覆盖它，marching cub",
+            "headings": 1
+          },
+          {
+            "text": "给你的具体改造：两帧RGB-D下的部分椅子\n\n【研究假设，未运行】输入为两帧已标定RGB-D、同一椅子身份及左前腿残片。先融合实测面，用射线区分surface、已知free-space与unknown",
+            "headings": 1
+          }
+        ],
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "errors": []
+      },
+      {
+        "width": 1024,
+        "documentWidth": 1024,
+        "pairs": 101,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F009.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F011.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F012.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F013.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F014.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F015.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 102,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "lessons": [
+          {
+            "text": "带读图2：先找证据从哪里进，再看监督从哪里来\n\n先看左边输入：整体物体与颜色mask共同进入context路径；颜色表示哪一片是当前部件，不是深度、不确定度或碰撞热图。沿上方箭头，目标残片的query",
+            "headings": 1
+          },
+          {
+            "text": "式1—2为什么先压缩再查询\n\n点云顶点数量会变，直接让生成器输出固定长三角网格很难；VAE先把完整形状压成固定数量token。式1中FPS选分散query位置，全点云提供key/value。query",
+            "headings": 1
+          },
+          {
+            "text": "就着式3—4手算：网络预测的是速度，不是最终网格\n\n直线路径从干净潜码z0到噪声ε，求时间导数就得到ε−z0，因此训练目标不需要凭空发明。先按归一化时间演示：一个潜坐标z0=2、ε=−1、t=.4，则",
+            "headings": 1
+          },
+          {
+            "text": "式5—7：两路条件改变哪一部分，没改变哪一部分\n\n式5中M与整体点X拼接：让网络不仅知道“有一张椅子”，还知道“现在补左前腿”。query来自目标残片S0，避免把整体所有点无区别压到一个向量。式6让相",
+            "headings": 1
+          },
+          {
+            "text": "监督来自哪里：把“内部不可见”制造成训练对\n\n训练原资产有组件几何，合并后的整体只保留外表面。射线移除不可见面、UDF重网格，再通过最近部件面赋mask，就得到“整体外表面+部件mask→完整部件”配",
+            "headings": 1
+          },
+          {
+            "text": "指标手算：好看的成功样本均值可能隐藏什么\n\n【教学数字】方法A处理10例，只成功2例，成功样本平均CD=.01；B成功10例，平均CD=.03。只看CD会说A更好，但它对八例根本没有结果。原文另报su",
+            "headings": 1
+          },
+          {
+            "text": "表3先读行，再读列，不要只看加粗的3.5\n\n从左到右是scale1.5/3.5/5/7.5。CD为.059/.057/.058/.089，IoU为.590/.618/.614/.514，F为.718/",
+            "headings": 1
+          },
+          {
+            "text": "图7的“细节更多”用了多少表示资源\n\n先比较左侧整物体重建与右侧拆成部件后的细节：一个部件得到与整个物体相同的512个token，细结构有更高局部容量。若一个对象有8个部件，每个512，总计4096个",
+            "headings": 1
+          },
+          {
+            "text": "包围盒1.3倍为什么可能把正确潜场截坏\n\n设残片沿x只观测到[0,1]，中心.5，长度1；1.3倍居中扩张得到[−.15,1.15]。如果隐藏端延伸到1.4，查询域没有覆盖它，marching cub",
+            "headings": 1
+          },
+          {
+            "text": "给你的具体改造：两帧RGB-D下的部分椅子\n\n【研究假设，未运行】输入为两帧已标定RGB-D、同一椅子身份及左前腿残片。先融合实测面，用射线区分surface、已知free-space与unknown",
+            "headings": 1
+          }
+        ],
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "pairs": 101,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F005.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F007.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F009.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/T004.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F008.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F011.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F012.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F013.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F014.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/holopart-reader/assets/F015.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 102,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "lessons": [
+          {
+            "text": "带读图2：先找证据从哪里进，再看监督从哪里来\n\n先看左边输入：整体物体与颜色mask共同进入context路径；颜色表示哪一片是当前部件，不是深度、不确定度或碰撞热图。沿上方箭头，目标残片的query",
+            "headings": 1
+          },
+          {
+            "text": "式1—2为什么先压缩再查询\n\n点云顶点数量会变，直接让生成器输出固定长三角网格很难；VAE先把完整形状压成固定数量token。式1中FPS选分散query位置，全点云提供key/value。query",
+            "headings": 1
+          },
+          {
+            "text": "就着式3—4手算：网络预测的是速度，不是最终网格\n\n直线路径从干净潜码z0到噪声ε，求时间导数就得到ε−z0，因此训练目标不需要凭空发明。先按归一化时间演示：一个潜坐标z0=2、ε=−1、t=.4，则",
+            "headings": 1
+          },
+          {
+            "text": "式5—7：两路条件改变哪一部分，没改变哪一部分\n\n式5中M与整体点X拼接：让网络不仅知道“有一张椅子”，还知道“现在补左前腿”。query来自目标残片S0，避免把整体所有点无区别压到一个向量。式6让相",
+            "headings": 1
+          },
+          {
+            "text": "监督来自哪里：把“内部不可见”制造成训练对\n\n训练原资产有组件几何，合并后的整体只保留外表面。射线移除不可见面、UDF重网格，再通过最近部件面赋mask，就得到“整体外表面+部件mask→完整部件”配",
+            "headings": 1
+          },
+          {
+            "text": "指标手算：好看的成功样本均值可能隐藏什么\n\n【教学数字】方法A处理10例，只成功2例，成功样本平均CD=.01；B成功10例，平均CD=.03。只看CD会说A更好，但它对八例根本没有结果。原文另报su",
+            "headings": 1
+          },
+          {
+            "text": "表3先读行，再读列，不要只看加粗的3.5\n\n从左到右是scale1.5/3.5/5/7.5。CD为.059/.057/.058/.089，IoU为.590/.618/.614/.514，F为.718/",
+            "headings": 1
+          },
+          {
+            "text": "图7的“细节更多”用了多少表示资源\n\n先比较左侧整物体重建与右侧拆成部件后的细节：一个部件得到与整个物体相同的512个token，细结构有更高局部容量。若一个对象有8个部件，每个512，总计4096个",
+            "headings": 1
+          },
+          {
+            "text": "包围盒1.3倍为什么可能把正确潜场截坏\n\n设残片沿x只观测到[0,1]，中心.5，长度1；1.3倍居中扩张得到[−.15,1.15]。如果隐藏端延伸到1.4，查询域没有覆盖它，marching cub",
+            "headings": 1
+          },
+          {
+            "text": "给你的具体改造：两帧RGB-D下的部分椅子\n\n【研究假设，未运行】输入为两帧已标定RGB-D、同一椅子身份及左前腿残片。先融合实测面，用射线区分surface、已知free-space与unknown",
+            "headings": 1
+          }
+        ],
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "errors": []
+      }
+    ],
+    "daily_and_longform": [
+      {
+        "filename": "docs/html/2026-12-14.html",
+        "width": 360,
+        "documentWidth": 360,
+        "mathNodes": 8,
+        "mathErrors": [],
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "filename": "docs/html/2026-12-14.html",
+        "width": 1440,
+        "documentWidth": 1440,
+        "mathNodes": 8,
+        "mathErrors": [],
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "filename": "docs/html/longform/2026-12/holopart.html",
+        "width": 360,
+        "documentWidth": 360,
+        "mathNodes": 8,
+        "mathErrors": [],
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "filename": "docs/html/longform/2026-12/holopart.html",
+        "width": 1440,
+        "documentWidth": 1440,
+        "mathNodes": 8,
+        "mathErrors": [],
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "actual_interactions": [
+      {
+        "width": 360,
+        "tocHash": "#guide-pipeline",
+        "mobileMenuCollapsed": true,
+        "localTableScroll": "passed",
+        "lessonJump": true
+      },
+      {
+        "width": 1440,
+        "tocHash": "#guide-pipeline",
+        "mobileMenuCollapsed": true,
+        "localTableScroll": "not needed",
+        "lessonJump": true
+      }
+    ],
+    "local_screenshot_directory": ".work-2026-12-14/browser",
+    "local_report_sha256": {
+      "validation.json": "bc3a8a7845e76b475f9340ea10a26f58b50990d0881c2f8a5fc26ad46a783ae7",
+      "browser/validation.json": "cc0d8d348a30db77b59a5ecfc72c50c61a3a43b81663564c39bdba20fda18baa",
+      "browser/archive-validation.json": "8d4ae461824cc5b82344c36a8ba90cff5f4ce0bf2e83ee8656ee7e4ac4800ca9",
+      "browser/interaction-validation.json": "bdb1a710ffeb01623dd5b1cf9fe05fe7c266dc14a150d20d066e3230106f6a90"
+    },
+    "screenshot_sha256": {
+      "daily-1440.png": "b57b3d14c464bff53b29e724fdebf90a518203bc55f131f22b57a2e60ec2747d",
+      "daily-360.png": "22da5b73bf7c193490ac9b76884e02810da3c93b28b2c94be1b66b90c3a0de25",
+      "equation-1024.png": "438f9e50e44dac5d3664ff359ab97d9f61ce7de0995c1252325518be6e866a94",
+      "equation-1440.png": "b9399e0445dcea47ddd9a0e0389d57aaa43b8ba30b19a949db93f4b86f7713e2",
+      "equation-360.png": "fc19b476c9f8009b2d4a0e44ac507b75a7c61dc68236d3682df0951257d1b810",
+      "equation-390.png": "43ea3227cdbe6045eb0b98a6c4c71cb2e668ce2ea214d76be32918f3a847c2a9",
+      "equation-arguments-1024.png": "9c58c1a6c8e40ec3ac9bb4bca3d3bec1346cd7fcf7733a47310f692a433d7ad4",
+      "equation-arguments-1440.png": "a3d07d19d4916006c378758ae7b5a7bd8ea2aacce7d69f99604b8438550aa6b1",
+      "equation-arguments-360.png": "cac340f6ee17391a1391d013409f62583c8b3edd41874c368e6abfcc8ef24bfd",
+      "equation-arguments-390.png": "2a0f821abfdfb4a71fb82a26ba85815f74be18c572d82f84cf555f6e9674d6a6",
+      "figure-1024.png": "9a7c006580049245a23b90acbf07dbc27882c379e6e1f3e5b9febba30025266a",
+      "figure-1440.png": "aeed7b26d5e38cf5ddacc1afd6933020f309ea7c4e5e4917ca3ad54e101eae50",
+      "figure-360.png": "a811dd8d00fe0b1a5bd4f07a18cf8632e4a5b2f7aa7cc80e9564b30368bde7ea",
+      "figure-390.png": "2d7059eb6765547b7decb5f10047aa1c4481acf31992236e4f1e3d2031e3af08",
+      "longform-1440.png": "c06fca6dadee0b458f996dc10667ff5a4b4960688d7ec83ba0eb0dd82ad59bd4",
+      "longform-360.png": "b97f118f985c8310707e22acf9ded5eac3a63aaa376a03c260cebe945ed543a7",
+      "pipeline-1024.png": "18f57c16b071b16723d8450c6f766d03369bb47c609c5d33b03cd9217c44fe42",
+      "pipeline-1440.png": "ea4b3b4a491fa802b8be6a9b59d80590530f616c0762e9d230423b891cfc95e8",
+      "pipeline-360.png": "6df365dbe567ee00b1af7948041d0864972170e4270d4df5627fd9a13cf1707d",
+      "pipeline-390.png": "faed109648b995d9000305d6068acd081ef780e77dd36103047b1ecc36c17a9d",
+      "results-1024.png": "430df48c28afd59923600318d20a0d9d7cec545e092ac239a54604d2ad3f3bc5",
+      "results-1440.png": "ceb7510aac8a70a45bb34c79b1a05b4ff81bb1b32d7f11100beeed86b31c50d5",
+      "results-360.png": "0f459d4c2a1bdf6341832ebacb62738c08ba37cfe2c3ea5a2d4c551401b2855c",
+      "results-390.png": "f6e50cf733c3ae954e1ee566bde9967390e9557db026dad0ab4023941bd85559",
+      "top-1024.png": "55710da29eb09fc66d96739caf396aeda00afe3e7d8f06cd73b43aa6b71db3dd",
+      "top-1440.png": "72bb94cdb48a76dda09444212a6d42a88be61e6435ffab6b67902ebe213d1aa2",
+      "top-360.png": "305d8fad757c0ee8e29e800958be423bec5c164fa6bacea7f61305e851140ded",
+      "top-390.png": "8a50459c96816e641731fd9fead6277e21f8f239754a4a13eabfd99a1887280a",
+      "transfer-1024.png": "869f217d7498c349008b8265eb0efd5fe3f7075bdeabc09054a5cc35a8ac11d7",
+      "transfer-1440.png": "c7854f1e184bd5a6625a26f83a4aec4c4d09a513d3975e46b5618db7d55dbd8d",
+      "transfer-360.png": "8e82dbb8fd299275b523f742ced0706790ae81d7cd3c0f70e1198ea1b296fe52",
+      "transfer-390.png": "c6a6877639cfed38bda4f8c39646955a3be2a26ea289dd1eacf814744bf4856f"
+    },
+    "portability": "Raw screenshots remain in the local working directory; structured browser results are embedded here"
+  },
+  "evidence_boundaries": [
+    "First-release gate uses earliest verified official arXiv history; earlier non-arXiv disclosure and formal venue months remain unconfirmed where stated",
+    "Author experiments and code were not reproduced; no GPU was started",
+    "All 18 ideas and target transfers remain unrun research hypotheses",
+    "Independent idea review and novelty verification were not completed",
+    "Whole-asset part completion does not establish recovery from a single occluded image or discovery of fully hidden parts without a segment",
+    "HoloPart source inconsistencies and missing successful-mesh denominators remain unresolved"
+  ],
+  "artifact_sha256": {
+    "docs/md/2026-12-14.md": "b70945377d7ca235020388b5628b85371f1298aaa4d71fbe1b77531d1f968d0a",
+    "docs/html/2026-12-14.html": "6715aac3ed3184a99da79b50ea53e42e05132b5a067c6c9ac0d47eaca0109853",
+    "docs/md/longform/2026-12/holopart.md": "9f6bd68b0170ee30f01ec2c83b6660c5faf5dcec44b5d992050a2daaa19a54c3",
+    "docs/html/longform/2026-12/holopart.html": "4ed0498a056435de13c3e0545c7674c5140b30798dcdd211616136102c667b46",
+    "docs/html/longform/2026-12/holopart-reader.html": "31b2e5d10bf137ba4b205abe9313628a9880525cefe360daf627a969efb03833",
+    "docs/md/longform/2026-12/index.md": "0b2c80fe3b912abe482c9efdea2a5cf3f15387c2cecd4b7467fa08425c80c1c9",
+    "docs/index.html": "c750d08ad41f0259a6fcebcf2f73aa35cc44d809e5f676eea6361804e1531f7a",
+    "docs/literature.md": "14171054997261e6d3b7d47e8c8356014612f0aa172a4d4dc38b20443bc3c4c9",
+    "data/monthly_deep_reads/2026-12.json": "3890dd3d2ab6521bdfbfb3d19418dc01c3424d59e7112ed4e92ec06cf7e4e719",
+    "data/daily_browse_notes.json": "fc95fbd76d4fc423b8a4dfbabe4f504fbd634bb57275d31f62a022f0a4badbad",
+    "data/daily_deep_read.json": "fd0119a49bac4ff0a99620e89b592311f6bdcea0013a6ddb9fd5074e1c83e352",
+    "data/daily_longform_essays.json": "a66cc1bcb2b0cb0a284b284f46599e63c3c7942ac2f207cf089d99efcc269b28",
+    "data/daily_paper_notes.json": "990a8c03be40fa1df7100b7df00bfaa66c9b8d664c3d2393a0002d9fa1a34779",
+    "data/latest_papers.json": "f3fe45c69ac275ab4e33364fbad9ab8c0e69379003528f8058f196bbdddb219c",
+    "data/feed_history.json": "93ea19fc26053ce51eeec887988166b2fc216ea8dc16524ac09ac7e11e44b7a9",
+    "data/daily_batches/2026-12-14.json": "2ca2d48cb600758afe4e9b93346f3ac7b03cdacb6666290b000ec0e1091fc632",
+    "research/selection-log/2026-12-14.json": "d16047a04c80c13390b510e3b80b30c20b91513e14492ae46d1102f3b42f9b72",
+    "research/aris/2026-12-14.json": "3d313bea6a8054e18dce698a8690506f247c889d6697c9cf4fb2d317af11f696",
+    "research/aris/2026-12-14-trace.json": "88b6ebb5a2850b0d8ac9aba4230203c1e68bf9b3e84ade33b95e65b2f65ba2f0",
+    "research/evidence/2026-12-14/primary-sources.json": "93e909a796eb7f9d2a829cf1bdae84c53b8e5834f96a483648189ecee39cc9b9",
+    "docs/md/longform/2026-12/holopart-reader/assets/F001.png": "fc1e5fa87f942e565d83dc0579ad46a8dced940ea69f49aba6621410cd5d3aaf",
+    "docs/md/longform/2026-12/holopart-reader/assets/F002.png": "967e43db916829455bcb9f5af377821daadf8995386f9bb40228c9160ccab4d5",
+    "docs/md/longform/2026-12/holopart-reader/assets/F003.png": "1f6a450d53930fc73bb13c665074d75a8af9a3e908daf9fc06da289ee1dcb17e",
+    "docs/md/longform/2026-12/holopart-reader/assets/F004.png": "0c8e0f9443ce5c8d31e8efd90d421936783eaa58fa41615a4df8b715164c84db",
+    "docs/md/longform/2026-12/holopart-reader/assets/F005.png": "26b4b5bf17ada9d72ff86bc6508aab04635b3ede4b114cbb3bd2aa5389f006cc",
+    "docs/md/longform/2026-12/holopart-reader/assets/F006.png": "fad70dd1925282694eb7e6169729167cc4d5103f891cf6270d10988b1d9f67ee",
+    "docs/md/longform/2026-12/holopart-reader/assets/F007.png": "76625180024e551b629247e184c94f8fe99d74bc4560e47a394ee91e9c3b030d",
+    "docs/md/longform/2026-12/holopart-reader/assets/F008.png": "e355aab1d72fe4dc92ad9e7de06b12c30930446c15f0d393d120078562bc1fc8",
+    "docs/md/longform/2026-12/holopart-reader/assets/F009.png": "178956ea14334f651100bd2c1e37ef34b5f45a824115dc75dc17b4c5e32143d2",
+    "docs/md/longform/2026-12/holopart-reader/assets/F010.png": "69652d71c6cf8e6ec1828a913bc7b2c74cf73a9ae84072a91843e740fdad1b53",
+    "docs/md/longform/2026-12/holopart-reader/assets/F011.png": "1c54fb9f52cffc446d3049c16192a049a9e6ea482508d67734f8e0f77510c6df",
+    "docs/md/longform/2026-12/holopart-reader/assets/F012.png": "5eb22cbd614054892c8b4a5096a4fd0ba3bd7a804636c77d51979702ac5eba4b",
+    "docs/md/longform/2026-12/holopart-reader/assets/F013.png": "7bd6654c78b139eb8524a2b4f415bdb10ee11f03218cb4ab11305ad127c61f94",
+    "docs/md/longform/2026-12/holopart-reader/assets/F014.png": "b7f8e71790f3c39682347777d6a525dc548649b289337b53438e63327ce592cc",
+    "docs/md/longform/2026-12/holopart-reader/assets/F015.png": "f096f5935d2b76cceab47d45bac6f8d02e0c46c88cdc2a87facdcab1988a28f4",
+    "docs/md/longform/2026-12/holopart-reader/assets/T001.png": "c86e2490f858fbde780d4d309d9610bef44b2ecdaa7e510fe3df6743a2cdbdad",
+    "docs/md/longform/2026-12/holopart-reader/assets/T002.png": "76a0153b8d9dcb4bf87c8c024e939746f2f3a29a95c479934580cd0883efda12",
+    "docs/md/longform/2026-12/holopart-reader/assets/T003.png": "b4115348fc036f4505488f5257b20f93eb6cb5bacbcc86f0f845b632b8b56d47",
+    "docs/md/longform/2026-12/holopart-reader/assets/T004.png": "5be97a27963fd792c1f2b0adee33bb2a9cd4c9fb4a327db1c2d3bb700a0eeb25",
+    "docs/md/longform/2026-12/holopart-reader/paper.md": "3279602471179cd8374d84b80ef079980c2b107acbf220635886a8341e81059b",
+    "docs/md/longform/2026-12/holopart-reader/source_map.json": "611778b8f03106ce60e21490f55b4b19b16d7bb3a715007f6cec121f9b85005c",
+    "docs/md/longform/2026-12/holopart-reader/translation_notes.md": "1b3ab8a1a2772875aba33932e21ebf7457c188aca1b2f6afe3ea6a020fd94847"
+  }
+}

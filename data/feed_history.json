@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T23:23:20.283767+08:00",
+  "updated_at": "2026-12-15T03:44:52.777429+08:00",
   "days": [
     {
       "date": "2026-09-23",
@@ -562,6 +562,26 @@
       "html": "docs/html/2026-12-09.html",
       "aris": "research/aris/2026-12-09.json",
       "selection_log": "research/selection-log/2026-12-09.json"
+    },
+    {
+      "date": "2026-12-14",
+      "deep_read": [
+        "arxiv:2504.07943"
+      ],
+      "browse": [
+        "arxiv:2611.36912",
+        "arxiv:2612.05289",
+        "arxiv:2605.20566",
+        "arxiv:2611.05202",
+        "arxiv:2612.15781"
+      ],
+      "status": "2025_2026_year_gate_passed",
+      "deep_count": 1,
+      "browse_count": 5,
+      "markdown": "docs/md/2026-12-14.md",
+      "html": "docs/html/2026-12-14.html",
+      "aris": "research/aris/2026-12-14.json",
+      "selection_log": "research/selection-log/2026-12-14.json"
     }
   ]
 }

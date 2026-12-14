@@ -1,0 +1,2242 @@
+{
+  "paper": {
+    "title": "HoloPart: Generative 3D Part Amodal Segmentation",
+    "source_type": "pdf",
+    "source_format": "pdf-text",
+    "language": "en",
+    "source_url": "https://arxiv.org/html/2504.07943v1",
+    "source_path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\download-cache\\HoloPart-2504.07943v1.pdf",
+    "sha256": "08b055124c1f9799703a52a3f019d79e033c2a4568388e4cee948c80ee1844dc",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "reader_mode": "paragraph-aligned original and Chinese translation, with separate teaching commentary"
+  },
+  "blocks": [
+    {
+      "id": "B001",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "original_text": "HoloPart: Generative 3D Part Amodal Segmentation",
+      "translation": "HoloPart：生成式三维部件非模态分割",
+      "confidence": "high",
+      "refs": [],
+      "order": 1
+    },
+    {
+      "id": "B002",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "source_html_id": "abstract1.1",
+      "original_text": "3D part amodal segmentation—decomposing a 3D shape into complete, semantically meaningful parts, even when occluded—is a challenging but crucial task for 3D content creation and understanding. Existing 3D part segmentation methods only identify visible surface patches, limiting their utility. Inspired by 2D amodal segmentation, we introduce this novel task to the 3D domain and propose a practical, two-stage approach, addressing the key challenges of inferring occluded 3D geometry, maintaining global shape consistency, and handling diverse shapes with limited training data. First, we leverage existing 3D part segmentation to obtain initial, incomplete part segments. Second, we introduce HoloPart, a novel diffusion-based model, to complete these segments into full 3D parts. HoloPart utilizes a specialized architecture with local attention to capture fine-grained part geometry and global shape context attention to ensure overall shape consistency. We introduce new benchmarks based on the ABO and PartObjaverse-Tiny datasets and demonstrate that HoloPart significantly outperforms state-of-the-art shape completion methods. By incorporating HoloPart with existing segmentation techniques, we achieve promising results on 3D part amodal segmentation, opening new avenues for applications in geometry editing, animation, and material assignment.",
+      "translation": "三维部件非模态分割，即将三维形状分解为完整、语义上有意义的部件，即使部件受到遮挡，是三维内容创作与理解中一项困难而重要的任务。现有三维部件分割方法只能识别可见表面片，因此用途受限。受二维非模态分割启发，我们把这一新任务引入三维领域，并提出实用的两阶段方案，处理推断被遮挡三维几何、保持整体形状一致性，以及在训练数据有限时处理多样形状这几个关键挑战。首先，利用已有三维部件分割方法得到不完整的初始部件片段。其次，引入新的扩散模型HoloPart，将片段补成完整三维部件。HoloPart的专门架构利用局部注意力捕捉精细部件几何，利用整体形状上下文注意力保持整体一致性。我们基于ABO和PartObjaverse-Tiny建立新基准，并证明HoloPart显著优于当前先进形状补全方法。与已有分割技术结合后，我们在完整三维部件非模态分割任务上取得了有希望的结果，为几何编辑、动画和材质赋予等应用打开新方向。",
+      "confidence": "high",
+      "refs": [],
+      "order": 2
+    },
+    {
+      "id": "B003",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "caption",
+      "source_html_id": "S0.F1",
+      "original_text": "Figure 1 : Demonstration of the difference between (a) 3D part segmentation and (b) 3D part amodal segmentation. 3D part amodal segmentation decomposes the 3D shape into complete semantic parts rather than broken surface patches, facilitating various downstream applications. In this paper, we propose a solution by performing 3D part shape completion on incomplete part segments.",
+      "translation": "图1：(a)三维部件分割与(b)三维部件非模态分割的区别。后者把三维形状分解成完整语义部件，而不是破碎表面片，从而支持多种下游应用。本文通过对不完整分割部件进行三维部件形状补全来解决这一任务。",
+      "confidence": "high",
+      "refs": [
+        "F001"
+      ],
+      "order": 3
+    },
+    {
+      "id": "B004",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "heading",
+      "original_text": "1 Introduction",
+      "translation": "1 引言",
+      "confidence": "high",
+      "refs": [],
+      "order": 4
+    },
+    {
+      "id": "B005",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.p1.1",
+      "original_text": "3D part segmentation [ 56 , 69 , 23 , 35 , 70 , 1 , 61 ] is an active research area. Given a 3D shape represented as a polygonal mesh or point cloud, 3D part segmentation groups its elements (vertices or points) into semantic parts. This is particularly valuable for shapes produced by photogrammetry or 3D generative models [ 66 , 37 , 18 , 38 , 63 , 46 ] , which are often one-piece and difficult to deal with for downstream applications. However, part segmentation has limitations. It produces surface patches rather than “complete parts” of the 3D shape like is shown in Figure 1 (a), where the segmented parts are broken. This may suffice for perception tasks but falls short for content creation scenarios where complete part geometry is required for geometry editing, animation, and material assignment. A similar challenge has been learned in 2D for many years, through the research area of 2D amodal segmentation. Numerous previous works [ 13 , 20 , 22 , 32 , 44 , 49 , 53 , 62 , 71 ] have explored the 2D amodal segmentation task, yet there remains a lack of related research for 3D shapes.",
+      "translation": "三维部件分割[56,69,23,35,70,1,61]是活跃研究方向。给定多边形网格或点云表示的三维形状，它把顶点或点归入语义部件。摄影测量或三维生成模型[66,37,18,38,63,46]产生的形状通常连成一体，下游处理困难，因此分割尤其有价值。但部件分割也有局限：它产生表面片，而不是形状的“完整部件”，如图1(a)中破损的部件所示。对感知任务这可能足够，对几何编辑、动画与材质赋予等需要完整部件几何的内容制作场景却不够。二维领域已经通过非模态分割研究这一类似问题多年。许多已有工作[13,20,22,32,44,49,53,62,71]研究了二维非模态分割，但三维形状中仍缺少相关研究。",
+      "confidence": "high",
+      "refs": [],
+      "order": 5
+    },
+    {
+      "id": "B006",
+      "page": 2,
+      "pages": [
+        1,
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.p2.1",
+      "original_text": "To address this, we introduce the task of 3D part amodal segmentation . This task aims to separate a 3D shape into its complete semantic parts, emulating how human artists model complex 3D assets. Figure 1 (b) shows the expected output of 3D part amodal segmentation, where segmented parts are complete. However, extending the concept of amodal segmentation to 3D shapes introduces significant, non-trivial complexities that cannot be directly addressed by existing 2D or 3D techniques. 3D part amodal segmentation requires: (1) Inferring Occluded Geometry : Accurately reconstructing the 3D geometry of parts that are partially or completely hidden. (2) Maintaining Global Shape Consistency : Ensuring the completed parts are geometrically and semantically consistent with the entire 3D shape. (3) Handling Diverse Shapes and Parts : Generalizing to a wide variety of object categories and part types, while leveraging a limited amount of part-specific training data.",
+      "translation": "为此，我们提出三维部件非模态分割任务，目标是模仿人类艺术家建模复杂三维资产的方式，把形状分离成完整语义部件。图1(b)展示其预期输出：分出的部件是完整的。但把非模态概念扩展到三维会引入现有二维或三维技术无法直接解决的、显著且非平凡的复杂性：(1)推断遮挡几何，准确重建部分或完全隐藏的部件几何；(2)保持整体形状一致性，使补全部件在几何与语义上都与整形状一致；(3)处理多样形状和部件，在部件专用训练数据有限时推广到多种物体类别和部件类型。",
+      "confidence": "high",
+      "refs": [],
+      "order": 6
+    },
+    {
+      "id": "B007",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.p3.1",
+      "original_text": "Recognizing the inherent difficulty of end-to-end learning for this task, we propose a practical and effective two-stage approach. The first stage, part segmentation , has been widely studied, and we leverage an existing state-of-the-art method [ 61 ] to obtain initial, incomplete part segmentations (surface patches). The second stage, and the core of our contribution, is 3D part shape completion given segmentation masks . This is the most challenging aspect, requiring us to address the complexities outlined above. Previous 3D shape completion methods [ 52 , 8 , 6 ] focus on completing entire objects, often struggling with large missing regions or complex part structures. They also do not address the specific problem of completing individual parts within a larger shape while ensuring consistency with the overall structure.",
+      "translation": "考虑到直接端到端学习的固有困难，我们提出实用有效的两阶段方案。第一阶段部件分割已有大量研究，我们利用现有先进方法[61]得到初始不完整分割，即表面片。第二阶段，也是核心贡献，是给定分割mask进行三维部件形状补全。这是最困难的部分，需要解决上述复杂性。已有三维形状补全[52,8,6]主要补整个物体，面对大缺失区域或复杂部件常有困难；它们也不专门处理在较大形状内部补全部件、同时与整体结构保持一致的问题。",
+      "confidence": "high",
+      "refs": [],
+      "order": 7
+    },
+    {
+      "id": "B008",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.p4.1",
+      "original_text": "We introduce HoloPart , a novel diffusion-based model specifically designed for 3D part shape completion. Given an incomplete part segment, HoloPart doesn’t just “fill in the hole”. It leverages a learned understanding of 3D shape priors to generate a complete and plausible 3D geometry, even for complex parts with significant occlusions. To achieve this, we first utilize the strong 3D generative prior learned from a large-scale dataset of general 3D shapes. We then adapt this prior to the part completion task using a curated, albeit limited, dataset of part-whole pairs, enabling effective learning despite data scarcity. Motivated by the need to balance local details and global context, HoloPart incorporates two key components: (1) a local attention design that focuses on capturing the fine-grained geometric details of the input part, and (2) a shape context-aware attention mechanism that effectively injects both local and global information to the diffusion model.",
+      "translation": "我们提出专门用于三维部件形状补全的新扩散模型HoloPart。给定不完整部件，它不只是“填洞”，而是利用学习到的三维形状先验，生成完整合理的几何，即使部件复杂且存在大面积遮挡。为此，我们先利用大规模一般三维形状数据学到的强生成先验，再用经过筛选、但规模有限的部件—整体配对数据把先验适配到部件补全，从而在数据稀缺时仍能学习。为兼顾局部细节和整体上下文，模型包含两个关键组件：(1)聚焦输入部件精细几何的局部注意力；(2)向扩散模型有效注入局部和整体信息的形状上下文感知注意力。",
+      "confidence": "high",
+      "refs": [],
+      "order": 8
+    },
+    {
+      "id": "B009",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.p5.1",
+      "original_text": "To facilitate future research, we propose evaluation benchmarks on the ABO [ 9 ] and PartObjaverse-Tiny [ 61 ] datasets. Extensive experiments demonstrate that HoloPart significantly outperforms existing shape completion approaches. Furthermore, by chaining HoloPart with off-the-shelf 3D part segmentation, we achieve superior results on the full 3D part amodal segmentation task.",
+      "translation": "为支持后续研究，我们在ABO[9]和PartObjaverse-Tiny[61]上提出评测基准。大量实验表明HoloPart显著优于已有形状补全方案。把它接在现成三维部件分割器后，还能在完整三维部件非模态分割任务上取得更好结果。",
+      "confidence": "high",
+      "refs": [],
+      "order": 9
+    },
+    {
+      "id": "B010",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.p6.1",
+      "original_text": "In summary, we make the following contributions:",
+      "translation": "总之，本文有以下贡献：",
+      "confidence": "high",
+      "refs": [],
+      "order": 10
+    },
+    {
+      "id": "B011",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.I1.i1.p1.1",
+      "original_text": "We formally introduce the task of 3D part amodal segmentation, which separates a 3D shape into multiple semantic parts with complete geometry. This is a critical yet unexplored problem in 3D shape understanding, and provide two new benchmarks (based on ABO and PartObjaverse-Tiny) to facilitate research in this area.",
+      "translation": "正式提出三维部件非模态分割，把三维形状分离为具有完整几何的多个语义部件。这是三维形状理解中重要但尚未充分探索的问题。我们基于ABO与PartObjaverse-Tiny提供两个新基准，以促进研究。",
+      "confidence": "high",
+      "refs": [],
+      "order": 11
+    },
+    {
+      "id": "B012",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.I1.i2.p1.1",
+      "original_text": "We propose HoloPart, a novel diffusion-based model for 3D part shape completion. HoloPart features a dual attention mechanism (local attention for fine-grained details and context-aware attention for overall consistency) and leverages a learned 3D generative prior to overcome limitations imposed by scarce training data.",
+      "translation": "提出三维部件形状补全扩散模型HoloPart，具有双注意力机制：局部注意力捕捉精细细节，上下文注意力保持整体一致；并利用已学习的三维生成先验克服训练数据稀缺。",
+      "confidence": "high",
+      "refs": [],
+      "order": 12
+    },
+    {
+      "id": "B013",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "paragraph",
+      "source_html_id": "S1.I1.i3.p1.1",
+      "original_text": "We demonstrate that HoloPart significantly outperforms existing shape completion methods on the challenging part completion subtask and achieves superior results when integrated with existing segmentation techniques for the full 3D part amodal segmentation task, showcasing its practical applicability and potential for various downstream applications.",
+      "translation": "证明HoloPart在困难的部件补全子任务上显著优于已有补全方法；与已有分割技术结合时，在完整三维部件非模态分割任务上也有更好结果，展示其实用性与多种下游潜力。",
+      "confidence": "high",
+      "refs": [],
+      "order": 13
+    },
+    {
+      "id": "B014",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "type": "heading",
+      "original_text": "2 Related Work",
+      "translation": "2 相关工作",
+      "confidence": "high",
+      "refs": [],
+      "order": 14
+    },
+    {
+      "id": "B015",
+      "page": 2,
+      "pages": [
+        2,
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S2.p1.1",
+      "original_text": "3D Part Segmentation. 3D Part Segmentation seeks to decompose 3D objects into meaningful, semantic parts, a long-standing challenge in 3D computer vision. Earlier studies [ 47 , 48 , 31 , 67 , 50 ] largely focused on developing network architectures optimized to learn rich 3D representations. These methods generally rely on fully supervised training, which requires extensive, labor-intensive 3D part annotations. Constrained by the limited scale and diversity of available 3D part datasets [ 41 , 3 ] , these approaches often face challenges in open-world scenarios. To enable open-world 3D part segmentation, recent methods [ 35 , 58 , 23 , 69 , 1 , 56 , 57 , 60 , 61 , 34 ] leverage 2D foundation models such as SAM [ 25 ] , GLIP [ 28 ] and CLIP [ 51 ] . These approaches first segment 2D renderings of 3D objects and then develop methods to project these 2D masks onto 3D surfaces. However, due to occlusions, these methods can only segment the visible surface areas of 3D objects, resulting in incomplete segmentations that are challenging to directly apply in downstream tasks. In this work, we advance 3D part segmentation by introducing 3D part amodal segmentation, enabling the completion of segmented parts beyond visible surfaces.",
+      "translation": "三维部件分割。它旨在把三维物体分解为有意义的语义部件，是三维视觉中的长期挑战。早期研究[47,48,31,67,50]主要设计学习丰富三维表示的网络架构，通常依赖充分监督，需要劳动密集的部件标注。已有三维部件数据集[41,3]规模与多样性有限，使方法在开放世界常遇困难。近期方法[35,58,23,69,1,56,57,60,61,34]利用SAM[25]、GLIP[28]、CLIP[51]等二维基础模型：先分割三维物体的二维渲染，再将二维mask投回三维表面。但遮挡使它们只能分割可见表面，得到的分割不完整，难以直接用于下游。本文提出三维部件非模态分割，使分割部件能超越可见表面得到补全。",
+      "confidence": "high",
+      "refs": [],
+      "order": 15
+    },
+    {
+      "id": "B016",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S2.p2.1",
+      "original_text": "3D Shape Completion. 3D shape completion is a post-processing step that restores missing regions, primarily focusing on whole shape reconstruction. Traditional methods like Laplacian hole filling [ 42 ] and Poisson surface reconstruction [ 21 ] address small gaps and geometric primitives. With the growth of 3D data, retrieval-based methods [ 55 ] have been developed to find and retrieve shapes that best match incomplete inputs from a predefined dataset. Alongside these, learning-based methods [ 43 , 14 ] predict complete shapes from partial inputs, aiming to minimize the difference to ground-truth shapes. Notable works include 3D-EPN [ 11 ] and Scan2Mesh [ 10 ] , which use encoder-decoder architectures. PatchComplete [ 52 ] further enhances completion performance by incorporating multi-resolution patch priors, especially for unseen categories. The rise of generative models such as GANs [ 16 ] , Autoencoders [ 24 ] , and Diffusion models [ 17 ] has led to methods like DiffComplete [ 8 ] and SC-Diff [ 15 ] , which generate diverse and plausible 3D shapes from partial inputs. These models offer flexibility and creative freedom in shape generation. Furthermore, methods like DiffComplete [ 8 ] , SC-Diff [ 15 ] , and others [ 65 , 5 , 40 ] leverage these advances for more robust shape completion. Additionally, PartGen [ 4 ] investigates part completion through the use of a multi-view diffusion model.",
+      "translation": "三维形状补全。它作为后处理恢复缺失区域，主要关注整个形状重建。拉普拉斯补洞[42]、泊松表面重建[21]等传统方法处理小缺口和几何基本形。三维数据增长后，检索方法[55]从预定义数据集中寻找与不完整输入最匹配的形状；学习方法[43,14]从部分输入预测完整形状，最小化与真值之差。3D-EPN[11]、Scan2Mesh[10]采用编码器—解码器，PatchComplete[52]利用多分辨率patch先验，尤其改善未见类别。GAN[16]、自编码器[24]和扩散模型[17]的发展带来DiffComplete[8]、SC-Diff[15]等从部分输入生成多样合理形状的方法，为形状生成提供灵活性和创作自由。DiffComplete、SC-Diff及其他方法[65,5,40]利用这些进展提高补全鲁棒性。PartGen[4]还通过多视图扩散模型研究部件补全。",
+      "confidence": "high",
+      "refs": [],
+      "order": 16
+    },
+    {
+      "id": "B018",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S2.p3.1",
+      "original_text": "3D Shape Diffusion. Various strategies have been proposed to address the challenges associated with directly training a 3D diffusion model for shape generation, primarily due to the lack of a straightforward 3D representation suitable for diffusion. Several studies [ 11 , 59 , 68 , 66 , 30 , 27 , 64 , 19 , 26 , 7 , 54 , 29 ] leverage Variational Autoencoders (VAEs) to encode 3D shapes into a latent space, enabling a diffusion model to operate on this latent representation for 3D shape generation. For instance, Shap-E [ 11 ] encodes a point cloud and an image of a 3D shape into an implicit latent space using a transformer-based VAE, enabling subsequent reconstruction as a Neural Radiance Field (NeRF). 3DShape2VecSet [ 63 ] employs cross-attention mechanisms to encode 3D shapes into latent representations that can be decoded through neural networks. Michelangelo [ 68 ] further aligns the 3D shape latent space with the CLIP [ 51 ] feature space, enhancing the correspondence between shapes, text, and images. CLAY [ 66 ] trains a large-scale 3D diffusion model on an extensive dataset, implementing a hierarchical training approach that achieves remarkable results.",
+      "translation": "三维形状扩散。直接训练三维扩散生成模型存在困难，主要因为缺少直接适合扩散的三维表示，因此出现多种策略。若干研究[11,59,68,66,30,27,64,19,26,7,54,29]利用VAE把三维形状编码到潜空间，在该表示上进行扩散。Shap-E[11]用Transformer VAE将点云与形状图像编码为隐式潜空间，再重建为NeRF。3DShape2VecSet[63]用交叉注意力编码形状，并用网络解码。Michelangelo[68]进一步将形状潜空间与CLIP[51]特征空间对齐，加强形状、文本和图像对应。CLAY[66]在大规模三维数据上分层训练扩散模型，获得出色结果。",
+      "confidence": "high",
+      "refs": [],
+      "order": 17
+    },
+    {
+      "id": "B019",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "original_text": "3 3D Part Amodal Segmentation",
+      "translation": "3 三维部件非模态分割",
+      "confidence": "high",
+      "refs": [],
+      "order": 18
+    },
+    {
+      "id": "B020",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.p1.1",
+      "original_text": "We formally introduce the task of 3D part amodal segmentation . Given a 3D shape $m$ , the goal is to decompose $m$ into a set of complete semantic parts, denoted as $\\{p_{1},p_{2},\\dots,p_{n}\\}$ , where each $p_{i}$ represents a geometrically and semantically meaningful region of the shape, including any occluded portions . This is in contrast to standard 3D part segmentation, which only identifies visible surface patches. The completed parts should adhere to the following constraints:",
+      "translation": "我们正式定义任务：给定三维形状$m$，将其分解为完整语义部件集合$\\{p_1,p_2,\\dots,p_n\\}$。每个$p_i$是几何和语义上有意义的区域，包括被遮挡部分。普通三维部件分割只识别可见表面片，两者不同。补全部件应满足以下约束：",
+      "confidence": "high",
+      "refs": [],
+      "order": 19
+    },
+    {
+      "id": "B021",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.I1.i1.p1.1",
+      "original_text": "Completeness: Each $p_{i}$ should represent the entire geometry of the part, even if portions are occluded in the input shape $m$ .",
+      "translation": "完整性：每个$p_i$应表示该部件的全部几何，即使其中一部分在输入形状$m$中被遮挡。",
+      "confidence": "high",
+      "refs": [],
+      "order": 20
+    },
+    {
+      "id": "B022",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.I1.i2.p1.1",
+      "original_text": "Geometric Consistency: The geometry of each $p_{i}$ should be plausible and consistent with the visible portions of the part and the overall shape $m$ .",
+      "translation": "几何一致性：每个$p_i$的几何应合理，并与部件可见部分及整体形状$m$一致。",
+      "confidence": "high",
+      "refs": [],
+      "order": 21
+    },
+    {
+      "id": "B023",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.I1.i3.p1.1",
+      "original_text": "Semantic Consistency: Each $p_{i}$ should correspond to a semantically meaningful part (e.g., a wheel, a handle).",
+      "translation": "语义一致性：每个$p_i$应对应有意义的语义部件，例如车轮、把手。",
+      "confidence": "high",
+      "refs": [],
+      "order": 22
+    },
+    {
+      "id": "B024",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.p1.2",
+      "original_text": "As discussed in the Introduction, this task presents significant challenges, including inferring occluded geometry, maintaining global shape consistency, and generalizing across diverse shapes and parts, all with limited training data. To address these challenges, we propose a two-stage approach:",
+      "translation": "如引言所述，任务需要在部件训练数据有限时推断遮挡几何、保持整体一致，并推广到多样形状。为此，我们提出两阶段方案：",
+      "confidence": "high",
+      "refs": [],
+      "order": 23
+    },
+    {
+      "id": "B025",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.I2.i1.p1.1",
+      "original_text": "Part Segmentation: We first obtain an initial part segmentation of the input shape $m$ . This provides us with a set of surface patches, each corresponding to a (potentially occluded) semantic segments $\\{s_{1},s_{2},\\dots,s_{n}\\}$ . For this stage, we leverage SAMPart3D [ 61 ] , although our framework is compatible with other 3D part segmentation techniques.",
+      "translation": "部件分割：先对输入$m$进行初始分割，得到表面片$\\{s_1,s_2,\\dots,s_n\\}$，各对应可能受遮挡的语义片段。这里使用SAMPart3D[61]，框架也兼容其他三维部件分割技术。",
+      "confidence": "high",
+      "refs": [],
+      "order": 24
+    },
+    {
+      "id": "B026",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.I2.i2.p1.1",
+      "original_text": "Part Completion: This is the core technical contribution of our work. Given an incomplete part segment $s_{i}$ , our goal is to generate the corresponding complete part $p_{i}$ . This requires inferring the missing geometry of the occluded regions while maintaining geometric and semantic consistency. We address this challenge with our HoloPart model, described in the following sections.",
+      "translation": "部件补全：这是核心技术贡献。给定不完整片段$s_i$，生成相应完整部件$p_i$，在保持几何、语义一致时推断遮挡区的缺失几何。后文用HoloPart解决它。",
+      "confidence": "high",
+      "refs": [],
+      "order": 25
+    },
+    {
+      "id": "B027",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.p1.3",
+      "original_text": "The remainder of this section details our approach, beginning with the object-level pretraining used to establish a strong 3D generative prior (Section 3.1 ), followed by the key designs of the HoloPart model (Section 3.2 ), and finally the data curation process (Section 3.3 ). The overall pipeline of HoloPart is shown in Figure 2 .",
+      "translation": "本节先介绍建立强三维先验的物体级预训练（3.1），再讲HoloPart关键设计（3.2），最后介绍数据筛选（3.3）。整体流程见图2。",
+      "confidence": "high",
+      "refs": [],
+      "order": 26
+    },
+    {
+      "id": "B017",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "caption",
+      "source_html_id": "S2.F2",
+      "original_text": "Figure 2 : An overview of the HoloPart model design. Given a whole 3D shape and a corresponding surface segmentation mask, HoloPart encodes these inputs into latent tokens, using context-aware attention to capture global shape context and local attention to capture local part detailed features and position mapping. These tokens are used as conditions and injected into the part diffusion model via cross-attention respectively. During training, noise is added to complete 3D parts, and the model learns to denoise them and recover the original complete part.",
+      "translation": "图2：HoloPart模型设计概览。给定完整三维形状及相应表面分割mask，模型把输入编码成潜在token：上下文注意力捕捉整体形状上下文，局部注意力捕捉部件局部细节与位置映射。两组token分别通过交叉注意力作为条件注入部件扩散模型。训练时向完整三维部件加噪，模型学习去噪并恢复原完整部件。",
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ],
+      "order": 27
+    },
+    {
+      "id": "B028",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "heading",
+      "original_text": "3.1 Object-level Pretraining",
+      "translation": "3.1 物体级预训练",
+      "confidence": "high",
+      "refs": [],
+      "order": 28
+    },
+    {
+      "id": "B029",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS1.p1.1",
+      "original_text": "Due to the scarcity of 3D data with complete part annotations, we first pretrain a 3D generative model on a large-scale dataset of whole 3D shapes. This pretraining allows us to learn a generalizable representation of the 3D shape and capture semantic correspondences between different parts, which is crucial for the subsequent part completion stage.",
+      "translation": "由于带完整部件标注的三维数据稀缺，我们先在大规模完整形状数据上预训练三维生成模型，学习可推广的形状表示，并捕捉部件之间的语义对应，为后续补全提供基础。",
+      "confidence": "high",
+      "refs": [],
+      "order": 29
+    },
+    {
+      "id": "B030",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS1.p2.1",
+      "original_text": "Variational Autoencoder (VAE). We adopt the VAE module design as described in 3DShape2VecSet [ 63 ] and CLAY [ 66 ] . This design embeds the input point cloud $\\mathbf{X}\\in\\mathbb{R}^{N\\times 3}$ sampled from a complete mesh, into a set of latent vectors using a learnable embedding function combined with a cross-attention encoding module:",
+      "translation": "变分自编码器（VAE）。采用3DShape2VecSet[63]和CLAY[66]的VAE设计。将完整网格采样得到的点云$\\mathbf X\\in\\mathbb R^{N\\times3}$通过可学习嵌入与交叉注意力编码成一组潜向量：",
+      "confidence": "high",
+      "refs": [],
+      "order": 30
+    },
+    {
+      "id": "E001",
+      "page": 3,
+      "equation_number": 1,
+      "latex": "\\begin{aligned}&z=\\mathcal E(\\mathbf X)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(\\mathbf X_0),\\\\\n&\\quad \\text{PosEmb}(\\mathbf X)\\big)\\end{aligned}",
+      "original_latex": "z=\\mathcal{E}(\\mathbf{X})=\\text{CrossAttn}(\\text{PosEmb}(\\mathbf{X}_{0}),\\text{PosEmb}(\\mathbf{X})),",
+      "source_block_id": "B031",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        3
+      ],
+      "order": 31
+    },
+    {
+      "id": "B032",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS1.p2.2",
+      "original_text": "where $\\mathbf{X}_{0}$ represents subsampled point cloud from $\\mathbf{X}$ via furthest point sampling, i.e. $\\mathbf{X}_{0}=\\text{FPS}(\\mathbf{X})\\in\\mathbb{R}^{M\\times 3}$ . The VAE’s decoder, composed of several self-attention layers and a cross-attention layer, processes these latent codes along with a list of query points $q$ in 3D space, to produce the occupancy logits of these positions:",
+      "translation": "其中$\\mathbf X_0$通过最远点采样从$\\mathbf X$中取子集，即$\\mathbf X_0=\\mathrm{FPS}(\\mathbf X)\\in\\mathbb R^{M\\times3}$。VAE解码器包含若干自注意力层和一个交叉注意力层，把潜码与三维空间查询点$q$一起处理，输出查询位置的占据logit：",
+      "confidence": "high",
+      "refs": [],
+      "order": 32
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "equation_number": 2,
+      "latex": "\\begin{aligned}&\\mathcal D(z,q)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(q),\\\\\n&\\quad \\text{SelfAttn}(z)\\big)\\end{aligned}",
+      "original_latex": "\\mathcal{D}(z,q)=\\text{CrossAttn}(\\text{PosEmb}(q),\\text{SelfAttn}(z)).",
+      "source_block_id": "B033",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        3
+      ],
+      "order": 33
+    },
+    {
+      "id": "B034",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS1.p3.1",
+      "original_text": "3D Shape Diffusion. Our diffusion denoising network $v_{\\theta}$ is built upon a series of diffusion transformer (DiT) blocks [ 45 , 68 , 59 , 66 , 30 ] . In line with the approach of Rectified Flows (RFs) [ 36 , 33 , 2 ] , our diffusion model is trained in a compressed latent space to map samples from the gaussian distribution $\\epsilon\\sim\\mathcal{N}(0,I)$ to the distribution of 3D shapes. The forward process is defined using a linear interpolation between the original shape and noise, represented as:",
+      "translation": "三维形状扩散。去噪网络$v_\\theta$由一系列DiT模块[45,68,59,66,30]构成。遵循Rectified Flows[36,33,2]，模型在压缩潜空间中训练，将高斯分布$\\epsilon\\sim\\mathcal N(0,I)$映射到三维形状分布。前向过程在原形状和噪声之间线性插值：",
+      "confidence": "high",
+      "refs": [],
+      "order": 34
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "equation_number": 3,
+      "latex": "z_{t}=(1-t)z_{0}+t\\epsilon,",
+      "original_latex": "z_{t}=(1-t)z_{0}+t\\epsilon,",
+      "source_block_id": "B035",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        4
+      ],
+      "order": 35
+    },
+    {
+      "id": "B036",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS1.p3.2",
+      "original_text": "where $0\\leq t<1000$ is the diffusion timestep, $z_{0}$ represents the original 3D shape, and $z_{t}$ is progressively noised version of the 3D shape at time $t$ . Our goal is to solve the following flow matching objective:",
+      "translation": "其中$0\\leq t<1000$为扩散时间步，$z_0$代表原始三维形状，$z_t$是时间$t$逐渐加噪后的形状。目标是求解下面的flow matching目标：",
+      "confidence": "high",
+      "refs": [],
+      "order": 36
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "equation_number": 4,
+      "latex": "\\begin{gathered}\\mathbb{E}_{z\\in\\mathcal{E}(X),\\,t,\\,\\epsilon\\sim\\mathcal N(0,I)}\\left[\\|\\Delta v\\|_2^2\\right],\\\\\n\\Delta v=v_\\theta(z_t,t,g)-(\\epsilon-z_0)\\end{gathered}",
+      "original_latex": "\\mathbb{E}_{z\\in\\mathcal{E}(X),t,\\epsilon\\sim\\mathcal{N}(0,I)}\\left[\\left\\|v_{\\theta}(z_{t},t,g)-(\\epsilon-z_{0})\\right\\|_{2}^{2}\\right],",
+      "source_block_id": "B037",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        4
+      ],
+      "order": 37
+    },
+    {
+      "id": "B038",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS1.p3.3",
+      "original_text": "where $g$ is the image conditioning feature [ 59 ] derived from the rendering of 3D shape during the pretraining stage.",
+      "translation": "其中$g$是预训练时由三维形状渲染图提取的图像条件特征[59]。",
+      "confidence": "high",
+      "refs": [],
+      "order": 38
+    },
+    {
+      "id": "B039",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "original_text": "3.2 Context-aware Part Completion",
+      "translation": "3.2 上下文感知的部件补全",
+      "confidence": "high",
+      "refs": [],
+      "order": 39
+    },
+    {
+      "id": "B040",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS2.p1.1",
+      "original_text": "Given a pair consisting of a whole mesh $x$ and a part segment mask $s_{i}$ on the surface from 3D segmentation models as a prompt, we aim to leverage the learned understanding of 3D shape priors to generate a complete and plausible 3D geometry $p_{i}$ . To preserve local details and capture global context, we incorporate two key mechanisms into our pretrained model: local attention and shape context-aware attention . The incomplete part first performs cross-attention with the global shape to learn the contextual shape for completion. Next, the incomplete part is normalized to $[-1,1]$ and undergoes cross-attention with subsampled points, enabling the model to learn both local details and the new position. Specifically, the context-aware attention and local attention can be expressed as follows:",
+      "translation": "给定整体网格$x$和三维分割模型产生的表面部件mask $s_i$作为提示，我们利用形状先验生成完整合理部件$p_i$。为保留局部细节并捕捉整体上下文，在预训练模型中加入局部注意力和形状上下文注意力。首先让不完整部件与整体形状进行交叉注意力，学习补全所需上下文；接着把不完整部件归一化到$[-1,1]$，与子采样点交叉注意，以学习局部细节和新位置。两种注意力具体如下：",
+      "confidence": "high",
+      "refs": [],
+      "order": 40
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "equation_number": 5,
+      "latex": "\\begin{aligned}&c_o=\\mathcal C(\\mathbf S_0,\\mathbf X)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(\\mathbf S_0),\\\\\n&\\quad \\text{PosEmb}(\\mathbf X\\text{\\#\\#}\\mathbf M)\\big)\\end{aligned}",
+      "original_latex": "\\begin{split}c_{o}&=\\mathcal{C}(\\mathbf{S_{0}},\\mathbf{X})\\\\\n&=\\text{CrossAttn}(\\text{PosEmb}(\\mathbf{S_{0}}),\\text{PosEmb}(\\mathbf{X}\\text{\\#\\#}\\mathbf{M})),\\end{split}",
+      "source_block_id": "B041",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        4
+      ],
+      "order": 41
+    },
+    {
+      "id": "E006",
+      "page": 4,
+      "equation_number": 6,
+      "latex": "\\begin{aligned}&c_l=\\mathcal C(\\mathbf S_0,\\mathbf S)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(\\mathbf S_0),\\\\\n&\\quad \\text{PosEmb}(\\mathbf S)\\big)\\end{aligned}",
+      "original_latex": "c_{l}=\\mathcal{C}(\\mathbf{S_{0}},\\mathbf{S})=\\text{CrossAttn}(\\text{PosEmb}(\\mathbf{S_{0}}),\\text{PosEmb}(\\mathbf{S})),",
+      "source_block_id": "B042",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        4
+      ],
+      "order": 42
+    },
+    {
+      "id": "B043",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS2.p1.2",
+      "original_text": "where $\\mathbf{S}$ represents the sampled point cloud on the surface of the incomplete part mesh, and $\\mathbf{S}_{0}$ denotes the subsampled point cloud from $\\mathbf{S}$ via furthest point sampling. $\\mathbf{X}$ represents the sampled point cloud on the overall shape. Here, $\\mathbf{M}$ is a binary mask used to highlight the segmented area on the entire mesh, and ## represents concatenation.",
+      "translation": "其中$\\mathbf S$是不完整部件网格表面的采样点云，$\\mathbf S_0$是对$\\mathbf S$最远点采样的子集；$\\mathbf X$是整体形状点云；二值mask $\\mathbf M$突出整体网格中的分割区域；##表示拼接。",
+      "confidence": "high",
+      "refs": [],
+      "order": 43
+    },
+    {
+      "id": "B044",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS2.p2.1",
+      "original_text": "We further finetune the shape diffusion model into a part diffusion model by incorporating our designed local and context-aware attention. The part diffusion model is trained in a compressed latent space to transform noise $\\epsilon\\sim\\mathcal{N}(0,I)$ into the distribution of 3D part shapes. The objective function for part latent diffusion is defined as follows:",
+      "translation": "再把两种注意力加入形状扩散模型并微调为部件扩散模型。它在压缩潜空间中把噪声$\\epsilon\\sim\\mathcal N(0,I)$变为三维部件形状分布，训练目标如下：",
+      "confidence": "high",
+      "refs": [],
+      "order": 44
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "equation_number": 7,
+      "latex": "\\begin{gathered}\\mathbb{E}_{z\\in\\mathcal{E}(K),\\,t,\\,\\epsilon\\sim\\mathcal N(0,I)}\\left[\\|\\Delta v\\|_2^2\\right],\\\\\n\\Delta v=v_\\theta(z_t,t,c_o,c_l)-(\\epsilon-z_0)\\end{gathered}",
+      "original_latex": "\\mathbb{E}_{z\\in\\mathcal{E}(K),t,\\epsilon\\sim\\mathcal{N}(0,I)}\\left[\\left\\|v_{\\theta}(z_{t},t,c_{o},c_{l})-(\\epsilon-z_{0})\\right\\|_{2}^{2}\\right],",
+      "source_block_id": "B045",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below",
+      "type": "equation",
+      "pages": [
+        4
+      ],
+      "order": 45
+    },
+    {
+      "id": "B046",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS2.p2.2",
+      "original_text": "where $K$ represents the sampled point cloud from the complete part meshes. Following [ 68 ] , we apply classifier-free guidance (CFG) by randomly setting the conditional information to a zero vector randomly. Once the denoising network $v_{\\theta}$ is trained, the function $f$ can generate $\\hat{m}_{p}$ by iterative denoising. The resulting latent embedding is then decoded into 3D space occupancy and the mesh is extracted from the part region using the marching cubes [ 39 ] .",
+      "translation": "其中$K$是完整部件网格采样的点云。遵循[68]，训练时随机把条件置为零向量以应用classifier-free guidance（CFG）。训练好$v_\\theta$后，函数$f$通过迭代去噪生成$\\hat m_p$；所得潜码可解码为隐式场，再用marching cubes[39]提取三维部件网格。",
+      "confidence": "high",
+      "refs": [],
+      "order": 46
+    },
+    {
+      "id": "B047",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "type": "heading",
+      "original_text": "3.3 Data Curation",
+      "translation": "3.3 数据筛选",
+      "confidence": "high",
+      "refs": [],
+      "order": 47
+    },
+    {
+      "id": "B048",
+      "page": 4,
+      "pages": [
+        4,
+        5
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS3.p1.1",
+      "original_text": "We process data from two 3D datasets: ABO [ 9 ] and Objaverse [ 12 ] . For the ABO dataset, which contains part ground truths, we directly use this information to generate whole-part pair data. In contrast, filtering valid part data from Objaverse is challenging due to the absence of part annotations, and the abundance of scanned objects and low-quality models. To address this, we first filter out all scanned objects and select 180k high-quality 3D shapes from the original 800,000 available models. We then develop a set of filtering rules to extract 3D objects with a reasonable part-wise semantic distribution from 3D asset datasets, including Mesh Count Restriction, Connected Component Analysis and Volume Distribution Optimization. Further details are provided in the supplementary.",
+      "translation": "我们处理ABO[9]与Objaverse[12]两个数据集。ABO有部件真值，可直接产生整体—部件配对。Objaverse缺部件标注且有大量扫描物和低质量模型，筛有效部件更困难。先滤掉所有扫描物，从原800,000模型选出180k高质量形状，再用网格数量限制、连通分量分析和体积分布优化等规则筛选部件语义分布合理的物体。细节见补充材料。",
+      "confidence": "high",
+      "refs": [],
+      "order": 48
+    },
+    {
+      "id": "B049",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "source_html_id": "S3.SS3.p2.1",
+      "original_text": "To train the conditional part diffusion model $f$ , we develop a data creation pipeline to generate whole-part pair datasets. First, all component parts are merged to form the complete 3D mesh. Next, several rays are sampled from different angles to determine the visibility of each face, and any invisible faces are removed. To handle non-watertight meshes, we compute the Unsigned Distance Field (UDF) of the 3D mesh and then obtain the processed whole 3D mesh using the marching cubes algorithm. We apply a similar process to each individual 3D part to generate the corresponding complete 3D part mesh. Finally, we assign part labels to each face of the whole mesh by finding the nearest part face, which provides surface segment masks $\\{s_{i}\\}$ .",
+      "translation": "为训练条件部件扩散模型$f$，我们设计整体—部件配对流程。先把所有组件合成整个网格；从不同角度采射线确定每个面的可见性并移除不可见面。为处理非封闭网格，计算无符号距离场（UDF），再用marching cubes得到处理后的整体网格。对每个部件也做类似处理，得到完整部件网格。最后为整体每个面寻找最近的部件面并赋标签，得到表面分割mask $\\{s_i\\}$。",
+      "confidence": "high",
+      "refs": [],
+      "order": 49
+    },
+    {
+      "id": "B057",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "original_text": "4 Experiments",
+      "translation": "4 实验",
+      "confidence": "high",
+      "refs": [],
+      "order": 50
+    },
+    {
+      "id": "B058",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "original_text": "4.1 Experimental Setup",
+      "translation": "4.1 实验设置",
+      "confidence": "high",
+      "refs": [],
+      "order": 51
+    },
+    {
+      "id": "B059",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS1.p1.1",
+      "original_text": "Datasets and Benchmarks. We propose two benchmarks based on two 3D shape datasets: ABO [ 9 ] and PartObjaverse-Tiny [ 61 ] , to evaluate the 3D amodal completion task. The ABO dataset contains high-quality 3D models of real-world household objects, covering four categories: bed, table, lamp, and chair, all with detailed part annotations. For training, we use 20,000 parts, and for evaluation, we use 60 shapes containing a total of 1,000 parts. Objaverse [ 12 ] is a large-scale 3D dataset comprising over 800,000 3D shapes. PartObjaverse-Tiny is a curated subset of Objaverse, consisting of 200 objects (with 3,000 parts in total) with fine-grained part annotations. These 200 objects are distributed across eight categories: Human-Shape (29), Animals (23), Daily-Use (25), Buildings && Outdoor (25), Transportation (38), Plants (18), Food (8), and Electronics (34). We process 160,000 parts from Objaverse to create our training set, while PartObjaverse-Tiny serves as our evaluation set. We use our data-processing method to prepare two evaluation datasets, selecting only valid parts for our benchmarks. We further incorporate SAMPart3D to evaluate the 3D amodal segmentation task, with the details provided in the supplementary material.",
+      "translation": "数据集和基准。基于ABO[9]与PartObjaverse-Tiny[61]建立两个基准。ABO包含真实家居物体的高质量三维模型，覆盖床、桌、灯、椅四类，均有细部件标注。训练用20,000部件，评估用60形状、总计1,000部件。Objaverse[12]含超过800,000形状；PartObjaverse-Tiny是其经筛选的200物体、3,000部件子集，具有细粒度标注。200物体分为Human-Shape 29、Animals 23、Daily-Use 25、Buildings & Outdoor 25、Transportation 38、Plants 18、Food 8、Electronics 34。我们处理Objaverse的160,000部件用于训练，以PartObjaverse-Tiny评估。用本文数据流程准备评测集，只选择有效部件。还结合SAMPart3D评估完整非模态分割，细节见补充材料。",
+      "confidence": "high",
+      "refs": [],
+      "order": 52
+    },
+    {
+      "id": "B062",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS1.p2.1",
+      "original_text": "Baselines. We compare our methods against state-of-the-art shape completion models, PatchComplete [ 52 ] , DiffComplete [ 8 ] and SDFusion [ 6 ] using our proposed benchmarks. We train all baselines on our processed ABO and Objaverse datasets using the official implementations. To adapt to the data requirements of these models, we generated voxel grids with SDF values from our processed meshes. Additionally, our VAE model also uses 3D encoder-decoder architectures for 3D shape compression and reconstruction. Thus, we directly fine-tune the VAE on our parts dataset for part completion, serving as a baseline method.",
+      "translation": "基线。比较PatchComplete[52]、DiffComplete[8]、SDFusion[6]等先进补全模型；用官方实现在处理后的ABO和Objaverse上训练所有基线。为适配输入，依据处理网格生成带SDF值的体素网格。本文VAE也是三维压缩/重建编码器—解码器，因此直接在部件数据上微调它作为补全基线。",
+      "confidence": "high",
+      "refs": [],
+      "order": 53
+    },
+    {
+      "id": "B063",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS1.p3.1",
+      "original_text": "Metrics. To evaluate the quality of predicted part shape geometry, we use three metrics: $\\mathcal{L}_{1}$ Chamfer Distance (CD) Intersection over Union (IoU), and F-Score, comparing the predicted and ground truth part shapes. We sample 500k points on both the predicted and the group truth part meshes to capture detailed geometry information, used for the CD calculation. To compute IoU and F-Score, we generate voxel grids of size $64^{3}$ with occupancy values based on the sampled points. Since the baseline methods are sometimes unable to reconstruct effective meshes, we calculate CD, IoU, and F-Score only for the successfully reconstructed meshes. Additionally, we report the reconstruction success ratio to quantify the reliability of each method.",
+      "translation": "指标。用$\\mathcal L_1$ Chamfer Distance（CD）、Intersection over Union（IoU）和F-Score比较预测部件与真值。预测和真值网格各采500k表面点计算CD；根据采样点生成$64^3$占据体素计算IoU与F-Score。部分基线不能重建有效网格，因此CD、IoU与F-Score只在成功出网格的样本上计算；另报告重建成功比例以量化可靠性。",
+      "confidence": "high",
+      "refs": [],
+      "order": 54
+    },
+    {
+      "id": "B064",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "heading",
+      "original_text": "4.2 Main Results",
+      "translation": "4.2 主要结果",
+      "confidence": "high",
+      "refs": [],
+      "order": 55
+    },
+    {
+      "id": "B065",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS2.p1.1",
+      "original_text": "ABO. We compare our method with PatchComplete [ 52 ] , DiffComplete [ 8 ] and our fintuned VAE on the ABO dataset. Quantitative results are presented in Table 1 , with qualitative comparisons illustrated in Figure 3 . When dealing with parts containing large missing areas, PartComplete struggles to generate a plausible shape. PatchComplete and DiffComplete often fail to reconstruct small or thin structures, such as the bed sheets or the connections of the lamp in Figure 3 . Although the finetuned VAE can reconstruct parts that have substantial visible areas, it performs poorly when completing regions with little visibility, such as the bedstead or the interior of the chair, as shown in Figure 3 . In contrast, our method consistently generates high-quality, coherent parts and significantly outperforms the other approaches in both quantitative and qualitative evaluations.",
+      "translation": "ABO。与PatchComplete[52]、DiffComplete[8]、微调VAE比较，定量见表1，定性见图3。面对大缺失区域，原文此处称PartComplete难以生成合理形状。PatchComplete和DiffComplete常不能重建小型、薄结构，如图3床单与灯连接件。微调VAE可重建可见面积较大的部件，但对可见度低的床架、椅子内部较差。相比之下，本文方法生成高质量、连贯部件，在定量和定性上均明显更好。",
+      "confidence": "high",
+      "refs": [],
+      "order": 56
+    },
+    {
+      "id": "B051",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "type": "caption",
+      "source_html_id": "S3.T1",
+      "original_text": "Table 1 : 3D part amodal completion results of PatchComplete (P/C), DiffComplete (D/C), Finetune-VAE (F/V), Ours (w/o Context-attention), Ours (with Context-attention), on ABO, reported in Chamfer Distance, IoU, F-Score and Success Rate.",
+      "translation": "表1：ABO上的三维部件非模态补全。比较PatchComplete（P/C）、DiffComplete（D/C）、微调VAE（F/V）、无上下文注意力的本文方法、带上下文注意力的本文方法。报告Chamfer Distance、IoU、F-Score与成功率。",
+      "confidence": "high",
+      "refs": [
+        "T001"
+      ],
+      "order": 57
+    },
+    {
+      "id": "B054",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "caption",
+      "source_html_id": "S3.F3",
+      "original_text": "Figure 3 : Qualitative comparison with PatchComplete, DiffComplete and Finetune-VAE on the ABO dataset.",
+      "translation": "图3：在ABO上与PatchComplete、DiffComplete和微调VAE进行定性比较。",
+      "confidence": "high",
+      "refs": [
+        "F003"
+      ],
+      "order": 58
+    },
+    {
+      "id": "B066",
+      "page": 7,
+      "pages": [
+        5,
+        7
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS2.p2.1",
+      "original_text": "PartObjaverse-Tiny. We also compare our method with PatchComplete, DiffComplete, and our finetuned VAE on the PartObjaverse-Tiny dataset. The shapes in the PartObjaverse-Tiny dataset are more complex and diverse, making part completion more challenging. We calculate the Chamfer Distance, IoU, F-Score, and Reconstruction Success rate for each method, with the quantitative comparison shown in Table 2 . Our method consistently outperforms the others, even on this challenging dataset. As shown in Figure 4 , our approach effectively completes intricate details, such as the eyeball, strawberry, and features on the house, which the other methods fail to achieve.",
+      "translation": "PartObjaverse-Tiny。也与PatchComplete、DiffComplete和微调VAE比较。该数据形状更复杂、多样，补全更难。我们计算CD、IoU、F-Score和重建成功率，定量见表2。本文方法在这个困难数据集上仍优于其他方法。图4显示它能补出眼球、草莓和房屋特征等其他方法难以得到的精细结构。",
+      "confidence": "high",
+      "refs": [],
+      "order": 59
+    },
+    {
+      "id": "B053",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "caption",
+      "source_html_id": "S3.T2",
+      "original_text": "Table 2 : 3D part amodal completion results on PartObjaverse-Tiny, reported in Chamfer Distance, IoU, F-Score and Success Rate.",
+      "translation": "表2：PartObjaverse-Tiny上的三维部件非模态补全，图注称报告Chamfer Distance、IoU、F-Score和成功率。",
+      "confidence": "high",
+      "refs": [
+        "T002"
+      ],
+      "order": 60
+    },
+    {
+      "id": "B055",
+      "page": 6,
+      "pages": [
+        6
+      ],
+      "type": "caption",
+      "source_html_id": "S3.F4",
+      "original_text": "Figure 4 : Qualitative comparison with PatchComplete, DiffComplete and Finetune-VAE on the PartObjaverse-Tiny dataset.",
+      "translation": "图4：在PartObjaverse-Tiny上与PatchComplete、DiffComplete和微调VAE进行定性比较。",
+      "confidence": "high",
+      "refs": [
+        "F004"
+      ],
+      "order": 61
+    },
+    {
+      "id": "B067",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS2.p3.1",
+      "original_text": "Zero-shot Generalization. By leveraging pretraining on the large-scale Objaverse dataset and finetuning on processed parts data, our model is capable of zero-shot amodal segmentation. To demonstrate the generalization capabilities of our model in a challenging zero-shot setting, we present 3D part amodal sementation results on generated meshes. As shown in Figure 5 , we first apply SAMPart3D [ 61 ] to segment the surfaces of 3D shapes, and then use our model to generate complete and consistent parts.",
+      "translation": "零样本泛化。大规模Objaverse预训练和处理后部件微调使模型可做零样本非模态分割。为展示困难零样本情形，图5给出生成网格上的结果：先用SAMPart3D[61]分割表面，再用本文模型生成完整、一致部件。",
+      "confidence": "high",
+      "refs": [],
+      "order": 62
+    },
+    {
+      "id": "B056",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "caption",
+      "source_html_id": "S3.F5",
+      "original_text": "Figure 5 : Our method seamlessly integrates with existing zero-shot 3D part segmentation models, enabling effective zero-shot 3D part amodal segmentation.",
+      "translation": "图5：本文方法可直接结合现有零样本三维部件分割模型，实现有效的零样本三维部件非模态分割。",
+      "confidence": "high",
+      "refs": [
+        "F005"
+      ],
+      "order": 63
+    },
+    {
+      "id": "B070",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "heading",
+      "original_text": "4.3 Ablation Analysis",
+      "translation": "4.3 消融分析",
+      "confidence": "high",
+      "refs": [],
+      "order": 64
+    },
+    {
+      "id": "B071",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS3.p1.1",
+      "original_text": "Necessity of Context-Aware Attention. The context-aware attention is crucial for completing invisible areas of parts and ensuring the consistency of generated components. To demonstrate this, we replace the context-aware attention block with a local-condition block and train the model. The quantitative comparison shown in Table 1 and Table 2 demonstrates the significance of context-aware attention. The qualitative analysis is provided in the supplementary material.",
+      "translation": "上下文注意力的必要性。它对于补全部件不可见区域、保持部件一致性很重要。为验证，把上下文注意力模块替换为局部条件模块并训练。表1、2的定量比较展示其重要性，补充材料提供定性分析。",
+      "confidence": "high",
+      "refs": [],
+      "order": 65
+    },
+    {
+      "id": "B072",
+      "page": 8,
+      "pages": [
+        7,
+        8
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS3.p2.1",
+      "original_text": "Necessity of Local Attention. Local attention is crucial for maintaining details and mapping positions. We perform an ablation study on the local attention module and present the quantitative comparison in Table 2 , highlighting the necessity of our local attention design.",
+      "translation": "局部注意力的必要性。它对于保持细节、映射位置很重要。表2给出局部注意力消融的定量比较，显示该设计的必要性。",
+      "confidence": "high",
+      "refs": [],
+      "order": 66
+    },
+    {
+      "id": "B073",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS3.p3.1",
+      "original_text": "Effect of Guidance Scale. We find that the guidance scale significantly impacts the quality of our generated shapes. We evaluate four different guidance scales (1.5, 3.5, 5, and 7) on the PartObjaverse-Tiny dataset, with the results presented in Table 3 . A small guidance scale leads to insufficient control, while an excessively large guidance scale results in the failure of shape reconstruction from latent fields. We find a scale of 3.5 provides the optimal balance.",
+      "translation": "引导强度的影响。guidance scale显著影响生成质量。我们在PartObjaverse-Tiny测试1.5、3.5、5、7四种强度，见表3。太小则控制不足，太大则不能从潜场重建形状。3.5取得最佳平衡。",
+      "confidence": "high",
+      "refs": [],
+      "order": 67
+    },
+    {
+      "id": "B069",
+      "page": 7,
+      "pages": [
+        7
+      ],
+      "type": "caption",
+      "source_html_id": "S4.T3",
+      "original_text": "Table 3 : Ablation study of different guidance scale for diffusion sampling on the PartObjaverse-Tiny dataset.",
+      "translation": "表3：PartObjaverse-Tiny上扩散采样不同guidance scale的消融。",
+      "confidence": "high",
+      "refs": [
+        "T003"
+      ],
+      "order": 68
+    },
+    {
+      "id": "B074",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "heading",
+      "original_text": "4.4 Application",
+      "translation": "4.4 应用",
+      "confidence": "high",
+      "refs": [],
+      "order": 69
+    },
+    {
+      "id": "B075",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS4.p1.1",
+      "original_text": "Our model is capable of completing high-quality parts across a variety of 3D shapes, thereby enabling numerous downstream applications such as geometry editing , material assignment and animation . We demonstrate the application of geometry editing in Figures 1 and 6 (a), and material assignment in Figures 1 and 6 (c). For example, in the case of the car model, we perform 3D part amodal segmentation, then modify the sizes of the front and rear wheels, increase the number of jars, and expand the car’s width in Blender. Afterward, we assign unique textures to each part and enable the wheels and steering wheel to move. The video demo is included in the supplementary material. These operations would be difficult to achieve with traditional 3D part segmentation techniques. Additionally, we showcase an example of a geometry processing application in Figure 6 (b). With our completed parts, we achieve more reasonable remeshing results. Additionally, by integrating with existing 3D part segmentation methods, our model can serve as a powerful data creation tool for training part-aware generative models or part editing models.",
+      "translation": "模型能补全多样三维形状的高质量部件，支持几何编辑、材质赋予与动画。图1及图6(a)展示几何编辑，图1及图6(c)展示材质赋予。例如先分割并补全汽车，再在Blender中修改前后轮大小、增加罐子数量、拓宽车身，然后给各部件不同纹理，使车轮和方向盘运动。补充材料有视频。传统表面分割很难支持这些操作。图6(b)展示几何处理：完整部件可得到更合理的重网格化结果。与已有分割结合后，还能生成部件感知数据，用于训练部件生成或编辑模型。",
+      "confidence": "high",
+      "refs": [],
+      "order": 70
+    },
+    {
+      "id": "B060",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "caption",
+      "source_html_id": "S4.F6",
+      "original_text": "Figure 6 : 3D part amodal segmentation is capable of numerous downstream applications, such as Geometry Editing, Geometry Processing, Material Editing and Animation.",
+      "translation": "图6：三维部件非模态分割可支持几何编辑、几何处理、材质编辑与动画等多种下游应用。",
+      "confidence": "high",
+      "refs": [
+        "F006"
+      ],
+      "order": 71
+    },
+    {
+      "id": "B076",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "source_html_id": "S4.SS4.p2.1",
+      "original_text": "Our model also has the potential for Geometric Super-resolution . By representing a part with the same number of tokens as the overall object, we can fully preserve and generate the details of the part. A comparison with the overall shape, reconstructed using the same number of tokens by VAE, is shown in Figure 7 .",
+      "translation": "模型还有几何超分辨率潜力。给一个部件与整个物体相同的token数，可以充分保留并生成部件细节。图7与使用相同token数的整物体VAE重建作比较。",
+      "confidence": "high",
+      "refs": [],
+      "order": 72
+    },
+    {
+      "id": "B061",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "caption",
+      "source_html_id": "S4.F7",
+      "original_text": "Figure 7 : Geometry Super-resolution. By representing a part with the same number of tokens as the overall object, we can achieve geometry super-resolution.",
+      "translation": "图7：几何超分辨率。用与整个物体相同数量的token表示一个部件，可实现几何超分辨率。",
+      "confidence": "high",
+      "refs": [
+        "F007"
+      ],
+      "order": 73
+    },
+    {
+      "id": "B077",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "heading",
+      "original_text": "5 Conclusion",
+      "translation": "5 结论",
+      "confidence": "high",
+      "refs": [],
+      "order": 74
+    },
+    {
+      "id": "B078",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "type": "paragraph",
+      "source_html_id": "S5.p1.1",
+      "original_text": "This paper introduces 3D part amodal segmentation, a novel task that addresses a key limitation in 3D content generation. We decompose the problem into subtasks, focusing on 3D part shape completion, and propose a diffusion-based approach with local and context-aware attention mechanisms to ensure coherent part completion. We establish evaluation benchmarks on the ABO and PartObjaverse-Tiny datasets, demonstrating that our method significantly outperforms prior shape completion approaches. Our comprehensive evaluations and application demonstrations validate the effectiveness of our approach and establish a foundation for future research in this emerging field.",
+      "translation": "本文提出三维部件非模态分割，解决三维内容生成的一项关键局限。将问题分为子任务，聚焦部件形状补全，提出结合局部与上下文注意力的扩散方法来保持补全连贯。在ABO和PartObjaverse-Tiny建立基准，表明优于已有补全方法。全面评测与应用展示验证了方法有效性，为这一新方向奠定基础。",
+      "confidence": "high",
+      "refs": [],
+      "order": 75
+    },
+    {
+      "id": "B079",
+      "page": 9,
+      "pages": [
+        9
+      ],
+      "type": "heading",
+      "original_text": "References",
+      "translation": "参考文献（书目请见原PDF第9—11页，不把引用存在当作独立核验）",
+      "confidence": "high",
+      "refs": [],
+      "order": 76
+    },
+    {
+      "id": "B080",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "p4.1",
+      "original_text": "Supplementary Material",
+      "translation": "补充材料",
+      "confidence": "high",
+      "refs": [],
+      "order": 77
+    },
+    {
+      "id": "B081",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "original_text": "6 Supplementary Material",
+      "translation": "6 补充材料",
+      "confidence": "high",
+      "refs": [],
+      "order": 78
+    },
+    {
+      "id": "B082",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "original_text": "6.1 Implementation Details",
+      "translation": "6.1 实现细节",
+      "confidence": "high",
+      "refs": [],
+      "order": 79
+    },
+    {
+      "id": "B083",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS1.p1.1",
+      "original_text": "The VAE consists of 24 transformer blocks, with 8 blocks functioning as the encoder and the remaining 16 as the decoder. The part diffusion model consists of 10 DiT layers with a hidden size of 2048, and the context-aware attention block consists of 8 self-attention blocks. To balance effectiveness with training efficiency, we set the token number for our part diffusion to 512. The latent tokens, encoded by the context-aware attention block, have a dimension of (512, 512), which are integrated into the part diffusion model via cross-attention. We fine-tune the part diffusion model using the ABO [ 9 ] dataset with 4 RTX 4090 GPUs for approximately two days, using the Objaverse [ 12 ] dataset with 8 A100 GPUs for around four days.",
+      "translation": "VAE含24个Transformer模块，8个编码、16个解码。部件扩散模型含10个DiT层，隐藏维度2048；上下文注意力含8个自注意力模块。兼顾效果与效率，部件扩散使用512个token；上下文编码的潜token维度为(512,512)，经交叉注意力注入扩散。ABO用4张RTX4090微调约2天，Objaverse用8张A100约4天。",
+      "confidence": "high",
+      "refs": [],
+      "order": 80
+    },
+    {
+      "id": "B084",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS1.p2.1",
+      "original_text": "We set the learning rate to 1e-4 for both the pretraining and finetuning stages, using the AdamW optimizer. During training, as illustrated in Figure 2 , we sample 20,480 points from the overall shape, which serve as the keys and values, while 512 points are sampled from each segmented part to serve as the query. This results in the context latent dimensions being (512, 512). For each point, we use the position embedding concatenated with a normal value as the input feature. After passing through the denoising UNet, we obtain shape latents of dimensions (512, 2048), representing the complete part’s shape. Subsequently, we use the 3D spatial points to query these shape latents and employ a local marching cubes algorithm to reconstruct the complete part mesh. The local bounding box is set to be 1.3 times the size of the segmented part’s bounding box to ensure complete mesh extraction.",
+      "translation": "预训练和微调都用AdamW，学习率$10^{-4}$。如图2，训练时从整体采20,480点作key/value，每个分割部件采512点作query，得到(512,512)上下文潜表示。每个点使用位置嵌入与法向量拼接作为输入特征。经过去噪UNet后得到(512,2048)完整部件形状潜码，再用三维空间位置查询，通过局部marching cubes重建完整部件网格。局部包围盒设为分割部件包围盒的1.3倍，以确保完整提取。",
+      "confidence": "high",
+      "refs": [],
+      "order": 81
+    },
+    {
+      "id": "B085",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "original_text": "6.2 Data Curation Details",
+      "translation": "6.2 数据筛选细节",
+      "confidence": "high",
+      "refs": [],
+      "order": 82
+    },
+    {
+      "id": "B086",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS2.p1.1",
+      "original_text": "We develop a set of filtering rules to extract 3D objects with a reasonable part-wise semantic distribution from 3D asset datasets. The specific rules are as follows:",
+      "translation": "为从三维资产中提取部件语义分布合理的物体，制定以下过滤规则：",
+      "confidence": "high",
+      "refs": [],
+      "order": 83
+    },
+    {
+      "id": "B087",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.I1.i1.p1.1",
+      "original_text": "Mesh Count Restriction : We select only 3D objects with a mesh count within a specific range (2 to 15) to avoid objects that are either too simple or too complex (such as scenes or architectural models). The example data filtered out by this rule is shown in Figure 9 (a).",
+      "translation": "网格数量限制：只选择网格数在2—15的物体，避免过于简单或复杂的物体，例如场景、建筑模型。图9(a)展示滤除例。",
+      "confidence": "high",
+      "refs": [],
+      "order": 84
+    },
+    {
+      "id": "B088",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.I1.i2.p1.1",
+      "original_text": "Connected Component Analysis : For each object, we render both frontal and side views of all parts and calculate the number of connected components in the 2D images. We then compute the average number of connected components per object, as well as the top three average values. An empirical threshold (85% of the connected component distribution) is used to filter out objects with severe fragmentation or excessive floating parts (floaters). The example data filtered out by this rule is shown in Figure 9 (b).",
+      "translation": "连通分量分析：对每个物体所有部件渲染正面和侧面，计算二维图像连通分量数，再计算每物体平均数及前三大平均值。以连通分量分布85%的经验阈值滤掉严重碎裂、漂浮部件过多的物体。图9(b)展示滤除例。",
+      "confidence": "high",
+      "refs": [],
+      "order": 85
+    },
+    {
+      "id": "B089",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.I1.i3.p1.1",
+      "original_text": "Volume Distribution Optimization : We analyze the volume distribution among different parts and ensure a balanced composition by removing or merging small floating parts and filtering out objects where a single part dominates excessively (e.g., cases where the alpha channel of the rendered image overlaps with the model rendering by up to 90%). The example data filtered out by this rule is shown in Figure 9 (c).",
+      "translation": "体积分布优化：分析各部件体积分布，移除或合并小漂浮部件，滤掉单部件过度占主导的物体，以保持组成均衡；例如渲染图alpha通道与模型渲染重叠达到90%的情形。图9(c)展示滤除例。",
+      "confidence": "high",
+      "refs": [],
+      "order": 86
+    },
+    {
+      "id": "B106",
+      "page": 14,
+      "pages": [
+        14
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F9",
+      "original_text": "Figure 9 : Examples of data filtered out by rules.",
+      "translation": "图9：被不同规则滤除的数据示例。",
+      "confidence": "high",
+      "refs": [
+        "F009"
+      ],
+      "order": 87
+    },
+    {
+      "id": "B090",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "original_text": "6.3 Amodal Segmentation Results",
+      "translation": "6.3 非模态分割结果",
+      "confidence": "high",
+      "refs": [],
+      "order": 88
+    },
+    {
+      "id": "B091",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS3.p1.1",
+      "original_text": "To evaluate the amodal segmentation task, we further incorporate SAMPart3D and completion methods to perform amodal segmentation on the PartObjaverse-Tiny dataset. The quantitative comparison is presented in Table 4 .",
+      "translation": "进一步结合SAMPart3D和补全方法，在PartObjaverse-Tiny上评估完整非模态分割任务。定量见表4。",
+      "confidence": "high",
+      "refs": [],
+      "order": 89
+    },
+    {
+      "id": "B097",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "caption",
+      "source_html_id": "S6.T4",
+      "original_text": "Table 4 : 3D part amodal segmentation results on PartObjaverse-Tiny, reported in Chamfer Distance, IoU, F-Score and Success Rate.",
+      "translation": "表4：PartObjaverse-Tiny上的三维部件非模态分割，图注称报告CD、IoU、F-Score与成功率。",
+      "confidence": "high",
+      "refs": [
+        "T004"
+      ],
+      "order": 90
+    },
+    {
+      "id": "B092",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "heading",
+      "original_text": "6.4 More Ablation Analysis",
+      "translation": "6.4 更多消融",
+      "confidence": "high",
+      "refs": [],
+      "order": 91
+    },
+    {
+      "id": "B093",
+      "page": 12,
+      "pages": [
+        12,
+        13
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS4.p1.1",
+      "original_text": "Semantic and Instance Part Completion. Traditionally, segmentation definitions fall into two categories: semantic segmentation and instance segmentation. Similarly, we process our 3D parts from the ABO dataset according to these two settings. For example, in the semantic part completion setting, we consider all four chair legs as a single part, whereas in the instance part completion setting, they are treated as four separate parts. Our model is capable of handling both settings effectively. We train on the mixed dataset and present the completion results for a single bed using the same model weight, as shown in Figure 8 .",
+      "translation": "语义与实例部件补全。通常分割有语义分割、实例分割两类，我们也按两种设置处理ABO。例如语义部件补全把四条椅腿视为一个部件，实例部件补全则视为四个部件。模型能处理两者。在混合数据上训练，用相同权重展示一张床的结果，见图8。",
+      "confidence": "high",
+      "refs": [],
+      "order": 92
+    },
+    {
+      "id": "B099",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F8",
+      "original_text": "Figure 8 : Ablation study of semantic and instance part completion.",
+      "translation": "图8：语义和实例部件补全消融。",
+      "confidence": "high",
+      "refs": [
+        "F008"
+      ],
+      "order": 93
+    },
+    {
+      "id": "B094",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS4.p2.1",
+      "original_text": "Necessity of Context-Aware Attention. To emphasize the importance of our proposed context-aware attention block, we provide both quantitative analysis (refer to Section 4.3 ) and qualitative comparisons. As shown in Figure 10 , the absence of context-aware attention results in a lack of guidance for completing individual parts, leading to inconsistent and lower-quality completion outcomes.",
+      "translation": "上下文注意力的必要性。除4.3节的定量分析，还给定性比较。图10中缺上下文注意力导致单部件补全缺少引导，结果不一致且质量较低。",
+      "confidence": "high",
+      "refs": [],
+      "order": 94
+    },
+    {
+      "id": "B107",
+      "page": 15,
+      "pages": [
+        15
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F10",
+      "original_text": "Figure 10 : The absence of context-aware attention leads to a lack of guidance for completing individual components, resulting in inconsistent and lower-quality outcomes.",
+      "translation": "图10：缺少上下文注意力会使各部件缺少补全引导，结果不一致且质量较低。",
+      "confidence": "high",
+      "refs": [
+        "F010"
+      ],
+      "order": 95
+    },
+    {
+      "id": "B095",
+      "page": 12,
+      "pages": [
+        12
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS4.p3.1",
+      "original_text": "Qualitative Comparison of Different Guidance Scales. In Section 4.3 , we provide a quantitative analysis of various guidance scales. Additionally, We illustrate the qualitative comparison of different guidance scales in Figure 11 . Our findings indicate that excessively large or small guidance scales can adversely impact the final completion results. Through experimentation, we identify 3.5 as an optimal value for achieving balanced outcomes.",
+      "translation": "不同引导强度的定性比较。4.3节给出定量分析，图11进一步展示不同guidance scale。太大或太小均损害最终结果，实验选择3.5作为平衡值。",
+      "confidence": "high",
+      "refs": [],
+      "order": 96
+    },
+    {
+      "id": "B108",
+      "page": 15,
+      "pages": [
+        15
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F11",
+      "original_text": "Figure 11 : Visualization of generated parts across different guidance scales.",
+      "translation": "图11：不同guidance scale生成部件的可视化。",
+      "confidence": "high",
+      "refs": [
+        "F011"
+      ],
+      "order": 97
+    },
+    {
+      "id": "B098",
+      "page": 12,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS4.p4.1",
+      "original_text": "Learning Rate Setting. During the fine-tuning stage, we experiment with a weighted learning rate approach, where the parameters of the denoising U-Net are set to 0.1 times that of the context-aware attention block. However, we observe that this approach results in unstable training and negatively impacts the final outcomes. We present the comparison of generated parts with different learning rate training setting in Figure 11 .",
+      "translation": "学习率设置。微调时试过加权学习率：去噪U-Net参数学习率为上下文注意力的0.1倍。但观察到训练不稳定、最终结果下降。原文说比较见图11。",
+      "confidence": "high",
+      "refs": [],
+      "order": 98
+    },
+    {
+      "id": "B109",
+      "page": 15,
+      "pages": [
+        15
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F12",
+      "original_text": "Figure 12 : Qualitative comparison of different learning rate settings.",
+      "translation": "图12：不同学习率设置的定性比较。",
+      "confidence": "high",
+      "refs": [
+        "F012"
+      ],
+      "order": 99
+    },
+    {
+      "id": "B100",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "original_text": "6.5 More Results of 3D Part Amodal Segmentation",
+      "translation": "6.5 更多三维部件非模态分割结果",
+      "confidence": "high",
+      "refs": [],
+      "order": 100
+    },
+    {
+      "id": "B101",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS5.p1.1",
+      "original_text": "In Figure 13 , we showcase additional examples of 3D part amodal segmentation applied to generated meshes from 3D generation models. Initially, we employ SAMPart3D [ 61 ] to segment the generated meshes, resulting in several surface masks. Subsequently, our model completes each segmented part, enabling the reconstruction of a consistent overall mesh by merging the completed parts. For instance, as demonstrated in Figure 13 , our model effectively completes intricate components such as glasses, hats, and headsets from the generated meshes. This capability supports a variety of downstream tasks, including geometry editing, geometry processing, and material editing.",
+      "translation": "图13展示更多生成模型所产网格的部件非模态分割。先用SAMPart3D得到若干表面mask，再逐个补全，通过合并补全部件得到一致的整体网格。模型能补出眼镜、帽子、耳机等精细组件，支持几何编辑、几何处理和材质编辑。",
+      "confidence": "high",
+      "refs": [],
+      "order": 101
+    },
+    {
+      "id": "B110",
+      "page": 16,
+      "pages": [
+        16
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F13",
+      "original_text": "Figure 13 : More Results of 3D Part Amodal Segmentation.",
+      "translation": "图13：更多三维部件非模态分割结果。",
+      "confidence": "high",
+      "refs": [
+        "F013"
+      ],
+      "order": 102
+    },
+    {
+      "id": "B102",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "original_text": "6.6 More Results on PartObjaverse-Tiny",
+      "translation": "6.6 更多PartObjaverse-Tiny结果",
+      "confidence": "high",
+      "refs": [],
+      "order": 103
+    },
+    {
+      "id": "B103",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS6.p1.1",
+      "original_text": "We present more qualitative results on the PartObjaverse-Tiny dataset in Figures 14 and 15 . Our method can effectively complete the details of parts and maintain overall consistency, which other methods cannot achieve.",
+      "translation": "图14、15展示该数据集更多定性结果。本文方法能补全部件细节、保持整体一致，而其他方法不能达到相同效果。",
+      "confidence": "high",
+      "refs": [],
+      "order": 104
+    },
+    {
+      "id": "B111",
+      "page": 17,
+      "pages": [
+        17
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F14",
+      "original_text": "Figure 14 : More qualitative results on the PartObjaverse-Tiny dataset.",
+      "translation": "图14：更多PartObjaverse-Tiny定性结果。",
+      "confidence": "high",
+      "refs": [
+        "F014"
+      ],
+      "order": 105
+    },
+    {
+      "id": "B112",
+      "page": 18,
+      "pages": [
+        18
+      ],
+      "type": "caption",
+      "source_html_id": "S6.F15",
+      "original_text": "Figure 15 : More qualitative results on the PartObjaverse-Tiny dataset.",
+      "translation": "图15：更多PartObjaverse-Tiny定性结果。",
+      "confidence": "high",
+      "refs": [
+        "F015"
+      ],
+      "order": 106
+    },
+    {
+      "id": "B104",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "heading",
+      "original_text": "6.7 Limitations and Future Works",
+      "translation": "6.7 局限和未来工作",
+      "confidence": "high",
+      "refs": [],
+      "order": 107
+    },
+    {
+      "id": "B105",
+      "page": 13,
+      "pages": [
+        13
+      ],
+      "type": "paragraph",
+      "source_html_id": "S6.SS7.p1.1",
+      "original_text": "The outcome of HoloPart is influenced by the quality of input surface masks. Unreasonable or low-quality masks may lead to incomplete results. Therefore, a better approach moving forward would be to use our method to generate a large number of 3D part-aware shapes, which can then be used to train part-aware generation models.",
+      "translation": "HoloPart结果受输入表面mask质量影响，不合理或低质量mask可能导致不完整结果。未来更好的方向是用本方法生成大量部件感知形状，再训练部件感知生成模型。",
+      "confidence": "high",
+      "refs": [],
+      "order": 108
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "missing": false,
+      "block_ids": [
+        "B001",
+        "B002",
+        "B003",
+        "B004",
+        "B005",
+        "B006"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 2,
+      "missing": false,
+      "block_ids": [
+        "B006",
+        "B007",
+        "B008",
+        "B009",
+        "B010",
+        "B011",
+        "B012",
+        "B013",
+        "B014",
+        "B015"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 3,
+      "missing": false,
+      "block_ids": [
+        "B015",
+        "B016",
+        "B018",
+        "B019",
+        "B020",
+        "B021",
+        "B022",
+        "B023",
+        "B024",
+        "B025",
+        "B026",
+        "B027",
+        "B028",
+        "B029",
+        "B030",
+        "E001",
+        "B032",
+        "E002"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 4,
+      "missing": false,
+      "block_ids": [
+        "B017",
+        "B034",
+        "E003",
+        "B036",
+        "E004",
+        "B038",
+        "B039",
+        "B040",
+        "E005",
+        "E006",
+        "B043",
+        "B044",
+        "E007",
+        "B046",
+        "B047",
+        "B048"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 5,
+      "missing": false,
+      "block_ids": [
+        "B048",
+        "B049",
+        "B057",
+        "B058",
+        "B059",
+        "B062",
+        "B063",
+        "B064",
+        "B065",
+        "B051",
+        "B066"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 6,
+      "missing": false,
+      "block_ids": [
+        "B054",
+        "B055"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 7,
+      "missing": false,
+      "block_ids": [
+        "B066",
+        "B053",
+        "B067",
+        "B056",
+        "B070",
+        "B071",
+        "B072",
+        "B069"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 8,
+      "missing": false,
+      "block_ids": [
+        "B072",
+        "B073",
+        "B074",
+        "B075",
+        "B060",
+        "B076",
+        "B061",
+        "B077",
+        "B078"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 9,
+      "missing": false,
+      "block_ids": [
+        "B079"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 10,
+      "missing": false,
+      "block_ids": [],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 11,
+      "missing": false,
+      "block_ids": [],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 12,
+      "missing": false,
+      "block_ids": [
+        "B080",
+        "B081",
+        "B082",
+        "B083",
+        "B084",
+        "B085",
+        "B086",
+        "B087",
+        "B088",
+        "B089",
+        "B090",
+        "B091",
+        "B092",
+        "B093",
+        "B094",
+        "B095"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 13,
+      "missing": false,
+      "block_ids": [
+        "B097",
+        "B093",
+        "B099",
+        "B098",
+        "B100",
+        "B101",
+        "B102",
+        "B103",
+        "B104",
+        "B105"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 14,
+      "missing": false,
+      "block_ids": [
+        "B106"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 15,
+      "missing": false,
+      "block_ids": [
+        "B107",
+        "B108",
+        "B109"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 16,
+      "missing": false,
+      "block_ids": [
+        "B110"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 17,
+      "missing": false,
+      "block_ids": [
+        "B111"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    },
+    {
+      "page": 18,
+      "missing": false,
+      "block_ids": [
+        "B112"
+      ],
+      "status": "source PDF selectable text; rendered page inspected; bibliography pp9-11 source-linked"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 1,
+      "caption_id": "B003",
+      "image_path": "assets/F001.png",
+      "bbox": [
+        58,
+        235,
+        554,
+        347
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": null,
+      "alt_text": "图1：(a)三维部件分割与(b)三维部件非模态分割的区别。后者把三维形状分解成完整语义部件，而不是破碎表面片，从而支持多种下游应用。本文通过对不完整分割部件进行三维部件形状补全来解决这一任务。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F002",
+      "page": 4,
+      "caption_id": "B017",
+      "image_path": "assets/F002.png",
+      "bbox": [
+        58,
+        70,
+        554,
+        200
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B027",
+      "alt_text": "图2：HoloPart模型设计概览。给定完整三维形状及相应表面分割mask，模型把输入编码成潜在token：上下文注意力捕捉整体形状上下文，局部注意力捕捉部件局部细节与位置映射。两组token分别通过交叉注意力作为条件注入部件扩散模型。训练时向完整三维部件加噪，模型学习去噪并恢复原完整部件。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F003",
+      "page": 6,
+      "caption_id": "B054",
+      "image_path": "assets/F003.png",
+      "bbox": [
+        58,
+        75,
+        554,
+        320
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B065",
+      "alt_text": "图3：在ABO上与PatchComplete、DiffComplete和微调VAE进行定性比较。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F004",
+      "page": 6,
+      "caption_id": "B055",
+      "image_path": "assets/F004.png",
+      "bbox": [
+        58,
+        337,
+        554,
+        704
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B066",
+      "alt_text": "图4：在PartObjaverse-Tiny上与PatchComplete、DiffComplete和微调VAE进行定性比较。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F005",
+      "page": 7,
+      "caption_id": "B056",
+      "image_path": "assets/F005.png",
+      "bbox": [
+        58,
+        335,
+        554,
+        425
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B067",
+      "alt_text": "图5：本文方法可直接结合现有零样本三维部件分割模型，实现有效的零样本三维部件非模态分割。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F006",
+      "page": 8,
+      "caption_id": "B060",
+      "image_path": "assets/F006.png",
+      "bbox": [
+        58,
+        70,
+        554,
+        245
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B075",
+      "alt_text": "图6：三维部件非模态分割可支持几何编辑、几何处理、材质编辑与动画等多种下游应用。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F007",
+      "page": 8,
+      "caption_id": "B061",
+      "image_path": "assets/F007.png",
+      "bbox": [
+        58,
+        274,
+        554,
+        365
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B076",
+      "alt_text": "图7：几何超分辨率。用与整个物体相同数量的token表示一个部件，可实现几何超分辨率。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F009",
+      "page": 14,
+      "caption_id": "B106",
+      "image_path": "assets/F009.png",
+      "bbox": [
+        175,
+        110,
+        445,
+        668
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B089",
+      "alt_text": "图9：被不同规则滤除的数据示例。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F008",
+      "page": 13,
+      "caption_id": "B099",
+      "image_path": "assets/F008.png",
+      "bbox": [
+        58,
+        325,
+        295,
+        416
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B093",
+      "alt_text": "图8：语义和实例部件补全消融。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F010",
+      "page": 15,
+      "caption_id": "B107",
+      "image_path": "assets/F010.png",
+      "bbox": [
+        58,
+        75,
+        554,
+        190
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B094",
+      "alt_text": "图10：缺少上下文注意力会使各部件缺少补全引导，结果不一致且质量较低。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F011",
+      "page": 15,
+      "caption_id": "B108",
+      "image_path": "assets/F011.png",
+      "bbox": [
+        80,
+        224,
+        532,
+        536
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B095",
+      "alt_text": "图11：不同guidance scale生成部件的可视化。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F012",
+      "page": 15,
+      "caption_id": "B109",
+      "image_path": "assets/F012.png",
+      "bbox": [
+        58,
+        565,
+        554,
+        694
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B098",
+      "alt_text": "图12：不同学习率设置的定性比较。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F013",
+      "page": 16,
+      "caption_id": "B110",
+      "image_path": "assets/F013.png",
+      "bbox": [
+        58,
+        110,
+        554,
+        652
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B101",
+      "alt_text": "图13：更多三维部件非模态分割结果。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F014",
+      "page": 17,
+      "caption_id": "B111",
+      "image_path": "assets/F014.png",
+      "bbox": [
+        58,
+        135,
+        554,
+        634
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B103",
+      "alt_text": "图14：更多PartObjaverse-Tiny定性结果。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "F015",
+      "page": 18,
+      "caption_id": "B112",
+      "image_path": "assets/F015.png",
+      "bbox": [
+        58,
+        135,
+        554,
+        632
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B103",
+      "alt_text": "图15：更多PartObjaverse-Tiny定性结果。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 5,
+      "caption_id": "B051",
+      "image_path": "assets/T001.png",
+      "bbox": [
+        58,
+        70,
+        296,
+        260
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B065",
+      "alt_text": "表1：ABO上的三维部件非模态补全。比较PatchComplete（P/C）、DiffComplete（D/C）、微调VAE（F/V）、无上下文注意力的本文方法、带上下文注意力的本文方法。报告Chamfer Distance、IoU、F-Score与成功率。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "T002",
+      "page": 7,
+      "caption_id": "B053",
+      "image_path": "assets/T002.png",
+      "bbox": [
+        58,
+        70,
+        554,
+        315
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B066",
+      "alt_text": "表2：PartObjaverse-Tiny上的三维部件非模态补全，图注称报告Chamfer Distance、IoU、F-Score和成功率。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "T003",
+      "page": 7,
+      "caption_id": "B069",
+      "image_path": "assets/T003.png",
+      "bbox": [
+        320,
+        462,
+        550,
+        531
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B073",
+      "alt_text": "表3：PartObjaverse-Tiny上扩散采样不同guidance scale的消融。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    },
+    {
+      "id": "T004",
+      "page": 13,
+      "caption_id": "B097",
+      "image_path": "assets/T004.png",
+      "bbox": [
+        58,
+        70,
+        554,
+        288
+      ],
+      "placement_hint": "near_discussion",
+      "placed_after": "B091",
+      "alt_text": "表4：PartObjaverse-Tiny上的三维部件非模态分割，图注称报告CD、IoU、F-Score与成功率。",
+      "crop_status": "visually inspected against source pages; labels and all comparison regions retained; F004/5/6/7/11 margins expanded"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 3,
+      "equation_number": 1,
+      "latex": "\\begin{aligned}&z=\\mathcal E(\\mathbf X)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(\\mathbf X_0),\\\\\n&\\quad \\text{PosEmb}(\\mathbf X)\\big)\\end{aligned}",
+      "original_latex": "z=\\mathcal{E}(\\mathbf{X})=\\text{CrossAttn}(\\text{PosEmb}(\\mathbf{X}_{0}),\\text{PosEmb}(\\mathbf{X})),",
+      "source_block_id": "B031",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "equation_number": 2,
+      "latex": "\\begin{aligned}&\\mathcal D(z,q)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(q),\\\\\n&\\quad \\text{SelfAttn}(z)\\big)\\end{aligned}",
+      "original_latex": "\\mathcal{D}(z,q)=\\text{CrossAttn}(\\text{PosEmb}(q),\\text{SelfAttn}(z)).",
+      "source_block_id": "B033",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "equation_number": 3,
+      "latex": "z_{t}=(1-t)z_{0}+t\\epsilon,",
+      "original_latex": "z_{t}=(1-t)z_{0}+t\\epsilon,",
+      "source_block_id": "B035",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "equation_number": 4,
+      "latex": "\\begin{gathered}\\mathbb{E}_{z\\in\\mathcal{E}(X),\\,t,\\,\\epsilon\\sim\\mathcal N(0,I)}\\left[\\|\\Delta v\\|_2^2\\right],\\\\\n\\Delta v=v_\\theta(z_t,t,g)-(\\epsilon-z_0)\\end{gathered}",
+      "original_latex": "\\mathbb{E}_{z\\in\\mathcal{E}(X),t,\\epsilon\\sim\\mathcal{N}(0,I)}\\left[\\left\\|v_{\\theta}(z_{t},t,g)-(\\epsilon-z_{0})\\right\\|_{2}^{2}\\right],",
+      "source_block_id": "B037",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "equation_number": 5,
+      "latex": "\\begin{aligned}&c_o=\\mathcal C(\\mathbf S_0,\\mathbf X)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(\\mathbf S_0),\\\\\n&\\quad \\text{PosEmb}(\\mathbf X\\text{\\#\\#}\\mathbf M)\\big)\\end{aligned}",
+      "original_latex": "\\begin{split}c_{o}&=\\mathcal{C}(\\mathbf{S_{0}},\\mathbf{X})\\\\\n&=\\text{CrossAttn}(\\text{PosEmb}(\\mathbf{S_{0}}),\\text{PosEmb}(\\mathbf{X}\\text{\\#\\#}\\mathbf{M})),\\end{split}",
+      "source_block_id": "B041",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    },
+    {
+      "id": "E006",
+      "page": 4,
+      "equation_number": 6,
+      "latex": "\\begin{aligned}&c_l=\\mathcal C(\\mathbf S_0,\\mathbf S)\\\\\n&=\\text{CrossAttn}\\big(\\\\\n&\\quad \\text{PosEmb}(\\mathbf S_0),\\\\\n&\\quad \\text{PosEmb}(\\mathbf S)\\big)\\end{aligned}",
+      "original_latex": "c_{l}=\\mathcal{C}(\\mathbf{S_{0}},\\mathbf{S})=\\text{CrossAttn}(\\text{PosEmb}(\\mathbf{S_{0}}),\\text{PosEmb}(\\mathbf{S})),",
+      "source_block_id": "B042",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "equation_number": 7,
+      "latex": "\\begin{gathered}\\mathbb{E}_{z\\in\\mathcal{E}(K),\\,t,\\,\\epsilon\\sim\\mathcal N(0,I)}\\left[\\|\\Delta v\\|_2^2\\right],\\\\\n\\Delta v=v_\\theta(z_t,t,c_o,c_l)-(\\epsilon-z_0)\\end{gathered}",
+      "original_latex": "\\mathbb{E}_{z\\in\\mathcal{E}(K),t,\\epsilon\\sim\\mathcal{N}(0,I)}\\left[\\left\\|v_{\\theta}(z_{t},t,c_{o},c_{l})-(\\epsilon-z_{0})\\right\\|_{2}^{2}\\right],",
+      "source_block_id": "B045",
+      "confidence": "high",
+      "bbox": null,
+      "image_path": null,
+      "transcription_basis": "official HTML and visually checked PDF pp3-4; E001/2/5/6 wrap attention arguments, E004/7 use a defined residual; original expressions retained below"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Amodal part / 完整部件",
+      "translation": "直觉是把拼在一起时看不见的接合面也补成可单独操作的部件；解决表面分类无法生面的问题。作用在生成输出而非mask标签；删去生成只剩表面片；无可见种子/内部多解最易失败。",
+      "note": "Chinese teaching explanation; not source prose"
+    },
+    {
+      "term": "Cross-attention / 交叉注意力",
+      "translation": "query带着残片位置向另一组点的key/value取信息；解决局部残片不知道整体角色。作用在条件表示；删除context仍能生成但失去整体约束；mask错会检索出自洽的错误角色。注意权重不是物理观测置信度。",
+      "note": "Chinese teaching explanation; not source prose"
+    },
+    {
+      "term": "Latent flow matching / 潜空间流匹配",
+      "translation": "在压缩坐标中学习从噪声到形状的速度，避开直接生成高密度网格。作用是训练速度回归/测试积分；删条件会退成先验采样；训练未含的拓扑与多模态平均是失败源。潜码不是米。",
+      "note": "Chinese teaching explanation; not source prose"
+    },
+    {
+      "term": "Occupancy / 占据场",
+      "translation": "查询任意3D位置在实体内还是外，解决网格顶点数可变的问题；解码后等值面成网格；删decoder潜码不能直接编辑；薄壁采样不足、局部盒裁断会漏面。未知占据不等于已知空域。",
+      "note": "Chinese teaching explanation; not source prose"
+    },
+    {
+      "term": "CFG / Classifier-free guidance",
+      "translation": "把有条件与无条件预测差放大，强调已有条件而不新增测量；作用在采样速度组合；零引导靠先验，过强可能离开可解码分布；高scale破面是原文表3/图11的现象。",
+      "note": "Chinese teaching explanation; not source prose"
+    },
+    {
+      "term": "UDF / Unsigned Distance Field",
+      "translation": "点到表面的非负距离，用来处理非封闭输入而不依赖可靠内外符号；用于作者数据重网格。删去可能无法统一坏网格；相近薄片/接触面在重网格中合并时会改变GT。",
+      "note": "Chinese teaching explanation; not source prose"
+    },
+    {
+      "term": "Local marching cubes",
+      "translation": "只在局部盒采样占据等值面并连接三角面；节省全空间查询，但并非补全知识本身。扩大盒可消除裁断却增加成本；盒外真面无论潜码如何都不会出现。",
+      "note": "Chinese teaching explanation; not source prose"
+    }
+  ]
+}

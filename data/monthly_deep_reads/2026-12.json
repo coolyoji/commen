@@ -285,6 +285,19 @@
           "new_experiments_run": false
         }
       ]
+    },
+    {
+      "id": "arxiv:2504.07943",
+      "title": "HoloPart: Generative 3D Part Amodal Segmentation",
+      "slug": "holopart",
+      "original_source": "https://arxiv.org/abs/2504.07943",
+      "first_public_date": "2025-04-10",
+      "publication_year": 2025,
+      "publication_month": "2025-04",
+      "venue_date": null,
+      "reading_month": "2026-12",
+      "date": "2026-12-14",
+      "path": "docs/md/longform/2026-12/holopart.md"
     }
   ]
 }

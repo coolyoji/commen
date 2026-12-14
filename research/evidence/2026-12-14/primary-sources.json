@@ -1,0 +1,461 @@
+{
+  "date": "2026-12-14",
+  "dedup_key": "canonical arXiv ID; versions merged",
+  "entries": [
+    {
+      "id": "arxiv:2504.07943",
+      "first_public_date": "2025-04-10",
+      "version": "v1",
+      "metadata": {
+        "id": "2504.07943",
+        "citation": {
+          "citation_title": [
+            "HoloPart: Generative 3D Part Amodal Segmentation"
+          ],
+          "citation_author": [
+            "Yang, Yunhan",
+            "Guo, Yuan-Chen",
+            "Huang, Yukun",
+            "Zou, Zi-Xin",
+            "Yu, Zhipeng",
+            "Li, Yangguang",
+            "Cao, Yan-Pei",
+            "Liu, Xihui"
+          ],
+          "citation_date": [
+            "2025/04/10"
+          ],
+          "citation_online_date": [
+            "2025/04/10"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2504.07943"
+          ],
+          "citation_arxiv_id": [
+            "2504.07943"
+          ],
+          "citation_abstract": [
+            "3D part amodal segmentation--decomposing a 3D shape into complete, semantically meaningful parts, even when occluded--is a challenging but crucial task for 3D content creation and understanding. Existing 3D part segmentation methods only identify visible surface patches, limiting their utility. Inspired by 2D amodal segmentation, we introduce this novel task to the 3D domain and propose a practical, two-stage approach, addressing the key challenges of inferring occluded 3D geometry, maintaining global shape consistency, and handling diverse shapes with limited training data. First, we leverage existing 3D part segmentation to obtain initial, incomplete part segments. Second, we introduce HoloPart, a novel diffusion-based model, to complete these segments into full 3D parts. HoloPart utilizes a specialized architecture with local attention to capture fine-grained part geometry and global shape context attention to ensure overall shape consistency. We introduce new benchmarks based on the ABO and PartObjaverse-Tiny datasets and demonstrate that HoloPart significantly outperforms state-of-the-art shape completion methods. By incorporating HoloPart with existing segmentation techniques, we achieve promising results on 3D part amodal segmentation, opening new avenues for applications in geometry editing, animation, and material assignment."
+          ]
+        },
+        "history": "Submission history From: Yunhan Yang [ view email ] [v1] Thu, 10 Apr 2025 17:53:31 UTC (19,708 KB)",
+        "html_url": "https://arxiv.org/html/2504.07943v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2504.07943",
+        "https://arxiv.org/html/2504.07943v1",
+        "https://vast-ai-research.github.io/HoloPart/",
+        "https://github.com/VAST-AI-Research/HoloPart"
+      ],
+      "evidence_boundary": "18页PDF及正文HTML核验，代码固定修订选定文件检查；作者实验未复现。表2/4缺success、t范围/网络名/CFG及表间协议冲突未解决；迁移和18个ideas均未运行，新颖性未确认。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2504.07943-abs.html",
+          "sha256": "49de7f230753592b3d1a8325a63fb856e3e49451f2f6d1ab0d1b5d780ed00362"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2504.07943.html",
+          "sha256": "3971613e3af0366fed19f94b42fc743fc502951d7c34a8a4f7cd4d803065230a"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2504.07943-metadata.json",
+          "sha256": "f79b0d61b2a1d304056c9906da45e4392d4c32e93fca86c7eb03f00abb6c7ea3"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2504.07943-extracted.json",
+          "sha256": "83a929e404d6f73a2b295fd951397b4b23d7e36e394113da424070cb99536a8e"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2504.07943.txt",
+          "sha256": "b5f157b85f7ceee0b56a0d9c9d831cc37a7a7b42a911ba57db169a2f1b614a5d"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.36912",
+      "first_public_date": "2026-11-27",
+      "version": "v1",
+      "metadata": {
+        "id": "2611.36912",
+        "citation": {
+          "citation_title": [
+            "Symmetry Slippage in Equivariant ML: Creation, Computation, and Corrections"
+          ],
+          "citation_author": [
+            "Hume, Jacob",
+            "Bamberger, Jacob",
+            "Bronstein, Michael"
+          ],
+          "citation_date": [
+            "2026/11/27"
+          ],
+          "citation_online_date": [
+            "2026/11/27"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.36912"
+          ],
+          "citation_arxiv_id": [
+            "2611.36912"
+          ],
+          "citation_abstract": [
+            "Symmetry-based inductive biases are prevalent throughout machine learning for science and beyond. Often, the symmetries realized by an architecture differ from those prescribed. This mismatch can occur in two ways: when prescribed symmetries are not realized (under-equivariance) and when non-prescribed symmetries are realized; we call this symmetry slippage. Although famous examples of symmetry slippage abound, a systematic study of its origin, estimation, and corrections has yet to exist. This work aims to initiate such a study. We formulate symmetry slippage in terms of subarchitectural decompositions, and use this framing to identify three common mechanisms by which contemporary techniques can unintentionally create it. These creation mechanisms recover the familiar examples, theoretically ground popular heuristics, and identify symmetry slippage across nine active research areas. While we find that guaranteeing an absence of symmetry slippage is hard in general, we prove conditions under which our decomposition framing is exact. We use this result to exactly compute, for the first time, the realized symmetries of a classical family subsuming e.g. convolutional architectures. Finally, we study grippage encodings (GEs), simple symmetry-correcting features that restore expressivity. We find that GEs improve empirical performance across our nine case studies."
+          ]
+        },
+        "history": "Submission history From: Jacob Hume [ view email ] [v1] Fri, 27 Nov 2026 05:20:31 UTC (2,000 KB)",
+        "html_url": "https://arxiv.org/html/2611.36912v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.36912",
+        "https://arxiv.org/html/2611.36912v1"
+      ],
+      "evidence_boundary": "九项源案例非amodal；恢复可区分性不保证学到正确补全",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.36912-abs.html",
+          "sha256": "4eacb780ffe307f30b8be1e9c20f9a9ee7f6b4e9313492819e496df004b9c57f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.36912.html",
+          "sha256": "423b02630a2fcb11e33f1928d12b125a278ed275664cdc6ff1a5ed9a53c62976"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.36912-metadata.json",
+          "sha256": "8a4ddb655f884ab69f94e535e18a279c9973eeb7b3131bda645b05b72fd1d21e"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.36912-extracted.json",
+          "sha256": "4d57ee4ef0a4b7a3fa4552ec0a67f4b4541a3d569edb4140414f585c648ad150"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.36912.txt",
+          "sha256": "9004a5a4b2baeebfd63c376566b184c1697fb287987a61fbf14caa08e970c6d8"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.05289",
+      "first_public_date": "2026-12-03",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.05289",
+        "citation": {
+          "citation_title": [
+            "Act like Humans: Building Proactive Response Ability of Video Multimodal Large Language Models via Training-free Information Estimation"
+          ],
+          "citation_author": [
+            "Lai, Bokai",
+            "Liu, Yuqi",
+            "Zeng, Jiahao",
+            "Wu, Qiong",
+            "Peng, Jun",
+            "Chang, Chao",
+            "Zhou, Yiyi"
+          ],
+          "citation_date": [
+            "2026/12/03"
+          ],
+          "citation_online_date": [
+            "2026/12/03"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.05289"
+          ],
+          "citation_arxiv_id": [
+            "2612.05289"
+          ],
+          "citation_abstract": [
+            "How to make multimodal large language models (MLLMs) act like humans in online video interaction remains a daunting challenge, primarily due to their lack of proactive response capability. In this paper, we propose a novel and plug-and-play approach for MLLMs, termed Cumulative Information based Active response (CIAct). Motivated by human behaviors, CIAct formulates it as a problem of cumulative information estimation, i.e., allowing the MLLM to respond to questions when it feels that sufficient relevant information has been accumulated. This definition not only allows CIAct to leverage existing lightweight vision-language models to help perceive query-related information, but also avoids the expensive MLLM-based video watching and dedicated SFT tuning. Moreover, CIAct is also equipped with a carefully designed memory replay scheme, helping it to cope with different online QA tasks efficiently, such as backward tracing, real-time perception, and forward active responding. To validate CIAct, we apply it to two representative offline MLLMs and compare it with a set of proactive response models and methods on both online and offline benchmarks. The experimental results not only show that it outperforms existing methods on streaming benchmarks, e.g., +4.04% on OVO-Bench, but also confirm its great benefits for existing offline MLLMs. For instance, CIAct helps LLaVA-OneVision save about 27% of video-watching time on LVBench while obtaining a +1.3% performance gain."
+          ]
+        },
+        "history": "Submission history From: Bokai Lai [ view email ] [v1] Thu, 3 Dec 2026 09:06:02 UTC (6,288 KB)",
+        "html_url": "https://arxiv.org/html/2612.05289v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.05289",
+        "https://arxiv.org/html/2612.05289v1"
+      ],
+      "evidence_boundary": "视频问答证据；无几何恢复实验证据，迁移未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.05289-abs.html",
+          "sha256": "c1ee1e7ef58fc9dbc4fc90725bd6d544f03cc84d5308f31311fa4ce5273db105"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.05289.html",
+          "sha256": "24a8baaa364b4d49ae2204f35c540c748be85bd1cec944ed9bbdb09d69cb368d"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.05289-metadata.json",
+          "sha256": "b1354451802e231567ddf0920e26726fc6d344a9fb140308770acd5fd45b5e4e"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.05289-extracted.json",
+          "sha256": "bef551a575ebd35cfa211501dcc4a00c56695ddee5a3b0112224bc8ef302bc39"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.05289.txt",
+          "sha256": "a7dc376cb664038a8a61c7ebd4b2d2a56c31f9c7f1307bd65bf1065bd06a5a6d"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2605.20566",
+      "first_public_date": "2026-05-19",
+      "version": "v1",
+      "metadata": {
+        "id": "2605.20566",
+        "citation": {
+          "citation_title": [
+            "Conflict-Aware Active Perception and Control in 3D Gaussian Splatting Fields via Control Barrier Functions"
+          ],
+          "citation_author": [
+            "Khass, Amirhossein Mollaei",
+            "Cosse, Athanasios",
+            "Pandey, Vivek",
+            "Motee, Nader"
+          ],
+          "citation_date": [
+            "2026/05/19"
+          ],
+          "citation_online_date": [
+            "2026/05/19"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2605.20566"
+          ],
+          "citation_arxiv_id": [
+            "2605.20566"
+          ],
+          "citation_abstract": [
+            "Active perception in uncertain environments requires robots to navigate safely while acquiring informative observations to reduce map uncertainty. These objectives inherently conflict, as informative viewpoints often lie near uncertain regions with higher collision risk. To address this challenge, we develop a conflict-aware active perception and control framework for robotic systems operating in environments represented by 3D Gaussian Splatting (3DGS). Safety is enforced using a Control Barrier Function (CBF) derived from an Average Value-at-Risk AV@R collision-risk metric that accounts for geometric uncertainty and guarantees forward invariance of a safe set. To improve perception, we propose a risk-aware Expected Information Gain (EIG) formulation for selecting the next-best-view and introduce perception barrier functions that align the camera orientation with the local information-ascent direction. To obtain a tractable formulation for these conflicting safety and perception objectives, we propose a unified safety-critical, perception-aware quadratic program that enforces safety as a hard constraint while relaxing perception constraints through slack variables. Simulation results demonstrate that the proposed method improves both safety and information acquisition compared to existing 3DGS-based approaches."
+          ]
+        },
+        "history": "Submission history From: Amirhossein Mollaei Khass [ view email ] [v1] Tue, 19 May 2026 23:51:23 UTC (1,622 KB)",
+        "html_url": "https://arxiv.org/html/2605.20566v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2605.20566",
+        "https://arxiv.org/html/2605.20566v1"
+      ],
+      "evidence_boundary": "四场景100轨迹模拟；98–100%经验安全，非真实机器人无条件保证",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2605.20566-abs.html",
+          "sha256": "eab0e1a5ca3bf2cba4ab97d58c98a079c7632e48f576dcffba0d9397b207ca60"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2605.20566.html",
+          "sha256": "7c265e59115c814058879f0e60f4225464e86a596197fdd3fa487377c8f3680a"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2605.20566-metadata.json",
+          "sha256": "03f2c4d4f821dbe451d2fa386551b567dc0c2afaf8f3ac789a57a6a6f50d9e39"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2605.20566-extracted.json",
+          "sha256": "2e8c672a980652e79dbacf49a933962110ebdadcbe474069c47f38bec467344b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2605.20566.txt",
+          "sha256": "efd1d5394b7b9314654b2ccd38892fd84b48de5ce7e910960dcffee05ccef8ae"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.05202",
+      "first_public_date": "2026-11-03",
+      "version": "v1",
+      "metadata": {
+        "id": "2611.05202",
+        "citation": {
+          "citation_title": [
+            "Empirical Bayes Flow Matching for Continuous Cryo-EM Heterogeneity"
+          ],
+          "citation_author": [
+            "Aibinder, Daniel",
+            "Haider, Azmi",
+            "Rosenbaum, Dan"
+          ],
+          "citation_date": [
+            "2026/11/03"
+          ],
+          "citation_online_date": [
+            "2026/11/03"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.05202"
+          ],
+          "citation_arxiv_id": [
+            "2611.05202"
+          ],
+          "citation_abstract": [
+            "We address the problem of learning generative priors over high-dimensional latent variables from indirect, noisy observations, with a focus on continuous heterogeneity in cryo-electron microscopy (cryo-EM). In this setting, 3D atomic structures $x \\in \\mathbb{R}^{3N_a}$ are never directly observed and must be inferred from 2D projection images $y$ generated by a complex, non-linear forward operator. We propose Empirical Bayes Flow Matching (EB-FM), a method that learns a flow matching prior $p_\\theta(x)$ directly from observations using a Monte Carlo stochastic approximation Expectation-Maximization framework. EB-FM alternates between an E-step that performs approximate posterior sampling from $p_\\theta(x \\mid y)$ via guided flow-based generation while maintaining persistent latent estimates through stochastic approximation, and an M-step that updates the flow model using these stabilized latent variables as training targets. This approach eliminates the need for pretraining on clean data and naturally accommodates non-linear forward models. We validate our method on controlled inverse problems using two-moons and MNIST data, and demonstrate its effectiveness on simulated cryo-EM data with known poses, showing that EB-FM can recover continuous distributions of protein conformations directly in atomic-coordinate space."
+          ]
+        },
+        "history": "Submission history From: Daniel Aibinder [ view email ] [v1] Tue, 3 Nov 2026 16:51:30 UTC (4,789 KB)",
+        "html_url": "https://arxiv.org/html/2611.05202v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.05202",
+        "https://arxiv.org/html/2611.05202v1",
+        "https://daiyral.github.io/Empirical-Bayes-Flow-Matching-for-Continuous-Cryo-EM-Heterogeneity/"
+      ],
+      "evidence_boundary": "官方v1全文含附录A–E已检查；未下载泛读PDF或执行代码。四蛋白模拟、已知pose、1000倍参考剂量；绝对运动幅度仍偏低，目标实验未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.05202-abs.html",
+          "sha256": "01a972af8d70ef869515a59e5d70c28693ceb75213da04dc767e5195c426f753"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.05202.html",
+          "sha256": "6c1a72d1678c527af6374f5516f4e0c8670277419e72fd4c8c6fafc592390e19"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.05202-metadata.json",
+          "sha256": "f1c35679213053aaa46be263751cf30f8f5fffd296c9b433460114ddc1dcc4a1"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.05202-extracted.json",
+          "sha256": "023a5dfd8686465e5723e2e090ab16efe3f275eef09ce766227d0af206438f7a"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2611.05202.txt",
+          "sha256": "9c61bc5d69dee98ff9a5e88db62687db5fff9383147de3c9563597fe73f5fcce"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.15781",
+      "first_public_date": "2026-12-09",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.15781",
+        "citation": {
+          "citation_title": [
+            "Longitudinal Prediction-Powered Inference"
+          ],
+          "citation_author": [
+            "Li, Kexin",
+            "Chen, Xingran",
+            "Wu, Zhenke"
+          ],
+          "citation_date": [
+            "2026/12/09"
+          ],
+          "citation_online_date": [
+            "2026/12/09"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.15781"
+          ],
+          "citation_arxiv_id": [
+            "2612.15781"
+          ],
+          "citation_abstract": [
+            "Machine learning models trained on external data increasingly impute intermittently missing longitudinal outcomes. Treating predictions of unknown quality as observed outcomes can invalidate inference. Existing prediction-based methods, designed to gain precision from predictions while preserving validity, treat visits or subjects as units of analysis: the first ignores within-subject dependence and history-dependent missingness; the second relies on complete trajectories. We turn this dichotomy into a spectrum. Under sequential missingness at random, we exploit visit-set additivity in general Z-estimation, keeping subjects as independent units but weighting data and using predictions on visit sets. At one end, single-visit analysis, when feasible, uses every observed outcome; at the other, whole-trajectory analysis recovers existing subject-level methods. We show that weights formed from products of per-visit observation probabilities along the realized history recover full-data expectations, so incomplete trajectories contribute. Prediction contrasts, centered for any prediction quality, augment a prediction-free base estimator. The resulting estimator is asymptotically normal and, with optimal augmentation, never less efficient than the base estimator. We provide its augmented inverse-probability-weighted representation and a doubly robust extension. Simulations show near-nominal coverage and shorter intervals with better predictions and finer visit sets. An application examines depressive symptom changes in US first-year physicians."
+          ]
+        },
+        "history": "Submission history From: Kexin Li [ view email ] [v1] Wed, 9 Dec 2026 20:55:11 UTC (513 KB)",
+        "html_url": "https://arxiv.org/html/2612.15781v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.15781",
+        "https://arxiv.org/html/2612.15781v1"
+      ],
+      "evidence_boundary": "官方v1正文§1–7及关键S5/S6已核；未下载PDF/执行。理论为群体渐近推断，实际缺失结果无全部真值；三任务仅评价层迁移、未运行。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.15781-abs.html",
+          "sha256": "d65a170c22f3be3e6971ad5742e4e09ea91ac9b7ca0d0db7629bf6c8c8748911"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.15781.html",
+          "sha256": "3223d26f6568a3f58fb514e5f8f16de163b5ef253ed136bb80a827a528df54a9"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.15781-metadata.json",
+          "sha256": "92aad98c44ffd34376f9c8265086ee5c3c3dbf11237cc5f7b206efd9e992ee4e"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.15781-extracted.json",
+          "sha256": "e53d081f4d4f28efcaa594a0aae0a844abe5fa35c6252774e7cb2709afcbf354"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-14\\2612.15781.txt",
+          "sha256": "2ce40dbcb3f035c8bb8d5c0c8e70c144c9d5c2e8ed9cbe5a4b5c125051d9dbfa"
+        }
+      ]
+    }
+  ],
+  "code_checks": {
+    "repository": "https://github.com/VAST-AI-Research/HoloPart",
+    "revision": "48dd632c9a7412e6688573bb4f153e0ade7e7325",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "3db49cf6018500134778302389dc3bd0408fba61292cc60ba157f2bd8550a728"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "0fc2acd0176b345d3da59f466861ad09b78698de4200739aeaa2ffc9ae7a6842"
+      },
+      {
+        "path": "holopart/inference_utils.py",
+        "sha256": "01941748670bab9a655ddbd7daed91f8a41df3e0dece70bbd7ca8e07e636bbeb"
+      },
+      {
+        "path": "holopart/models/attention_processor.py",
+        "sha256": "4f68e021b51f36eda087e3c70b95c99d3e3ea1505876a48c896a7ef22700edb6"
+      },
+      {
+        "path": "holopart/models/autoencoders/__init__.py",
+        "sha256": "9b698430cfcbe6389bc751d743578a87579cc97c8ac4effd5e062726e8e45087"
+      },
+      {
+        "path": "holopart/models/autoencoders/autoencoder_kl_triposg.py",
+        "sha256": "d413b987836db1cedff656dcf585efa18021b6b5f9fd502c500af71b70883ddb"
+      },
+      {
+        "path": "holopart/models/autoencoders/vae.py",
+        "sha256": "8b303d1d283a2a16fab8a2c29424b239783dbbadd1193e51066fbc7c47e74eb4"
+      },
+      {
+        "path": "holopart/models/embeddings.py",
+        "sha256": "fd5ef3792bf1620b0f41a0001e229f39eb91f6d7ea3b4a25a828e5c9e004e343"
+      },
+      {
+        "path": "holopart/models/part_encoders.py",
+        "sha256": "f477fd27b6155033b05886c02afe7ad2dc22d4b48dbef6ea16f078e74e022abc"
+      },
+      {
+        "path": "holopart/models/transformers/__init__.py",
+        "sha256": "eefada69afd3376d631cded7b44a40c1c5861737a0c227843ec3c77115ab4ba1"
+      },
+      {
+        "path": "holopart/models/transformers/modeling_outputs.py",
+        "sha256": "a73a4375f2341af4a3cbfddb67204bae81ebd53e6e8f4f951064879bbc68eee4"
+      },
+      {
+        "path": "holopart/models/transformers/triposg_transformer.py",
+        "sha256": "15102725f828302e68e6ed8877c8ff789b811903a5aafbb594aad02c932bd671"
+      },
+      {
+        "path": "holopart/pipelines/pipeline_holopart.py",
+        "sha256": "76a731ef6dac6fce68942689d01d78f70375d56dc7066cc33d3f07cac618541c"
+      },
+      {
+        "path": "holopart/pipelines/pipeline_holopart_output.py",
+        "sha256": "14bddc2002caa2254b174bd49184f46b855db4c877651a0d07f61416fbf4af5c"
+      }
+    ],
+    "status": "Public author repository pinned; selected source inspected; dependencies/weights/execution unverified",
+    "executed": false
+  }
+}

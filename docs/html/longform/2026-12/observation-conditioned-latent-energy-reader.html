@@ -27,6 +27,8 @@ h3{font-size:21px;line-height:1.6;margin:36px 0 16px}p{margin:16px 0}li{margin:1
 .worked-example{margin:36px 0;padding:12px 0 24px;border-top:2px solid #4c8780;border-bottom:1px solid #b9d2cd}
 .worked-example h3{margin-top:12px;color:#155a56}.worked-example .bilingual{gap:24px}
 .worked-example>p{max-width:100%}.worked-example table{font-variant-numeric:tabular-nums}
+.nearby-lesson{margin:32px 0;padding:16px 0 22px;border-top:2px solid #a46d50;border-bottom:1px solid #dbc7b9}
+.nearby-lesson h3{margin-top:12px}.nearby-lesson .bilingual{border-color:#e1d6cb}
 main>p,main>ol,main>ul{max-width:900px}
 figure:has(img[data-detail]){max-width:660px;margin:26px 0}
 figure{margin:28px 0 20px;background:#fff}figure img{display:block;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border:1px solid #e2e8e4}
@@ -50,7 +52,7 @@ dialog .image-caption{font-size:14px;line-height:1.6;margin-top:14px}body.zoom-o
 .language-switch button{font-size:12px;padding:5px 9px}.layout{padding:18px 16px 50px}h1{font-size:25px}h2{font-size:22px}h3{font-size:19px}.contents{font-size:13px}
 .bilingual p{font-size:16px}th,td{min-width:125px;padding:9px 11px}.explanation{padding-left:12px}dialog{width:98vw}}
 @media print{.topbar,.contents,dialog{display:none}.layout{display:block;padding:0}h2{break-after:avoid}figure,.bilingual{break-inside:avoid}a{color:inherit}.table-scroll{overflow:visible}}
-</style><script>MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]],macros:{mathds:["\\mathbb{#1}",1]}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><div class="topbar"><div class="topbar-inner"><div class="topbar-links"><a href="../../../index.html">文献归档</a><a href="observation-conditioned-latent-energy.html">研究长文</a><a href="https://arxiv.org/html/2609.03694v1">原论文</a></div><div class="language-switch" role="group" aria-label="阅读语言"><button data-mode="both" aria-pressed="true">中英对照</button><button data-mode="chinese" aria-pressed="false">中文</button></div></div></div><div class="layout"><aside class="contents" aria-label="阅读目录"><details open><summary>阅读目录与原文页码</summary><div class="toc-body"><strong>图文精读 · 修订 2026-12-13</strong><a href="#guide-start">为什么“点上都对了”，整个形状还会错？</a><a href="#lesson-energy">带数值算一遍</a><a href="#guide-input">同一个肝脏怎样经过五步，变成完整表面？</a><a href="#guide-figures">先分训练和测试，再跟箭头</a><a href="#guide-math">能量怎样学来？八式实际上回答两个问题</a><a href="#guide-results">先问比较了什么，再读改善多少</a><a href="#guide-transfer">改成被桌沿挡住的椅子，需要换哪个接口？</a><a href="#source-reading">完整逐段对照</a><div class="source-nav"><strong>按原PDF核对</strong><a href="#P01">p.1</a><a href="#P02">p.2</a><a href="#P03">p.3</a><a href="#P04">p.4</a><a href="#P05">p.5</a><a href="#P06">p.6</a><a href="#P07">p.7</a><a href="#P08">p.8</a><a href="#P09">p.9</a><a href="#P10">p.10</a><a href="#P11">p.11</a><a href="#P12">p.12</a></div></div></details></aside><main><h1>观测条件潜在能量先验：全文中英对照</h1><p class="reader-intro">从32个坐标/SDF测量补出三维形状：先理解观测如何约束解，再看条件先验怎样选择隐藏几何。</p><details class="provenance"><summary>原文、作者、许可与版本说明</summary>
+</style><script>MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]],macros:{mathds:["\\mathbb{#1}",1]}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><div class="topbar"><div class="topbar-inner"><div class="topbar-links"><a href="../../../index.html">文献归档</a><a href="observation-conditioned-latent-energy.html">研究长文</a><a href="https://arxiv.org/html/2609.03694v1">原论文</a></div><div class="language-switch" role="group" aria-label="阅读语言"><button data-mode="both" aria-pressed="true">中英对照</button><button data-mode="chinese" aria-pressed="false">中文</button></div></div></div><div class="layout"><aside class="contents" aria-label="阅读目录"><details open><summary>阅读目录与原文页码</summary><div class="toc-body"><strong>图文精读 · 修订 2026-12-15</strong><a href="#guide-start">为什么“点上都对了”，整个形状还会错？</a><a href="#lesson-energy">带数值算一遍</a><a href="#guide-input">同一个肝脏怎样经过五步，变成完整表面？</a><a href="#guide-figures">先分训练和测试，再跟箭头</a><a href="#guide-math">能量怎样学来？八式实际上回答两个问题</a><a href="#guide-results">先问比较了什么，再读改善多少</a><a href="#guide-transfer">改成被桌沿挡住的椅子，需要换哪个接口？</a><a href="#source-reading">完整逐段对照</a><a href="#lesson-energy-training">训练难点：为什么能量会看观测，而不是只偏爱常见椅子？</a><div class="source-nav"><strong>按原PDF核对</strong><a href="#P01">p.1</a><a href="#P02">p.2</a><a href="#P03">p.3</a><a href="#P04">p.4</a><a href="#P05">p.5</a><a href="#P06">p.6</a><a href="#P07">p.7</a><a href="#P08">p.8</a><a href="#P09">p.9</a><a href="#P10">p.10</a><a href="#P11">p.11</a><a href="#P12">p.12</a></div></div></details></aside><main><h1>观测条件潜在能量先验：全文中英对照</h1><p class="reader-intro">从32个坐标/SDF测量补出三维形状：先理解观测如何约束解，再看条件先验怎样选择隐藏几何。</p><details class="provenance"><summary>原文、作者、许可与版本说明</summary>
 <p><strong>原文：</strong> Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion</p>
 <p><strong>作者：</strong> Paul Büschl; Ezequiel de la Rosa; Julia Wolleb; Julian McGinnis; César Nombela-Arrieta; Bjoern Menze。</p>
 <p><strong>出处与版本：</strong> <a href="https://arxiv.org/abs/2609.03694v1">arXiv:2609.03694v1</a>，最早核验公开日期2026-09-03；正式会议/期刊日期未核实。阅读批次2026-12-06，修订2026-12-07。</p>
@@ -474,6 +476,57 @@ $$</div></p>
 \end{aligned}
 $$</div></p>
 <p><strong>中文说明：</strong> 上式有两个项：同上下文下比较正确与错误潜在编码；同潜在编码下比较正确与错误上下文。两项均保留，不能只抄第一行。</p>
+<section aria-label="正文难点讲解" class="nearby-lesson">
+<p><a id="lesson-energy-training"></a></p>
+<h3>训练难点：为什么能量会看观测，而不是只偏爱常见椅子？</h3>
+<p><strong>出处与身份：</strong> PDF p.5，<a href="#S031">S031</a>、<a href="#E004">E004</a>、<a href="#E005">E005</a>。下文是独立教学解释；一维数值为手算假设，不是作者实验。先把上一节测试时“挑选编码”，与本节训练时“学习评分规则”分开。</p>
+<div class="bilingual"><p class="chinese"><span class="language-label">中文 · 对应释义</span> 训练时，终点编码与稀疏SDF观测来自同一个训练形状。上下文编码器把观测压成条件，能量网络同时接收该条件和插值编码，学习一个梯度场。测试时不知道终点，只能把学到的梯度场与新观测一起使用。</p><p class="english"><span class="language-label">EN · 教学释义</span> During training, the endpoint code and sparse SDF observations come from the same training shape. The context encoder compresses these observations into a condition. The energy network receives that condition and an interpolated code, and learns a gradient field. At test time the endpoint is unavailable; the learned field is reused with the new observations.</p></div>
+
+<p class="explanation"><strong>讲解：每个变量为什么出现？</strong> $\tilde z_i$ 是完整训练形状的标准化编码，提供“应该走向哪里”；$\tilde z_0$ 是噪声，让训练覆盖从杂乱编码到形状编码之间的位置；$t$ 决定这次在哪个中间位置练习；$c_i$ 说明“这次是哪组观测”。这里有完整训练形状提供监督，不能因为测试只优化编码，就误以为先验不需要训练数据。</p>
+<div class="bilingual"><p class="chinese"><span class="language-label">中文 · 对应释义</span> 一维例子取噪声编码为0、匹配终点为2、插值时刻为二分之一。当前编码为1，期望能量梯度为−2。若网络给出−1，式(4)的平方残差为1。单独沿能量下降、步长取十分之一，编码从1变为1.1，朝终点移动。</p><p class="english"><span class="language-label">EN · 教学释义</span> In a scalar example, let the noise code be zero, the matched endpoint be two, and the interpolation time be one half. The current code is one and the desired energy gradient is minus two. If the network predicts minus one, Equation (4) gives a squared residual of one. A pure energy-descent step of size one tenth moves the code from one to 1.1, toward the endpoint.</p></div>
+
+<p class="explanation"><strong>讲解：负号怎样读？</strong> 式(4)要求 $\nabla E+2$ 接近0，所以应学 $\nabla E=-2$，而下降方向是 $-\nabla E=+2$。别把“能量梯度”与“下降方向”读反。上述1→1.1只是展示能量项的作用；真实推理还含观测误差与L2项，完整更新不保证等于这个数。潜在坐标也没有毫米单位。</p>
+<p>光学会“走向一个椅子编码”仍不够：若所有观测都被映射成相似上下文，网络可能只生成常见椅子。式(5)于是用两种错配询问：<strong>这把椅子配这组观测，是否比换椅子或换观测更合理？</strong></p>
+<div aria-label="数据表格" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>教学组合</th>
+<th>固定的输入</th>
+<th>改变的输入</th>
+<th>示意能量</th>
+<th>它检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>匹配 $(\tilde z_i,c_i)$</td>
+<td>当前椅子及其观测</td>
+<td>无</td>
+<td>0</td>
+<td>参照</td>
+</tr>
+<tr>
+<td>错编码 $(\tilde z_k,c_i)$</td>
+<td>当前观测</td>
+<td>换另一形状</td>
+<td>2</td>
+<td>网络是否区分形状</td>
+</tr>
+<tr>
+<td>错上下文 $(\tilde z_i,c_k)$</td>
+<td>当前形状</td>
+<td>换另一组观测</td>
+<td>2</td>
+<td>网络是否利用观测</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bilingual"><p class="chinese"><span class="language-label">中文 · 对应释义</span> 示意间隔取1，两种排序项内部都为−1，softplus约为0.313。若网络忽略上下文，匹配与错上下文能量可能相同，该项内部变成1，softplus约为1.313。第二项便惩罚这种捷径。这些是软惩罚，不能证明每个隐藏特征都可辨识。</p><p class="english"><span class="language-label">EN · 教学释义</span> With an illustrative margin of one, each ranking argument is minus one, giving softplus approximately 0.313. If the network ignores context, the matched and wrong-context energies can tie; that argument becomes one and softplus is approximately 1.313. The second ranking term penalizes this shortcut. These are soft penalties, not a proof that every hidden feature is identifiable.</p></div>
+
+<p class="explanation"><strong>讲解：为什么两个错配都保留？</strong> 固定上下文只换编码，能惩罚不区分形状；固定编码只换上下文，能直接暴露不看观测。删去第二项并不必然让模型忽略观测，但会拿掉针对该捷径的明确约束。反过来，若两把椅子具有相同可见证据、不同隐藏横撑，把它们强排出高低也可能只强化先验偏好；排序监督不能创造区分当前实例的新测量。</p>
+<p><strong>完整因果链：</strong> 同形状的编码和SDF观测 → 条件与插值编码 → 梯度匹配教方向、双错配排序教依赖关系 → 测试优化受到观测相关的形状偏好引导 → 希望减少与观测无关的补全 → 当训练形状偏置、观测不具判别力或上下文丢失关键点时失效。随后<a href="#E007">E007</a>用训练期离流形负样本限制不合理编码；其Langevin链不是测试时新增的传感器。</p>
+<p><strong>针对你的任务的判别实验（未运行）：</strong> 保持RGB-D可见证据相同，替换候选背面横撑；再补一帧能看到横撑的图。比较完整能量、去错上下文项、打乱上下文三组，同数据、参数、优化步数和候选数。新证据到来后仅完整组正确改变排序，才支持它利用实例证据；三组始终选择常见形状是阴性；新增视角仍看不到差异则是无信号，不能据此判模型失败。</p>
+</section>
 <p class="source"><a id="S035"></a>
 <strong>Source:</strong> p.5 S035</p>
 <div class="bilingual"><p class="chinese"><span class="language-label">中文 · 对应翻译</span> 第一项在同一上下文下比较正确与错配潜在编码；第二项对同一潜在编码比较正确与错配上下文。二者共同抑制能量忽略潜在编码或观测上下文。最后还加入离流形负样本 $\tilde{z}^{-}$：从较宽潜在噪声或训练潜在编码扰动初始化，再用短Langevin链精炼。这些负样本仅用于能量训练。令：</p><p class="english"><span class="language-label">EN · ORIGINAL</span> The first term compares the correct latent with a mismatched latent under the same context; the second compares the correct context with a mismatched context for the same latent. Together, they discourage the energy from ignoring either the latent or the observation context. Finally, we include off-manifold negatives $\tilde{z}^{-}$ , initialized from broad latent noise or train-latent perturbations and refined by short Langevin chains. These negatives are used only during energy training. Let</p></div>

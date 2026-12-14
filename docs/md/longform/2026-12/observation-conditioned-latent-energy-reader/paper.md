@@ -562,6 +562,45 @@ $$
 
 **中文说明：** 上式有两个项：同上下文下比较正确与错误潜在编码；同潜在编码下比较正确与错误上下文。两项均保留，不能只抄第一行。
 
+<!-- nearby-lesson:start -->
+
+<a id="lesson-energy-training"></a>
+### 训练难点：为什么能量会看观测，而不是只偏爱常见椅子？
+
+**出处与身份：** PDF p.5，[S031](#S031)、[E004](#E004)、[E005](#E005)。下文是独立教学解释；一维数值为手算假设，不是作者实验。先把上一节测试时“挑选编码”，与本节训练时“学习评分规则”分开。
+
+**English:** During training, the endpoint code and sparse SDF observations come from the same training shape. The context encoder compresses these observations into a condition. The energy network receives that condition and an interpolated code, and learns a gradient field. At test time the endpoint is unavailable; the learned field is reused with the new observations.
+
+**中文：** 训练时，终点编码与稀疏SDF观测来自同一个训练形状。上下文编码器把观测压成条件，能量网络同时接收该条件和插值编码，学习一个梯度场。测试时不知道终点，只能把学到的梯度场与新观测一起使用。
+
+**讲解：每个变量为什么出现？** $\tilde z_i$ 是完整训练形状的标准化编码，提供“应该走向哪里”；$\tilde z_0$ 是噪声，让训练覆盖从杂乱编码到形状编码之间的位置；$t$ 决定这次在哪个中间位置练习；$c_i$ 说明“这次是哪组观测”。这里有完整训练形状提供监督，不能因为测试只优化编码，就误以为先验不需要训练数据。
+
+**English:** In a scalar example, let the noise code be zero, the matched endpoint be two, and the interpolation time be one half. The current code is one and the desired energy gradient is minus two. If the network predicts minus one, Equation (4) gives a squared residual of one. A pure energy-descent step of size one tenth moves the code from one to 1.1, toward the endpoint.
+
+**中文：** 一维例子取噪声编码为0、匹配终点为2、插值时刻为二分之一。当前编码为1，期望能量梯度为−2。若网络给出−1，式(4)的平方残差为1。单独沿能量下降、步长取十分之一，编码从1变为1.1，朝终点移动。
+
+**讲解：负号怎样读？** 式(4)要求 $\nabla E+2$ 接近0，所以应学 $\nabla E=-2$，而下降方向是 $-\nabla E=+2$。别把“能量梯度”与“下降方向”读反。上述1→1.1只是展示能量项的作用；真实推理还含观测误差与L2项，完整更新不保证等于这个数。潜在坐标也没有毫米单位。
+
+光学会“走向一个椅子编码”仍不够：若所有观测都被映射成相似上下文，网络可能只生成常见椅子。式(5)于是用两种错配询问：**这把椅子配这组观测，是否比换椅子或换观测更合理？**
+
+| 教学组合 | 固定的输入 | 改变的输入 | 示意能量 | 它检查什么 |
+| --- | --- | --- | --- | --- |
+| 匹配 $(\tilde z_i,c_i)$ | 当前椅子及其观测 | 无 | 0 | 参照 |
+| 错编码 $(\tilde z_k,c_i)$ | 当前观测 | 换另一形状 | 2 | 网络是否区分形状 |
+| 错上下文 $(\tilde z_i,c_k)$ | 当前形状 | 换另一组观测 | 2 | 网络是否利用观测 |
+
+**English:** With an illustrative margin of one, each ranking argument is minus one, giving softplus approximately 0.313. If the network ignores context, the matched and wrong-context energies can tie; that argument becomes one and softplus is approximately 1.313. The second ranking term penalizes this shortcut. These are soft penalties, not a proof that every hidden feature is identifiable.
+
+**中文：** 示意间隔取1，两种排序项内部都为−1，softplus约为0.313。若网络忽略上下文，匹配与错上下文能量可能相同，该项内部变成1，softplus约为1.313。第二项便惩罚这种捷径。这些是软惩罚，不能证明每个隐藏特征都可辨识。
+
+**讲解：为什么两个错配都保留？** 固定上下文只换编码，能惩罚不区分形状；固定编码只换上下文，能直接暴露不看观测。删去第二项并不必然让模型忽略观测，但会拿掉针对该捷径的明确约束。反过来，若两把椅子具有相同可见证据、不同隐藏横撑，把它们强排出高低也可能只强化先验偏好；排序监督不能创造区分当前实例的新测量。
+
+**完整因果链：** 同形状的编码和SDF观测 → 条件与插值编码 → 梯度匹配教方向、双错配排序教依赖关系 → 测试优化受到观测相关的形状偏好引导 → 希望减少与观测无关的补全 → 当训练形状偏置、观测不具判别力或上下文丢失关键点时失效。随后[E007](#E007)用训练期离流形负样本限制不合理编码；其Langevin链不是测试时新增的传感器。
+
+**针对你的任务的判别实验（未运行）：** 保持RGB-D可见证据相同，替换候选背面横撑；再补一帧能看到横撑的图。比较完整能量、去错上下文项、打乱上下文三组，同数据、参数、优化步数和候选数。新证据到来后仅完整组正确改变排序，才支持它利用实例证据；三组始终选择常见形状是阴性；新增视角仍看不到差异则是无信号，不能据此判模型失败。
+
+<!-- nearby-lesson:end -->
+
 <a id="S035"></a>
 **Source:** p.5 S035
 

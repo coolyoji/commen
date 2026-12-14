@@ -570,6 +570,43 @@ $$
 
 **证据边界。** 消融支持组件在本系统与这些样本上的作用；但“无修复”同时关闭编辑与回退，差值不能全归给布尔操作。一组固定种子、30对也不能确定所有分布下的稳定收益。作者报告不等于本地因果复现。
 
+<!-- nearby-lesson:start -->
+
+<a id="lesson-ablation-evidence"></a>
+### 表2难点：装对20例，能把功劳分给哪个机制？
+
+**出处与身份：** PDF pp.5–8，§4.2–4.5，[T001](#T001)、[T002](#T002)。这是对作者结果的独立释义与因果解释；下文提出的对照实验没有运行。先看表的样本，再看删了什么，最后看不同指标是否在回答同一个问题。
+
+**English:** Table 2 uses the same first 30 benchmark pairs under identical per-case budgets. Full accuracy of 66.67 percent corresponds to 20 successes; removing upstream correction gives 43.33 percent, or 13 successes. This is a seven-case difference on the shared cohort. It does not establish seven identical cases changing outcome, because the paired outcome table is not reported.
+
+**中文：** 表2在同样前30个基准配对、相同每例预算下比较。完整准确率66.67%对应20例成功，去上游纠错43.33%对应13例成功，同样本组净差7例。但论文没有逐例配对结果表，不能认定恰好是同样7例由失败变成功。
+
+**讲解：为什么先数分母？** 20/30与主表59/100不是同一批完整样本的前后提升。前30例可能更容易或接口构成不同；把66.67%减59%称“优化又提升7.67个百分点”，是把样本选择当成方法收益。这里的同预算也只说明表2组内控制，不代表所有主表生成器与装配器耗时、调用数完全相同。
+
+| 想回答的问题 | 论文中的对照 | 可以得到的答案 | 尚不能排除什么 |
+| --- | --- | --- | --- |
+| 整个修复闭环是否有用？ | 完整 vs 无配合引导修复 | 该系统中完整闭环较好 | 此对照同时关局部编辑与回退 |
+| 只在局部修能否修好坏主体？ | 完整 vs 无上游纠错 | 保留局部编辑时，上游纠错仍有作用 | 逐例错误类型、随机波动未充分分离 |
+| 经验库是否比从头生成程序有用？ | 完整 vs 无经验库 | 源设置下复用与准确率有关 | 不同案例平均速度不能当配对加速 |
+
+**English:** The no-upstream variant retains local interface edits but cannot return to repair a malformed earlier candidate. Its lower IPR, 3.33 percent versus 6.67 percent, corresponds to one penetrating case rather than two. Yet its assembly accuracy is lower and its CD-A is worse. Removing overlap can leave a floating or incorrectly seated part.
+
+**中文：** 去上游纠错仍保留局部接口编辑，却不能返回早期阶段修正坏候选。其IPR为3.33%，低于完整的6.67%，对应1例穿透与2例穿透；但它的装配准确率更低、CD-A更差。消除相交后，零件仍可能悬空或就位错误。
+
+**讲解：两层为什么。** 第一层，局部挖孔可以让两网格不相交，却修不好塌陷的框架。第二层，“无穿透”只排除一种几何不兼容，既不奖励正确接触位置，也不保证主体形状；这是局部操作范围与评价目标双重错配。若优化只追碰撞最小，最容易的退化解甚至是把零件移远。已知配件给接口约束，仍不唯一确定非接触背面。
+
+**English:** Acc and IPR use all benchmark pairs. Continuous mesh metrics instead use the common subset of completed runs across methods. CD-A is normalized by the ground-truth target's bounding-box diagonal and multiplied by one thousand; 184.15 is not a distance of 184.15 millimeters. The available report does not give the exact common-subset count, limiting assessment of completion-selection effects.
+
+**中文：** Acc和IPR按全部基准配对计算，连续网格指标则使用各方法均完成的共同子集。CD-A先除以真值目标包围盒对角线，再乘1000；184.15不是184.15毫米。可用报告没有给出共同子集的确切数量，限制了对完成样本筛选效应的判断。
+
+**讲解：沿原表阅读。** 先看表头Reconstruction Quality：CD-R先撤去装配变换并刚性对齐，主要问形状；再看Assembly Quality：CD-A直接按预测位姿评价，混合形状与姿态错误。随后看Acc的人类独立判断，再看IPR的碰撞阈值。图中红色表示相交，不是总重建误差；红色消失只支持碰撞减少，不能替代正确就位与真值形状评价。
+
+**对你的任务怎样用？** 对遮挡机械件，已知准确配件可放在三维候选生成之后，约束局部接口；可见RGB-D与相机投影保护外露部分，几何执行器检查修复区域外不变，最终分开报告“能装配”“隐藏几何正确”“外露证据保持”。二维mask收益只是重投影结果，隐藏外观不能由配合推导；普通可见三维任务若没有配件，则不能直接使用该额外约束。源系统使用冻结生成器与程序修复，没有新增神经网络训练损失；调用、重渲染、布尔编辑与回退是主要额外成本。
+
+**一周最小判别实验（未运行）：** 固定一组30对、初始候选、配件、调用和时间上限，交叉控制“局部修复开/关”和“上游回退开/关”；全部记录逐例成功、隐藏表面误差、可见残差、接触、碰撞、完成率及耗时，不只保留共同完成子集。若回退只在主体畸形组救回结构且不破坏可见区域，是机制阳性；仅IPR下降而形状与就位更差是阴性；候选原本都没有上游缺陷则为无信号。再换一个能同样装配、背面却不同的真值作为最强反例，检验系统是否把功能可用误称真实恢复。
+
+<!-- nearby-lesson:end -->
+
 <a id="S017"></a>
 
 ### 5.4 打印和破损恢复说明什么？

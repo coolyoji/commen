@@ -17,8 +17,8 @@
     "venue": null,
     "venue_note": "PDF header: 44th MaxEnt workshop; formal publication/date not independently verified",
     "sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
-    "reader_revision_date": "2026-12-13",
-    "reader_revision_reason": "Expanded connected pipeline explanations, nearby source-figure details, worked numerical examples and Chinese-first aligned bilingual reading"
+    "reader_revision_date": "2026-12-15",
+    "reader_revision_reason": "两层覆盖概率、零失败的二项风险上界、SURE分数与尾部事件的区别及真实遮挡的评分盲区"
   },
   "blocks": [
     {
@@ -1741,7 +1741,7 @@
     }
   ],
   "teaching_revision": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "guide": "paper.md#guide-start",
     "original_source_units_preserved": true,
     "source_pdf_reused": true,
@@ -1774,6 +1774,33 @@
       "creator": "Independent explanatory illustration for this reader",
       "evidence_status": "Hypothetical numbers and simplified geometry; not a source-paper figure, author experiment or model output",
       "sha256": "ef5fc9af913f5177c871f23e598ba5d7493a329d1389cd04c51b12f5978abcf6"
+    }
+  ],
+  "nearby_teaching_blocks": [
+    {
+      "id": "lesson-coverage",
+      "type": "editorial_teaching_explanation",
+      "revision_date": "2026-12-15",
+      "source_refs": [
+        "E003",
+        "E004",
+        "S028",
+        "E006",
+        "F002"
+      ],
+      "markdown": "<a id=\"lesson-coverage\"></a>\n### 覆盖率难点：两个概率、一个阈值，各自改变什么？\n\n**出处与身份：** PDF p.4，[E003](#E003)、[E004](#E004)、[S028](#S028)。下面的二值失败例子是独立手算，不是本文1000张图的实验，也不验证SURE替换真实损失后的事件有效性。\n\n**English:** Alpha is the tolerated population risk of a prediction set. Delta concerns how often the calibration procedure may fail to establish that risk bound across repeated calibration samples. A set-level failure, a pixel error, and calibration failure are different events. Neither parameter is the probability that this particular hidden object has the correct shape.\n\n**中文：** $\\alpha$ 是预测集合所容许的总体风险；$\\delta$ 则约束反复抽取校准样本时，校准程序未能建立该风险界的频率。集合不覆盖、像素错误、校准失败是不同事件。两个参数都不是“眼前这个隐藏物体形状正确”的概率。\n\n**讲解：把概率分成两层读。** 固定一批校准数据，先求出一个 $\\lambda$；它决定此后测试样本的集合。内层 $R$ 问“这类测试样本平均有多少次真信号在集合外”；外层概率问“重新抽校准集、重新求 $\\lambda$，有多少次能把内层风险压到 $\\alpha$ 以下”。不能把外层的90%写成每个像素90%正确，也不能说每张图必有固定比例像素正确。\n\n**English:** Suppose an independent calibration sample produces zero genuine set failures. For a fixed candidate set, the binomial probability of observing zero failures at population risk R is the quantity one minus R, raised to the sample count. Setting it equal to delta yields the upper risk bound. Zero observed failures therefore does not imply zero population risk.\n\n**中文：** 假设独立校准样本中没有出现真正的集合失败。对固定候选集合，总体失败风险为 $R$ 时，二项分布给出的零失败概率是 $(1-R)$ 的样本数次方。令它等于 $\\delta$ 即可求出风险上界。因此，样本里零失败不表示总体风险为零。\n\n**讲解：实际算一遍。** 对固定候选集合，取 $\\delta=0.1$、观察失败次数0，式(4)变为 $(1-R)^{N_C}\\geq0.1$，上界为 $1-0.1^{1/N_C}$。下表只展示二项上界；自适应搜索最小阈值仍要满足原RCPS程序的条件，不能任意反复挑集合再套固定集合结论。\n\n| 独立样本数 | 观察失败 | 风险上界，约 | 若目标 $\\alpha=0.05$ |\n| --- | --- | --- | --- |\n| 20 | 0 | 0.1087 | 尚不足以认证 |\n| 100 | 0 | 0.0228 | 该固定候选通过此上界检查 |\n\n这里增加的是校准证据的数量，**没有提高重建器本身精度**。反之，调大 $\\lambda$ 是在同一重建中心周围放宽容许分数；集合变大可以减少“不覆盖”，却可能让结果不够有用。报告覆盖时也要报告集合大小及所度量的误差，不能只报一条接近理想线的曲线。\n\n**English:** SURE estimates an expected quadratic error under a specified noise model. An unbiased score estimate need not preserve the indicator of crossing a threshold. Thus replacing unknown errors with SURE does not, by expectation alone, prove that the binomial set-failure guarantee transfers unchanged.\n\n**中文：** SURE在指定噪声模型下估计二次误差的期望。分数估计无偏，并不意味着它保留了“是否越过阈值”这个指示事件。因此，用SURE替代未知误差，不能仅凭期望无偏就证明二项集合失败保证原样成立。\n\n**讲解：根因在目标变了。** 估计平均误差问的是连续分数；是否超过阈值问的是尾部事件。它们需要的证据不同。论文通过模拟数据检验经验覆盖，这是有价值的证据；它与一般遮挡任务的隐藏表面覆盖定理仍有距离。[E006](#E006)又只测前向投影误差，隐藏零空间错误甚至不进入分数；下一节的两维反例会直接展示这一点。\n\n**读实验时连起来看：** [F002](#F002)横轴为名义置信水平 $1-\\alpha$，纵轴为独立测试样本落在预测区域内的比例；越靠近对角线表示该实验设置下越接近名义覆盖，而非三维形状越准确。源实验使用1000张校准、另1000张测试，每图100个bootstrap；300×300模拟图，常量高斯噪声，没有真实巡天mask。不能把同分布模拟结果直接外推到结构相关的真实遮挡。\n\n**你的任务改造（研究假设，未运行）：** 先在RGB-D可见射线残差上校准集合，输出“可观测投影是否可信”；隐藏形状另以独立完整CAD评价，分别报隐藏召回与候选覆盖。用同样重建结果，只改变遮挡布局、噪声与相机误差，比较原校准、按遮挡分组校准、删除校准三组，同校准数和bootstrap预算。投影覆盖保持而隐藏覆盖坍塌，应诊断为评分盲区，不能写成完整amodal已可靠。",
+      "evidence_status": "Source-grounded interpretation; numerical examples explicitly hypothetical; target experiments not run"
+    }
+  ],
+  "teaching_revision_history": [
+    {
+      "date": "2026-12-13",
+      "guide": "paper.md#guide-start",
+      "original_source_units_preserved": true,
+      "source_pdf_reused": true,
+      "new_experiments": false,
+      "new_metadata_verification": false,
+      "source_longform_preserved_sha256": "1b971c5db9734ee8ca945bfb8c9d5b22e8150b8d723b5b578885de41a432a627"
     }
   ]
 }

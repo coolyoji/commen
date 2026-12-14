@@ -1,17 +1,17 @@
-## 图文双语精读修订 · 2026-12-13
+## 图文双语精读修订 · 2026-12-15
 
-本次重写12月6–9日四篇既有读本的教学讲解，用一个具体输入串起表示、监督、推理与错误传播，并将关键局部图放在对应步骤旁。在关键原式旁增加数值推演：能量排名与编码更新、Flow速度与表面零点、观测零空间反例、孔径与刚体位姿。给出初值、计算、结果和删项后变化，所有教学数字明确为假设。保留原有中英正文、来源图表、公式、实验边界、三任务改造与独立研究长文；AmodalMate保持独立双语伴读身份。英文释义与中文对应，额外讲解单列。所有新迁移和最小实验均未运行。
+本次继续优化12月6–9日四篇既有读本，在对应原式、图表旁新增成段的中英难点解释：条件能量怎样训练、完整整体网格为什么仍需补部件内部面、覆盖保证的两层概率、消融结果的样本分母与功能删除。保留用具体输入串起表示、监督、推理和错误传播的流程、局部图与手算例子。纠正OmniLatent教学导读中过度缩成表面归属的表述，明确它也恢复部件几何。原文映射单元、来源图表、公式和独立研究长文保留；AmodalMate保持独立双语伴读身份。英文与中文逐段对应，额外中文解释单列，教学数字明确为假设。所有新迁移和最小实验均未运行。
 
-- [Observation-Conditioned Latent Energy](html/longform/2026-12/observation-conditioned-latent-energy-reader.html)：32个SDF测量怎样约束一个完整三维形状。
-- [OmniLatent](html/longform/2026-12/omnilatent-reader.html)：多属性表示、部件token与完整几何条件怎样衔接。
-- [SSCB](html/longform/2026-12/sscb-reader.html)：自助样本、SURE和集合校准各回答什么，为什么不能认证隐藏拓扑。
-- [AmodalMate](html/longform/2026-12/amodalmate-reader.html)：由3 mm孔与4 mm轴的教学反例区分尺度、几何和位姿错误。
+- [Observation-Conditioned Latent Energy](html/longform/2026-12/observation-conditioned-latent-energy-reader.html)：训练终点从哪里来，梯度负号怎样读，两种错配各排除什么捷径。
+- [OmniLatent](html/longform/2026-12/omnilatent-reader.html)：整体外形与完整部件内部面、位置锚与自由容量，以及整体/逐部件指标的区别。
+- [SSCB](html/longform/2026-12/sscb-reader.html)：零失败的风险上界、SURE期望与尾部事件，为什么观测空间覆盖不能认证隐藏形状。
+- [AmodalMate](html/longform/2026-12/amodalmate-reader.html)：孔径到装配的流程；20/30与13/30、回滚与局部编辑、共同完成子集怎样解读。
 
-本次修订及实际核验：[审计](../research/audit/2026-12-13-reader-revision.json)。[12月12日修订记录](../research/audit/2026-12-12-reader-revision.json)保留。
+本次修订及实际核验：[审计](../research/audit/2026-12-15-reader-revision.json)。[12月13日修订记录](../research/audit/2026-12-13-reader-revision.json)与[12月12日修订记录](../research/audit/2026-12-12-reader-revision.json)保留。
 
 ## 2026-12-09
 
-精读 **AmodalMate**（首发2026-12-07）：[长文](md/longform/2026-12/amodalmate.md)、[图文双语精读·2026-12-13修订版](html/longform/2026-12/amodalmate-reader.html)。保留12月11日展开版正文、原图、公式和表格，补孔径错误的因果流程、尺寸计算、三任务边界与反证实验；中英逐段对应，图片可放大。Zotero月份附件与哈希沿用此前记录。已知准确配件约束隐藏接口；可装配不能证明非接触区真形状。公开代码修订此前已查看，未运行。
+精读 **AmodalMate**（首发2026-12-07）：[长文](md/longform/2026-12/amodalmate.md)、[图文双语精读·2026-12-15修订版](html/longform/2026-12/amodalmate-reader.html)。保留12月11日展开版正文、原图、公式和表格，补孔径错误的因果流程、尺寸计算、三任务边界与反证实验；本次进一步讲清表2分母、实际关闭功能和指标盲区。中英逐段对应，图片可放大。Zotero月份附件与哈希沿用此前记录。已知准确配件约束隐藏接口；可装配不能证明非接触区真形状。公开代码修订此前已查看，未运行。
 
 五篇泛读：Boosting MNAR（2025-02）、RePS（2025-11）、DiffGIPC（2026-10）、Learned Handed Frames（2026-12）、SpatialNav（2026-12），覆盖五种机制。[六篇分析与18个未运行idea](md/2026-12-09.md) · [网页](html/2026-12-09.html) · [ARIS](../research/aris/2026-12-09.json)。迁移未运行，未独立验证，新颖性未确认。
 

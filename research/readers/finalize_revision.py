@@ -1,4 +1,4 @@
-"""Verify preservation and record the completed 2026-12-13 reader revision."""
+"""Verify preservation and record the completed reader revision."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 from build_readers import DATE, ROOT, MONTH, OUTPUT, WORK, SLUGS, sha, save_json, BeautifulSoup
 
-BASE_COMMIT = "c4e5c6cf1a28d663034ae2ccc02b0001229ff3e6"
+BASE_COMMIT = "02d5decec119781ce257ef688142df710f5a3438"
 PDFS = {
     "observation-conditioned-latent-energy": ".work-2026-12-06/download-cache/Observation-Conditioned-Latent-Energy-Priors-2609.03694v1.pdf",
     "omnilatent": ".work-2026-12-07/download-cache/OmniLatent-2611.09055v1.pdf",
@@ -31,6 +31,7 @@ def original_text(relative):
 def prose_fingerprint(text):
     text = re.sub(r"<!-- teaching-guide:start -->[\s\S]*?<!-- teaching-guide:end -->", "", text)
     text = re.sub(r"<!-- worked-example:start -->[\s\S]*?<!-- worked-example:end -->", "", text)
+    text = re.sub(r"<!-- nearby-lesson:start -->[\s\S]*?<!-- nearby-lesson:end -->", "", text)
     text = re.sub(r"\$\$[\s\S]*?\$\$", " DISPLAY_EQUATION ", text)
     return hashlib.sha256(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()
 
@@ -63,6 +64,16 @@ def main():
         folder = ROOT / relative
         current_map = json.loads((folder / "source_map.json").read_text(encoding="utf-8"))
         before_map = json.loads(original_text(f"{relative}/source_map.json"))
+        previous_revision = before_map.get("teaching_revision")
+        if previous_revision and previous_revision.get("date") != DATE:
+            history = current_map.setdefault("teaching_revision_history", [])
+            if previous_revision not in history:
+                history.append(previous_revision)
+        if (folder / "worked_example.md").read_text(encoding="utf-8") == original_text(
+            f"{relative}/worked_example.md"
+        ):
+            current_map["worked_example"] = before_map["worked_example"]
+        save_json(folder / "source_map.json", current_map)
         assert current_map["blocks"] == before_map["blocks"], slug
         assert current_map["tables"] == before_map["tables"], slug
         assert current_map["glossary"] == before_map["glossary"], slug
@@ -100,6 +111,12 @@ def main():
             "research_longform_sha256_unchanged": baseline[slug]["research_longform_sha256"],
             "reader_sha256": sha(folder / "paper.md"),
             "html_sha256": sha(html_path),
+            "source_map_sha256": sha(folder / "source_map.json"),
+            "new_nearby_teaching_sections": [
+                {"id": section["id"], "characters": len(section["markdown"]),
+                 "source_refs": section["source_refs"]}
+                for section in current_map["nearby_teaching_blocks"]
+            ],
             **builds[slug],
         })
 
@@ -128,7 +145,7 @@ def main():
             "rendered_images_including_repeated_guided_figures": paper["images"],
             "html_text_tables": paper["tables"],
             "equations": len(json.loads((MONTH / f"{slug}-reader/source_map.json").read_text(encoding="utf-8"))["equations"]),
-            "reason": "Connected input-to-output teaching explanations, nearby source-figure details and hypothetical numerical examples; aligned bilingual paragraphs and explicit evidence boundaries",
+            "reason": "Expanded difficult points beside their source equations, figures and tables: conditional-energy training, internal part geometry, coverage probabilities and ablation denominators; aligned bilingual explanations and explicit unrun transfer hypotheses",
             "mode": "full licensed bilingual source text plus teaching guide" if slug != "amodalmate" else "independently written bilingual explanatory companion",
             "new_experiments_run": False,
         }
@@ -166,21 +183,19 @@ def main():
     audit = {
         "date": DATE,
         "completed_at": datetime.now(timezone.utc).isoformat(),
-        "scope": "Rewrite and expand teaching explanations in the four existing illustrated bilingual readers for reading dates 2026-12-06 through 2026-12-09, with nearby figure details and numerical examples beside source equations",
+        "scope": "Expand difficult source-adjacent explanations in four existing illustrated bilingual readers for reading dates 2026-12-06 through 2026-12-09; correct the OmniLatent part-geometry explanation and clarify training, probability and experimental evidence",
         "base_commit": BASE_COMMIT,
         "papers": papers,
         "improvements": [
-            "Weighted candidate scores and a scalar latent-gradient step for conditional energy",
-            "Noise-to-data velocity loss, illustrative integration and an SDF zero-crossing example",
-            "A two-coordinate counterexample separating projected error from true hidden error",
-            "Rigid pose, global scale and local hole editing distinguished with illustrative dimensions",
-            "New bilingual paragraph pairs and clearly separated Chinese teaching explanations",
-            "Teaching values labelled as invented examples, never author results or executed model output",
-            "Connected pipeline narratives explain why each stage exists, representation changes, supervision and error propagation",
-            "OmniLatent representation/generation figure details and four AmodalMate workflow details placed beside their explanations",
-            "Four independent teaching illustrations with provenance distinct from source-paper figures",
-            "New contents links to examples; existing source text, figures, canonical equations and independent research essays preserved",
-            "Fresh desktop/mobile layout, formula, image and interaction validation",
+            "Conditional-energy training separated from test-time fitting; gradient sign and scalar update checked, and two mismatch objectives explained",
+            "OmniLatent corrected to include missing and internal part geometry; holistic outer shape, per-part masks, anchored tokens and completion capacity distinguished",
+            "SSCB population risk separated from calibration randomness; fixed-set zero-failure binomial bounds and SURE expectation versus threshold events explained",
+            "AmodalMate Table 2 converted to explicit shared-cohort counts; local edits, rollback, collision score and common-completion geometry subset distinguished",
+            "Four substantial bilingual teaching sections inserted beside the relevant source material, each linked from the contents",
+            "Source facts, independent interpretation, hypothetical arithmetic and unrun target experiments explicitly separated",
+            "Existing worked examples, teaching illustrations, source figures, canonical equations and independent research longforms retained",
+            "Source maps, revision histories, extraction notes and index descriptions synchronized",
+            "Fresh desktop/mobile layout, formula, image, language-mode, contents and zoom interaction validation",
         ],
         "evidence_boundaries": {
             "reused_local_source_pdfs_with_matching_hashes": True,
@@ -189,8 +204,8 @@ def main():
             "new_paper_selection": False,
             "new_model_training_inference_or_gpu_jobs": False,
             "sscb_equation_7_original_normalization_discrepancy_preserved": True,
-            "manual_review": "Numerical examples checked by hand, bilingual teaching paragraph pairs reviewed for semantic alignment; original source prose and maps verified unchanged. Prior extraction caveats remain in each translation_notes.md.",
-            "prior_revision": "research/audit/2026-12-12-reader-revision.json",
+            "manual_review": "Relevant local PDF pages reviewed for training, internal geometry, probability and experimental protocols; new arithmetic and bilingual paragraph alignment reviewed. Original mapped source units and reader prose outside explicit teaching regions verified unchanged. Prior extraction caveats remain in each translation_notes.md.",
+            "prior_revision": "research/audit/2026-12-13-reader-revision.json",
             "unrelated_worktree_changes": "The standalone SSCB and AmodalMate guide.md files were already absent during the continued revision; these deletions are excluded from the commit. Their revised teaching content is maintained in paper.md, and the builder follows the source-map embedded-guide reference.",
         },
         "validation": {

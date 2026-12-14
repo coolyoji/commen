@@ -3,11 +3,11 @@
 
 **2026-12-13重写。** 用“桌沿挡住后腿与横撑的椅子”作教学例子，原图仍为作者对象。English与中文逐段对应，额外中文说明单列。后半部16页对照、13图、8表、2式与书目及[研究长文](../omnilatent.md)保留。作者结果未本地复现，代码与权重的未核验状态没有变成复现成功。
 
-**English:** OmniLatent learns to represent geometry, appearance and part identities together, then generates such an asset from an image. Its separate amodal adapter completes part decomposition using full geometry and partial masks for every part. Completing these masks differs from reconstructing missing geometry from a partial scan.
+**English:** OmniLatent learns to represent geometry, appearance and part identities together, then generates such an asset from an image. Its separate amodal adapter takes holistic geometry and a partial mask for every part, and recovers complete part geometry, including internal surfaces. These conditions provide more information than an incomplete real scan.
 
-**中文：** OmniLatent学习一起表示几何、外观和部件身份，再从图像生成这种资产。另一个非模态适配器在完整几何和每部件局部mask条件下补全部件分解。补全这些mask与从局部扫描恢复缺失几何不同。
+**中文：** OmniLatent学习一起表示几何、外观和部件身份，再从图像生成这种资产。另一个非模态适配器输入整体几何和每部件局部mask，恢复完整部件几何，包括内部表面。这些条件比残缺真实扫描提供的信息更多。
 
-**讲解：用椅子说清。** 已有完整网格，却不知道背面哪些面属于后腿，主要缺“归属”；后腿和横撑连表面都没有，则同时缺几何和身份。本文amodal实验主要针对前一种接口。基础生成器可能先造出完整网格，但生成背面仍是候选，不能当实测。
+**讲解：用椅子说清。** 完整整体网格给出了椅子的外形，但腿伸入座面的内部接头，可能没有出现在整体外表面上。适配器既补部件归属，也恢复完整部件的未见或内部几何，不能缩成“只给已有面上色”。它的便利条件是已有整体几何、每部件均有局部mask；不是只凭残缺扫描发现所有缺件。整体几何来自基础生成器，也可能出错，不能当实测。
 
 本文与你相关的子问题是：**已见部件怎样保住位置，未知部分怎样留容量，不同部件怎样协调？** 迁移要保留这种结构，并撤掉“完整几何已经正确、所有部件都露过一点”的便利前提。[S009–S012](#S009)、[F004](#F004)。
 
@@ -129,9 +129,9 @@ SDF项约束表面位置，颜色和ID不能替代它；形变项约束细化位
 
 作者报告，非本地复现。CD为归一化距离，不是毫米；F0.05依赖原阈值。200例测试在四个yaw取最优，减弱朝向错误惩罚，不能当相机坐标精度。[T005](#T005)。
 
-**English:** These ablations support anchored observations and cross-part communication under the source protocol. They do not test discovering a wholly unseen part without its mask or recovering geometry absent from the full-shape condition.
+**English:** These ablations support anchored observations and cross-part communication for completing part geometry, including internal regions, given a holistic shape and partial masks for every part. They do not test discovering a wholly unprompted part from an incomplete scan.
 
-**中文：** 消融支持源协议下的位置锚和跨部件通信，没有检验无局部mask时发现全隐藏部件，也没有检验恢复完整形状条件漏掉的几何。
+**中文：** 消融支持在整体形状和每部件局部mask条件下，用位置锚与跨部件通信补完整部件几何，包括内部区域；没有检验从残缺扫描中发现完全无提示的部件。
 
 ![F013：作者失败样例，先看表面和归属，再检查对称与分裂；不是置信度图](assets/F013.png)
 

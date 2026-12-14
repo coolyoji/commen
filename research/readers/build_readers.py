@@ -23,7 +23,7 @@ SLUGS = [
     "sscb",
     "amodalmate",
 ]
-DATE = "2026-12-13"
+DATE = os.environ.get("READER_REVISION_DATE", "2026-12-15")
 MONTH = ROOT / "docs/md/longform/2026-12"
 OUTPUT = ROOT / "docs/html/longform/2026-12"
 WORK = ROOT / f".work-{DATE}-reader"
@@ -34,6 +34,12 @@ PDFS = {
     "omnilatent": ".work-2026-12-07/download-cache/OmniLatent-2611.09055v1.pdf",
     "sscb": ".work-2026-12-08/download-cache/SSCB-2605.18655v1.pdf",
     "amodalmate": ".work-2026-12-09/download-cache/AmodalMate-2612.10420v1.pdf",
+}
+REVISION_FOCUS = {
+    "observation-conditioned-latent-energy": "条件梯度匹配的负号与手算更新、两种错配的不同作用、训练和测试边界",
+    "omnilatent": "整体外表面与完整部件内部几何的区别、位置锚和自由容量、监督来源及两种几何指标",
+    "sscb": "两层覆盖概率、零失败的二项风险上界、SURE分数与尾部事件的区别及真实遮挡的评分盲区",
+    "amodalmate": "同样本分母、消融实际关闭功能、碰撞与正确就位的区别、连续指标共同完成子集限制",
 }
 # PDF coordinates, not pixels; retain the complete parent figures in each reader.
 CROPS = {
@@ -81,6 +87,8 @@ h3{font-size:21px;line-height:1.6;margin:36px 0 16px}p{margin:16px 0}li{margin:1
 .worked-example{margin:36px 0;padding:12px 0 24px;border-top:2px solid #4c8780;border-bottom:1px solid #b9d2cd}
 .worked-example h3{margin-top:12px;color:#155a56}.worked-example .bilingual{gap:24px}
 .worked-example>p{max-width:100%}.worked-example table{font-variant-numeric:tabular-nums}
+.nearby-lesson{margin:32px 0;padding:16px 0 22px;border-top:2px solid #a46d50;border-bottom:1px solid #dbc7b9}
+.nearby-lesson h3{margin-top:12px}.nearby-lesson .bilingual{border-color:#e1d6cb}
 main>p,main>ol,main>ul{max-width:900px}
 figure:has(img[data-detail]){max-width:660px;margin:26px 0}
 figure{margin:28px 0 20px;background:#fff}figure img{display:block;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border:1px solid #e2e8e4}
@@ -420,6 +428,20 @@ def render(source, slug, source_map):
         start.extract()
         end.extract()
 
+    for start in list(soup.find_all(string=lambda text: text and str(text).strip() == "nearby-lesson:start")):
+        end = start.find_next(string=lambda text: text and str(text).strip() == "nearby-lesson:end")
+        if end is None:
+            raise ValueError(f"Unclosed nearby lesson: {slug}")
+        section = soup.new_tag("section", attrs={"class": "nearby-lesson", "aria-label": "正文难点讲解"})
+        start.insert_before(section)
+        node = start.next_sibling
+        while node is not end:
+            following = node.next_sibling
+            section.append(node.extract())
+            node = following
+        start.extract()
+        end.extract()
+
     guides = []
     for heading in soup.find_all("h2"):
         preceding = heading.find_previous_sibling()
@@ -446,6 +468,11 @@ def render(source, slug, source_map):
         "amodalmate": "lesson-geometry-pose",
     }[slug]
     guides.insert(1, (lesson_id, "带数值算一遍"))
+    for section in soup.select("section.nearby-lesson"):
+        anchor = section.find("a", id=True)
+        heading = section.find("h3")
+        if anchor and heading:
+            guides.append((anchor["id"], heading.get_text()))
 
     title = source_map["paper"]["title"]
     arxiv_url = source_map["paper"].get("source_url") or source_map["paper"]["source_path"].replace("/pdf/", "/html/")
@@ -493,6 +520,11 @@ def build():
         folder = MONTH / f"{slug}-reader"
         md_path = folder / "paper.md"
         source_map = json.loads((folder / "source_map.json").read_text(encoding="utf-8"))
+        previous_revision = source_map.get("teaching_revision", {})
+        if previous_revision and previous_revision.get("date") != DATE:
+            history = source_map.setdefault("teaching_revision_history", [])
+            if previous_revision not in history:
+                history.append(previous_revision.copy())
         assert sha(ROOT / PDFS[slug]) == source_map["paper"]["sha256"]
         with fitz.open(ROOT / PDFS[slug]) as document:
             for crop_id, parent_id, bbox, placement in CROPS.get(slug, []):
@@ -529,7 +561,7 @@ def build():
         source = insert_worked_example(source, example, slug)
         md_path.write_text(source, encoding="utf-8")
         source_map["paper"]["reader_revision_date"] = DATE
-        source_map["paper"]["reader_revision_reason"] = "Expanded connected pipeline explanations, nearby source-figure details, worked numerical examples and Chinese-first aligned bilingual reading"
+        source_map["paper"]["reader_revision_reason"] = REVISION_FOCUS[slug]
         source_map["teaching_blocks"] = [
             {"id": anchor, "type": "teaching_explanation",
              "source_refs": list(dict.fromkeys(re.findall(r"\]\(#([SEFCT]\d+)\)", section))),
@@ -544,8 +576,22 @@ def build():
             "new_experiments": False, "new_metadata_verification": False,
             "source_longform_preserved_sha256": baseline[slug]["research_longform_sha256"],
         }
+        source_map["nearby_teaching_blocks"] = [
+            {
+                "id": re.search(r'<a id="([^"]+)">', section)[1],
+                "type": "editorial_teaching_explanation",
+                "revision_date": DATE,
+                "source_refs": list(dict.fromkeys(re.findall(r"\]\(#([SEFCT]\d+)\)", section))),
+                "markdown": section.strip(),
+                "evidence_status": "Source-grounded interpretation; numerical examples explicitly hypothetical; target experiments not run",
+            }
+            for section in re.findall(
+                r"<!-- nearby-lesson:start -->([\s\S]*?)<!-- nearby-lesson:end -->", source
+            )
+        ]
         source_map["worked_example"] = {
-            "date": DATE, "file": "worked_example.md",
+            "date": source_map.get("worked_example", {}).get("date", DATE),
+            "file": "worked_example.md",
             "anchor": re.search(r'<a id="([^"]+)">', example)[1],
             "source_refs": list(dict.fromkeys(re.findall(r"\]\(#([SEFCT]\d+)\)", example))),
             "status": "Independent teaching example; invented values explicitly labelled; not author results or executed model output",
@@ -568,15 +614,14 @@ def build():
         save_json(folder / "source_map.json", source_map)
         notes = folder / "translation_notes.md"
         previous_notes = notes.read_text(encoding="utf-8")
-        revision_heading = f"## {DATE} 数值推演与正文就近讲解"
+        revision_heading = f"## {DATE} 正文难点解释与图文核验"
         if revision_heading not in previous_notes:
             notes.write_text(
                 previous_notes.rstrip() + "\n\n" + revision_heading +
-                "\n\n新增worked_example.md，在关键原式之后嵌入数值推演，"
-                "而非只在开头增加导读。English与中文逐段对应，额外中文讲解另列；"
-                "所有示意数值标明为教学假设，不能当作作者数据或实验。"
-                "扩写导读中表示、训练、推理和错误传播的衔接，减少四列表格代替解释；"
-                "AmodalMate流程拆为四个就近局部图，OmniLatent区分表示学习与条件生成图。"
+                f"\n\n本次实际补充：{REVISION_FOCUS[slug]}。"
+                "新增解释就近放在相关原式、图或实验表之后，并增加目录入口，"
+                "原有数值推演和图像继续保留。English与中文逐段对应，额外中文讲解另列；"
+                "示意数字不是作者数据或已运行实验。"
                 "中英模式桌面中文在左，手机中文在前，英文逐段对应；保留纯中文选项。"
                 "保留原有对照、来源单元、图表、书目与独立研究长文。"
                 "复用本地已核源PDF/HTML，没有新核发表元数据、重访代码、重导Zotero或运行模型。"

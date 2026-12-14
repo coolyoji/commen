@@ -1,0 +1,2163 @@
+{
+  "date": "2026-12-15",
+  "completed_at": "2026-12-14T19:17:59.217458+00:00",
+  "scope": "Expand difficult source-adjacent explanations in four existing illustrated bilingual readers for reading dates 2026-12-06 through 2026-12-09; correct the OmniLatent part-geometry explanation and clarify training, probability and experimental evidence",
+  "base_commit": "02d5decec119781ce257ef688142df710f5a3438",
+  "papers": [
+    {
+      "slug": "observation-conditioned-latent-energy",
+      "title": "Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion",
+      "reading_date": "2026-12-06",
+      "source_pdf_sha256": "c0cf1a0d4a016c42664df405a02d087dc8f78195286b2466f7b48122c47c786f",
+      "source_units_preserved": 93,
+      "source_blocks_tables_glossary_and_canonical_equations_unchanged": true,
+      "existing_reader_prose_preserved_outside_explicit_teaching_regions": true,
+      "research_longform_sha256_unchanged": "54fe49ba59da5e791dd185dbeaefcf9fb9e9f17ef85e76ae10afb0bf38b75949",
+      "reader_sha256": "bde98d4bcc7b5fab2fc49ab6ad03d14cbebeb3f2312cfc70c68b728f46181b66",
+      "html_sha256": "83d62e776d92fa10d37dfa321ebdc20e02e29485681e21047085516a2e143a52",
+      "source_map_sha256": "03e4a558e67261978d0bb3ac81a6f885b85f4c583903945e45b716bdc5a42f0c",
+      "new_nearby_teaching_sections": [
+        {
+          "id": "lesson-energy-training",
+          "characters": 2829,
+          "source_refs": [
+            "S031",
+            "E004",
+            "E005",
+            "E007"
+          ]
+        }
+      ],
+      "bilingual_pairs": 77,
+      "images": 11,
+      "tables": 5,
+      "guide_characters": 8068,
+      "worked_example_characters": 2875,
+      "research_longform_unchanged": true
+    },
+    {
+      "slug": "omnilatent",
+      "title": "OmniLatent: Unified Latent for 3D Part Modeling",
+      "reading_date": "2026-12-07",
+      "source_pdf_sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
+      "source_units_preserved": 230,
+      "source_blocks_tables_glossary_and_canonical_equations_unchanged": true,
+      "existing_reader_prose_preserved_outside_explicit_teaching_regions": true,
+      "research_longform_sha256_unchanged": "d26ada3c101b4cf8a321ce16c33b2f9e249c385926fc3a31e289fe3ed0c52c99",
+      "reader_sha256": "faa392f65cb294dcd16b69bc02d7ad6c0377575e377ed9bae2e54c5c0b8a825d",
+      "html_sha256": "b99d66c32252efd38172d616233ac26a7be11aa08c015400bd1ad77c331a3c8d",
+      "source_map_sha256": "7939c4cf9e199d7c1a14197a4e1066985406210923c84843cb2bb48a4d409ab8",
+      "new_nearby_teaching_sections": [
+        {
+          "id": "lesson-internal-parts",
+          "characters": 3139,
+          "source_refs": [
+            "F004",
+            "S060",
+            "S063",
+            "T004",
+            "T005"
+          ]
+        }
+      ],
+      "bilingual_pairs": 142,
+      "images": 27,
+      "tables": 5,
+      "guide_characters": 8093,
+      "worked_example_characters": 2837,
+      "research_longform_unchanged": true
+    },
+    {
+      "slug": "sscb",
+      "title": "Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification",
+      "reading_date": "2026-12-08",
+      "source_pdf_sha256": "44740d93541f62fb13de755599c26fb219887316d11cd9caae95c5c2bf061b88",
+      "source_units_preserved": 91,
+      "source_blocks_tables_glossary_and_canonical_equations_unchanged": true,
+      "existing_reader_prose_preserved_outside_explicit_teaching_regions": true,
+      "research_longform_sha256_unchanged": "1b971c5db9734ee8ca945bfb8c9d5b22e8150b8d723b5b578885de41a432a627",
+      "reader_sha256": "4f450829d39efbcf55c4a3811648c7f2b8a080c82a3d0388f928dde978ae1f76",
+      "html_sha256": "77d045ac44b65026446db4eb3216b88d73abf8535c15670df3ad0c5f27a96f02",
+      "source_map_sha256": "91bbd7c7de69f1d0bdb03b8129cc4287d0ff60783343cdc74be325b3f36b05ae",
+      "new_nearby_teaching_sections": [
+        {
+          "id": "lesson-coverage",
+          "characters": 2703,
+          "source_refs": [
+            "E003",
+            "E004",
+            "S028",
+            "E006",
+            "F002"
+          ]
+        }
+      ],
+      "bilingual_pairs": 57,
+      "images": 7,
+      "tables": 7,
+      "guide_characters": 7848,
+      "worked_example_characters": 2509,
+      "research_longform_unchanged": true
+    },
+    {
+      "slug": "amodalmate",
+      "title": "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair",
+      "reading_date": "2026-12-09",
+      "source_pdf_sha256": "bb10099c2e470ba9b165b41279f505045298b50679ee080de78e134d7f19216b",
+      "source_units_preserved": 28,
+      "source_blocks_tables_glossary_and_canonical_equations_unchanged": true,
+      "existing_reader_prose_preserved_outside_explicit_teaching_regions": true,
+      "research_longform_sha256_unchanged": "ef9c832f1c6a50fdc241513b705b9b2cb3fb001818a8dace9f9100ac151a6959",
+      "reader_sha256": "4077caf8f4e3a9d39b42c7fe9e13755dad0c4121a9b704c653743797680a2d4d",
+      "html_sha256": "687a8f72bbea6cbd5d205e62855f32d82eeb961eb61d421c424219ddac651f1d",
+      "source_map_sha256": "2df2256ae8fb1a40f50d1c68d34431d1d8d8cb0242e6874456d6ba46e10101c5",
+      "new_nearby_teaching_sections": [
+        {
+          "id": "lesson-ablation-evidence",
+          "characters": 2862,
+          "source_refs": [
+            "T001",
+            "T002"
+          ]
+        }
+      ],
+      "bilingual_pairs": 57,
+      "images": 17,
+      "tables": 15,
+      "guide_characters": 5095,
+      "worked_example_characters": 2486,
+      "research_longform_unchanged": true
+    }
+  ],
+  "improvements": [
+    "Conditional-energy training separated from test-time fitting; gradient sign and scalar update checked, and two mismatch objectives explained",
+    "OmniLatent corrected to include missing and internal part geometry; holistic outer shape, per-part masks, anchored tokens and completion capacity distinguished",
+    "SSCB population risk separated from calibration randomness; fixed-set zero-failure binomial bounds and SURE expectation versus threshold events explained",
+    "AmodalMate Table 2 converted to explicit shared-cohort counts; local edits, rollback, collision score and common-completion geometry subset distinguished",
+    "Four substantial bilingual teaching sections inserted beside the relevant source material, each linked from the contents",
+    "Source facts, independent interpretation, hypothetical arithmetic and unrun target experiments explicitly separated",
+    "Existing worked examples, teaching illustrations, source figures, canonical equations and independent research longforms retained",
+    "Source maps, revision histories, extraction notes and index descriptions synchronized",
+    "Fresh desktop/mobile layout, formula, image, language-mode, contents and zoom interaction validation"
+  ],
+  "evidence_boundaries": {
+    "reused_local_source_pdfs_with_matching_hashes": true,
+    "fresh_online_metadata_or_code_verification": false,
+    "new_zotero_import_or_database_modification": false,
+    "new_paper_selection": false,
+    "new_model_training_inference_or_gpu_jobs": false,
+    "sscb_equation_7_original_normalization_discrepancy_preserved": true,
+    "manual_review": "Relevant local PDF pages reviewed for training, internal geometry, probability and experimental protocols; new arithmetic and bilingual paragraph alignment reviewed. Original mapped source units and reader prose outside explicit teaching regions verified unchanged. Prior extraction caveats remain in each translation_notes.md.",
+    "prior_revision": "research/audit/2026-12-13-reader-revision.json",
+    "unrelated_worktree_changes": "The standalone SSCB and AmodalMate guide.md files were already absent during the continued revision; these deletions are excluded from the commit. Their revised teaching content is maintained in paper.md, and the builder follows the source-map embedded-guide reference."
+  },
+  "validation": {
+    "math": {
+      "observation-conditioned-latent-energy": {
+        "ready": true,
+        "strict": true,
+        "summary": {
+          "fail": 0,
+          "warn": 0
+        },
+        "findings": []
+      },
+      "omnilatent": {
+        "ready": true,
+        "strict": true,
+        "summary": {
+          "fail": 0,
+          "warn": 0
+        },
+        "findings": []
+      },
+      "sscb": {
+        "ready": true,
+        "strict": true,
+        "summary": {
+          "fail": 0,
+          "warn": 0
+        },
+        "findings": []
+      },
+      "amodalmate": {
+        "ready": true,
+        "strict": true,
+        "summary": {
+          "fail": 0,
+          "warn": 0
+        },
+        "findings": []
+      }
+    },
+    "local_links": {
+      "observation-conditioned-latent-energy": {
+        "status": "passed",
+        "checked": 199
+      },
+      "omnilatent": {
+        "status": "passed",
+        "checked": 373
+      },
+      "sscb": {
+        "status": "passed",
+        "checked": 175
+      },
+      "amodalmate": {
+        "status": "passed",
+        "checked": 155
+      },
+      "index": {
+        "status": "passed",
+        "checked": 76
+      }
+    },
+    "layout": {
+      "status": "passed",
+      "results": [
+        {
+          "slug": "observation-conditioned-latent-energy",
+          "viewport": 360,
+          "documentWidth": 360,
+          "sourceUnits": 56,
+          "duplicateIds": [],
+          "pairs": 77,
+          "pairColumns": "328px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001-inference.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/TEACH-energy.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 149,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-energy-training",
+              "pairs": 3,
+              "characters": 2644
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "observation-conditioned-latent-energy",
+          "viewport": 390,
+          "documentWidth": 390,
+          "sourceUnits": 56,
+          "duplicateIds": [],
+          "pairs": 77,
+          "pairColumns": "358px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001-inference.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/TEACH-energy.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 149,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-energy-training",
+              "pairs": 3,
+              "characters": 2644
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "observation-conditioned-latent-energy",
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "sourceUnits": 56,
+          "duplicateIds": [],
+          "pairs": 77,
+          "pairColumns": "402.797px 366.203px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001-inference.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/TEACH-energy.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 149,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-energy-training",
+              "pairs": 3,
+              "characters": 2644
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "observation-conditioned-latent-energy",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "sourceUnits": 56,
+          "duplicateIds": [],
+          "pairs": 77,
+          "pairColumns": "588.234px 534.766px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001-inference.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/TEACH-energy.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/observation-conditioned-latent-energy-reader/assets/F004.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 149,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-energy-training",
+              "pairs": 3,
+              "characters": 2644
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "omnilatent",
+          "viewport": 360,
+          "documentWidth": 360,
+          "sourceUnits": 108,
+          "duplicateIds": [],
+          "pairs": 142,
+          "pairColumns": "328px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-vae.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-generation.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/TEACH-flow.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F009.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F010.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 114,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-internal-parts",
+              "pairs": 3,
+              "characters": 2944
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "omnilatent",
+          "viewport": 390,
+          "documentWidth": 390,
+          "sourceUnits": 108,
+          "duplicateIds": [],
+          "pairs": 142,
+          "pairColumns": "358px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-vae.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-generation.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/TEACH-flow.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F009.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F010.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 114,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-internal-parts",
+              "pairs": 3,
+              "characters": 2944
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "omnilatent",
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "sourceUnits": 108,
+          "duplicateIds": [],
+          "pairs": 142,
+          "pairColumns": "402.797px 366.203px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-vae.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-generation.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/TEACH-flow.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F009.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F010.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 114,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-internal-parts",
+              "pairs": 3,
+              "characters": 2944
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "omnilatent",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "sourceUnits": 108,
+          "duplicateIds": [],
+          "pairs": 142,
+          "pairColumns": "588.234px 534.766px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-vae.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002-generation.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/TEACH-flow.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T004.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F009.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F010.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T006.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/T008.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/omnilatent-reader/assets/F013.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 114,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-internal-parts",
+              "pairs": 3,
+              "characters": 2944
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "sscb",
+          "viewport": 360,
+          "documentWidth": 360,
+          "sourceUnits": 43,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "328px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/TEACH-nullspace.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 253,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 7,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-coverage",
+              "pairs": 3,
+              "characters": 2515
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "sscb",
+          "viewport": 390,
+          "documentWidth": 390,
+          "sourceUnits": 43,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "358px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/TEACH-nullspace.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 253,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 7,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-coverage",
+              "pairs": 3,
+              "characters": 2515
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "sscb",
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "sourceUnits": 43,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "402.797px 366.203px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/TEACH-nullspace.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 253,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 7,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-coverage",
+              "pairs": 3,
+              "characters": 2515
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "sscb",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "sourceUnits": 43,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "588.234px 534.766px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/TEACH-nullspace.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/equations/E007.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/sscb-reader/assets/F002.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 253,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 7,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-coverage",
+              "pairs": 3,
+              "characters": 2515
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "amodalmate",
+          "viewport": 360,
+          "documentWidth": 360,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "328px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-localize.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-edit.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-pose.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-verify.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/TEACH-assembly.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 40,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 15,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-ablation-evidence",
+              "pairs": 3,
+              "characters": 2709
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "amodalmate",
+          "viewport": 390,
+          "documentWidth": 390,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "358px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-localize.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-edit.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-pose.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-verify.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/TEACH-assembly.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 40,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 15,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-ablation-evidence",
+              "pairs": 3,
+              "characters": 2709
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "amodalmate",
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "402.797px 366.203px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-localize.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-edit.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-pose.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-verify.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/TEACH-assembly.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 40,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 15,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-ablation-evidence",
+              "pairs": 3,
+              "characters": 2709
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        },
+        {
+          "slug": "amodalmate",
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "sourceUnits": 28,
+          "duplicateIds": [],
+          "pairs": 57,
+          "pairColumns": "588.234px 534.766px",
+          "pairedLayout": true,
+          "images": [
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-localize.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-edit.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-pose.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-verify.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F002-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/TEACH-assembly.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T001.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T002.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T003.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T005.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F011-detail.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/F012.png",
+              "loaded": true
+            },
+            {
+              "src": "../../../md/longform/2026-12/amodalmate-reader/assets/T007.png",
+              "loaded": true
+            }
+          ],
+          "mathNodes": 40,
+          "mathErrors": [],
+          "overflowingDisplayEquations": [],
+          "missingAnchorLinks": [],
+          "tables": 15,
+          "unwrappedTables": 0,
+          "workedExamples": 1,
+          "workedExamplePairs": 3,
+          "nearbyLessons": [
+            {
+              "anchor": "lesson-ablation-evidence",
+              "pairs": 3,
+              "characters": 2709
+            }
+          ],
+          "pageErrors": [],
+          "chineseMode": true,
+          "tocJump": true,
+          "zoomOpened": true,
+          "workedExampleJump": true,
+          "provenanceOpened": true,
+          "nativeSize": true,
+          "escapeClosed": true,
+          "buttonClosed": true,
+          "newFigureInteractions": true,
+          "failures": []
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-edit-1440.png",
+        "sha256": "319a005ded87fdbedf2904b47f98553607a8972096cd2f6220e06256eea0d61c"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-edit-390.png",
+        "sha256": "04fdfe895952804f7eb57c62b50599fe628952338624adbeb3ff55012cf35f5d"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-localize-1440.png",
+        "sha256": "96a155a656b765d2d68df7bbc5297ea5b448bcce74c03499991ec2fb7feaf135"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-localize-390.png",
+        "sha256": "284a2761b81ec5ace6fe32ee5371e88abc5536c1d3d7c43aee61d49430badaaf"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-pose-1440.png",
+        "sha256": "f603c07b63887288734790ff9d275fc86b037bedfaf21d786681ab1d927c124f"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-pose-390.png",
+        "sha256": "cd2790694953834d33cb7c444b71261bc2281cd7af802a4abe9a9a1783ee8031"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-verify-1440.png",
+        "sha256": "eee9f956d9cc3494ca0d34475e589f802f6fe8df5d0031198aa3b1263454d1c6"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-detail-F002-verify-390.png",
+        "sha256": "0ad41c59dccee0699954b8685417edcb2cddd23407b378d6eff3e3cdf2b6ff6b"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-equation-1440.png",
+        "sha256": "cf90490c6fd84a4c6276a13528984b7d3d25dbe89b76b99cd11e5839db43d143"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-equation-390.png",
+        "sha256": "d0b3cc3ac55e636f5a197dafa00f9b55dee88e47e8d969158a1e9f7504207bfd"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-experiment-1440.png",
+        "sha256": "c125c137dc164392c2b939c3bc6dc9ef13abae4cb8a8c0f833d8540c05f8a317"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-experiment-390.png",
+        "sha256": "4f15116ab8a9086399d5bd36d7ad9113188a0f0be19ecab49219bfec2db3929d"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-figure-1440.png",
+        "sha256": "b552d01709bcf4f499b4135099fc0754c54f37a80057715a390c1bc30d868cde"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-figure-390.png",
+        "sha256": "4e308803bd8a1a63ce7b928a76b51e87802b6b59b5fbfd196d0bf77bafbaed2d"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-lesson-ablation-evidence-1440.png",
+        "sha256": "ec6f3ae3bf3f0f4799fd793d1a7b73f333f5cabadaaae4f5fb85d1eb68157fc9"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-lesson-ablation-evidence-390.png",
+        "sha256": "914efeadca0a5bfe51599f8c89b57a0489e39b5385fa4c7bb2750b74347214a7"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-pipeline-1440.png",
+        "sha256": "526d5197e046eac4fd6190e20c81207d9ff227197d5f90e425d7e2e5977d156d"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-pipeline-390.png",
+        "sha256": "bbd966ac1e8c562ee209c82c98513cfee0abf7ba1f74d91d024cde52ee556087"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-teaching-zoom-1440.png",
+        "sha256": "e43c67ec41d39601f5ebcc8ba8753788bc56b8142104822e8c4c4641a61751d7"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-teaching-zoom-390.png",
+        "sha256": "f0e5e7b00fc6f179643216dd9d0d180a26da1c0f49949e36eaeb0e62d1d20d03"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-top-1440.png",
+        "sha256": "fe68db82bc81608b6215684b016455a4705492bb05b015b0bf1e2a32de554af1"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-top-390.png",
+        "sha256": "b2377e7f30f581d5ec1c520391e62d68d63ebe9667cf0b48c299fdf20e6f7865"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-worked-example-1440.png",
+        "sha256": "96069d0ab474403a3ad714d49afc842fa7a2335ffe0986523284e4e7a27c3043"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-worked-example-390.png",
+        "sha256": "fe3d3f2232ffe31e3f13e1fc89c41a597fe0edba8e72ebfaba240d08f9f584da"
+      },
+      {
+        "path": ".work-2026-12-15-reader/amodalmate-zoom-390.png",
+        "sha256": "5f165fa93745802292108a5c4096f35067c9ca70d40edbe09bc8b0731d04780f"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-equation-1440.png",
+        "sha256": "8aef0483515b2f56143461a08ac2308e74975a2053f54ba3672fcfac6ab30252"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-equation-390.png",
+        "sha256": "edb96425a89704671b3b79b398362f44f138842c5adff7e05b8b223f95a67f17"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-experiment-1440.png",
+        "sha256": "258d3a4cf4e677a3073605c97440ce852b67a3e574630e11c5dbdab52b63db01"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-experiment-390.png",
+        "sha256": "ef7162cb50b5554aca67f4e300b3eee6fa68117e0340d2bf8660acc8b35db76f"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-figure-1440.png",
+        "sha256": "0ab95980bbe9505fb59f2bc1aaa6b79f335d3fc7c6702d034c5744ff6ca6a90b"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-figure-390.png",
+        "sha256": "6231eb53714f45d513e3c0868414e937d7ce9dcdc9873b4b8e87fc8a00bd6edd"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-lesson-energy-training-1440.png",
+        "sha256": "30b067635ea3775dd39de49fe5ab5f80ce9dd3d070d56ccba34eefb1a5397f90"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-lesson-energy-training-390.png",
+        "sha256": "49e94921cb223ec147de527d089003343050b47a1d92a6cddc54c8e4c5507820"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-pipeline-1440.png",
+        "sha256": "b82a954f73852abf394848d6850163792fe53ce450d8358b3f863631a4ddd4fa"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-pipeline-390.png",
+        "sha256": "f4165986b8d8f235be0223160f26be9f0285cbe412f97d37ffae0453d47d2b90"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-teaching-zoom-1440.png",
+        "sha256": "f6ec56e5d8ae32232dbc0a144bb57fba313361eade9f8715b60ac4e3f29547bb"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-teaching-zoom-390.png",
+        "sha256": "1c99b8ec5d5fa0be4655a14ffb9fa11b8e0ea00509e10f6b06588e3f78ab4af8"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-top-1440.png",
+        "sha256": "31d377859b1a96ff9f0d497046488723a3b4eb28cce6e7e8252f04b5380bd212"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-top-390.png",
+        "sha256": "db1be72303417f4e81b310a24552ae1133939f8613124a2b94cc2a72a3059e62"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-worked-example-1440.png",
+        "sha256": "a2caac0134b48bff7ae3652ee32ae1b50aa8b2b7296032a2d172483eb8ba827e"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-worked-example-390.png",
+        "sha256": "e9043319a6b928b9a4ecb5afb7a3cf3c98aaf48f61041bc94eefd0125496bd10"
+      },
+      {
+        "path": ".work-2026-12-15-reader/observation-conditioned-latent-energy-zoom-390.png",
+        "sha256": "ddde72487f9154e6c1b466d5346c31c9b66ecbaec9b1d65ed9a76d60d705f01b"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-detail-F002-generation-1440.png",
+        "sha256": "e42786c9792a34265cbf488df128118ba514e2ca6190f9f995fd7ed4ed1f7686"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-detail-F002-generation-390.png",
+        "sha256": "f8843e9a0989ff63ca4a7a00bf9d130f4817ce3da22f18866f9baacf9fce72ad"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-detail-F002-vae-1440.png",
+        "sha256": "33b3a1bb07129f14c0caf3dbb59e18b5bf453e614f63cfab64d7ae6292764c09"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-detail-F002-vae-390.png",
+        "sha256": "c1eda331af018bd70a3fca3793cbadf5dc168271ace40ef682b86affc34cff85"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-equation-1440.png",
+        "sha256": "f950922d1ea063ba59dc2a083abad45fce551d0a2a1fc5837cffa80e586c4bc9"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-equation-390.png",
+        "sha256": "b18b929bce328a7749ec6238a6b757dd04495bd51b45608c778453374f50c051"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-experiment-1440.png",
+        "sha256": "50808fb6ca4068f78cee414851c1cea1e12e61e4d06515698f5d8c4ccc68c6df"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-experiment-390.png",
+        "sha256": "6c81fca645e901d005773a4fba63fa582fe561721d8af024ac696967cab6163c"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-figure-1440.png",
+        "sha256": "d8eeb38fd4ae8cd32b1815136cf374ebf2b134982bdb0b522f49a1d0328acd1b"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-figure-390.png",
+        "sha256": "eb9bf21fc68248ca64ae339bcea67ae9eda1fd091c37ef22a8e198d7f864df30"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-lesson-internal-parts-1440.png",
+        "sha256": "f7cf4027f141d4a1da3c58c177ffcd7b0f1c51d565acd75da7e81a0a9c89b32a"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-lesson-internal-parts-390.png",
+        "sha256": "b10756c72fcf9c41397cacb073bda602edbcad43eb9f4bb69b1d101a0a5bd676"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-pipeline-1440.png",
+        "sha256": "55b5d953d481a952253b96327420d0a970dc24f66394876ad91ef4feb82dbff7"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-pipeline-390.png",
+        "sha256": "f80d38bc71ccd9b86a633441f9ed1e0b609cf5d92ba4922ad72a1cdb653b067b"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-teaching-zoom-1440.png",
+        "sha256": "be1d9ddc59b42d805a618b64414c9e247301bfdf54888221940d23da781f8a8c"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-teaching-zoom-390.png",
+        "sha256": "b323c255effbcc869eae1215401af179e2a4f7cfba20bce3d50ecc1b279a20e8"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-top-1440.png",
+        "sha256": "dac89e3b13008751b78abbac65f663d5995d9e94db4458fef7d3a8b8e731bf7f"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-top-390.png",
+        "sha256": "f304a38dda0ec359a522bbdeea307e41a30b10d93c027e7fe584972cdac7d602"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-worked-example-1440.png",
+        "sha256": "f78bddacd9f88be26a1092e6ef93a2ead7defc3ab481296141ed206220908cc6"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-worked-example-390.png",
+        "sha256": "b9374f20420375e7e8946cc1288f79cd3a356d22234fa4f4fb17a598b81eb6df"
+      },
+      {
+        "path": ".work-2026-12-15-reader/omnilatent-zoom-390.png",
+        "sha256": "5f51ca16d68da68a72db9523acd41def381d80216119078028aec96bb28651f6"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-equation-1440.png",
+        "sha256": "a6ae054937fe6536e95d1dbb1319a51718040bd190ddb8e61e9cdbc6f5906782"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-equation-390.png",
+        "sha256": "761c51f210aa053bb3a92c4fd496e89a38cf8e327800a8c486bbb6d1b448759c"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-experiment-1440.png",
+        "sha256": "0446cf8a2722f5f1d0f1c595ddac3092d66ef656766c3c34e473bac6c63666cf"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-experiment-390.png",
+        "sha256": "822d956d987bc69f09321bf2ad4504188bcc91c147d0253045b787093564a424"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-figure-1440.png",
+        "sha256": "ee24fd9c2b8c43cdaeae4355e86d5c5384ec9c82180306a829e6680d4f2bfc3e"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-figure-390.png",
+        "sha256": "a95152b3daa3cd2ac284d1d41bb3850d69dbe8aa60b72744f03c2957ce476db0"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-lesson-coverage-1440.png",
+        "sha256": "b5a6a99547be4cd48b4ad85b17e1af1aca0f2e3d7b2fbd555e214b8a50025bfa"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-lesson-coverage-390.png",
+        "sha256": "4b9403107da4a967cc1dda93056cec506fa5af2296de304fe46436c58cfe912c"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-pipeline-1440.png",
+        "sha256": "88eb974cf7b9f4b0d0cf90675fb9e1903b383b493efc3689b23c6f6360bb927f"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-pipeline-390.png",
+        "sha256": "c63a33f292dcda3f5d734d223bd1c2f8a7e14d1ff7545d97bc3fe0f6c9b684ff"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-teaching-zoom-1440.png",
+        "sha256": "80b7c90b6a929b06d175c290901e015ff4a11767dddccb2614dd57faf63596b2"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-teaching-zoom-390.png",
+        "sha256": "eeea97062c497eea86d9f98bfc7c1fe6baaa0374bd2e5141dabea956d1a01e6b"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-top-1440.png",
+        "sha256": "f3327381c4dfbdc6a4ec59e91ebc86d44bad922f025de0b277df4be9f910ec1a"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-top-390.png",
+        "sha256": "55c9d609d89ebc495f0385add4a778eb54cc0f355b2b6916f1a08db5de84d60e"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-worked-example-1440.png",
+        "sha256": "013b440f7e2b9d746df40d323dc0f4093aa1816467f89d8eece5c5d56b172c70"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-worked-example-390.png",
+        "sha256": "f613faead3062e577eae39217c60e391b103ca6aca127833c24c4be31f6a93ae"
+      },
+      {
+        "path": ".work-2026-12-15-reader/sscb-zoom-390.png",
+        "sha256": "cc831be082afdd1e8b7cac705a88a4e0898f89061010169a668495d5d5f298f9"
+      }
+    ],
+    "visually_inspected_screenshots": [
+      "omnilatent-lesson-internal-parts-1440.png",
+      "sscb-lesson-coverage-390.png",
+      "observation-conditioned-latent-energy-lesson-energy-training-1440.png",
+      "amodalmate-lesson-ablation-evidence-390.png",
+      "omnilatent-detail-F002-vae-1440.png",
+      "sscb-equation-390.png",
+      "amodalmate-teaching-zoom-390.png",
+      "amodalmate-figure-1440.png"
+    ],
+    "visual_inspection_notes": [
+      "直接查看四篇新增难点解释的桌面或手机截图：桌面中文与英文分栏，手机按对应段落上下排列，正文未出现重叠或截字。",
+      "直接查看OmniLatent左侧VAE局部图与AmodalMate装配流程原图的桌面截图，局部说明紧邻图像，原图与教学说明身份可辨。",
+      "直接查看SSCB手机公式截图：长式分行显示，原式裁剪与归一化疑点就近保留，没有把疑点当作已修正实现。",
+      "直接查看AmodalMate手机原尺寸放大截图：图像超出视口时在弹窗内滚动，关闭与尺寸切换按钮保持可见；这张截图展示局部而非整幅图同时适配。",
+      "图片放大、恢复适配、关闭、目录跳转和语言切换的行为由16组浏览器检查覆盖；人工查看的是以上列出的代表截图，不宣称逐张查看所有生成截图。"
+    ]
+  },
+  "git_delivery": {
+    "status": "pending_commit_and_push"
+  }
+}

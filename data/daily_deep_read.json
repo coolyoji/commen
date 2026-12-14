@@ -332,18 +332,18 @@
     "code_revision": "3e5d04ad0037fca5510fcb1ea8f82aa3c33db51e",
     "venue_note": "arXiv preprint; formal publication not independently verified",
     "reader_revision": {
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "html": "docs/html/longform/2026-12/amodalmate-reader.html",
       "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
       "guide": "docs/md/longform/2026-12/amodalmate-reader/paper.md#guide-start",
       "worked_example": "docs/md/longform/2026-12/amodalmate-reader/worked_example.md",
-      "audit": "research/audit/2026-12-13-reader-revision.json",
+      "audit": "research/audit/2026-12-15-reader-revision.json",
       "source_units": 28,
-      "bilingual_pairs_including_teaching_and_captions": 54,
+      "bilingual_pairs_including_teaching_and_captions": 57,
       "rendered_images_including_repeated_guided_figures": 17,
-      "html_text_tables": 14,
+      "html_text_tables": 15,
       "equations": 3,
-      "reason": "Connected input-to-output teaching explanations, nearby source-figure details and hypothetical numerical examples; aligned bilingual paragraphs and explicit evidence boundaries",
+      "reason": "Expanded difficult points beside their source equations, figures and tables: conditional-energy training, internal part geometry, coverage probabilities and ablation denominators; aligned bilingual explanations and explicit unrun transfer hypotheses",
       "mode": "independently written bilingual explanatory companion",
       "new_experiments_run": false
     },
@@ -362,6 +362,22 @@
         "equations": 3,
         "reason": "Expanded explanation, aligned prose, figure walkthroughs, readable experiments and task-specific transfer",
         "mode": "independently written bilingual explanatory companion; not a full original translation"
+      },
+      {
+        "date": "2026-12-13",
+        "html": "docs/html/longform/2026-12/amodalmate-reader.html",
+        "markdown": "docs/md/longform/2026-12/amodalmate-reader/paper.md",
+        "guide": "docs/md/longform/2026-12/amodalmate-reader/paper.md#guide-start",
+        "worked_example": "docs/md/longform/2026-12/amodalmate-reader/worked_example.md",
+        "audit": "research/audit/2026-12-13-reader-revision.json",
+        "source_units": 28,
+        "bilingual_pairs_including_teaching_and_captions": 54,
+        "rendered_images_including_repeated_guided_figures": 17,
+        "html_text_tables": 14,
+        "equations": 3,
+        "reason": "Connected input-to-output teaching explanations, nearby source-figure details and hypothetical numerical examples; aligned bilingual paragraphs and explicit evidence boundaries",
+        "mode": "independently written bilingual explanatory companion",
+        "new_experiments_run": false
       }
     ]
   }

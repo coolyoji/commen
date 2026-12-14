@@ -34,8 +34,8 @@
     "pages": 16,
     "license": "CC BY 4.0",
     "sha256": "163d0dc734c198e9f41a3b29c626516cf9d4f63a578b6fda27e107baf3cd7c8c",
-    "reader_revision_date": "2026-12-13",
-    "reader_revision_reason": "Expanded connected pipeline explanations, nearby source-figure details, worked numerical examples and Chinese-first aligned bilingual reading"
+    "reader_revision_date": "2026-12-15",
+    "reader_revision_reason": "整体外表面与完整部件内部几何的区别、位置锚和自由容量、监督来源及两种几何指标"
   },
   "blocks": [
     {
@@ -4075,7 +4075,7 @@
         "S009",
         "F004"
       ],
-      "markdown": "## 先认清两个任务：造出椅子，还是把已有椅子分完整？\n\n**2026-12-13重写。** 用“桌沿挡住后腿与横撑的椅子”作教学例子，原图仍为作者对象。English与中文逐段对应，额外中文说明单列。后半部16页对照、13图、8表、2式与书目及[研究长文](../omnilatent.md)保留。作者结果未本地复现，代码与权重的未核验状态没有变成复现成功。\n\n**English:** OmniLatent learns to represent geometry, appearance and part identities together, then generates such an asset from an image. Its separate amodal adapter completes part decomposition using full geometry and partial masks for every part. Completing these masks differs from reconstructing missing geometry from a partial scan.\n\n**中文：** OmniLatent学习一起表示几何、外观和部件身份，再从图像生成这种资产。另一个非模态适配器在完整几何和每部件局部mask条件下补全部件分解。补全这些mask与从局部扫描恢复缺失几何不同。\n\n**讲解：用椅子说清。** 已有完整网格，却不知道背面哪些面属于后腿，主要缺“归属”；后腿和横撑连表面都没有，则同时缺几何和身份。本文amodal实验主要针对前一种接口。基础生成器可能先造出完整网格，但生成背面仍是候选，不能当实测。\n\n本文与你相关的子问题是：**已见部件怎样保住位置，未知部分怎样留容量，不同部件怎样协调？** 迁移要保留这种结构，并撤掉“完整几何已经正确、所有部件都露过一点”的便利前提。[S009–S012](#S009)、[F004](#F004)。",
+      "markdown": "## 先认清两个任务：造出椅子，还是把已有椅子分完整？\n\n**2026-12-13重写。** 用“桌沿挡住后腿与横撑的椅子”作教学例子，原图仍为作者对象。English与中文逐段对应，额外中文说明单列。后半部16页对照、13图、8表、2式与书目及[研究长文](../omnilatent.md)保留。作者结果未本地复现，代码与权重的未核验状态没有变成复现成功。\n\n**English:** OmniLatent learns to represent geometry, appearance and part identities together, then generates such an asset from an image. Its separate amodal adapter takes holistic geometry and a partial mask for every part, and recovers complete part geometry, including internal surfaces. These conditions provide more information than an incomplete real scan.\n\n**中文：** OmniLatent学习一起表示几何、外观和部件身份，再从图像生成这种资产。另一个非模态适配器输入整体几何和每部件局部mask，恢复完整部件几何，包括内部表面。这些条件比残缺真实扫描提供的信息更多。\n\n**讲解：用椅子说清。** 完整整体网格给出了椅子的外形，但腿伸入座面的内部接头，可能没有出现在整体外表面上。适配器既补部件归属，也恢复完整部件的未见或内部几何，不能缩成“只给已有面上色”。它的便利条件是已有整体几何、每部件均有局部mask；不是只凭残缺扫描发现所有缺件。整体几何来自基础生成器，也可能出错，不能当实测。\n\n本文与你相关的子问题是：**已见部件怎样保住位置，未知部分怎样留容量，不同部件怎样协调？** 迁移要保留这种结构，并撤掉“完整几何已经正确、所有部件都露过一点”的便利前提。[S009–S012](#S009)、[F004](#F004)。",
       "evidence_status": "Source-grounded interpretation; target adaptations and experiments are explicitly unrun hypotheses"
     },
     {
@@ -4114,7 +4114,7 @@
         "T008",
         "T005"
       ],
-      "markdown": "## 74.18和0.08，回答的是不同问题\n\n### 问题一：标签更准确了吗？\n\n74.18是mask引导的表面部件mIoU。在相同生成表面下最强基线56.01、本方法74.18；真值表面上，无mask62.42、有mask76.53。几何来源与提示信息不同，不能混称隐藏恢复率。[T001](#T001)、[T002](#T002)。\n\n**讲解：为什么表面来源关键？** 在同一漏横撑网格上，标签方法可以公平比谁分已有面更好，却未必因漏横撑受到完整三维惩罚。给真值表面等于先替算法解决几何；加mask又增加身份线索。数字不能省略这些条件。\n\n表8的Part-ID-only 67.69、去CA-RoPE 69.20、完整74.18支持联合属性与条件位置的作用。但前者改了联合属性，后者改了条件位置；数据、参数、预算仍需核对，不能称每个差值为完全隔离单因素效应。[T008](#T008)。\n\n### 问题二：锚与全局交流有用吗？\n\n| 表5设置 | 实际拿掉什么 | 部件CD ↓ | F0.05 ↑ |\n| --- | --- | --- | --- |\n| 完整 | 两种机制保留 | 0.08 | 0.78 |\n| 去surface RoPE | 已见token位置锚 | 0.15 | 0.64 |\n| 去full-attn | 跨部件全局通信 | 0.13 | 0.68 |\n\n作者报告，非本地复现。CD为归一化距离，不是毫米；F0.05依赖原阈值。200例测试在四个yaw取最优，减弱朝向错误惩罚，不能当相机坐标精度。[T005](#T005)。\n\n**English:** These ablations support anchored observations and cross-part communication under the source protocol. They do not test discovering a wholly unseen part without its mask or recovering geometry absent from the full-shape condition.\n\n**中文：** 消融支持源协议下的位置锚和跨部件通信，没有检验无局部mask时发现全隐藏部件，也没有检验恢复完整形状条件漏掉的几何。\n\n![F013：作者失败样例，先看表面和归属，再检查对称与分裂；不是置信度图](assets/F013.png)\n\n在每个对象内检查对称部件、错误分裂，再对照mask和表面。图显示症状，不单独确定唯一根因或失败比例。单视图连通性不明确是可能解释，不能冒充作者量化结论。",
+      "markdown": "## 74.18和0.08，回答的是不同问题\n\n### 问题一：标签更准确了吗？\n\n74.18是mask引导的表面部件mIoU。在相同生成表面下最强基线56.01、本方法74.18；真值表面上，无mask62.42、有mask76.53。几何来源与提示信息不同，不能混称隐藏恢复率。[T001](#T001)、[T002](#T002)。\n\n**讲解：为什么表面来源关键？** 在同一漏横撑网格上，标签方法可以公平比谁分已有面更好，却未必因漏横撑受到完整三维惩罚。给真值表面等于先替算法解决几何；加mask又增加身份线索。数字不能省略这些条件。\n\n表8的Part-ID-only 67.69、去CA-RoPE 69.20、完整74.18支持联合属性与条件位置的作用。但前者改了联合属性，后者改了条件位置；数据、参数、预算仍需核对，不能称每个差值为完全隔离单因素效应。[T008](#T008)。\n\n### 问题二：锚与全局交流有用吗？\n\n| 表5设置 | 实际拿掉什么 | 部件CD ↓ | F0.05 ↑ |\n| --- | --- | --- | --- |\n| 完整 | 两种机制保留 | 0.08 | 0.78 |\n| 去surface RoPE | 已见token位置锚 | 0.15 | 0.64 |\n| 去full-attn | 跨部件全局通信 | 0.13 | 0.68 |\n\n作者报告，非本地复现。CD为归一化距离，不是毫米；F0.05依赖原阈值。200例测试在四个yaw取最优，减弱朝向错误惩罚，不能当相机坐标精度。[T005](#T005)。\n\n**English:** These ablations support anchored observations and cross-part communication for completing part geometry, including internal regions, given a holistic shape and partial masks for every part. They do not test discovering a wholly unprompted part from an incomplete scan.\n\n**中文：** 消融支持在整体形状和每部件局部mask条件下，用位置锚与跨部件通信补完整部件几何，包括内部区域；没有检验从残缺扫描中发现完全无提示的部件。\n\n![F013：作者失败样例，先看表面和归属，再检查对称与分裂；不是置信度图](assets/F013.png)\n\n在每个对象内检查对称部件、错误分裂，再对照mask和表面。图显示症状，不单独确定唯一根因或失败比例。单视图连通性不明确是可能解释，不能冒充作者量化结论。",
       "evidence_status": "Source-grounded interpretation; target adaptations and experiments are explicitly unrun hypotheses"
     },
     {
@@ -4126,7 +4126,7 @@
     }
   ],
   "teaching_revision": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "guide": "guide.md",
     "original_source_units_preserved": true,
     "source_pdf_reused": true,
@@ -4161,6 +4161,33 @@
       "creator": "Independent explanatory illustration for this reader",
       "evidence_status": "Hypothetical numbers and simplified geometry; not a source-paper figure, author experiment or model output",
       "sha256": "6d0a93d5007c407e4605c96e4c779ce442604364f58d030f5d6b597bd198e5fb"
+    }
+  ],
+  "nearby_teaching_blocks": [
+    {
+      "id": "lesson-internal-parts",
+      "type": "editorial_teaching_explanation",
+      "revision_date": "2026-12-15",
+      "source_refs": [
+        "F004",
+        "S060",
+        "S063",
+        "T004",
+        "T005"
+      ],
+      "markdown": "<a id=\"lesson-internal-parts\"></a>\n### 图4难点：整体已经完整，为什么还要补部件几何？\n\n**出处与身份：** PDF pp.6–7，[F004](#F004)、[S060](#S060)–[S063](#S063)；实验协议与结果见p.11，[T004](#T004)、[T005](#T005)。椅子接头是独立教学场景，token数字只用于解释比例，不是作者对象或模型输出。\n\n**English:** A complete holistic mesh describes the object's outer shape. It need not expose the internal boundary between two assembled parts. A chair leg can extend into a seat socket: the assembly surface hides the joining surfaces, but a complete standalone leg still needs them. The adapter therefore completes part geometry as well as part identity; it is more than surface recoloring.\n\n**中文：** 完整整体网格描述物体外形，却不一定显露装在一起的两个部件之间的内部边界。椅腿可以伸入座面插口：整体外表面遮住连接面，独立完整的腿仍需要这些面。因此适配器既补部件身份，也补部件几何，超出了给外表面重新着色。\n\n**讲解：两层为什么。** 第一层，单纯分割只能把已有外表面切成几块，不能自动造出座面内的腿端。第二层，整体表面采样根本没有记录相互接触的内部面，这是表示与可观测性的缺口，不只是分类器不够强。基础统一表面表示先服务整体资产；部件补全适配器再恢复完整部件。内部形状仍可能有多个合理解，不能因拼起来外形相同就断言内部真实。\n\n先看图4顶部的 **Geometry with Surface Mask**：它包含整体几何和每个部件的一部分标签；颜色用于区分部件，不是隐藏程度或置信度。中间每列Part 1/2/3是一组部件token，实色与斜纹格的区别要按右上图例读。底部 **Complete Parts** 才是希望输出的完整部件，不能把顶部条件和底部答案当成同一个分割操作。\n\n**English:** For the chair leg, observed-mask tokens retain position through RoPE. Completion tokens omit that observed-position anchor, leaving capacity to represent missing extent and internal surfaces. Both groups carry the same local part identity. Full geometry enters through cross-attention; local attention coordinates the leg internally, while global attention coordinates it with the seat and other parts.\n\n**中文：** 对椅腿，可见mask token通过RoPE保留位置；补全token不绑定该可见位置，留出表示缺失范围与内部表面的容量。两组都携带同一物体内的部件身份。整体几何通过交叉注意力进入；局部注意力协调腿内部，全局注意力使它与座面及其他部件协调。\n\n**讲解：RoPE是什么、删了会怎样？** RoPE把位置关系编码进注意力，让一条“腿”的记录还记得它来自哪个空间位置；删掉它，相似椅腿更容易混淆。补全token不用同一可见位置锚，是为了不把全部容量锁在已露出的小片表面上。无RoPE不表示没有部件身份、没有形状条件，更不表示模型凭空观测到了内部。\n\n| 教学步骤 | 当前输入和输出 | 这一操作解决什么 | 错误怎样继续传递 |\n| --- | --- | --- | --- |\n| 读条件 | 整体椅子网格、腿的局部mask → 几何latent与腿身份 | 指定形状背景和被补部件 | 错腿mask可把另一条腿当目标 |\n| 分容量 | 可见体素数 → 每部件token预算 | 避免大小部件容量极端失衡 | 大部件露得少，可被低估 |\n| 补潜在记录 | 有锚与自由token → 完整部件latent | 兼顾已有位置和未见区域 | 错几何可经全局通信扩散 |\n| 解码与评价 | 完整部件 → 各自网格及其并集 | 检查内部几何与整体外形 | 只评并集可能漏掉错误内界面 |\n\n**English:** With an illustrative budget of 100 tokens for one part, the inference ratio gives 30 completion tokens and 70 observed tokens. This is a capacity split, not 30 percent confidence or 30 percent missing area. Training upweights completion-token loss by five and filters objects with at least four parts each needing over 60 percent completion.\n\n**中文：** 示意某部件预算为100 token，推理比例对应30个补全、70个观测token。这是容量划分，不是30%置信度，也不是缺失面积30%。训练将补全token损失放大5倍，并过滤至少四部件各需补全超过60%的对象。\n\n**讲解：监督从哪里来？** 来自完整训练部件及已知的观测/待补划分，适配器接受微调；不是测试时能看到真实内部面。权重5用于加强更少、更慢收敛的补全记录。原文在这里说明了权重与训练方式，没有给出逐token完整损失实现，不能擅自补写一个精确实现。过滤最歧义对象有利于优化，也限制了对极端遮挡的证据范围。\n\n**实验究竟回答什么？** 表4把完成部件合并后评价，回答“整体外形怎样”；表5逐部件与真值几何比较，回答“分开后是否完整且正确”。完整模型整体CD为0.03，逐部件CD为0.08，不能当同一指标的前后变化。去surface RoPE逐部件CD为0.15、F0.05为0.64；完整为0.08、0.78，支持位置锚在源协议下的作用。200个测试物体归一化到[−1,1]，四个yaw方向取最优；距离没有毫米单位，也没有检验相机坐标姿态恢复。\n\n**迁移到你的三条主线：** 二维完整mask可以投影这些候选部件，但内部补全不直接提供隐藏RGB；可见三维重建可借位置锚保住实测表面，却需另接相机与射线约束；完整三维amodal可借“可见锚＋自由部件容量”，但要分开生成整体先验与实测证据，并允许完全没露出的新部件存在。最强反例是照片从未显示横撑、任何mask也没给横撑身份；源接口不能直接证明此时可发现横撑。把完整形状换成错误候选、再加能看见横撑的新视角，是优先应做而尚未运行的反证实验。",
+      "evidence_status": "Source-grounded interpretation; numerical examples explicitly hypothetical; target experiments not run"
+    }
+  ],
+  "teaching_revision_history": [
+    {
+      "date": "2026-12-13",
+      "guide": "guide.md",
+      "original_source_units_preserved": true,
+      "source_pdf_reused": true,
+      "new_experiments": false,
+      "new_metadata_verification": false,
+      "source_longform_preserved_sha256": "d26ada3c101b4cf8a321ce16c33b2f9e249c385926fc3a31e289fe3ed0c52c99"
     }
   ]
 }

@@ -4,7 +4,8 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.READER_PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '../..');
-const work = path.join(root, '.work-2026-12-13-reader');
+const revisionDate = process.env.READER_REVISION_DATE || '2026-12-15';
+const work = path.join(root, `.work-${revisionDate}-reader`);
 const papers = [
   ['observation-conditioned-latent-energy', 'E003', 'guide-figures', 'guide-results', 'lesson-energy'],
   ['omnilatent', 'E001', 'guide-completion', 'guide-results', 'lesson-flow'],
@@ -63,6 +64,11 @@ const papers = [
             unwrappedTables: document.querySelectorAll('table:not(.table-scroll table)').length,
             workedExamples: document.querySelectorAll('section.worked-example').length,
             workedExamplePairs: document.querySelectorAll('section.worked-example .bilingual').length,
+            nearbyLessons: [...document.querySelectorAll('section.nearby-lesson')].map(section => ({
+              anchor: section.querySelector('a[id]')?.id,
+              pairs: section.querySelectorAll('.bilingual').length,
+              characters: section.innerText.length,
+            })),
           };
         });
         if (width === 390 || width === 1440) {
@@ -77,6 +83,11 @@ const papers = [
               await target.evaluate(node => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
               await page.screenshot({ path: path.join(work, `${slug}-${name}-${width}.png`) });
             }
+          }
+          for (const section of await page.locator('section.nearby-lesson').all()) {
+            const anchor = await section.locator('a[id]').first().getAttribute('id');
+            await section.evaluate(node => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
+            await page.screenshot({ path: path.join(work, `${slug}-${anchor}-${width}.png`) });
           }
         }
         await page.locator('[data-mode="chinese"]').click();
@@ -152,6 +163,8 @@ const papers = [
         if (measurements.missingAnchorLinks.length || measurements.duplicateIds.length) failures.push('anchors');
         if (measurements.unwrappedTables) failures.push('table wrapping');
         if (measurements.workedExamples !== 1 || measurements.workedExamplePairs < 3) failures.push('worked example content');
+        if (!measurements.nearbyLessons.length || measurements.nearbyLessons.some(section =>
+          !section.anchor || section.pairs < 2 || section.characters < 1000)) failures.push('nearby lesson content');
         if (![chineseMode, provenanceOpened, tocJump, workedExampleJump, zoomOpened, nativeSize, escapeClosed, buttonClosed, newFigureInteractions].every(Boolean)) failures.push('interaction');
         results.push({ slug, ...measurements, pageErrors: errors, chineseMode, tocJump, zoomOpened,
           workedExampleJump, provenanceOpened, nativeSize, escapeClosed, buttonClosed, newFigureInteractions, failures });

@@ -19,11 +19,11 @@
 
 **2026-12-13重写。** 用“桌沿挡住后腿与横撑的椅子”作教学例子，原图仍为作者对象。English与中文逐段对应，额外中文说明单列。后半部16页对照、13图、8表、2式与书目及[研究长文](../omnilatent.md)保留。作者结果未本地复现，代码与权重的未核验状态没有变成复现成功。
 
-**English:** OmniLatent learns to represent geometry, appearance and part identities together, then generates such an asset from an image. Its separate amodal adapter completes part decomposition using full geometry and partial masks for every part. Completing these masks differs from reconstructing missing geometry from a partial scan.
+**English:** OmniLatent learns to represent geometry, appearance and part identities together, then generates such an asset from an image. Its separate amodal adapter takes holistic geometry and a partial mask for every part, and recovers complete part geometry, including internal surfaces. These conditions provide more information than an incomplete real scan.
 
-**中文：** OmniLatent学习一起表示几何、外观和部件身份，再从图像生成这种资产。另一个非模态适配器在完整几何和每部件局部mask条件下补全部件分解。补全这些mask与从局部扫描恢复缺失几何不同。
+**中文：** OmniLatent学习一起表示几何、外观和部件身份，再从图像生成这种资产。另一个非模态适配器输入整体几何和每部件局部mask，恢复完整部件几何，包括内部表面。这些条件比残缺真实扫描提供的信息更多。
 
-**讲解：用椅子说清。** 已有完整网格，却不知道背面哪些面属于后腿，主要缺“归属”；后腿和横撑连表面都没有，则同时缺几何和身份。本文amodal实验主要针对前一种接口。基础生成器可能先造出完整网格，但生成背面仍是候选，不能当实测。
+**讲解：用椅子说清。** 完整整体网格给出了椅子的外形，但腿伸入座面的内部接头，可能没有出现在整体外表面上。适配器既补部件归属，也恢复完整部件的未见或内部几何，不能缩成“只给已有面上色”。它的便利条件是已有整体几何、每部件均有局部mask；不是只凭残缺扫描发现所有缺件。整体几何来自基础生成器，也可能出错，不能当实测。
 
 本文与你相关的子问题是：**已见部件怎样保住位置，未知部分怎样留容量，不同部件怎样协调？** 迁移要保留这种结构，并撤掉“完整几何已经正确、所有部件都露过一点”的便利前提。[S009–S012](#S009)、[F004](#F004)。
 
@@ -145,9 +145,9 @@ SDF项约束表面位置，颜色和ID不能替代它；形变项约束细化位
 
 作者报告，非本地复现。CD为归一化距离，不是毫米；F0.05依赖原阈值。200例测试在四个yaw取最优，减弱朝向错误惩罚，不能当相机坐标精度。[T005](#T005)。
 
-**English:** These ablations support anchored observations and cross-part communication under the source protocol. They do not test discovering a wholly unseen part without its mask or recovering geometry absent from the full-shape condition.
+**English:** These ablations support anchored observations and cross-part communication for completing part geometry, including internal regions, given a holistic shape and partial masks for every part. They do not test discovering a wholly unprompted part from an incomplete scan.
 
-**中文：** 消融支持源协议下的位置锚和跨部件通信，没有检验无局部mask时发现全隐藏部件，也没有检验恢复完整形状条件漏掉的几何。
+**中文：** 消融支持在整体形状和每部件局部mask条件下，用位置锚与跨部件通信补完整部件几何，包括内部区域；没有检验从残缺扫描中发现完全无提示的部件。
 
 ![F013：作者失败样例，先看表面和归属，再检查对称与分裂；不是置信度图](assets/F013.png)
 
@@ -803,6 +803,46 @@ $$
 **Original:** To keep completion consistent with the entire object, we encode the full geometry with the unified VAE and inject the geometry latent through cross-attention. We also alternate two attention patterns in the completion transformer: part-local attention, where tokens interact within the same part to recover fine-grained structure, and global full attention, where all part tokens interact to maintain full-object consistency. This combination allows each part to be completed independently enough to preserve local detail, while still coordinating with neighboring parts and the overall object shape.
 
 **中文:** 为保持与整个物体一致，用统一VAE编码完整几何，通过交叉注意力注入。补全Transformer交替执行部件局部注意力和全局全注意力：前者只在同部件内交互以恢复细节，后者让所有部件token交互，协调邻接部件及整体形状。在保留局部细节的同时形成一致物体。
+
+<!-- nearby-lesson:start -->
+
+<a id="lesson-internal-parts"></a>
+### 图4难点：整体已经完整，为什么还要补部件几何？
+
+**出处与身份：** PDF pp.6–7，[F004](#F004)、[S060](#S060)–[S063](#S063)；实验协议与结果见p.11，[T004](#T004)、[T005](#T005)。椅子接头是独立教学场景，token数字只用于解释比例，不是作者对象或模型输出。
+
+**English:** A complete holistic mesh describes the object's outer shape. It need not expose the internal boundary between two assembled parts. A chair leg can extend into a seat socket: the assembly surface hides the joining surfaces, but a complete standalone leg still needs them. The adapter therefore completes part geometry as well as part identity; it is more than surface recoloring.
+
+**中文：** 完整整体网格描述物体外形，却不一定显露装在一起的两个部件之间的内部边界。椅腿可以伸入座面插口：整体外表面遮住连接面，独立完整的腿仍需要这些面。因此适配器既补部件身份，也补部件几何，超出了给外表面重新着色。
+
+**讲解：两层为什么。** 第一层，单纯分割只能把已有外表面切成几块，不能自动造出座面内的腿端。第二层，整体表面采样根本没有记录相互接触的内部面，这是表示与可观测性的缺口，不只是分类器不够强。基础统一表面表示先服务整体资产；部件补全适配器再恢复完整部件。内部形状仍可能有多个合理解，不能因拼起来外形相同就断言内部真实。
+
+先看图4顶部的 **Geometry with Surface Mask**：它包含整体几何和每个部件的一部分标签；颜色用于区分部件，不是隐藏程度或置信度。中间每列Part 1/2/3是一组部件token，实色与斜纹格的区别要按右上图例读。底部 **Complete Parts** 才是希望输出的完整部件，不能把顶部条件和底部答案当成同一个分割操作。
+
+**English:** For the chair leg, observed-mask tokens retain position through RoPE. Completion tokens omit that observed-position anchor, leaving capacity to represent missing extent and internal surfaces. Both groups carry the same local part identity. Full geometry enters through cross-attention; local attention coordinates the leg internally, while global attention coordinates it with the seat and other parts.
+
+**中文：** 对椅腿，可见mask token通过RoPE保留位置；补全token不绑定该可见位置，留出表示缺失范围与内部表面的容量。两组都携带同一物体内的部件身份。整体几何通过交叉注意力进入；局部注意力协调腿内部，全局注意力使它与座面及其他部件协调。
+
+**讲解：RoPE是什么、删了会怎样？** RoPE把位置关系编码进注意力，让一条“腿”的记录还记得它来自哪个空间位置；删掉它，相似椅腿更容易混淆。补全token不用同一可见位置锚，是为了不把全部容量锁在已露出的小片表面上。无RoPE不表示没有部件身份、没有形状条件，更不表示模型凭空观测到了内部。
+
+| 教学步骤 | 当前输入和输出 | 这一操作解决什么 | 错误怎样继续传递 |
+| --- | --- | --- | --- |
+| 读条件 | 整体椅子网格、腿的局部mask → 几何latent与腿身份 | 指定形状背景和被补部件 | 错腿mask可把另一条腿当目标 |
+| 分容量 | 可见体素数 → 每部件token预算 | 避免大小部件容量极端失衡 | 大部件露得少，可被低估 |
+| 补潜在记录 | 有锚与自由token → 完整部件latent | 兼顾已有位置和未见区域 | 错几何可经全局通信扩散 |
+| 解码与评价 | 完整部件 → 各自网格及其并集 | 检查内部几何与整体外形 | 只评并集可能漏掉错误内界面 |
+
+**English:** With an illustrative budget of 100 tokens for one part, the inference ratio gives 30 completion tokens and 70 observed tokens. This is a capacity split, not 30 percent confidence or 30 percent missing area. Training upweights completion-token loss by five and filters objects with at least four parts each needing over 60 percent completion.
+
+**中文：** 示意某部件预算为100 token，推理比例对应30个补全、70个观测token。这是容量划分，不是30%置信度，也不是缺失面积30%。训练将补全token损失放大5倍，并过滤至少四部件各需补全超过60%的对象。
+
+**讲解：监督从哪里来？** 来自完整训练部件及已知的观测/待补划分，适配器接受微调；不是测试时能看到真实内部面。权重5用于加强更少、更慢收敛的补全记录。原文在这里说明了权重与训练方式，没有给出逐token完整损失实现，不能擅自补写一个精确实现。过滤最歧义对象有利于优化，也限制了对极端遮挡的证据范围。
+
+**实验究竟回答什么？** 表4把完成部件合并后评价，回答“整体外形怎样”；表5逐部件与真值几何比较，回答“分开后是否完整且正确”。完整模型整体CD为0.03，逐部件CD为0.08，不能当同一指标的前后变化。去surface RoPE逐部件CD为0.15、F0.05为0.64；完整为0.08、0.78，支持位置锚在源协议下的作用。200个测试物体归一化到[−1,1]，四个yaw方向取最优；距离没有毫米单位，也没有检验相机坐标姿态恢复。
+
+**迁移到你的三条主线：** 二维完整mask可以投影这些候选部件，但内部补全不直接提供隐藏RGB；可见三维重建可借位置锚保住实测表面，却需另接相机与射线约束；完整三维amodal可借“可见锚＋自由部件容量”，但要分开生成整体先验与实测证据，并允许完全没露出的新部件存在。最强反例是照片从未显示横撑、任何mask也没给横撑身份；源接口不能直接证明此时可发现横撑。把完整形状换成错误候选、再加能看见横撑的新视角，是优先应做而尚未运行的反证实验。
+
+<!-- nearby-lesson:end -->
 
 ## 4. 实验
 

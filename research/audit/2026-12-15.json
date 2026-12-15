@@ -186,10 +186,16 @@
     }
   },
   "git": {
-    "status": "pending_commit_and_push",
-    "remote": "https://github.com/coolyoji/commen.git"
+    "status": "publication_commit_pushed_and_remote_verified",
+    "remote": "https://github.com/coolyoji/commen.git",
+    "branch": "main",
+    "publication_commit": "b38c3596e3dbfe0152e58ca31560d60fdbd34931",
+    "verified_remote_publication_head": "b38c3596e3dbfe0152e58ca31560d60fdbd34931",
+    "push_exit_code": 0,
+    "verification": "Successful push followed by git ls-remote --heads origin main; returned exact publication commit",
+    "audit_record": "Final publication audit is committed separately after this observed verification"
   },
-  "completion_status": "validated_pending_commit_and_push",
+  "completion_status": "publication_pushed_and_verified",
   "finalized_at": "2026-12-15T23:50:33.709211+08:00",
   "delivery_date": "2026-12-15",
   "delivery_scope": {

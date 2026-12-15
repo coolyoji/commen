@@ -1,0 +1,605 @@
+{
+  "date": "2026-12-15",
+  "processed_at": "2026-12-15T23:45:20.474563+08:00",
+  "repository": "D:\\CV-Literature\\commen",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "date_attribution": "December15 Shanghai22:00 batch; no historical backfill.",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "year_filter": {
+    "minimum": 2025,
+    "maximum": 2026,
+    "basis": "earliest verified official arXiv release",
+    "all_selected_pass": true
+  },
+  "paperforge": {
+    "twelve_part_notes": true,
+    "deep_diagnostic_cards": 6
+  },
+  "aris": {
+    "path": "research/aris/2026-12-15.json",
+    "entries": 6,
+    "ideas_per_entry": 3,
+    "gpu_started": false,
+    "status": "primary synthesis; independent outcome review/novelty unconfirmed",
+    "trace": "research/aris/2026-12-15-trace.json"
+  },
+  "nature_reader": {
+    "path": "docs/md/longform/2026-12/regic-reader/paper.md",
+    "html": "docs/html/longform/2026-12/regic-reader.html",
+    "source_format": "pdf-text",
+    "pages": 22,
+    "equations": 11,
+    "source_crops": 6,
+    "original_diagrams": 1,
+    "bilingual_pairs": 30,
+    "reader_mode": "independent English paraphrase and aligned Chinese; separate teaching analysis, not full reproduction/translation",
+    "missing_pdf_pages": [],
+    "license": "arXiv nonexclusive-distrib; no blanket republication permission",
+    "math_validation": "strict validator passed",
+    "visual_audit": "7 assets inspected individually; desktop/mobile key screenshots inspected",
+    "limitations": "Implementation unreleased, experiments unreplicated; consistency/stability do not prove hidden-instance recovery",
+    "source_map_blocks": 41,
+    "reader_characters": 32275,
+    "longform_characters": 9628,
+    "corrections": [
+      "Trace one occluded chair through mask, token, point map, relative depth, image-feature optimization, latent and mesh",
+      "Explain how one wrongly assigned table leg propagates through correspondence and prior-guided refinement",
+      "Pair 24 independent English/Chinese prose passages and six independent caption paraphrases; label additional Chinese teaching separately",
+      "Place six necessary source crops and one original bitmap near their explanations; guide readers through regions, colors, axes and limits",
+      "Explain all 11 source equations with variables, constraint or optimization role, hand calculations and degenerate cases; retain originals for reformatted equations",
+      "Separate train-time assumptions, frozen-network test-time feature fitting and generative inference guidance",
+      "Explain 80/78 denominators, shared/native inputs, GT-ICP/native scales, one-second stability and scene-level losses",
+      "Transcribe all seven Table B rows, including native-geometry decline and the 35-win/45-loss distribution",
+      "Keep measured evidence separate from prior in all three target-task adaptations and provide matched-budget counterfactual tests",
+      "Correct Figure 2 arrow colors and Figure J baseline labels using the actual PDF crops",
+      "Replace narrow mobile daily tables with keyboard-accessible horizontal scrolling tables"
+    ]
+  },
+  "zotero": {
+    "status": "verified",
+    "closed_before_backup_and_import": true,
+    "backup_method": "SQLite Connection.backup; quick_check and foreign keys verified before mutation",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-15\\backups\\zotero.pre-ReGIC-20261215T145802Z.sqlite",
+    "backup_sha256": "46509ae1f4dcce8eddab55f3e60a01422236498f1d8f4c3e581bf540dd4e5c7e",
+    "collection": "每日精读论文/2026/12",
+    "collection_id": 27,
+    "top_level_item_id": 1822,
+    "item_key": "0EWW2JWV",
+    "attachment_id": 1823,
+    "attachment_key": "LEQ9MOOF",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\LEQ9MOOF\\Kim and Xu - 2026 - ReGIC.pdf",
+    "download_sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+    "storage_sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+    "independent_download_sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+    "creators": [
+      "Kim, Jaehyeok",
+      "Xu, Dan"
+    ],
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "source_content": "six official full HTML snapshots; deep 22-page PDF",
+  "evidence": "research/evidence/2026-12-15/primary-sources.json",
+  "code_evidence": {
+    "repository": "https://github.com/stevejaehyeok/ReGIC",
+    "revision": "b6dd67cf3a0a2a92f8c7e0066c92844a4245aefe",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "2671d6e27da8fa78ada1de2f4d85d9080499b39b0eef751a7cb23bb530b58685"
+      }
+    ],
+    "executed": false,
+    "status": "Public pinned repository contains README and three promotional images only. Implementation has not been released; README explicitly confirms this. No implementation, weights, dependencies or outputs verified.",
+    "implementation_released": false,
+    "availability_evidence": "README: The code has not yet been released. Please stay tuned for updates."
+  },
+  "files_written": [
+    "docs/md/2026-12-15.md",
+    "docs/html/2026-12-15.html",
+    "docs/md/longform/2026-12/regic.md",
+    "docs/html/longform/2026-12/regic.html",
+    "docs/html/longform/2026-12/regic-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-15.json",
+    "research/selection-log/2026-12-15.json",
+    "research/aris/2026-12-15.json",
+    "research/aris/2026-12-15-trace.json",
+    "research/audit/2026-12-15.json",
+    "research/evidence/2026-12-15/primary-sources.json",
+    "docs/md/longform/2026-12/regic-reader/assets/D001.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F002.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F003.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F010.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F011.png",
+    "docs/md/longform/2026-12/regic-reader/assets/T002.png",
+    "docs/md/longform/2026-12/regic-reader/assets/T006.png",
+    "docs/md/longform/2026-12/regic-reader/paper.md",
+    "docs/md/longform/2026-12/regic-reader/source_map.json",
+    "docs/md/longform/2026-12/regic-reader/translation_notes.md"
+  ],
+  "validation": {
+    "status": "passed",
+    "date": "2026-12-15",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "first_release_years": [
+      2026,
+      2026,
+      2026,
+      2026,
+      2026,
+      2026
+    ],
+    "official_metadata": "all six saved official histories verified, including v1 and read-version dates",
+    "analysis_sections": 72,
+    "ideas": 18,
+    "ideas_status": "all unrun; independent review/novelty unconfirmed",
+    "diagnostic_cards": 6,
+    "json_files_parsed": 14,
+    "local_html_links_checked": 103,
+    "html_tables": 37,
+    "archive_other_dates": "unchanged",
+    "selected_cross_day_duplicates": 0,
+    "historical_title_records_checked": 72,
+    "source_map_blocks": 41,
+    "reader_pages": 22,
+    "reader_equations": 11,
+    "reader_bilingual_pairs": 30,
+    "reader_source_crops": 6,
+    "reader_original_diagrams": 1,
+    "reader_math": "strict validator passed",
+    "reader_viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "reader_interactions": "actual contents clicks, language toggles, zoom/native-size/close, mobile table scrolling passed",
+    "reader_visuals": "7 assets inspected individually; desktop/mobile key screenshots inspected",
+    "daily_longform_viewports": "360/1440; images and whole-page overflow passed",
+    "download_storage_hash_match": true,
+    "zotero_authors": 2,
+    "zotero_parent_attachment_collection": "verified read-only",
+    "pre_import_backup": "hash/integrity/foreign keys/imported-item absence verified",
+    "browse_pdfs_downloaded": 0,
+    "gpu_started": false,
+    "code": {
+      "revision": "b6dd67cf3a0a2a92f8c7e0066c92844a4245aefe",
+      "implementation_released": false,
+      "executed": false
+    }
+  },
+  "git": {
+    "status": "pending_commit_and_push",
+    "remote": "https://github.com/coolyoji/commen.git"
+  },
+  "completion_status": "validated_pending_commit_and_push",
+  "finalized_at": "2026-12-15T23:50:33.709211+08:00",
+  "delivery_date": "2026-12-15",
+  "delivery_scope": {
+    "scheduled_batch": "2026-12-15",
+    "deep_paper": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+    "reader": "docs/html/longform/2026-12/regic-reader.html",
+    "historical_revisions_claimed": [],
+    "backfill": "No historical dates backfilled or claimed as rewritten in this delivery"
+  },
+  "browser_evidence": {
+    "reader": [
+      {
+        "width": 360,
+        "documentWidth": 360,
+        "pairs": 30,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/D001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F011.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 14,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "englishLabel": "\"English paraphrase:\"",
+        "displayEquations": 11,
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "tocHash": "#guide-pipeline",
+        "mobileMenuCollapsed": true,
+        "localTableScroll": "passed",
+        "errors": []
+      },
+      {
+        "width": 390,
+        "documentWidth": 390,
+        "pairs": 30,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/D001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F011.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 14,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "englishLabel": "\"English paraphrase:\"",
+        "displayEquations": 11,
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "tocHash": "#guide-pipeline",
+        "mobileMenuCollapsed": true,
+        "localTableScroll": "passed",
+        "errors": []
+      },
+      {
+        "width": 1024,
+        "documentWidth": 1024,
+        "pairs": 30,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/D001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F011.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 14,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "englishLabel": "\"English paraphrase:\"",
+        "displayEquations": 11,
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "tocHash": "#guide-pipeline",
+        "mobileMenuCollapsed": true,
+        "localTableScroll": "not needed",
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "pairs": 30,
+        "duplicateIds": [],
+        "pairedLayout": true,
+        "images": [
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/D001.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F003.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F010.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T002.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/T006.png",
+            "loaded": true
+          },
+          {
+            "src": "../../../md/longform/2026-12/regic-reader/assets/F011.png",
+            "loaded": true
+          }
+        ],
+        "mathNodes": 14,
+        "mathErrors": [],
+        "overflowMath": [],
+        "missingAnchors": [],
+        "englishLabel": "\"English paraphrase:\"",
+        "displayEquations": 11,
+        "chineseMode": true,
+        "bothMode": true,
+        "zoomOpened": true,
+        "nativeZoom": "true",
+        "zoomClosed": true,
+        "tocHash": "#guide-pipeline",
+        "mobileMenuCollapsed": true,
+        "localTableScroll": "not needed",
+        "errors": []
+      }
+    ],
+    "daily_and_longform": [
+      {
+        "filename": "docs/html/2026-12-15.html",
+        "width": 360,
+        "documentWidth": 360,
+        "localTableScroll": true,
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "filename": "docs/html/2026-12-15.html",
+        "width": 1440,
+        "documentWidth": 1440,
+        "localTableScroll": true,
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "filename": "docs/html/longform/2026-12/regic.html",
+        "width": 360,
+        "documentWidth": 360,
+        "localTableScroll": true,
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "filename": "docs/html/longform/2026-12/regic.html",
+        "width": 1440,
+        "documentWidth": 1440,
+        "localTableScroll": true,
+        "images": [
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          },
+          {
+            "loaded": true
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "local_screenshot_directory": ".work-2026-12-15/browser",
+    "local_report_sha256": {
+      "validation.json": "2491c5b3fd6edf7916450c9ea63c434d6e22d1cc4bc396d520c9d58ff06e4660",
+      "browser/validation.json": "fb12984c229eef55a2f388d4493bc92eb64019d8141b4f6e6f192c58213ea5e6",
+      "browser/archive-validation.json": "77e156ad90b8c799e017c0961fdc4022d51028978d081506a27fafadd3082fb9"
+    },
+    "screenshot_sha256": {
+      "daily-1440.png": "7cd596a3698129714349034eec230b11f16fcfef138632378576dbc3bf59f1ab",
+      "daily-360.png": "1fe673f15327c9329dad4f675c4f88128b5c9f77aae105d8ca8b586947587430",
+      "equation-1024.png": "327e0339e844da0e1f3aeb800d84c977b27debf8482d2b14f6bd48055e049e0b",
+      "equation-1440.png": "bf4d7e0a03d122c9b096caff97e649420b8ad10f66f86d66964dd439c7dcccf3",
+      "equation-360.png": "69cbee608ee9dc95cb23d803103de8d5a2c95ffa9d8ba2ecee62310c1e7b42a6",
+      "equation-390.png": "8cf8b729eff512e92a5e35bf30088a6179f0286751edd1c13b61a6eee7e69df3",
+      "failure-1024.png": "7da8ddc54ba42a3f9ccb84e659efc6ba8a816fe1ecbe91ca7d50e508819dabff",
+      "failure-1440.png": "4dccc396e07bb25585cde5289202f0fdf710ef6e1f7665a61bff462f62fde759",
+      "failure-360.png": "1452fe69043810f6581eb73549e2c1a2daf5db3f806728db724d8a2dc71cc69b",
+      "failure-390.png": "2bbd276bf56c5ee44a14f64d11b33912e604e316ef979f7d05beccf2622f149c",
+      "flow-diagram-1024.png": "c1bb3cd8942f6a61bf7e5d4180b78cc4bca2e22e12d2be6e9ff7b7ebc4f244d0",
+      "flow-diagram-1440.png": "4c1592d84586d7ff9782cd86380b9723a303670067c855397d1cd42d32940ec9",
+      "flow-diagram-360.png": "a431f47b1f4fe5393d63038455b77fbff85e26c8de5a8a1543e911dd4ddbbab3",
+      "flow-diagram-390.png": "2d1926261dc9976b960c01f586a2207a96c26bf5ba620cfaeef5e20b268a37c7",
+      "longform-1440.png": "d63bd4574996146a34178b19e3fbbd2c1bc83bddaedb03ea288b5052e0096891",
+      "longform-360.png": "7817892af93b84abbf475fef46d85e14b57748b5f40d3b2ecf0a691ed985a38f",
+      "pipeline-1024.png": "ab16a5cc382c403c3ede3f19e2c3553c781b2e70707b4db87f311c7d461ee057",
+      "pipeline-1440.png": "8f2179986c83a4932e18c7d9343c75092b5e0e41b21a4634fc6f1edd4098316d",
+      "pipeline-360.png": "0c4cb696b98cc9bcba9374537260bc1a438c8a5710e510b7e0bfd5274cc8a9e4",
+      "pipeline-390.png": "5f2149c4f99849511221892a3c4e59b4526e8f87224470390a65b551a3ad7047",
+      "relative-depth-1024.png": "9a7e518e56ce6f8df21be16ee9a7333ee3f3796e8c68c117a094a8e1d5537814",
+      "relative-depth-1440.png": "82e149b312ddef89e979f33a27d84b81e7e91b546f8329ac0da2e0fe4bd3bcf1",
+      "relative-depth-360.png": "37365287baed791ffc10c8ba7756746ec3f9b3b46736fdc1d49b676baf6d77a3",
+      "relative-depth-390.png": "b09b37841b3c3307ac5c7b6a771c51bc64800d98d49954f11d397e2ff6bfdab2",
+      "results-1024.png": "bc93d6c4807522e77d26b0ea33a4068edd12773b19ad9604755a69599193b0d6",
+      "results-1440.png": "3bef44db778fd145982805c48b6d16feeac7b6d07feb3430c767ac2bfa3c492f",
+      "results-360.png": "2b7fb85b93dd7b85b56d7b727cbdb8ae5bd61f92f1bac34d087a6302b9159430",
+      "results-390.png": "82b69aa52f1d2d104f5f45641db9fd90fe9a57d4d0dc8c326ed1ab3c401b74b0",
+      "scene-wins-1024.png": "57c905fa58aa0481b75a338f97b81cce246e5bfc5f660232a2de1db82fd1ee52",
+      "scene-wins-1440.png": "30e45405e5e8e32289217b0b861ee2760065927f1876b9f93ec2a6f15e78d4c1",
+      "scene-wins-360.png": "3a03b52a13fef9ec5de9c94950e3f28ef0202fed1d2f3aae620c2b98d1357446",
+      "scene-wins-390.png": "a023cbc1a5f74502efea2fc1ce2a4d59356cd1dc5ec0ec4657a281924a9e521a",
+      "source-figure-1024.png": "6eaaddf31bb11ee3a2caceadf8b6ca1d7ef5e9e5a8bcfd3de70a9e322059dba8",
+      "source-figure-1440.png": "12d17695a94e80f6b088f4da982a63c6b7e6954a44bf66abd98420fa1d684d5d",
+      "source-figure-360.png": "f9c359eeec5f805c32ca185cb516f1141a7dbb0e2be3f4b8e2600e767006b681",
+      "source-figure-390.png": "4c7f22b94a49330385a6b5321adee8e0429afe62ac798395e49d14f5c6e00b61",
+      "token-figure-1024.png": "a64bc41f78edb661010b674fc37eb204c047b6f956971d924c757df2127bc2b9",
+      "token-figure-1440.png": "d647b935779aa17a5b05e2de639ad8926ce969584cf552a38c57434d2564d007",
+      "token-figure-360.png": "c12ae1f487b1cc25581e3fa21871f579a82a625a9d020babd6e1c5118ca80ebc",
+      "token-figure-390.png": "a33dffe6b7b0417cf06b38e164a71e4dff50a2e2ec3a191a12c617718c8b49f5",
+      "top-1024.png": "1263066b57d9d09a8755152e81399c89b865be2045850170b481e101d9c2fb15",
+      "top-1440.png": "8f2143ae967ad96827fbf6aa7eaa7b374156052c611e36ae6c3923c04917bcfa",
+      "top-360.png": "70a4b6e0b7c8b521eb3e7cdf4a939a4fd05cb11827daaba632aa753e36fa15b4",
+      "top-390.png": "a668a2c19031ceb5cbb10bbae40ee0ff132bc4a75f2945c61aef2dbe378fff2e",
+      "transfer-1024.png": "4548954eb624b8102e6a05191c8b1c66e5d7ccc7260f640b2ac99557180e3651",
+      "transfer-1440.png": "c66fde0466b4066c3d5b18d5cf3c19b74c96d8aa1f3ac83aa51732c8b91442fa",
+      "transfer-360.png": "4d0c69e04d645a7a125f395e1c5ed531a1c57a66581e2cd79a7a6d398f396d4f",
+      "transfer-390.png": "be9e4e91fe931891e78bc5dc76d0537cee530327644673f1d225d2523fd4eb5b",
+      "zoom-1024.png": "be512995fc0e22567db9ffe548da19ad491aa32e1eae3cb2a1662fe4a8aadd64",
+      "zoom-1440.png": "23b7f8aa38446a0f850f983bdbc218111426fbc0762a3b663e2b32e44facd328",
+      "zoom-360.png": "0d09e8d2f53659dd9cbe4e3419992635efd9d5b4b50cb9a6f8181042a6114829",
+      "zoom-390.png": "76051d2c9a2d26ab6310f45cee0ee9a1af01359daf43b195953e5e484b077a56"
+    },
+    "visually_inspected_screenshots": [
+      "top-1440.png",
+      "top-360.png",
+      "equation-360.png",
+      "scene-wins-1440.png",
+      "pipeline-1440.png",
+      "source-figure-360.png",
+      "zoom-360.png",
+      "failure-1440.png",
+      "transfer-360.png",
+      "daily-360.png",
+      "longform-360.png"
+    ],
+    "portability": "Raw screenshots remain local; structured results and screenshot hashes are embedded here"
+  },
+  "evidence_boundaries": [
+    "First-release dates are the earliest verified official arXiv histories; earlier non-arXiv disclosure and formal venue months remain unconfirmed where stated",
+    "The source license is arXiv nonexclusive-distrib, not CC BY; the reader is an independent analytical companion, not a full reproduction or translation",
+    "Pinned public code repository contains README and images only; implementation, weights and runtime have not been verified or executed",
+    "Author experiments have not been reproduced and no GPU was started",
+    "All 18 ideas and target transfers remain unrun research hypotheses; independent review and novelty verification are incomplete",
+    "Same-view inpainting layers are generated priors, not independent camera observations",
+    "Improved consistency or one-second simulated stability does not identify the true hidden shape",
+    "Mean geometry improvement coexists with many scene-level losses; hidden-background AbsRel worsens",
+    "Three AI-generated and two captured examples have no complete 3D ground truth"
+  ],
+  "artifact_sha256": {
+    "docs/md/2026-12-15.md": "d00116e8d4bca8c764a81db5d2a95a1d0aee4e8b090f09a688046e942b1f2853",
+    "docs/html/2026-12-15.html": "8778a5139e35fc6b3b13bf9900df55c86c90e98ec90261b6b968456794855b5b",
+    "docs/md/longform/2026-12/regic.md": "3302e4515384236dfcba12719c6ed0510a6af7ea6067096f60a77f7da21fbb2e",
+    "docs/html/longform/2026-12/regic.html": "dc8391dcb2f41ee3e9c185df5e006a4a54e1e31fa102677d493362dbe7feb121",
+    "docs/html/longform/2026-12/regic-reader.html": "760e58c03a2b27fe59de4fe430331048030af0ed9b41a597d28c0d8e58fd3b2f",
+    "docs/md/longform/2026-12/index.md": "5ecf21b2c398db5701c67b7a88e09dec1308e7f271552653743db237f46842b7",
+    "docs/index.html": "000a5b7a7432b75991338cb52bbacaf1adf5df9926c77bb238c4db3ad09d662d",
+    "docs/literature.md": "6806214da791d6440682c87e60c2d33f8e9e388e465e71e09a3711f4476fc560",
+    "data/monthly_deep_reads/2026-12.json": "0f6e840b55b829536b1c3fe82d3c5881a02495bca4829ca4f13c7db17d0a27ae",
+    "data/daily_browse_notes.json": "11c34b7efdb4dfbc355087b7fb444454b23fbdc8570696974ec4ddd41589e000",
+    "data/daily_deep_read.json": "9cbf6ff7b2e5ec9641f479ae84e2c7e67e5df3bf395147ee0a856259ba8ab91e",
+    "data/daily_longform_essays.json": "a166abc36022176f1c2566d9bb3af5b4fcd0072a749cf579fbc6f8b8a4c337ee",
+    "data/daily_paper_notes.json": "86a211310e35da5265fcfd4cc27796fdb9af327bdd7a73a157f0fa5b08a4e727",
+    "data/latest_papers.json": "8479ec431dbd50cf72f14dba268a7347fd927899cdb9469a5eb3d7151d770f4e",
+    "data/feed_history.json": "63c2deb5f93f65167ce7413e2580fffdd3200884ce444c084dc42afc50aaf730",
+    "data/daily_batches/2026-12-15.json": "2fb26902bea521b643825d77c2c7bb0b3fa4f6eaafceed0c1568b3b5c800ccde",
+    "research/selection-log/2026-12-15.json": "f8d42fee9ee78dba393c244611593e8a1b8356a571ec7fdd0ad6259144ae0b68",
+    "research/aris/2026-12-15.json": "a635c5f63a8821c1cfac408d7cd671a976e60f94993e1c4975b59fc0b03e56c0",
+    "research/aris/2026-12-15-trace.json": "1d4e6ba0a2e6a16250afae8ba73515a4d47df11bd6be8d98de6c08aa02f5528d",
+    "research/evidence/2026-12-15/primary-sources.json": "a9d794a56e90715e817b3f096e84bbfe77c451bd539ee950727feaeedc3b0de4",
+    "docs/md/longform/2026-12/regic-reader/assets/D001.png": "bab6b8e8d40dce5dd5d819a8562731a2e2ba3766792c3033c4e86da34d08cba8",
+    "docs/md/longform/2026-12/regic-reader/assets/F002.png": "c70907ece9472b600a5cef4ea44d490361e7c572b524beb6342103b145f9a830",
+    "docs/md/longform/2026-12/regic-reader/assets/F003.png": "b5a399ec7d5ce0fdc02c3ed9356dadbf59eea5b3e6cf089b7b1e7a1407418472",
+    "docs/md/longform/2026-12/regic-reader/assets/F010.png": "2b5f7635ecb1690898a405c5e6e18096827f0ddb0fdfa274f57d4bb38900d0fe",
+    "docs/md/longform/2026-12/regic-reader/assets/F011.png": "8c3ab30cb40dc4220e5dfd0364473942fc7509333661b91bf6965d9add5750a0",
+    "docs/md/longform/2026-12/regic-reader/assets/T002.png": "dd258ab6a4154fd42f90576a331bd5dbc2df183b5a2a685355355c264bc67040",
+    "docs/md/longform/2026-12/regic-reader/assets/T006.png": "b96c293097d85b237a9b4c85a659a2414220b22edf46d69f51762d1febe1d444",
+    "docs/md/longform/2026-12/regic-reader/paper.md": "c7cb7627dc3a46da6e115f9f917aa03c079c04ac1ff7af5d91285a0c837be15b",
+    "docs/md/longform/2026-12/regic-reader/source_map.json": "50dbf35452a16f03c0c720df06ff863fcd388dd50c3496b697cd229d1ee8c6e4",
+    "docs/md/longform/2026-12/regic-reader/translation_notes.md": "7c8dfc253e645bf3c843a79edab028d107a45e560bde269c7155c5b9948b019e"
+  }
+}

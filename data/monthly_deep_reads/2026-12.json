@@ -298,6 +298,19 @@
       "reading_month": "2026-12",
       "date": "2026-12-14",
       "path": "docs/md/longform/2026-12/holopart.md"
+    },
+    {
+      "id": "arxiv:2612.07983",
+      "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+      "slug": "regic",
+      "original_source": "https://arxiv.org/abs/2612.07983",
+      "first_public_date": "2026-12-04",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "venue_date": null,
+      "reading_month": "2026-12",
+      "date": "2026-12-15",
+      "path": "docs/md/longform/2026-12/regic.md"
     }
   ]
 }

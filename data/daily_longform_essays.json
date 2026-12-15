@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "essays": [
     {
-      "slug": "holopart",
-      "title": "HoloPart: Generative 3D Part Amodal Segmentation",
-      "path": "docs/md/longform/2026-12/holopart.md",
-      "reader": "docs/md/longform/2026-12/holopart-reader/paper.md",
-      "html": "docs/html/longform/2026-12/holopart.html",
+      "slug": "regic",
+      "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+      "path": "docs/md/longform/2026-12/regic.md",
+      "reader": "docs/md/longform/2026-12/regic-reader/paper.md",
+      "html": "docs/html/longform/2026-12/regic.html",
       "status": "source-grounded; transfer unrun"
     }
   ]

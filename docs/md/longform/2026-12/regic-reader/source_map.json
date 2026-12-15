@@ -1,0 +1,1343 @@
+{
+  "paper": {
+    "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+    "source_type": "pdf",
+    "source_format": "pdf-text",
+    "language": "en",
+    "source_url": "https://arxiv.org/html/2612.07983v1",
+    "source_path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\download-cache\\ReGIC-2612.07983v1.pdf",
+    "sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+    "license": "arXiv nonexclusive-distrib; no full republication/translation permission established",
+    "reader_mode": "Independent bilingual analytical companion; English paraphrase, not original quotation"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "type": "paragraph",
+      "original_text": "ReGIC takes one RGB image and reconstructs complete object meshes together with background geometry in a common camera frame. Its main concern is compatibility: an object should match the photograph and fit its surroundings. The method does not acquire a new view of the hidden surfaces.",
+      "translation": "ReGIC输入一张RGB图像，在同一个相机坐标系里输出完整物体网格和背景几何。它的重点是“彼此兼容”：物体既要符合照片，也要放得进周围环境。方法没有采集隐藏表面的新视角。",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "source_pointer": "p1–2；摘要、§1",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 1
+    },
+    {
+      "id": "S002",
+      "type": "paragraph",
+      "original_text": "The closest connection is complete 3D amodal reconstruction: a complete shape prior and scene geometry constrain each other. For visible 3D reconstruction, this is useful only if prior-driven corrections do not overwrite reliable observations. For 2D amodal masks, projecting reconstructed meshes can produce hypotheses; hidden appearance is not independently observed.",
+      "translation": "它与你的完整三维amodal重建最直接相关：完整形状先验和场景几何相互约束。对可见三维重建，只有先验驱动的修正不覆盖可靠观测时才有价值。对二维完整mask，可以投影完整网格得到候选；隐藏外观没有被独立观测。",
+      "page": 1,
+      "pages": [
+        1,
+        2
+      ],
+      "source_pointer": "p1–2；摘要、§1",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 2
+    },
+    {
+      "id": "S003",
+      "type": "paragraph",
+      "original_text": "Successive object removal and inpainting create image layers with different occlusion configurations at the same viewpoint. Shared unchanged pixels can constrain cross-layer consistency. Newly inpainted pixels are model-generated hypotheses, not additional camera measurements.",
+      "translation": "逐次移除物体并修补，得到同一视点、不同遮挡配置的图层。未改变的共享像素可约束层间一致性。新修补像素是模型生成假设，不是相机新增测量。",
+      "page": 3,
+      "pages": [
+        3,
+        21,
+        22
+      ],
+      "source_pointer": "p3 §3.1；p21–22附录E/F",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 3
+    },
+    {
+      "id": "S004",
+      "type": "paragraph",
+      "original_text": "MoGe-3 supplies monocular scene geometry and a frozen scene refiner; Pixal3D supplies complete object priors and regeneration. All pretrained weights remain fixed. ReGIC optimizes image-conditioning features during inference, so its optimization objectives are not new supervised training losses.",
+      "translation": "MoGe-3提供单目场景几何和冻结的场景细化器，Pixal3D提供完整物体先验与再次生成。所有预训练权重保持冻结。ReGIC在推理时优化图像条件特征，因此这些优化目标不是新加的有监督训练损失。",
+      "page": 3,
+      "pages": [
+        3,
+        21,
+        22
+      ],
+      "source_pointer": "p3 §3.1；p21–22附录E/F",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 4
+    },
+    {
+      "id": "S005",
+      "type": "paragraph",
+      "original_text": "Consider a chair whose seat and front legs are visible while a table hides the rear legs. First obtain instance masks and same-view image layers. Couple persistent patches to estimate compatible point maps, rectify the chair's off-axis crop, and generate an initial complete chair prior.",
+      "translation": "考虑一把椅子：座面和前腿可见，桌子挡住后腿。先得到实例mask及同视点图层；耦合持久patch，估计相容的点图；再校正椅子偏离画面中心的crop，生成初始完整椅子先验。",
+      "page": 3,
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "source_pointer": "p3–5 §3；教学输入非作者实验",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 5
+    },
+    {
+      "id": "S006",
+      "type": "paragraph",
+      "original_text": "Next, use relative depths rendered from the prior to adjust the frozen scene refiner's image features. Preserve object placement and inherited context through anchors. Encode the refined geometry into latent targets, regenerate the object with surface and exclusion guidance, and apply final projection-preserving clearance.",
+      "translation": "接着，把先验渲染的相对深度用于调整冻结场景细化器的图像特征，同时用锚定保留物体位置及继承背景。把修正几何编码为潜空间目标，用表面和排除引导重新生成物体，最后作保投影的间隙修正。",
+      "page": 3,
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "source_pointer": "p3–5 §3；教学输入非作者实验",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 6
+    },
+    {
+      "id": "C001",
+      "type": "caption",
+      "original_text": "The framework couples same-view image layers and lets object priors and scene geometry constrain each other. Arrows describe information flow; they do not represent independent observations.",
+      "translation": "框架耦合同视点图层，让物体先验与场景几何相互约束。箭头表示信息流，不代表独立观测。",
+      "page": 3,
+      "pages": [
+        3
+      ],
+      "source_pointer": "p3；S1.F2；独立图表释义，非原图注逐字转载",
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 7
+    },
+    {
+      "id": "S007",
+      "type": "paragraph",
+      "original_text": "Independent depth inference can disagree locally on a shared wall even after one global scale is aligned. TRIC identifies patch chains that remain unchanged across intervening removals. A patch crossing any removal mask cannot be treated as persistent.",
+      "translation": "即使对齐一个全局尺度，独立深度推断对同一墙面的局部形状仍可能不一致。TRIC寻找在中间每次移除中都未改变的patch链。只要patch跨过一次移除mask，就不能当作持久表面。",
+      "page": 5,
+      "pages": [
+        5,
+        21
+      ],
+      "source_pointer": "p5 §3.3；p21附录E",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 8
+    },
+    {
+      "id": "S008",
+      "type": "paragraph",
+      "original_text": "Within each of the 24 frozen ViT blocks, cyclic permutations exchange eligible tokens across layer streams before attention. The update is inverse-routed before it is added to the original residual. Sequence length is unchanged; a scalar alignment and common camera rays remain necessary afterward.",
+      "translation": "在24个冻结ViT块的每一块里，循环置换在attention之前交换合格token；更新在加回原始残差前作逆路由。序列长度不变，之后仍需单尺度对齐和共同相机光线。",
+      "page": 5,
+      "pages": [
+        5,
+        21
+      ],
+      "source_pointer": "p5 §3.3；p21附录E",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 9
+    },
+    {
+      "id": "C002",
+      "type": "caption",
+      "original_text": "Persistent patches define eligible cross-layer token exchanges. Inverse routing restores token identity before the attention update is added to the original residual.",
+      "translation": "持久patch规定哪些token可以跨图层交换。逆路由先还原token身份，再把attention增量加回原残差。",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "source_pointer": "p5；S3.F3；独立图表释义，非原图注逐字转载",
+      "confidence": "high",
+      "refs": [
+        "F003"
+      ],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 10
+    },
+    {
+      "id": "E001",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "equation_number": 7,
+      "latex": "C_{ij}(p)=\\prod_{k=i}^{j-1}\\bigl(1-B_k(p)\\bigr)=1.",
+      "original_latex": "C_{ij}(p)=\\prod_{k=i}^{j-1}\\bigl(1-B_{k}(p)\\bigr)=1.",
+      "source_html_id": "S3.E7",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 11
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "equation_number": 8,
+      "latex": "\\widetilde X_{b,i}=X_{b,i}+\\delta X_{b,i}.",
+      "original_latex": "\\widetilde{X}_{b,i}=X_{b,i}+\\delta X_{b,i},",
+      "source_html_id": "S3.E8",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 12
+    },
+    {
+      "id": "S009",
+      "type": "paragraph",
+      "original_text": "Cropping can preserve source rays if the intrinsics are updated correctly. However, an off-axis crop interpreted by an object-centered generation camera changes feature back-projection. H-Rect rotates the virtual camera toward the object while keeping its optical center fixed.",
+      "translation": "正确更新内参时，裁剪可以保留原相机光线；但把偏轴crop按物体居中的生成相机来解释，会改变特征反投影。H-Rect把虚拟相机转向物体，同时保持光心不动。",
+      "page": 5,
+      "pages": [
+        5,
+        20,
+        21
+      ],
+      "source_pointer": "p5 §3.4；p20图J；p21附录D",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 13
+    },
+    {
+      "id": "S010",
+      "type": "paragraph",
+      "original_text": "Adaptive framing expands the appearance crop when observed 3D points would fall outside the generator's volume. It solves a different constraint from camera rectification. In the reported ablation, framing alone worsens CD, while the combined adaptation performs best.",
+      "translation": "当已观测三维点落在生成体积之外时，自适应取景扩大外观crop。它解决的问题与相机校正不同。作者消融中，单独取景让CD变差，两项结合才最好。",
+      "page": 5,
+      "pages": [
+        5,
+        20,
+        21
+      ],
+      "source_pointer": "p5 §3.4；p20图J；p21附录D",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 14
+    },
+    {
+      "id": "C003",
+      "type": "caption",
+      "original_text": "The comparison tests projection agreement under off-axis crops. The overlay separates input-only, shared, and render-only pixels; it does not show hidden-surface accuracy.",
+      "translation": "对比检验偏轴裁剪条件下的投影一致性。叠加图分开仅输入、共有、仅渲染像素；它不显示隐藏表面的准确度。",
+      "page": 20,
+      "pages": [
+        20
+      ],
+      "source_pointer": "p20；S2.F10；独立图表释义，非原图注逐字转载",
+      "confidence": "high",
+      "refs": [
+        "F010"
+      ],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 15
+    },
+    {
+      "id": "E003",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "equation_number": 9,
+      "latex": "\\bar p_j\\sim H_j\\bar p,\\qquad H_j=K_jR_j^\\top K^{-1}.",
+      "original_latex": "\\bar{p}_{j}\\sim H_{j}\\bar{p},\\qquad H_{j}=K_{j}R_{j}^{\\top}K^{-1}.",
+      "source_html_id": "S3.E9",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 16
+    },
+    {
+      "id": "S011",
+      "type": "paragraph",
+      "original_text": "A generated object prior has useful relative structure but unreliable absolute placement. ReGIC compares pairs of depths through a log ratio, which cancels global object scale. It then anchors mean object log-depth and inherited context to prevent unconstrained drift.",
+      "translation": "生成物体先验可能有有用的相对结构，却没有可靠绝对位置。ReGIC以深度对的对数比进行比较，消去物体整体尺度；再锚住物体平均对数深度和继承背景，防止无约束漂移。",
+      "page": 4,
+      "pages": [
+        4,
+        21
+      ],
+      "source_pointer": "p4 §3.2；p21附录E",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 17
+    },
+    {
+      "id": "S012",
+      "type": "paragraph",
+      "original_text": "The refiner consumes the current point map and image features. Only normalized feature perturbations are optimized; pretrained weights are frozen. Each layer uses ten updates with at most three Adam steps per update, learning rate .02, and perturbation RMS bounded by .05. Perturbations and optimizer state reset at each update.",
+      "translation": "细化器接收当前点图和图像特征。被优化的只有归一化特征扰动，预训练权重冻结。每层十次更新，每次至多三步Adam，学习率.02，扰动RMS上界.05；每次更新重置扰动和优化器状态。",
+      "page": 4,
+      "pages": [
+        4,
+        21
+      ],
+      "source_pointer": "p4 §3.2；p21附录E",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 18
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 1,
+      "latex": "Q_i^{(0)}(p)=\\begin{cases}P_i(p),&p\\in S_i,\\\\Q_{i+1}(p),&p\\notin S_i.\\end{cases}",
+      "original_latex": "Q_{i}^{(0)}(p)=\\begin{cases}P_{i}(p),&p\\in S_{i},\\\\\nQ_{i+1}(p),&p\\notin S_{i},\\end{cases}",
+      "source_html_id": "S3.E1",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 19
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 2,
+      "latex": "\\widehat Q_i^{(t+1)}(\\Delta)=\\mathcal R_\\theta\\!\\left(Q_i^{(t)},\\,\\Phi_i+r_i\\odot\\Delta\\right).",
+      "original_latex": "\\widehat{Q}_{i}^{(t+1)}(\\Delta)=\\mathcal{R}_{\\theta}\\!\\left(Q_{i}^{(t)},\\Phi_{i}+r_{i}\\odot\\Delta\\right).",
+      "source_html_id": "S3.E2",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 20
+    },
+    {
+      "id": "E006",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 3,
+      "latex": "\\begin{aligned}\\mathcal L_{\\rm rel}&=\\sum_{j\\in\\mathcal J_i}\\frac{1}{|\\mathcal J_i||E_j|}\\\\&\\quad\\cdot\\sum_{(p,q)\\in E_j}\\rho_\\beta\\!\\left(\\log\\frac{\\widehat D_\\Delta(p)d_j(q)}{\\widehat D_\\Delta(q)d_j(p)}\\right).\\end{aligned}",
+      "original_latex": "\\mathcal{L}_{\\mathrm{rel}}=\\sum_{j\\in\\mathcal{J}_{i}}\\frac{1}{|\\mathcal{J}_{i}||E_{j}|}\\sum_{(p,q)\\in E_{j}}\\rho_{\\beta}\\!\\left(\\log\\frac{\\widehat{D}_{\\Delta}(p)\\,d_{j}(q)}{\\widehat{D}_{\\Delta}(q)\\,d_{j}(p)}\\right),",
+      "source_html_id": "S3.E3",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 21
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 4,
+      "latex": "\\begin{aligned}\\min_\\Delta\\quad&\\mathcal L_{\\rm rel}+\\lambda_{\\rm obj}\\mathcal L_{\\rm obj}\\\\&+\\lambda_{\\rm ctx}\\mathcal L_{\\rm ctx}+\\lambda_f\\operatorname{mean}(\\Delta^2),\\\\\\text{s.t.}\\quad&\\operatorname{RMS}(\\Delta)\\leq\\epsilon_f.\\end{aligned}",
+      "original_latex": "\\min_{\\Delta}\\mathcal{L}_{\\mathrm{rel}}+\\lambda_{\\mathrm{obj}}\\mathcal{L}_{\\mathrm{obj}}+\\lambda_{\\mathrm{ctx}}\\mathcal{L}_{\\mathrm{ctx}}+\\lambda_{f}\\operatorname{mean}(\\Delta^{2}),\\qquad\\operatorname{RMS}(\\Delta)\\leq\\epsilon_{f}.",
+      "source_html_id": "S3.E4",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 22
+    },
+    {
+      "id": "E008",
+      "page": 21,
+      "pages": [
+        21
+      ],
+      "equation_number": 10,
+      "latex": "\\mathcal L_{\\rm obj}=\\frac{1}{|\\mathcal J_i|}\\sum_{j\\in\\mathcal J_i}\\left(\\frac{1}{|\\Omega_j|}\\sum_{p\\in\\Omega_j}e_\\Delta(p)\\right)^2.",
+      "original_latex": "\\mathcal{L}_{\\mathrm{obj}}=\\frac{1}{|\\mathcal{J}_{i}|}\\sum_{j\\in\\mathcal{J}_{i}}\\left(\\frac{1}{|\\Omega_{j}|}\\sum_{p\\in\\Omega_{j}}e_{\\Delta}(p)\\right)^{2},",
+      "source_html_id": "S5.EGx1",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 23
+    },
+    {
+      "id": "E009",
+      "page": 21,
+      "pages": [
+        21
+      ],
+      "equation_number": 11,
+      "latex": "\\mathcal L_{\\rm ctx}=\\frac{1}{|C_i|}\\sum_{p\\in C_i}e_\\Delta(p)^2.",
+      "original_latex": "\\mathcal{L}_{\\mathrm{ctx}}=\\frac{1}{|C_{i}|}\\sum_{p\\in C_{i}}e_{\\Delta}(p)^{2}.",
+      "source_html_id": "S5.EGx1",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 24
+    },
+    {
+      "id": "S013",
+      "type": "paragraph",
+      "original_text": "Refined scene points provide a clean latent target for object regeneration. Sampling starts at τ=.91. After the native flow update, surface anchors pull selected coordinates toward the observed latent, while exclusion anchors pull valid forbidden occupancy toward an empty latent.",
+      "translation": "修正后的场景点为物体重新生成提供干净潜空间目标，采样从τ=.91开始。在原生flow更新之后，表面锚把选定坐标拉向观测潜码，排除锚把有效禁占区域拉向空占据潜码。",
+      "page": 4,
+      "pages": [
+        4,
+        5,
+        21
+      ],
+      "source_pointer": "p4–5 §3.2；p21附录E",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 25
+    },
+    {
+      "id": "S014",
+      "type": "paragraph",
+      "original_text": "Exclusion requires the full projected footprint of a cell to have valid context coverage; unknown regions are not empty. Exclusion takes precedence over surface anchoring. Strengths are .18, with surface and exclusion cutoffs .65 and .15; ten renoising cycles apply per eligible interval. A final radial correction provides 1 mm background clearance while preserving projection.",
+      "translation": "排除要求一个格子的完整投影足迹都被有效context覆盖；未知区不能判为空。排除优先于表面锚。两种强度均为.18，截止值分别为.65和.15；合格区间使用十个重加噪周期。最后径向修正保留投影，并提供1毫米背景间隙。",
+      "page": 4,
+      "pages": [
+        4,
+        5,
+        21
+      ],
+      "source_pointer": "p4–5 §3.2；p21附录E",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 26
+    },
+    {
+      "id": "E010",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 5,
+      "latex": "z_\\tau=(1-\\tau)z_{\\rm obs}+\\sigma_\\tau\\epsilon,\\qquad \\epsilon\\sim\\mathcal N(0,I).",
+      "original_latex": "z_{\\tau}=(1-\\tau)z_{\\mathrm{obs}}+\\sigma_{\\tau}\\epsilon,\\qquad\\epsilon\\sim\\mathcal{N}(0,I),",
+      "source_html_id": "S3.E5",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 27
+    },
+    {
+      "id": "E011",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 6,
+      "latex": "\\begin{aligned}\\mathcal A_t(z)={}&z+\\lambda_o(t)m_o\\odot(z_{\\rm obs}-z)\\\\&+\\lambda_e(t)m_e\\odot(z_\\emptyset-z).\\end{aligned}",
+      "original_latex": "\\mathcal{A}_{t}(z)={} z+\\lambda_{o}(t)m_{o}\\odot(z_{\\mathrm{obs}}-z)+\\lambda_{e}(t)m_{e}\\odot(z_{\\emptyset}-z),",
+      "source_html_id": "S3.E6",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 28
+    },
+    {
+      "id": "S015",
+      "type": "paragraph",
+      "original_text": "The principal synthetic evaluation uses 80 MIDI-preprocessed 3D-FRONT scenes. Native-input 3D-RE-GEN has only 78 scenes for the complete physics and GT-ICP results. Native and shared-layer comparisons use different input conditions, and the shared-layer block better controls the information supplied to methods.",
+      "translation": "主要合成评估使用80个MIDI预处理的3D-FRONT场景。原生输入的3D-RE-GEN在完整物理和GT-ICP结果中只有78场。原生与共享图层两组输入条件不同，共享图层组更能控制各方法得到的信息。",
+      "page": 6,
+      "pages": [
+        6,
+        8,
+        16,
+        17
+      ],
+      "source_pointer": "p6表1；p8表2–4；p16表B；p17表C",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 29
+    },
+    {
+      "id": "S016",
+      "type": "paragraph",
+      "original_text": "ReGIC reports source-view IoU 97.31%, GT-ICP CD 4.57 cm, F@5 cm 74.38%, stability 84.48%, and drift 3.64 cm. Source-view agreement, aligned geometry, and simulation retention answer different questions. GT-ICP applies only to geometric scores, not to the physics results.",
+      "translation": "ReGIC报告源视图IoU97.31%、GT-ICP后CD4.57厘米、F@5厘米74.38%、稳定率84.48%和漂移3.64厘米。源视图一致、对齐后几何、模拟中保持姿态回答不同问题。GT-ICP仅用于几何评分，不用于物理结果。",
+      "page": 6,
+      "pages": [
+        6,
+        8,
+        16,
+        17
+      ],
+      "source_pointer": "p6表1；p8表2–4；p16表B；p17表C",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 30
+    },
+    {
+      "id": "S017",
+      "type": "paragraph",
+      "original_text": "The full combination improves mean results, but TRIC-only and RGG-only do not independently improve stability over independent inference. For one-way + TRIC versus full ReGIC, post-simulation GT-ICP F improves from 65.45 to 67.15, yet only 35 of 80 scenes win and 45 lose.",
+      "translation": "完整组合改善均值，但TRIC-only和RGG-only相对独立推断并未单独提高稳定率。one-way+TRIC到完整ReGIC，模拟后GT-ICP F从65.45提高到67.15，但80场中仅35场赢、45场输。",
+      "page": 6,
+      "pages": [
+        6,
+        8,
+        16,
+        17
+      ],
+      "source_pointer": "p6表1；p8表2–4；p16表B；p17表C",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 31
+    },
+    {
+      "id": "S018",
+      "type": "paragraph",
+      "original_text": "TRIC reduces shared-surface relative error from .0132 to .0025 and camera disagreement from 2.585° to .250°, but hidden-background AbsRel changes from .0183 to .0192. Better cross-layer agreement is therefore not equivalent to more accurate hidden geometry.",
+      "translation": "TRIC把共享表面相对误差从.0132降至.0025，相机差异从2.585°降至.250°；隐藏背景AbsRel却从.0183变成.0192。因此层间更一致不等于隐藏几何更准确。",
+      "page": 6,
+      "pages": [
+        6,
+        8,
+        16,
+        17
+      ],
+      "source_pointer": "p6表1；p8表2–4；p16表B；p17表C",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 32
+    },
+    {
+      "id": "C004",
+      "type": "caption",
+      "original_text": "The ablation separates geometric scores, collision, and simulated stability over 80 scenes. Removing a named component does not remove every other guidance mechanism.",
+      "translation": "消融在80个场景上分开报告几何评分、碰撞和模拟稳定性。删除一个具名组件，不等于同时删除其他全部引导机制。",
+      "page": 8,
+      "pages": [
+        8
+      ],
+      "source_pointer": "p8；S4.T2；独立图表释义，非原图注逐字转载",
+      "confidence": "high",
+      "refs": [
+        "T002"
+      ],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 33
+    },
+    {
+      "id": "C005",
+      "type": "caption",
+      "original_text": "Scene-wise wins, ties, and losses qualify the mean improvement. Post-simulation aligned F improves on average even though 35 scenes win and 45 lose.",
+      "translation": "逐场赢、平、输限定了均值提升的含义。模拟后对齐F均值提高，但逐场是35场赢、45场输。",
+      "page": 16,
+      "pages": [
+        16
+      ],
+      "source_pointer": "p16；S2.T2；独立图表释义，非原图注逐字转载",
+      "confidence": "high",
+      "refs": [
+        "T006"
+      ],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 34
+    },
+    {
+      "id": "S019",
+      "type": "paragraph",
+      "original_text": "The additional inputs are three AI-generated Custom Dataset scenes and two captured SPIn-NeRF scenes. They provide visual and simulated-retention checks, but no complete 3D ground truth. The larger image set should not be described as five captured real scenes.",
+      "translation": "额外输入包括三个AI生成的Custom Dataset场景，以及两个实拍SPIn-NeRF场景。它们提供视觉和模拟姿态保持检查，没有完整三维真值。不能把这五个场景统称为五个实拍真实场景。",
+      "page": 7,
+      "pages": [
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22
+      ],
+      "source_pointer": "p7图4；p11–16附录A；p21图K/p22附录F",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 35
+    },
+    {
+      "id": "S020",
+      "type": "paragraph",
+      "original_text": "The appendix shows inpainted foliage overlapping a visible bench after layer assembly. Neither reciprocal guidance nor token routing explicitly verifies newly completed background against occupied space. A shared error can therefore survive better geometric agreement.",
+      "translation": "附录展示了修补树叶在组装图层后侵入可见长椅的例子。双向引导和token路由都没有显式验证新修补背景是否侵占已占空间。因此共同错误可能在几何更一致后仍保留。",
+      "page": 7,
+      "pages": [
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22
+      ],
+      "source_pointer": "p7图4；p11–16附录A；p21图K/p22附录F",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 36
+    },
+    {
+      "id": "C006",
+      "type": "caption",
+      "original_text": "The failure example shows inpainted foliage overlapping the visible bench. Agreement between generated layers cannot by itself validate the completed background.",
+      "translation": "失败例展示修补树叶侵占可见长椅。生成图层之间的一致，本身不能验证补出的背景真实。",
+      "page": 21,
+      "pages": [
+        21
+      ],
+      "source_pointer": "p21；S2.F11；独立图表释义，非原图注逐字转载",
+      "confidence": "high",
+      "refs": [
+        "F011"
+      ],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 37
+    },
+    {
+      "id": "S021",
+      "type": "paragraph",
+      "original_text": "A target adaptation can keep measured geometry separate from generated priors. For the occluded chair, retain the original visible point map, attach source labels to constraints, and gate relative-depth correction using uncertainty and boundary consistency. Output multiple complete meshes and a conflict map rather than a single unexplained completion.",
+      "translation": "目标改造可把实测几何与生成先验分开。对遮挡椅子，保留原始可见点图，为约束附来源标签，以不确定度和边界一致性门控相对深度修正；输出多个完整网格与冲突图，而非一个无法解释来源的补全。",
+      "page": 3,
+      "pages": [
+        3,
+        4,
+        5,
+        21,
+        22
+      ],
+      "source_pointer": "基于§3/附录E/F的研究假设，未运行",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 38
+    },
+    {
+      "id": "S022",
+      "type": "paragraph",
+      "original_text": "Compare direct ReGIC, source-gated adaptation, and an equal-budget ablation that removes source gating. Keep data, masks, image layers, seeds, generator steps, and refiner calls matched. Use same-projection objects with different hidden crossbars and deliberately corrupted priors or backgrounds.",
+      "translation": "比较直接ReGIC、来源门控改造，以及删除来源门控的同预算消融。匹配数据、mask、图层、随机种子、生成步数和细化器调用；加入同投影但隐藏横撑不同的物体，并主动污染prior或背景。",
+      "page": 3,
+      "pages": [
+        3,
+        4,
+        5,
+        21,
+        22
+      ],
+      "source_pointer": "基于§3/附录E/F的研究假设，未运行",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 39
+    },
+    {
+      "id": "S023",
+      "type": "paragraph",
+      "original_text": "A chair with a hidden crossbar and one without it can have identical visible evidence and both remain stable. ReGIC may return the same common completion for both. Stable and plausible reconstruction is useful, but it does not identify the true hidden instance.",
+      "translation": "有隐藏横撑和无隐藏横撑的两把椅子，可以有完全相同的可见证据且都稳定。ReGIC可能给两者同一个常见补全。稳定、合理的重建有价值，但不能据此识别真实实例的隐藏结构。",
+      "page": 3,
+      "pages": [
+        3,
+        4,
+        5,
+        21,
+        22
+      ],
+      "source_pointer": "基于§3/附录E/F的研究假设，未运行",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 40
+    },
+    {
+      "id": "S024",
+      "type": "paragraph",
+      "original_text": "The paper supports reciprocal use of complementary pretrained priors under a specific pipeline and evaluation protocol. It leaves open reliable mask construction, verification of inpainted context, support for unusual object structures, real-scale physical validation, and calibrated ambiguity over hidden geometry.",
+      "translation": "论文支持在特定流程和评估协议下，双向使用互补预训练先验。可靠mask构建、修补context核验、罕见物体结构、真实尺度物理验证，以及隐藏几何多解的校准，仍未解决。",
+      "page": 8,
+      "pages": [
+        8,
+        21,
+        22
+      ],
+      "source_pointer": "p8 §5；p21–22附录E/F",
+      "confidence": "high",
+      "refs": [],
+      "evidence_kind": "independent paraphrase; teaching commentary separately labeled",
+      "order": 41
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "missing": false,
+      "status": "摘要/主图",
+      "block_ids": [
+        "S001",
+        "S002"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 2,
+      "missing": false,
+      "status": "引言/相关工作",
+      "block_ids": [
+        "S001",
+        "S002"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 3,
+      "missing": false,
+      "status": "方法/相关工作",
+      "block_ids": [
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "C001",
+        "S021",
+        "S022",
+        "S023"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 4,
+      "missing": false,
+      "status": "方法/相关工作",
+      "block_ids": [
+        "S005",
+        "S006",
+        "S011",
+        "S012",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "S013",
+        "S014",
+        "E010",
+        "E011",
+        "S021",
+        "S022",
+        "S023"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 5,
+      "missing": false,
+      "status": "方法/相关工作",
+      "block_ids": [
+        "S005",
+        "S006",
+        "S007",
+        "S008",
+        "C002",
+        "E001",
+        "E002",
+        "S009",
+        "S010",
+        "E003",
+        "S013",
+        "S014",
+        "S021",
+        "S022",
+        "S023"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 6,
+      "missing": false,
+      "status": "主要结果/消融/结论",
+      "block_ids": [
+        "S015",
+        "S016",
+        "S017",
+        "S018"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 7,
+      "missing": false,
+      "status": "主要结果/消融/结论",
+      "block_ids": [
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 8,
+      "missing": false,
+      "status": "主要结果/消融/结论",
+      "block_ids": [
+        "S015",
+        "S016",
+        "S017",
+        "S018",
+        "C004",
+        "S024"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 9,
+      "missing": false,
+      "status": "参考文献：仅导航，未复制",
+      "block_ids": [],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 10,
+      "missing": false,
+      "status": "参考文献：仅导航，未复制",
+      "block_ids": [],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 11,
+      "missing": false,
+      "status": "附录模拟/协议与个例；独立分析见真实感章节",
+      "block_ids": [
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 12,
+      "missing": false,
+      "status": "附录模拟/协议与个例；独立分析见真实感章节",
+      "block_ids": [
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 13,
+      "missing": false,
+      "status": "附录模拟/协议与个例；独立分析见真实感章节",
+      "block_ids": [
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 14,
+      "missing": false,
+      "status": "附录模拟/协议与个例；独立分析见真实感章节",
+      "block_ids": [
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 15,
+      "missing": false,
+      "status": "附录模拟/协议与个例；独立分析见真实感章节",
+      "block_ids": [
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 16,
+      "missing": false,
+      "status": "附录模拟/协议与个例；独立分析见真实感章节",
+      "block_ids": [
+        "S015",
+        "S016",
+        "S017",
+        "S018",
+        "C005",
+        "S019",
+        "S020"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 17,
+      "missing": false,
+      "status": "附加几何/可视化结果；不重复所有拼图",
+      "block_ids": [
+        "S015",
+        "S016",
+        "S017",
+        "S018"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 18,
+      "missing": false,
+      "status": "附加几何/可视化结果；不重复所有拼图",
+      "block_ids": [],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 19,
+      "missing": false,
+      "status": "附加几何/可视化结果；不重复所有拼图",
+      "block_ids": [],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 20,
+      "missing": false,
+      "status": "附加几何/可视化结果；不重复所有拼图",
+      "block_ids": [
+        "S009",
+        "S010",
+        "C003"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 21,
+      "missing": false,
+      "status": "相机/实现/失败边界，独立释义与公式",
+      "block_ids": [
+        "S003",
+        "S004",
+        "S007",
+        "S008",
+        "S009",
+        "S010",
+        "S011",
+        "S012",
+        "E008",
+        "E009",
+        "S013",
+        "S014",
+        "S019",
+        "S020",
+        "C006",
+        "S021",
+        "S022",
+        "S023",
+        "S024"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    },
+    {
+      "page": 22,
+      "missing": false,
+      "status": "相机/实现/失败边界，独立释义与公式",
+      "block_ids": [
+        "S003",
+        "S004",
+        "S019",
+        "S020",
+        "S021",
+        "S022",
+        "S023",
+        "S024"
+      ],
+      "reader_mode": "independent companion; no full source translation"
+    }
+  ],
+  "figures": [
+    {
+      "id": "D001",
+      "page": null,
+      "caption_id": "guide-pipeline",
+      "image_path": "assets/D001.png",
+      "bbox": null,
+      "alt_text": "原创证据流程",
+      "crop_status": "original teaching diagram, not extracted source image"
+    },
+    {
+      "id": "F002",
+      "page": 3,
+      "caption_id": "S1.F2",
+      "source_html_id": "S1.F2",
+      "image_path": "assets/F002.png",
+      "bbox": [
+        56,
+        70,
+        556,
+        301
+      ],
+      "placement_hint": "near mechanism discussion",
+      "alt_text": "总流程：双向约束发生在哪里",
+      "crop_status": "PDF page and crop visually inspected; necessary commented excerpt, not blanket reuse permission",
+      "caption_block_id": "C001"
+    },
+    {
+      "id": "F003",
+      "page": 5,
+      "caption_id": "S3.F3",
+      "source_html_id": "S3.F3",
+      "image_path": "assets/F003.png",
+      "bbox": [
+        56,
+        72,
+        556,
+        194
+      ],
+      "placement_hint": "near mechanism discussion",
+      "alt_text": "TRIC：共享patch路由与逆路由",
+      "crop_status": "PDF page and crop visually inspected; necessary commented excerpt, not blanket reuse permission",
+      "caption_block_id": "C002"
+    },
+    {
+      "id": "F010",
+      "page": 20,
+      "caption_id": "S2.F10",
+      "source_html_id": "S2.F10",
+      "image_path": "assets/F010.png",
+      "bbox": [
+        56,
+        72,
+        556,
+        457
+      ],
+      "placement_hint": "near mechanism discussion",
+      "alt_text": "偏轴相机的轮廓错配",
+      "crop_status": "PDF page and crop visually inspected; necessary commented excerpt, not blanket reuse permission",
+      "caption_block_id": "C003"
+    },
+    {
+      "id": "F011",
+      "page": 21,
+      "caption_id": "S2.F11",
+      "source_html_id": "S2.F11",
+      "image_path": "assets/F011.png",
+      "bbox": [
+        56,
+        72,
+        298,
+        237
+      ],
+      "placement_hint": "near mechanism discussion",
+      "alt_text": "修补背景侵占长椅：共同错误",
+      "crop_status": "PDF page and crop visually inspected; necessary commented excerpt, not blanket reuse permission",
+      "caption_block_id": "C006"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T002",
+      "page": 8,
+      "caption_id": "S4.T2",
+      "source_html_id": "S4.T2",
+      "image_path": "assets/T002.png",
+      "bbox": [
+        56,
+        71,
+        298,
+        238
+      ],
+      "placement_hint": "near mechanism discussion",
+      "alt_text": "模块消融：几何、碰撞、稳定分开",
+      "crop_status": "PDF page and crop visually inspected; necessary commented excerpt, not blanket reuse permission",
+      "caption_block_id": "C004"
+    },
+    {
+      "id": "T006",
+      "page": 16,
+      "caption_id": "S2.T2",
+      "source_html_id": "S2.T2",
+      "image_path": "assets/T006.png",
+      "bbox": [
+        56,
+        325,
+        298,
+        513
+      ],
+      "placement_hint": "near mechanism discussion",
+      "alt_text": "逐场输赢：均值没有回答普遍性",
+      "crop_status": "PDF page and crop visually inspected; necessary commented excerpt, not blanket reuse permission",
+      "caption_block_id": "C005"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "equation_number": 7,
+      "latex": "C_{ij}(p)=\\prod_{k=i}^{j-1}\\bigl(1-B_k(p)\\bigr)=1.",
+      "original_latex": "C_{ij}(p)=\\prod_{k=i}^{j-1}\\bigl(1-B_{k}(p)\\bigr)=1.",
+      "source_html_id": "S3.E7",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 11
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "equation_number": 8,
+      "latex": "\\widetilde X_{b,i}=X_{b,i}+\\delta X_{b,i}.",
+      "original_latex": "\\widetilde{X}_{b,i}=X_{b,i}+\\delta X_{b,i},",
+      "source_html_id": "S3.E8",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 12
+    },
+    {
+      "id": "E003",
+      "page": 5,
+      "pages": [
+        5
+      ],
+      "equation_number": 9,
+      "latex": "\\bar p_j\\sim H_j\\bar p,\\qquad H_j=K_jR_j^\\top K^{-1}.",
+      "original_latex": "\\bar{p}_{j}\\sim H_{j}\\bar{p},\\qquad H_{j}=K_{j}R_{j}^{\\top}K^{-1}.",
+      "source_html_id": "S3.E9",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 16
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 1,
+      "latex": "Q_i^{(0)}(p)=\\begin{cases}P_i(p),&p\\in S_i,\\\\Q_{i+1}(p),&p\\notin S_i.\\end{cases}",
+      "original_latex": "Q_{i}^{(0)}(p)=\\begin{cases}P_{i}(p),&p\\in S_{i},\\\\\nQ_{i+1}(p),&p\\notin S_{i},\\end{cases}",
+      "source_html_id": "S3.E1",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 19
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 2,
+      "latex": "\\widehat Q_i^{(t+1)}(\\Delta)=\\mathcal R_\\theta\\!\\left(Q_i^{(t)},\\,\\Phi_i+r_i\\odot\\Delta\\right).",
+      "original_latex": "\\widehat{Q}_{i}^{(t+1)}(\\Delta)=\\mathcal{R}_{\\theta}\\!\\left(Q_{i}^{(t)},\\Phi_{i}+r_{i}\\odot\\Delta\\right).",
+      "source_html_id": "S3.E2",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 20
+    },
+    {
+      "id": "E006",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 3,
+      "latex": "\\begin{aligned}\\mathcal L_{\\rm rel}&=\\sum_{j\\in\\mathcal J_i}\\frac{1}{|\\mathcal J_i||E_j|}\\\\&\\quad\\cdot\\sum_{(p,q)\\in E_j}\\rho_\\beta\\!\\left(\\log\\frac{\\widehat D_\\Delta(p)d_j(q)}{\\widehat D_\\Delta(q)d_j(p)}\\right).\\end{aligned}",
+      "original_latex": "\\mathcal{L}_{\\mathrm{rel}}=\\sum_{j\\in\\mathcal{J}_{i}}\\frac{1}{|\\mathcal{J}_{i}||E_{j}|}\\sum_{(p,q)\\in E_{j}}\\rho_{\\beta}\\!\\left(\\log\\frac{\\widehat{D}_{\\Delta}(p)\\,d_{j}(q)}{\\widehat{D}_{\\Delta}(q)\\,d_{j}(p)}\\right),",
+      "source_html_id": "S3.E3",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 21
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 4,
+      "latex": "\\begin{aligned}\\min_\\Delta\\quad&\\mathcal L_{\\rm rel}+\\lambda_{\\rm obj}\\mathcal L_{\\rm obj}\\\\&+\\lambda_{\\rm ctx}\\mathcal L_{\\rm ctx}+\\lambda_f\\operatorname{mean}(\\Delta^2),\\\\\\text{s.t.}\\quad&\\operatorname{RMS}(\\Delta)\\leq\\epsilon_f.\\end{aligned}",
+      "original_latex": "\\min_{\\Delta}\\mathcal{L}_{\\mathrm{rel}}+\\lambda_{\\mathrm{obj}}\\mathcal{L}_{\\mathrm{obj}}+\\lambda_{\\mathrm{ctx}}\\mathcal{L}_{\\mathrm{ctx}}+\\lambda_{f}\\operatorname{mean}(\\Delta^{2}),\\qquad\\operatorname{RMS}(\\Delta)\\leq\\epsilon_{f}.",
+      "source_html_id": "S3.E4",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 22
+    },
+    {
+      "id": "E008",
+      "page": 21,
+      "pages": [
+        21
+      ],
+      "equation_number": 10,
+      "latex": "\\mathcal L_{\\rm obj}=\\frac{1}{|\\mathcal J_i|}\\sum_{j\\in\\mathcal J_i}\\left(\\frac{1}{|\\Omega_j|}\\sum_{p\\in\\Omega_j}e_\\Delta(p)\\right)^2.",
+      "original_latex": "\\mathcal{L}_{\\mathrm{obj}}=\\frac{1}{|\\mathcal{J}_{i}|}\\sum_{j\\in\\mathcal{J}_{i}}\\left(\\frac{1}{|\\Omega_{j}|}\\sum_{p\\in\\Omega_{j}}e_{\\Delta}(p)\\right)^{2},",
+      "source_html_id": "S5.EGx1",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 23
+    },
+    {
+      "id": "E009",
+      "page": 21,
+      "pages": [
+        21
+      ],
+      "equation_number": 11,
+      "latex": "\\mathcal L_{\\rm ctx}=\\frac{1}{|C_i|}\\sum_{p\\in C_i}e_\\Delta(p)^2.",
+      "original_latex": "\\mathcal{L}_{\\mathrm{ctx}}=\\frac{1}{|C_{i}|}\\sum_{p\\in C_{i}}e_{\\Delta}(p)^{2}.",
+      "source_html_id": "S5.EGx1",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 24
+    },
+    {
+      "id": "E010",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 5,
+      "latex": "z_\\tau=(1-\\tau)z_{\\rm obs}+\\sigma_\\tau\\epsilon,\\qquad \\epsilon\\sim\\mathcal N(0,I).",
+      "original_latex": "z_{\\tau}=(1-\\tau)z_{\\mathrm{obs}}+\\sigma_{\\tau}\\epsilon,\\qquad\\epsilon\\sim\\mathcal{N}(0,I),",
+      "source_html_id": "S3.E5",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 27
+    },
+    {
+      "id": "E011",
+      "page": 4,
+      "pages": [
+        4
+      ],
+      "equation_number": 6,
+      "latex": "\\begin{aligned}\\mathcal A_t(z)={}&z+\\lambda_o(t)m_o\\odot(z_{\\rm obs}-z)\\\\&+\\lambda_e(t)m_e\\odot(z_\\emptyset-z).\\end{aligned}",
+      "original_latex": "\\mathcal{A}_{t}(z)={} z+\\lambda_{o}(t)m_{o}\\odot(z_{\\mathrm{obs}}-z)+\\lambda_{e}(t)m_{e}\\odot(z_{\\emptyset}-z),",
+      "source_html_id": "S3.E6",
+      "type": "equation",
+      "confidence": "high",
+      "image_path": null,
+      "bbox": null,
+      "transcription_basis": "official MathML alttext plus visually inspected PDF; complete summands preserved; line breaks only",
+      "order": 28
+    }
+  ],
+  "glossary": [
+    {
+      "term": "image layer / 图层",
+      "translation": "固定视点下逐次去物并修补的RGB。解决共享区域被独立编码后不一致的根因；用于持久组/路由而不是新增测量。去掉层耦合仍能预测但对齐后局部会错位；修补改变未mask像素最危险。",
+      "note": "independent teaching explanation"
+    },
+    {
+      "term": "relative depth / 相对深度",
+      "translation": "同物体两点深度之比，去掉全局scale；在loss中传内部形状。删它SSR少了物体结构参考；错误prior或两点属于不同实例时会把错比例刻进点图。",
+      "note": "independent teaching explanation"
+    },
+    {
+      "term": "test-time feature optimization",
+      "translation": "冻结权重，只改图像条件特征。把几何目标传进学习过的更新算子；删它是单向引导。若条件偏离训练分布或锚定弱会漂移。",
+      "note": "independent teaching explanation"
+    },
+    {
+      "term": "TRIC / cyclic token routing",
+      "translation": "把未变patch的token暂借到另一层attention上下文，再把更新还给原层。避免加长attention序列；删它只剩后验scale对齐，局部非刚性误差仍在；mask或patch跨边界会混错表面。",
+      "note": "independent teaching explanation"
+    },
+    {
+      "term": "exclusion guidance / 排除引导",
+      "translation": "把可靠context背后整格判为不可占据，再拉向空占据编码；不是所有不可见区。去掉可能穿背景，误判会删除真隐藏部件。",
+      "note": "independent teaching explanation"
+    },
+    {
+      "term": "GT-ICP",
+      "translation": "用真值把整个场景作similarity对齐，仅用于几何评分。它缓解整体坐标差但不能修物体相对错位；少了它更暴露native定位误差，不能把对齐后的CD当传感器原始尺度精度。",
+      "note": "independent teaching explanation"
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "date": "2026-12-15",
+  "processed_at": "2026-12-15T23:45:20.474563+08:00",
+  "workflow": {
+    "effort": "balanced/lite",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary_synthesis",
+    "review_status": "no completed independent idea outcome/novelty review",
+    "gpu_started": false,
+    "pilots": "all unrun",
+    "deviations": "Source research and analytical lenses synthesized; no accepted novelty or invented pilot outcome."
+  },
+  "retrieval": {
+    "priority": "Zotero/local first, official arXiv metadata/full HTML; deep PDF only",
+    "orientation": {
+      "zotero_database": "C:\\Users\\华硕\\Zotero\\zotero.sqlite",
+      "zotero_matches": [
+        [
+          341,
+          "title",
+          "A comprehensive survey of research towards AI-enabled unmanned aerial systems in pre-, active-, and post-wildfire management"
+        ],
+        [
+          922,
+          "title",
+          "Amodal Completion and Size Constancy in Natural Scenes"
+        ],
+        [
+          923,
+          "title",
+          "Amodal Instance Segmentation"
+        ],
+        [
+          924,
+          "title",
+          "Semantic Amodal Segmentation"
+        ],
+        [
+          925,
+          "title",
+          "Amodal Instance Segmentation With KINS Dataset"
+        ],
+        [
+          925,
+          "url",
+          "https://openaccess.thecvf.com/content_CVPR_2019/html/Qi_Amodal_Instance_Segmentation_With_KINS_Dataset_CVPR_2019_paper.html"
+        ],
+        [
+          927,
+          "title",
+          "Amodal Panoptic Segmentation"
+        ],
+        [
+          927,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2022/html/Mohan_Amodal_Panoptic_Segmentation_CVPR_2022_paper.html"
+        ],
+        [
+          929,
+          "title",
+          "Coarse-to-Fine Amodal Segmentation with Shape Prior"
+        ],
+        [
+          929,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2023/html/Gao_Coarse-to-Fine_Amodal_Segmentation_with_Shape_Prior_ICCV_2023_paper.html"
+        ],
+        [
+          932,
+          "title",
+          "Amodal Ground Truth and Completion in the Wild"
+        ],
+        [
+          932,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2024/html/Zhan_Amodal_Ground_Truth_and_Completion_in_the_Wild_CVPR_2024_paper.html"
+        ],
+        [
+          933,
+          "title",
+          "Towards Efficient Foundation Model for Zero-shot Amodal Segmentation"
+        ],
+        [
+          933,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Towards_Efficient_Foundation_Model_for_Zero-shot_Amodal_Segmentation_CVPR_2025_paper.html"
+        ],
+        [
+          934,
+          "title",
+          "Using Diffusion Priors for Video Amodal Segmentation"
+        ],
+        [
+          934,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Using_Diffusion_Priors_for_Video_Amodal_Segmentation_CVPR_2025_paper.html"
+        ],
+        [
+          901,
+          "title",
+          "Open-World Amodal Appearance Completion"
+        ],
+        [
+          901,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Ao_Open-World_Amodal_Appearance_Completion_CVPR_2025_paper.html"
+        ],
+        [
+          935,
+          "title",
+          "TACO: Taming Diffusion for in-the-wild Video Amodal Completion"
+        ],
+        [
+          935,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2025/html/Lu_TACO_Taming_Diffusion_for_in-the-wild_Video_Amodal_Completion_ICCV_2025_paper.html"
+        ],
+        [
+          936,
+          "title",
+          "PHAC: Promptable Human Amodal Completion"
+        ],
+        [
+          936,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Noh_PHAC_Promptable_Human_Amodal_Completion_CVPR_2026_paper.pdf"
+        ],
+        [
+          937,
+          "title",
+          "Image Guides Images: Consistent Video Amodal Completion with Rectified In-Context Exemplar Guidance"
+        ],
+        [
+          937,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Kong_Image_Guides_Images_Consistent_Video_Amodal_Completion_with_Rectified_In-Context_CVPR_2026_paper.pdf"
+        ],
+        [
+          967,
+          "title",
+          "Amodal Completion via Progressive Mixed Context Diffusion"
+        ],
+        [
+          1003,
+          "title",
+          "Integrating Multimodal Large Language Model Knowledge into Amodal Completion"
+        ],
+        [
+          1007,
+          "title",
+          "pix2gestalt: Amodal Segmentation by Synthesizing Wholes"
+        ],
+        [
+          1034,
+          "title",
+          "NOVA3R: Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction"
+        ],
+        [
+          1035,
+          "title",
+          "Chen et al. - 2026 - NOVA3R Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction.pdf"
+        ],
+        [
+          1361,
+          "title",
+          "MUVA: A New Large-Scale Benchmark for Multi-view Amodal Instance Segmentation in the Shopping Scenario"
+        ],
+        [
+          1363,
+          "title",
+          "Amodal Depth Anything: Amodal Depth Estimation in the Wild"
+        ],
+        [
+          1363,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2025/html/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.html"
+        ],
+        [
+          1364,
+          "title",
+          "Li et al. - 2025 - Amodal Depth Anything.pdf"
+        ],
+        [
+          1364,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.pdf"
+        ],
+        [
+          1374,
+          "title",
+          "OccJEPA: Occlusion as Masking for Amodal Video Segmentation"
+        ],
+        [
+          1376,
+          "title",
+          "RelaxFlow: Text-Driven Amodal 3D Generation"
+        ],
+        [
+          1402,
+          "title",
+          "Repurposing Stable Diffusion Attention for Training-Free Unsupervised Interactive Segmentation"
+        ],
+        [
+          1402,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Karmann_Repurposing_Stable_Diffusion_Attention_for_Training-Free_Unsupervised_Interactive_Segmentation_CVPR_2025_paper.html"
+        ],
+        [
+          1565,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/papers/Karmann_Repurposing_Stable_Diffusion_Attention_for_Training-Free_Unsupervised_Interactive_Segmentation_CVPR_2025_paper.pdf"
+        ],
+        [
+          1645,
+          "title",
+          "Improving Diffusion Inverse Problem Solving with Decoupled Noise Annealing"
+        ],
+        [
+          1666,
+          "title",
+          "Diffusion Posterior Sampling for General Noisy Inverse Problems"
+        ],
+        [
+          1681,
+          "title",
+          "Tuning-Free Amodal Segmentation via the Occlusion-Free Bias of Inpainting Models"
+        ],
+        [
+          1797,
+          "title",
+          "Amodal3R: Amodal 3D Reconstruction from Occluded 2D Images"
+        ],
+        [
+          1808,
+          "title",
+          "Active 3D Shape Reconstruction from Vision and Touch"
+        ],
+        [
+          1818,
+          "title",
+          "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair"
+        ],
+        [
+          1820,
+          "title",
+          "HoloPart: Generative 3D Part Amodal Segmentation"
+        ]
+      ],
+      "local_libraries": {
+        "papers": [],
+        "literature": []
+      },
+      "warning": "Standard papers/literature libraries contributed no topic PDFs; Zotero metadata searched read-only.",
+      "connector": "no Zotero connector tools exposed; local metadata fallback"
+    },
+    "web_tool": "web.run returned empty payload; saved official HTTPS snapshots used, no invented citation IDs",
+    "dedup_key": "canonical arXiv ID and normalized titles",
+    "search_snapshots": [
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\search-amodal-3D.html",
+        "sha256": "acfeb4c628660b1b2fb38c8068dbd0a350075a20ee099ff30d5d882f5bb7a4b9"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\search-missing-not-at-random-diffusion.html",
+        "sha256": "18646f4291fac27d942c2be1c4d929105efc12a1f0b3a0219f5fdfa279cdd240"
+      }
+    ]
+  },
+  "evidence": "research/evidence/2026-12-15/primary-sources.json",
+  "retrieved_candidates": [
+    {
+      "id": "2612.07983",
+      "citation": {
+        "citation_title": [
+          "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction"
+        ],
+        "citation_author": [
+          "Kim, Jaehyeok",
+          "Xu, Dan"
+        ],
+        "citation_date": [
+          "2026/12/04"
+        ],
+        "citation_online_date": [
+          "2026/12/04"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2612.07983"
+        ],
+        "citation_arxiv_id": [
+          "2612.07983"
+        ],
+        "citation_abstract": [
+          "Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from pretrained 3D object generation and monocular geometry estimation models. Reciprocal Geometry Guidance (RGG) uses object-relative depth to optimize the image features of a frozen scene refiner, and the refined geometry guides object regeneration in its scene context. Token Routing for Image-Layer Coupling (TRIC) reduces geometric disagreement across same-view images with different occlusion configurations. It routes corresponding tokens within a frozen encoder according to surface persistence, followed by one scalar alignment per image. Homography-based Rectification with adaptive framing aligns scene crops with the pixel-aligned generator's object-centered camera and accommodates observed geometry within its generation volume. On 80 3D-FRONT scenes, ReGIC improves geometric accuracy and achieves 97.31% source-view IoU and 84.48% stability. Across three AI-generated scenes and two captured SPIn-NeRF scenes, ReGIC also achieves the highest mean source-view IoU and physical stability among the seven methods evaluated on each set."
+        ]
+      },
+      "history": "Submission history From: Jaehyeok Kim [ view email ] [v1] Fri, 4 Dec 2026 18:59:52 UTC (48,414 KB)",
+      "html_url": "https://arxiv.org/html/2612.07983v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2609.35539",
+      "citation": {
+        "citation_title": [
+          "Learning to Reason with Persistent Object States for Video Instance Segmentation"
+        ],
+        "citation_author": [
+          "Xu, Yongxue",
+          "Yang, Boxue",
+          "Liu, Ziqian",
+          "Zhang, Shaoqiu",
+          "Qian, Rui",
+          "Chen, Haopeng"
+        ],
+        "citation_date": [
+          "2026/09/28"
+        ],
+        "citation_online_date": [
+          "2026/09/28"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2609.35539"
+        ],
+        "citation_arxiv_id": [
+          "2609.35539"
+        ],
+        "citation_abstract": [
+          "Video segmentation models maintain object identities by carrying instance information across frames. Under prolonged occlusion, reappearance, or interactions between similar instances, however, an unreliable update can overwrite a valid history and cause persistent identity drift. We introduce POSReasoner, a trainable, plug-and-play framework that explicitly decides when an observation should change an object's state. Each persistent state records identity, confidence, and absence history. A sparse state-observation graph supports Propose-Verify reasoning: provisional associations are revisited using object history, predicted presence, and competition among identities. The verified decisions determine whether to retain, update, reactivate, or suppress each state, while a learned gate controls the evidence written back to memory. Only verified transitions update the persistent state used in subsequent frames. POSReasoner uses standard video annotations and keeps the base model frozen, enabling integration with diverse VOS and VIS architectures. Experiments across long-term VOS and VIS benchmarks show consistent improvements over strong baselines, with the largest gains under occlusion and object reappearance."
+        ]
+      },
+      "history": "Submission history From: Boxue Yang [ view email ] [v1] Mon, 28 Sep 2026 16:19:41 UTC (7,308 KB)",
+      "html_url": "https://arxiv.org/html/2609.35539v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2605.25439",
+      "citation": {
+        "citation_title": [
+          "Missing Pattern Recognized Diffusion Imputation Model for Missing Not At Random"
+        ],
+        "citation_author": [
+          "Sim, Gyuwon",
+          "Lee, Sumin",
+          "Bae, Heesun",
+          "Na, Byeonghu",
+          "Kwon, Doyun",
+          "Hwang, Ju-Hee",
+          "Lim, Jae-Young",
+          "Moon, Il-Chul"
+        ],
+        "citation_date": [
+          "2026/05/25"
+        ],
+        "citation_online_date": [
+          "2026/05/25"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2605.25439"
+        ],
+        "citation_arxiv_id": [
+          "2605.25439"
+        ],
+        "citation_abstract": [
+          "Missing data frequently arises across diverse domains, including time-series and image domains. In the real world, missing occurrences often depend on the unobservable values themselves, which are referred to as Missing Not at Random (MNAR). In this work, we introduce the Missing Pattern Recognized Diffusion Imputation Model (PRDIM), a novel framework that explicitly captures the missing pattern and precisely imputes unobserved values. PRDIM iteratively maximizes the likelihood of the joint distribution for observed values and missing mask under an Expectation-Maximization (EM) algorithm. In this sense, we first employ a pattern recognizer, which approximates the underlying missing pattern and provides guidance during every inference toward more plausible imputations with respect to the missing information. Through extensive experiments, we demonstrate that PRDIM consistently achieves strong imputation performance under MNAR settings across multiple data modalities."
+        ]
+      },
+      "history": "Submission history From: Gyuwon Sim [ view email ] [v1] Mon, 25 May 2026 05:29:59 UTC (8,420 KB)",
+      "html_url": "https://arxiv.org/html/2605.25439v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2611.24207",
+      "citation": {
+        "citation_title": [
+          "TapTacTouch: Shape Completion from Sparse Tactile Contacts with Geometric Priors"
+        ],
+        "citation_author": [
+          "Shin, Yoobin",
+          "Lee, Jaeyoung",
+          "Kang, Jieun",
+          "Song, Hyun",
+          "Kim, Woojin",
+          "Choi, Andrew Jaeyong"
+        ],
+        "citation_date": [
+          "2026/11/18"
+        ],
+        "citation_online_date": [
+          "2026/11/18"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2611.24207"
+        ],
+        "citation_arxiv_id": [
+          "2611.24207"
+        ],
+        "citation_abstract": [
+          "3D object reconstruction is essential for robotic perception and manipulation, yet conventional approaches predominantly rely on visual observations that can be limited by occlusion or unavailable in visually constrained environments. In this work, we propose a vision-free, training-free, and category-agnostic framework for reconstructing 3D object meshes from sparse tactile contacts without relying on pretrained shape models. A 6-DoF robotic arm equipped with a 20-DoF multi-finger robotic hand collects tactile observations using 3x3 pressure sensor arrays mounted on the finger pads. The acquired tactile measurements are transformed into 3D contact constraints through robot kinematics and integrated into a multi-scale Gaussian Process Implicit Surface (GPIS). To address sparse and incomplete surface observations, the proposed method incorporates contact confidence weighting, weak pseudo-surface constraints, and an observation-driven geometric prior to preserve local surface geometry and provide structural guidance in unobserved regions. Real-world experiments on six objects achieve a Chamfer Distance (CD) of 1.610, an Earth Mover's Distance (EMD) of 7.738, and an F-Score of 95.00, with reconstruction completed in an average of 49.99 s per object. These results demonstrate that sparse tactile sensing can provide sufficient geometric information for continuous 3D object reconstruction without visual or semantic information."
+        ]
+      },
+      "history": "Submission history From: Andrew Jaeyong Choi [ view email ] [v1] Wed, 18 Nov 2026 10:42:58 UTC (7,381 KB)",
+      "html_url": "https://arxiv.org/html/2611.24207v1",
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+      "id": "2608.30096",
+      "citation": {
+        "citation_title": [
+          "Multifidelity Computer Model Emulation Via Diffusion Model Steering and Targeted Maximum Likelihood"
+        ],
+        "citation_author": [
+          "Mun, Jongmin"
+        ],
+        "citation_date": [
+          "2026/08/31"
+        ],
+        "citation_online_date": [
+          "2026/08/31"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2608.30096"
+        ],
+        "citation_arxiv_id": [
+          "2608.30096"
+        ],
+        "citation_abstract": [
+          "We develop a multifidelity method for fusing low-resolution simulations with computationally expensive high-resolution simulations, which are run infrequently and are therefore prone to bias. We formulate this fusion as a constrained optimization under missing-not-at-random (MNAR) selection bias. This formulation searches for the exponentially tilted high-resolution distribution that minimizes KL divergence from the biased baseline, subject to moment constraints derived from low-resolution simulations. This optimization requires first estimating the biased baseline conditional density $f$ as a nuisance parameter. We estimate $f$ using a score-based diffusion model. To eliminate the generative model's regularization bias that harms the downstream task, we apply targeted maximum likelihood estimation (TMLE). TMLE debiases $\\hat{f}$ via a targeted exponential tilting, rendering the target parameters insensitive to first-order nuisance estimation errors. To execute this computationally, we adapt generative model steering, a technique originally developed for human-preference alignment. Using Feynman-Kac steering with a reward function based on our formulation, we simultaneously execute the exponential tilts for MNAR and TMLE at inference time, avoiding expensive retraining costs. Code available [here](https://github.com/Jong-Min-Moon/multifidel_emul_by_FK)."
+        ]
+      },
+      "history": "Submission history From: Jongmin Mun [ view email ] [v1] Mon, 31 Aug 2026 00:00:41 UTC (34 KB)",
+      "html_url": "https://arxiv.org/html/2608.30096v1",
+      "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "2610.23508",
+      "citation": {
+        "citation_title": [
+          "Adaptive conformal prediction on the Grassmannian"
+        ],
+        "citation_author": [
+          "Loukrezis, Dimitrios",
+          "Grey, Zachary J.",
+          "Giovanis, Dimitris G."
+        ],
+        "citation_date": [
+          "2026/10/16"
+        ],
+        "citation_online_date": [
+          "2026/10/16"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2610.23508"
+        ],
+        "citation_arxiv_id": [
+          "2610.23508"
+        ],
+        "citation_abstract": [
+          "We introduce a conformal prediction framework for regression with Grassmann-valued responses. The proposed method constructs prediction regions in the form of metric balls directly on the Grassmann manifold, using basis-invariant geometric distances as non-conformity measures and scaling the corresponding non-conformity scores through a learned prediction difficulty estimator. This yields locally adaptive, input-dependent prediction regions that respect the underlying manifold geometry, while retaining the finite-sample marginal coverage guarantee of split conformal prediction under exchangeability. We evaluate several Grassmannian distance metrics and compare their prediction-region efficiency on synthetic benchmarks and an airfoil inverse shape-design problem. The results highlight the advantages of geometry-aware non-conformity scores, while local adaptation improves empirical coverage uniformity across prediction difficulty levels and, in strongly heteroscedastic settings, can substantially reduce prediction-region size while maintaining the target coverage."
+        ]
+      },
+      "history": "Submission history From: Dimitrios Loukrezis [ view email ] [v1] Fri, 16 Oct 2026 14:18:06 UTC (1,566 KB)",
+      "html_url": "https://arxiv.org/html/2610.23508v1",
+      "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+    }
+  ],
+  "candidates": [
+    {
+      "paper": "arxiv:2612.07983",
+      "dedup_key": "arxiv:2612.07983:1",
+      "title": "相对深度prior何时有权改写可见点图",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.07983",
+      "dedup_key": "arxiv:2612.07983:2",
+      "title": "修补背景从辅助信息变成删真部件的阈值",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2612.07983",
+      "dedup_key": "arxiv:2612.07983:3",
+      "title": "能主动索取证据的来源占据图",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.35539",
+      "dedup_key": "arxiv:2609.35539:1",
+      "title": "身份对了是否仍能融合旧几何",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.35539",
+      "dedup_key": "arxiv:2609.35539:2",
+      "title": "污染记忆后的可恢复性",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2609.35539",
+      "dedup_key": "arxiv:2609.35539:3",
+      "title": "实测记忆加K个隐藏形状分支",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.25439",
+      "dedup_key": "arxiv:2605.25439:1",
+      "title": "相同可见率下替换遮挡成因",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.25439",
+      "dedup_key": "arxiv:2605.25439:2",
+      "title": "随机显露打破EM自证",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2605.25439",
+      "dedup_key": "arxiv:2605.25439:3",
+      "title": "visibility条件的K假设占据",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.24207",
+      "dedup_key": "arxiv:2611.24207:1",
+      "title": "截面一致也可能拓扑不同",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.24207",
+      "dedup_key": "arxiv:2611.24207:2",
+      "title": "移除GT辅助触点投影",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2611.24207",
+      "dedup_key": "arxiv:2611.24207:3",
+      "title": "可撤销视觉prior加真实触觉残差",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2608.30096",
+      "dedup_key": "arxiv:2608.30096:1",
+      "title": "同矩并不代表同隐藏拓扑",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2608.30096",
+      "dedup_key": "arxiv:2608.30096:2",
+      "title": "错误矩与ESS坍缩阈值",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2608.30096",
+      "dedup_key": "arxiv:2608.30096:3",
+      "title": "可见约束下的总体候选审计",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2610.23508",
+      "dedup_key": "arxiv:2610.23508:1",
+      "title": "换基不变不等于物理状态不变",
+      "kind": "隐含前提检验",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2610.23508",
+      "dedup_key": "arxiv:2610.23508:2",
+      "title": "MNAR换域和过滤后覆盖",
+      "kind": "反事实/失败诊断",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    },
+    {
+      "paper": "arxiv:2610.23508",
+      "dedup_key": "arxiv:2610.23508:3",
+      "title": "联合几何状态到hidden-surface校准",
+      "kind": "amodal/三维连接",
+      "generator": "primary_synthesis",
+      "status": "unrun; novelty unconfirmed"
+    }
+  ],
+  "candidate_count": 18,
+  "selected_count": 18,
+  "objective_gate": "unvalidated research proposals; no GPU pilots or accepted contribution"
+}

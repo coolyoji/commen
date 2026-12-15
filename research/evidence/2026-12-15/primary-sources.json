@@ -1,0 +1,408 @@
+{
+  "date": "2026-12-15",
+  "dedup_key": "canonical arXiv ID; versions merged",
+  "entries": [
+    {
+      "id": "arxiv:2612.07983",
+      "first_public_date": "2026-12-04",
+      "version": "v1",
+      "metadata": {
+        "id": "2612.07983",
+        "citation": {
+          "citation_title": [
+            "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction"
+          ],
+          "citation_author": [
+            "Kim, Jaehyeok",
+            "Xu, Dan"
+          ],
+          "citation_date": [
+            "2026/12/04"
+          ],
+          "citation_online_date": [
+            "2026/12/04"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2612.07983"
+          ],
+          "citation_arxiv_id": [
+            "2612.07983"
+          ],
+          "citation_abstract": [
+            "Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from pretrained 3D object generation and monocular geometry estimation models. Reciprocal Geometry Guidance (RGG) uses object-relative depth to optimize the image features of a frozen scene refiner, and the refined geometry guides object regeneration in its scene context. Token Routing for Image-Layer Coupling (TRIC) reduces geometric disagreement across same-view images with different occlusion configurations. It routes corresponding tokens within a frozen encoder according to surface persistence, followed by one scalar alignment per image. Homography-based Rectification with adaptive framing aligns scene crops with the pixel-aligned generator's object-centered camera and accommodates observed geometry within its generation volume. On 80 3D-FRONT scenes, ReGIC improves geometric accuracy and achieves 97.31% source-view IoU and 84.48% stability. Across three AI-generated scenes and two captured SPIn-NeRF scenes, ReGIC also achieves the highest mean source-view IoU and physical stability among the seven methods evaluated on each set."
+          ]
+        },
+        "history": "Submission history From: Jaehyeok Kim [ view email ] [v1] Fri, 4 Dec 2026 18:59:52 UTC (48,414 KB)",
+        "html_url": "https://arxiv.org/html/2612.07983v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.07983",
+        "https://arxiv.org/html/2612.07983v1",
+        "https://stevejaehyeok.github.io/ReGIC_page/",
+        "https://github.com/stevejaehyeok/ReGIC"
+      ],
+      "evidence_boundary": "作者80合成场景与5个真实感输入场景，后者只有2个实拍且无完整几何GT；自定义3图为AI生成。原始权重与GPU实验未复现，迁移均为研究假设。",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2612.07983-abs.html",
+          "sha256": "2c19d566f7ca6cb062c928f50f67722eca4e150c04a83e3c4e25a6de664fd5c6"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2612.07983.html",
+          "sha256": "5e070523875345dfbaf6e49c182fbb3bf493c267bd63076bccc6a0f1efbd56d8"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2612.07983-metadata.json",
+          "sha256": "c66482003a459073a41156e0d4209afc67f5c608220a2821adefaccd19bfd7c7"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2612.07983-extracted.json",
+          "sha256": "c0e6b97564fc3eb8b241a82b52f5d48cea612a37f11b03623d7238c4785a12c6"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2612.07983.txt",
+          "sha256": "c7110d8170a3990eb3f045ea0a7e5d9882024949b6fe90a7817a19e04658dbf8"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2609.35539",
+      "first_public_date": "2026-09-28",
+      "version": "v1",
+      "metadata": {
+        "id": "2609.35539",
+        "citation": {
+          "citation_title": [
+            "Learning to Reason with Persistent Object States for Video Instance Segmentation"
+          ],
+          "citation_author": [
+            "Xu, Yongxue",
+            "Yang, Boxue",
+            "Liu, Ziqian",
+            "Zhang, Shaoqiu",
+            "Qian, Rui",
+            "Chen, Haopeng"
+          ],
+          "citation_date": [
+            "2026/09/28"
+          ],
+          "citation_online_date": [
+            "2026/09/28"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2609.35539"
+          ],
+          "citation_arxiv_id": [
+            "2609.35539"
+          ],
+          "citation_abstract": [
+            "Video segmentation models maintain object identities by carrying instance information across frames. Under prolonged occlusion, reappearance, or interactions between similar instances, however, an unreliable update can overwrite a valid history and cause persistent identity drift. We introduce POSReasoner, a trainable, plug-and-play framework that explicitly decides when an observation should change an object's state. Each persistent state records identity, confidence, and absence history. A sparse state-observation graph supports Propose-Verify reasoning: provisional associations are revisited using object history, predicted presence, and competition among identities. The verified decisions determine whether to retain, update, reactivate, or suppress each state, while a learned gate controls the evidence written back to memory. Only verified transitions update the persistent state used in subsequent frames. POSReasoner uses standard video annotations and keeps the base model frozen, enabling integration with diverse VOS and VIS architectures. Experiments across long-term VOS and VIS benchmarks show consistent improvements over strong baselines, with the largest gains under occlusion and object reappearance."
+          ]
+        },
+        "history": "Submission history From: Boxue Yang [ view email ] [v1] Mon, 28 Sep 2026 16:19:41 UTC (7,308 KB)",
+        "html_url": "https://arxiv.org/html/2609.35539v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2609.35539",
+        "https://arxiv.org/html/2609.35539v1"
+      ],
+      "evidence_boundary": "仅源视频实例分割实验，三维迁移未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2609.35539-abs.html",
+          "sha256": "ac78d28cac8ac867d8f7ba79ecd65a0ecfddec184929a23bca196d5e8350442f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2609.35539.html",
+          "sha256": "cd3673d4b10a114685ac9e4f68013a28ee2b81d592868c769f13aabb9bf7111f"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2609.35539-metadata.json",
+          "sha256": "27b7547c623f25ef9cef08c1c93ccd39422f2186e90018c7d7d1e5ef3ad7728b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2609.35539-extracted.json",
+          "sha256": "1e76133b4e49b9fa805ce50e2543f8d7180d93a60e08964abbe639f0739db16e"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2609.35539.txt",
+          "sha256": "172b2cb35a35fd96dbf13cb72388d6f6bde2f05b1fc98f95589359b32b7ffe01"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2605.25439",
+      "first_public_date": "2026-05-25",
+      "version": "v1",
+      "metadata": {
+        "id": "2605.25439",
+        "citation": {
+          "citation_title": [
+            "Missing Pattern Recognized Diffusion Imputation Model for Missing Not At Random"
+          ],
+          "citation_author": [
+            "Sim, Gyuwon",
+            "Lee, Sumin",
+            "Bae, Heesun",
+            "Na, Byeonghu",
+            "Kwon, Doyun",
+            "Hwang, Ju-Hee",
+            "Lim, Jae-Young",
+            "Moon, Il-Chul"
+          ],
+          "citation_date": [
+            "2026/05/25"
+          ],
+          "citation_online_date": [
+            "2026/05/25"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2605.25439"
+          ],
+          "citation_arxiv_id": [
+            "2605.25439"
+          ],
+          "citation_abstract": [
+            "Missing data frequently arises across diverse domains, including time-series and image domains. In the real world, missing occurrences often depend on the unobservable values themselves, which are referred to as Missing Not at Random (MNAR). In this work, we introduce the Missing Pattern Recognized Diffusion Imputation Model (PRDIM), a novel framework that explicitly captures the missing pattern and precisely imputes unobserved values. PRDIM iteratively maximizes the likelihood of the joint distribution for observed values and missing mask under an Expectation-Maximization (EM) algorithm. In this sense, we first employ a pattern recognizer, which approximates the underlying missing pattern and provides guidance during every inference toward more plausible imputations with respect to the missing information. Through extensive experiments, we demonstrate that PRDIM consistently achieves strong imputation performance under MNAR settings across multiple data modalities."
+          ]
+        },
+        "history": "Submission history From: Gyuwon Sim [ view email ] [v1] Mon, 25 May 2026 05:29:59 UTC (8,420 KB)",
+        "html_url": "https://arxiv.org/html/2605.25439v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2605.25439",
+        "https://arxiv.org/html/2605.25439v1"
+      ],
+      "evidence_boundary": "源插补实验，非真实三维遮挡验证",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2605.25439-abs.html",
+          "sha256": "bbf8eee4b754702404d6f59963563a47c6906af87caa6a720debf8c12bddfbf8"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2605.25439.html",
+          "sha256": "9acecda6012cd67f5db847ba52c4560acc8527d6289ffc627e19748c871c040d"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2605.25439-metadata.json",
+          "sha256": "3cca07861ce843a7913a6205890781ef2c3cd56886006962a2d4da6c90550a99"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2605.25439-extracted.json",
+          "sha256": "613642b395c4b8b4a399f516e44d6a3748f1fceb1037b287470a58d0bdf07afa"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2605.25439.txt",
+          "sha256": "74f050fd8e88c48e833cd2201fc731ab63c2670ae2aa98417a6a4f34a653e99f"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.24207",
+      "first_public_date": "2026-11-18",
+      "version": "v1",
+      "metadata": {
+        "id": "2611.24207",
+        "citation": {
+          "citation_title": [
+            "TapTacTouch: Shape Completion from Sparse Tactile Contacts with Geometric Priors"
+          ],
+          "citation_author": [
+            "Shin, Yoobin",
+            "Lee, Jaeyoung",
+            "Kang, Jieun",
+            "Song, Hyun",
+            "Kim, Woojin",
+            "Choi, Andrew Jaeyong"
+          ],
+          "citation_date": [
+            "2026/11/18"
+          ],
+          "citation_online_date": [
+            "2026/11/18"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2611.24207"
+          ],
+          "citation_arxiv_id": [
+            "2611.24207"
+          ],
+          "citation_abstract": [
+            "3D object reconstruction is essential for robotic perception and manipulation, yet conventional approaches predominantly rely on visual observations that can be limited by occlusion or unavailable in visually constrained environments. In this work, we propose a vision-free, training-free, and category-agnostic framework for reconstructing 3D object meshes from sparse tactile contacts without relying on pretrained shape models. A 6-DoF robotic arm equipped with a 20-DoF multi-finger robotic hand collects tactile observations using 3x3 pressure sensor arrays mounted on the finger pads. The acquired tactile measurements are transformed into 3D contact constraints through robot kinematics and integrated into a multi-scale Gaussian Process Implicit Surface (GPIS). To address sparse and incomplete surface observations, the proposed method incorporates contact confidence weighting, weak pseudo-surface constraints, and an observation-driven geometric prior to preserve local surface geometry and provide structural guidance in unobserved regions. Real-world experiments on six objects achieve a Chamfer Distance (CD) of 1.610, an Earth Mover's Distance (EMD) of 7.738, and an F-Score of 95.00, with reconstruction completed in an average of 49.99 s per object. These results demonstrate that sparse tactile sensing can provide sufficient geometric information for continuous 3D object reconstruction without visual or semantic information."
+          ]
+        },
+        "history": "Submission history From: Andrew Jaeyong Choi [ view email ] [v1] Wed, 18 Nov 2026 10:42:58 UTC (7,381 KB)",
+        "html_url": "https://arxiv.org/html/2611.24207v1",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.24207",
+        "https://arxiv.org/html/2611.24207v1"
+      ],
+      "evidence_boundary": "六小型打印物、GT辅助触点，非部署保证",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2611.24207-abs.html",
+          "sha256": "675325bd3145e9923d6e243e690e684493c839e107129c47668d8d8394df3203"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2611.24207.html",
+          "sha256": "50cb626d20fc6a0122e172af6078dc43dd3c8966cb5db40d6079fa259c17ef5a"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2611.24207-metadata.json",
+          "sha256": "e0f9aafd324595bab5fcef73ff033ed8ec8d88601e3d957dca3ec9dd118a5a1a"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2611.24207-extracted.json",
+          "sha256": "081182c7369d24e45ef6aa7759c81d9a6582cdafd2c925082b7110322bd11327"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2611.24207.txt",
+          "sha256": "ea622f4b6fe6a1bda4919e299b2c63e42a2b053a08900f0726f2d93800a2f1f1"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2608.30096",
+      "first_public_date": "2026-08-31",
+      "version": "v1",
+      "metadata": {
+        "id": "2608.30096",
+        "citation": {
+          "citation_title": [
+            "Multifidelity Computer Model Emulation Via Diffusion Model Steering and Targeted Maximum Likelihood"
+          ],
+          "citation_author": [
+            "Mun, Jongmin"
+          ],
+          "citation_date": [
+            "2026/08/31"
+          ],
+          "citation_online_date": [
+            "2026/08/31"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2608.30096"
+          ],
+          "citation_arxiv_id": [
+            "2608.30096"
+          ],
+          "citation_abstract": [
+            "We develop a multifidelity method for fusing low-resolution simulations with computationally expensive high-resolution simulations, which are run infrequently and are therefore prone to bias. We formulate this fusion as a constrained optimization under missing-not-at-random (MNAR) selection bias. This formulation searches for the exponentially tilted high-resolution distribution that minimizes KL divergence from the biased baseline, subject to moment constraints derived from low-resolution simulations. This optimization requires first estimating the biased baseline conditional density $f$ as a nuisance parameter. We estimate $f$ using a score-based diffusion model. To eliminate the generative model's regularization bias that harms the downstream task, we apply targeted maximum likelihood estimation (TMLE). TMLE debiases $\\hat{f}$ via a targeted exponential tilting, rendering the target parameters insensitive to first-order nuisance estimation errors. To execute this computationally, we adapt generative model steering, a technique originally developed for human-preference alignment. Using Feynman-Kac steering with a reward function based on our formulation, we simultaneously execute the exponential tilts for MNAR and TMLE at inference time, avoiding expensive retraining costs. Code available [here](https://github.com/Jong-Min-Moon/multifidel_emul_by_FK)."
+          ]
+        },
+        "history": "Submission history From: Jongmin Mun [ view email ] [v1] Mon, 31 Aug 2026 00:00:41 UTC (34 KB)",
+        "html_url": "https://arxiv.org/html/2608.30096v1",
+        "license": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2608.30096",
+        "https://arxiv.org/html/2608.30096v1"
+      ],
+      "evidence_boundary": "三toy、oracle矩，三维方案未运行",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2608.30096-abs.html",
+          "sha256": "3d7dd70e8d29706039c9a14d5482cd40cfe2b82b5dd535903bbde5b6b81a6b5b"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2608.30096.html",
+          "sha256": "e7d6af72164e24af35abf1cce81735e78374dad6f26c395c4c869499c9173ac9"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2608.30096-metadata.json",
+          "sha256": "b5265629d2517c4d385fc53b9c68be624d41add5f1091d6957ee37147611f6ca"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2608.30096-extracted.json",
+          "sha256": "58244d4d06c04729c408b5416069c7df4b2048e4ed1eb90c740a91be71aec423"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2608.30096.txt",
+          "sha256": "d0e695dfe695d934578004662b93bd5305e5fbc41723845c732c86c855580ae0"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2610.23508",
+      "first_public_date": "2026-10-16",
+      "version": "v1",
+      "metadata": {
+        "id": "2610.23508",
+        "citation": {
+          "citation_title": [
+            "Adaptive conformal prediction on the Grassmannian"
+          ],
+          "citation_author": [
+            "Loukrezis, Dimitrios",
+            "Grey, Zachary J.",
+            "Giovanis, Dimitris G."
+          ],
+          "citation_date": [
+            "2026/10/16"
+          ],
+          "citation_online_date": [
+            "2026/10/16"
+          ],
+          "citation_pdf_url": [
+            "https://arxiv.org/pdf/2610.23508"
+          ],
+          "citation_arxiv_id": [
+            "2610.23508"
+          ],
+          "citation_abstract": [
+            "We introduce a conformal prediction framework for regression with Grassmann-valued responses. The proposed method constructs prediction regions in the form of metric balls directly on the Grassmann manifold, using basis-invariant geometric distances as non-conformity measures and scaling the corresponding non-conformity scores through a learned prediction difficulty estimator. This yields locally adaptive, input-dependent prediction regions that respect the underlying manifold geometry, while retaining the finite-sample marginal coverage guarantee of split conformal prediction under exchangeability. We evaluate several Grassmannian distance metrics and compare their prediction-region efficiency on synthetic benchmarks and an airfoil inverse shape-design problem. The results highlight the advantages of geometry-aware non-conformity scores, while local adaptation improves empirical coverage uniformity across prediction difficulty levels and, in strongly heteroscedastic settings, can substantially reduce prediction-region size while maintaining the target coverage."
+          ]
+        },
+        "history": "Submission history From: Dimitrios Loukrezis [ view email ] [v1] Fri, 16 Oct 2026 14:18:06 UTC (1,566 KB)",
+        "html_url": "https://arxiv.org/html/2610.23508v1",
+        "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2610.23508",
+        "https://arxiv.org/html/2610.23508v1"
+      ],
+      "evidence_boundary": "仅源子空间覆盖；shape band/三维迁移未证",
+      "local_snapshots": [
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2610.23508-abs.html",
+          "sha256": "707002094ca6c87d3fe3bb27350be4236ec6b420412767fd2fcdb4bd4915ec40"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2610.23508.html",
+          "sha256": "a47a28585afa807ad4a0d5dcf87d040e715bdd3b76c66f9a49fc4d3ceea5db2d"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2610.23508-metadata.json",
+          "sha256": "1cf648190675a41ace0a32477f76d18e7485f0ff5919b94ad24fb60d042e9ae0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2610.23508-extracted.json",
+          "sha256": "2ee6e0c32ce528f10514599a171aebb7eb754e5b35c8bea35e861fb9aa11fba0"
+        },
+        {
+          "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\2610.23508.txt",
+          "sha256": "a694ebdbb9f606b4e464bdde741c9a3071487f5efd6a5e038058fbbbca866e49"
+        }
+      ]
+    }
+  ],
+  "code_checks": {
+    "repository": "https://github.com/stevejaehyeok/ReGIC",
+    "revision": "b6dd67cf3a0a2a92f8c7e0066c92844a4245aefe",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "2671d6e27da8fa78ada1de2f4d85d9080499b39b0eef751a7cb23bb530b58685"
+      }
+    ],
+    "executed": false,
+    "status": "Public pinned repository contains README and three promotional images only. Implementation has not been released; README explicitly confirms this. No implementation, weights, dependencies or outputs verified.",
+    "implementation_released": false,
+    "availability_evidence": "README: The code has not yet been released. Please stay tuned for updates."
+  }
+}

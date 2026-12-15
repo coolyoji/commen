@@ -1,3 +1,9 @@
+## 2026-12-15
+
+精读 **ReGIC**（首发2026-12-04）：[研究长文](md/longform/2026-12/regic.md)、[图文双语伴读](html/longform/2026-12/regic-reader.html)。同一把遮挡椅子追踪完整pipeline，11式就地手算、6张必要来源裁剪与1张原创流程图。English paraphrase/中文对应，独立教学另列；非CC BY，不冒充全文翻译。公开仓库实现未发布。
+
+五篇泛读：POSReasoner（2026-09）、PRDIM（2026-05）、TapTacTouch（2026-11）、多保真diffusion/TMLE（2026-08）、Grassmann自适应conformal（2026-10），覆盖视频状态、MNAR、触觉GP、统计校正、流形不确定性五类。[六篇分析与18个未运行idea](md/2026-12-15.md) · [网页](html/2026-12-15.html) · [ARIS](../research/aris/2026-12-15.json)。仅本日批次，不把12月14日算作今天重写。
+
 ## 2026-12-14
 
 精读 **HoloPart**（首发2025-04-10）：[长文](md/longform/2026-12/holopart.md)、[图文双语读本](html/longform/2026-12/holopart-reader.html)。18页导航、逐段原文/中文、7式手算、15图/4表带读。整个资产与部件mask是输入，不能把生成部件当作从遮挡照片恢复的真实内部。

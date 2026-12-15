@@ -1,0 +1,1620 @@
+{
+  "date": "2026-12-15",
+  "effort": "balanced/lite",
+  "order": [
+    "research-lit",
+    "idea-creator"
+  ],
+  "gpu_started": false,
+  "experiment_status": "all unrun",
+  "entries": [
+    {
+      "arxiv": "2612.07983",
+      "role": "deep",
+      "slug": "regic",
+      "version": "v1",
+      "version_date": "2026-12-04",
+      "source_domain": "单图场景几何、组合生成与物理兼容",
+      "method_family": "冻结模型的双向几何约束、持久表面token路由与虚拟相机",
+      "why": "你的完整三维amodal任务既要补隐藏面，又要保留可见证据、物体身份和支撑关系。ReGIC把生成物体与可见场景相互纠正；尤其适合研究错误深度如何把补全拉坏，以及补出来的背景怎样反过来制造假约束。",
+      "sources": [
+        "https://arxiv.org/abs/2612.07983",
+        "https://arxiv.org/html/2612.07983v1",
+        "https://stevejaehyeok.github.io/ReGIC_page/",
+        "https://github.com/stevejaehyeok/ReGIC"
+      ],
+      "sections": [
+        [
+          "问题和实际重要性",
+          "【论文事实，§1/3】输入一张RGB，输出共享相机坐标中的背景表面和各物体的完整mesh。作者关心单视角外观、几何精度与模拟中的姿态保留。为什么轮廓对了椅子仍会倒？第一层是椅腿/地面接触不兼容；第二层是图像投影把深度压掉，独立物体生成先验与单目场景先验又没有共同约束内部比例，刚体位姿/统一scale不能改变腿与座面间的相对结构。这是可观测性与表示/推理路径的共同问题，不只是遮挡比例大。"
+        ],
+        [
+          "相关工作为什么不够",
+          "【作者定位，§2】Pixal3D以单目点图拟合生成物体；CAST、REST3D、3D-RE-GEN强调关系或支撑；SimuScene借诊断模拟修形。本文不同点是生成物体的相对深度先反向修正场景点图，再用点图重生成物体。固定错误点图会把错误当硬证据：第一次错在单目估计，第二次错在用它监督生成。【证据边界】这些为作者分类和本批选定比较，未对全部相关代码独立审计，不能声称首次提出双向约束。"
+        ],
+        [
+          "反向重建作者思考路径",
+          "【解释】若只移位/缩放无法同时消除多个椅腿的穿地，就必须改变物体内部比例或场景几何；若场景点图本身错，就不能只做scene→object单向引导。物体先验有完整形状却没有可信绝对位置，所以取同一物体内部的深度比，而非把其绝对深度照抄回场景。不同去物图层本来共享大块真实像素，但独立编码仍给不同深度，因此在冻结编码器内部同步未变化patch，再做每层单scale。这条动机链是对设计的重建，不是作者心理过程的实证。"
+        ],
+        [
+          "核心直觉",
+          "先把相同视点下未改变的表面看成同一份几何证据，减少图层之间自相矛盾；再让完整物体先验只提供相对结构，让场景保留整体位置和环境。最后重新生成时，可见表面告诉模型哪里应当有表面，可信背景告诉模型哪里应当排除占据。整个过程不增加真实观测，所以稳定、轮廓一致、真实隐藏形状必须分开判断。"
+        ],
+        [
+          "用一把桌下椅子走完整pipeline",
+          "【教学输入，非作者个例】一张室内RGB：椅子的座面和两条前腿可见，后腿被桌子挡住。①实例mask与逐次移除/修补形成同视点图层，修补出的后腿区域是假设不是测量；②TRIC只交换去物mask之外始终未变patch的token，输出各层点图并统一相机光线/scale；③H-Rect把靠画面右侧的椅子转成生成器原生居中相机的等效视图，自适应取景让点云落进生成cube；④先生成椅子prior，渲染其相机深度；⑤从背景向前，用prior内前腿/座面深度比优化MoGe-3 SSR的图像特征，权重冻结，物体整体深度由初始点图锚住、继承背景受保护；⑥将修过的椅子点图编码成干净latent，带表面/排除掩码重采样完整mesh；⑦径向缩放保投影并留1mm背景间隙。若mask把桌腿归给椅子，错误会先进入对应集合，再进入相对深度loss，最终把完整椅子先验与桌腿错误融合。"
+        ],
+        [
+          "公式来源、变量和优化行为",
+          "【事实，式1–11，§3/附录E】Q为点图，Φ为冻结SSR的图像条件，Δ是归一化特征扰动而非网络权重。式3惩罚log(D(p)d(q)/(D(q)d(p)))，源于同一物体内部深度比应接近prior；整体倍乘D不变，故不能定位物体。式4以物体mean log-depth、继承context、特征L2与RMS上界补上漂移约束，这是推理时优化，不是新增训练。式5以scene编码的干净latent在τ=.91处初始化；式6把每次native flow更新后的latent拉向表面/空占据target，target始终未加噪。式7跨越移除边界的任一B=1就阻断持久关系；式8先route注意力输入、再inverse-route更新，并加回原残差；式9仅旋转相机方向而不平移光心，所以不需要未知深度也能建立homography。读本保留原式并逐项手算；不能把latent数值当米。"
+        ],
+        [
+          "问题→实验设计→答案",
+          "【作者实验，表1–4/B/C】问题一：轮廓与三维能否一起提高？80个MIDI预处理3D-FRONT场景，native与shared-layer两组；ReGIC/Pixal3D在两组都用相同layers。表1 ReGIC源IoU97.31%，GT-ICP CD4.57cm、F@5cm74.38%，稳定84.48%。问题二：反向修点图是否独立有用？表B在TRIC固定时，one-way→full，post GT-ICP F65.45→67.15但80场仅35赢/45输；稳定83.54→84.48，12赢/57平/11输；碰撞2.71→.63只由2个改善场景驱动。问题三：一致性是否等于准确性？表3 shared error .0132→.0025，但hidden BG AbsRel .0183→.0192略变坏。问题四：相机处理还是单纯扩大crop？表4 H-Rect把IoU88.57→95.70；frame独用CD6.77→7.13更差，两者合用5.76。没有运行复现。"
+        ],
+        [
+          "真正留下的结论",
+          "【证据支持】在给定图层、mask、冻结基模和物理评测协议下，组合约束改善平均场景兼容性；改相机约定比盲目扩大crop更关键；共同表面的几何一致性可在不增长attention序列下改善。【不支持】97.31%不是隐藏几何准确率；稳定是1秒、位移≤.1m且旋转≤.1rad的协议判定，不是现实物体物性验证。GT-ICP只对CD/F/B-IoU做单场景similarity且固定到仿真终点，不能与native geometry混读。原生3D-RE-GEN完整物理/GT-ICP仅78场，其他80场。"
+        ],
+        [
+          "最脆弱隐含前提和两层失败原因",
+          "①持久patch真未变：mask漏边或修补改了阴影会使本来不同表面交换token；根因是二维未改像素不保证同一三维归属。②物体prior相对结构比场景更可信：罕见折叠椅、透明腿会使prior错；反向优化又把先验错写入测量表示，形成伪标签自强化。③排除背景可信：修补树叶可能侵占原椅子占据；生成背景只是先验，其错误被空域约束放大。④1秒刚体稳定覆盖目标功能：评价忽略真实质量、接触摩擦、长时作用力与实例背面真实性。"
+        ],
+        [
+          "一周最小复现实验",
+          "【计划，未运行】先不用重训：第1–2天固定12个可取得完整mesh与真实遮挡的合成场景、相机和mask；第3天缓存相同layers、相同初始prior/噪声；第4–5天运行one-way/full以及错误prior门控三个配置，固定总SSR前向/反向次数、生成步数、额外成本逐项登记；第6天按遮挡/支撑类型分层，报告可见误差、隐藏surface F、碰撞、稳定和逐场差值；第7天审核失败场景与所有分母。若公开依赖/权重不可取得，降为公式与相机单元检查并明确未复现，不能假称跑通原系统。"
+        ],
+        [
+          "挑战主张的最强反例",
+          "让两张输入投影完全相同：椅子背面一张有隐藏横撑，另一张无横撑，且两者都稳定、mask和可见深度相同。ReGIC可能为两者生成同一个常见prior，所有源视图和短时物理指标都优，却有至少一张实例的隐藏结构错误。再将修补背景放到横撑位置，排除guidance会更坚定地删掉真部件。这同时反驳“几何一致即可真实恢复”和“没有碰撞就物理正确”的过强解释。"
+        ],
+        [
+          "非增量后续方向",
+          "【研究假设】建立带来源的三维占据约束图：每个surface/empty约束记录来自真实像素、跨视角测量、单目prior还是修补。双向推理遇冲突时生成多个假设并请求一个能区分它们的视角，而非单一mesh把互相同意当证实。改变的是推理结果的证据语义与可拒答机制；必要条件是可获取后续视角/完整真值评测。最小版本先做三类来源权重与拒绝反向修正，尚不能称新方法已验证。"
+        ]
+      ],
+      "variable_map": [
+        [
+          "图层I_i与移除mask",
+          "同一相机的反事实遮挡层；不是多视角，不新增隐藏面真实观测"
+        ],
+        [
+          "生成深度d_j与场景深度D",
+          "完整shape prior与可见证据表示；深度比去scale，但仍可能共同错误"
+        ],
+        [
+          "表面m_o/排除m_e",
+          "观测表面与可信已占环境的空间约束；未观察区不能设为empty"
+        ],
+        [
+          "Φ、Δ、SSR",
+          "只在测试时改条件特征；不反传更新预训练权重，不能混称新训练loss"
+        ]
+      ],
+      "module_chains": [
+        "同视点RGB层与移除mask→持久patch组/循环置换token→无新增训练，固定encoder注意力与mask规则→先路由再逆路由更新并对齐每层scale→共享表面较一致→mask漏边或修补漂移时错误耦合。",
+        "偏轴物体crop/点图/相机K→同光心虚拟相机与可容纳3D点的cube→投影几何约束，无新增训练→旋转warp与匹配内参后生成→像素特征与3D光线对应→K错误、强透视/遮挡mask错误时破坏对应。",
+        "初始完整prior深度和图层点图→固定SSR中的可优化Φ+rΔ→相对深度loss+位置/context锚定+RMS界→从后向前修正点图并保留环境→改善内部形状与支撑参考→prior结构错或跨实例对应错时自强化。",
+        "修正点图与已重建context→干净观测latent/表面与排除mask→推理时锚定，不新增监督标签→flow更新后向观测/empty编码靠近→完整mesh贴可见证据且少穿环境→修补背景假占据、潜空间非局部性或排除过强时删真形状。"
+      ],
+      "necessary_conditions": "同视点层之间相机和像素坐标不漂移；mask/persistent区域可靠；生成器和场景相机约定可转换；prior至少在所用相对结构上可信；背景约束附带来源且不能把未知当空；有完整三维或多视角真值区分合理性与真实性。",
+      "counterexample": "投影与可见深度同样的有/无隐藏横撑椅子，两者都短时稳定；修补背景又侵入真横撑。单视图无法唯一辨识，TRIC/RGG一致只会强化一种先验。",
+      "target_pipeline": "【未运行的具体改造】对一张桌子遮住40%椅子的RGB+可见mask，插在现有amodal生成器的“可见点图→几何条件”处：保留原始点图为观测证据层，将prior深度比作为可关闭的第二层；优化Δ同时锚可见真实点，以遮挡边界/深度不确定度门控相对loss。输出K个完整mesh、各体素证据来源和冲突mask。目标若为2D完整mask，投影各mesh并输出假设集合，不直接推断隐藏纹理；若为可见3D只读有观测支持的点，不能用生成点填精度；若为完整3D则加入真实多视角hold-out或已知完整mesh监督校准。新增约束是测试时优化；若训练来源门控，才用合成完整mesh/真实遮挡构造source-label BCE与可见深度一致loss。成本按每层10次SSR、每次最多3步Adam、两次对象生成及重加噪周期单列，K倍假设预算需与基线相同总采样比较。",
+      "three_directions": {
+        "二维完整mask/隐藏外观": "mesh投影可提供完整mask假设；现有RGB不直接监督隐藏外观，纹理只是生成先验。",
+        "可见三维重建": "TRIC/相机修正可用，但应先检测prior对测量的覆盖风险；保留可见误差单独报告。",
+        "完整三维amodal": "最直接相关：形状和环境相互约束；单视图仍多解，输出稳定mesh不等于恢复真实背面。"
+      },
+      "minimum_experiment": "【未运行】匹配12场景、mask、layers、噪声、生成步和总SSR预算，比较直接ReGIC、来源门控改造、同预算去掉来源门控；另设不反向修场景的one-way控制。用同投影异背面counterfactual对、错背景/错prior逐级干预。阳性：可见误差不增且hidden F/校准改善、错先验下自动拒绝；阴性：只改稳定而hidden误差上升，说明prior压过证据；无信号：仅干净样本上相同，先检查冲突覆盖和门控是否真的被激活，不能宣布机制无效。所有输出与失败样本纳入分母。",
+      "recommendation": "高优先试验其“先验只传相对结构、位置/context锚定”的机制；有条件试验完整系统，依赖mask/相机/重基模；不把85%左右短时稳定当真实隐藏形状保证。",
+      "terms": [
+        [
+          "image layer / 图层",
+          "固定视点下逐次去物并修补的RGB。解决共享区域被独立编码后不一致的根因；用于持久组/路由而不是新增测量。去掉层耦合仍能预测但对齐后局部会错位；修补改变未mask像素最危险。"
+        ],
+        [
+          "relative depth / 相对深度",
+          "同物体两点深度之比，去掉全局scale；在loss中传内部形状。删它SSR少了物体结构参考；错误prior或两点属于不同实例时会把错比例刻进点图。"
+        ],
+        [
+          "test-time feature optimization",
+          "冻结权重，只改图像条件特征。把几何目标传进学习过的更新算子；删它是单向引导。若条件偏离训练分布或锚定弱会漂移。"
+        ],
+        [
+          "TRIC / cyclic token routing",
+          "把未变patch的token暂借到另一层attention上下文，再把更新还给原层。避免加长attention序列；删它只剩后验scale对齐，局部非刚性误差仍在；mask或patch跨边界会混错表面。"
+        ],
+        [
+          "exclusion guidance / 排除引导",
+          "把可靠context背后整格判为不可占据，再拉向空占据编码；不是所有不可见区。去掉可能穿背景，误判会删除真隐藏部件。"
+        ],
+        [
+          "GT-ICP",
+          "用真值把整个场景作similarity对齐，仅用于几何评分。它缓解整体坐标差但不能修物体相对错位；少了它更暴露native定位误差，不能把对齐后的CD当传感器原始尺度精度。"
+        ]
+      ],
+      "diagnostic_card": {
+        "表面症状": "输入视角像真，换视角/加重力却穿地、倒塌或露出错误背面。",
+        "第一层根因": "独立物体生成与单目场景深度在形状、位置和支撑上不兼容。",
+        "第二层根因": "单视图结构相关缺失导致多解；预训练先验各自优化不同目标，图层修补又引入未观测伪证据。",
+        "方法作用点": "冻结encoder的持久token路由、SSR条件特征、生成latent与相机投影约定。",
+        "隐含前提": "未变patch真对应；object prior相对结构可信；修补背景适合作空间排除参考。",
+        "失败触发器": "mask漏边、罕见隐藏结构、背景幻觉、错误K、非刚体或物性/长时评价超出协议。",
+        "迁移必要条件": "分开观测/先验/修补来源，保留可靠相机与实例对应，用完整/新视角真值验证。",
+        "反证实验": "同投影异隐藏结构对+错背景注入；冻结预算看是否一致地删掉真部件，比较one-way/full/来源门控。",
+        "证据边界": "作者80合成场景与5个真实感输入场景，后者只有2个实拍且无完整几何GT；自定义3图为AI生成。原始权重与GPU实验未复现，迁移均为研究假设。"
+      },
+      "ideas": [
+        {
+          "kind": "隐含前提检验",
+          "title": "相对深度prior何时有权改写可见点图",
+          "steps": "缓存同一个椅子prior，分别对腿长/横撑位置作可控扰动；在可见观测保留时比较full、one-way、残差门控，按prior误差分层。",
+          "hypothesis": "反向通道的收益取决于prior相对结构更可靠；残差来源门控能在坏prior下拒绝而在好prior下保留收益。",
+          "minimum": "12个完整mesh场景，3级prior扰动，固定SSR/采样预算；报告可见/隐藏F、拒绝率与逐场差值。",
+          "positive": "好prior保留收益、坏prior拒绝且隐藏误差不恶化。",
+          "negative": "full与门控均把观测拉错，先验/测量来源未分开。",
+          "null": "prior扰动未进入有效correspondence或门控恒常关闭，先查干预是否生效。",
+          "contribution": "明确双向约束的可信条件及可拒绝机制。",
+          "risk": "可见残差小的错误隐藏prior仍可能通过门控。",
+          "relation": "检验式3/4所依赖的prior可信性，非原文结果。",
+          "minimal_experiment": "12个完整mesh场景，3级prior扰动，固定SSR/采样预算；报告可见/隐藏F、拒绝率与逐场差值。",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "反事实/失败诊断",
+          "title": "修补背景从辅助信息变成删真部件的阈值",
+          "steps": "对同一RGB固定物体、相机和生成噪声，只将背景修补向隐藏横撑区域逐级侵入；记录m_e变化与真mesh被删区域。",
+          "hypothesis": "排除guidance把生成背景误差转成强空域约束，TRIC一致性无法阻止。",
+          "minimum": "8场景×4级侵入；比较无排除、原排除、来源加权排除，匹配采样和forward次数，输出体素误删率和稳定。",
+          "positive": "错误排除随侵入增加而增加，来源加权降低误删且不过度新增碰撞。",
+          "negative": "未受影响说明排除mask保守条件已挡住此类错误，不应强求新模块。",
+          "null": "侵入没有覆盖有效context footprint，记录干预无效而非机制鲁棒。",
+          "contribution": "用因果干预区分几何对齐与背景真实性。",
+          "risk": "人工侵入分布不代表真实inpainting错误，需要真实失败例复核。",
+          "relation": "针对附录F的来源冲突，扩展诊断而非宣称修复。",
+          "minimal_experiment": "8场景×4级侵入；比较无排除、原排除、来源加权排除，匹配采样和forward次数，输出体素误删率和稳定。",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "amodal/三维连接",
+          "title": "能主动索取证据的来源占据图",
+          "steps": "输出两种同投影隐藏mesh，标注观测/先验/修补约束；在两者分歧的体素上选择可见性最大的候选相机，再用新真实深度更新权重。",
+          "hypothesis": "显式维护不可辨多解并只通过新观测消歧，比反复让冻结先验自洽更能恢复真实隐藏结构。",
+          "minimum": "6组同投影异背面mesh、固定两次生成与一次新视角预算；对比原单mesh、双假设随机视角、双假设分歧视角，评估真实隐藏F与总成本。",
+          "positive": "相同新视角预算下消除错误假设且不损可见几何。",
+          "negative": "新视角只见同一表面或对应错，无法支持主动消歧。",
+          "null": "两候选实际相同或所选相机遮挡，先审可辨性与可达性。",
+          "contribution": "将完整3D amodal由单猜测转成可验证假设与主动证据。",
+          "risk": "相机规划/跨视角实例对应成本高，不能从单图凭空保证真值。",
+          "relation": "建立在RGG的双向机制上改变证据语义；新颖性未核实。",
+          "minimal_experiment": "6组同投影异背面mesh、固定两次生成与一次新视角预算；对比原单mesh、双假设随机视角、双假设分歧视角，评估真实隐藏F与总成本。",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        }
+      ],
+      "id": "arxiv:2612.07983",
+      "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+      "authors": "Kim, Jaehyeok; Xu, Dan",
+      "published": "2026-12-04",
+      "first_public_date": "2026-12-04",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "venue_date": null,
+      "venue": "arXiv; formal venue/date not independently verified",
+      "date_basis": "earliest verified official arXiv submission; earlier non-arXiv disclosure not exhaustively excluded",
+      "reading_month": "2026-12",
+      "reading_version": "v1",
+      "source": "https://arxiv.org/abs/2612.07983",
+      "original_source": "https://arxiv.org/abs/2612.07983",
+      "html_url": "https://arxiv.org/html/2612.07983v1",
+      "evidence_status": "official metadata/full HTML inspected; deep 22-page PDF visually checked; author experiments unreplicated",
+      "transfer_status": "unrun research hypotheses; novelty and independent idea outcome review unconfirmed",
+      "problem_and_gap": "【论文事实，§1/3】输入一张RGB，输出共享相机坐标中的背景表面和各物体的完整mesh。作者关心单视角外观、几何精度与模拟中的姿态保留。为什么轮廓对了椅子仍会倒？第一层是椅腿/地面接触不兼容；第二层是图像投影把深度压掉，独立物体生成先验与单目场景先验又没有共同约束内部比例，刚体位姿/统一scale不能改变腿与座面间的相对结构。这是可观测性与表示/推理路径的共同问题，不只是遮挡比例大。",
+      "prior_work_gap": "【作者定位，§2】Pixal3D以单目点图拟合生成物体；CAST、REST3D、3D-RE-GEN强调关系或支撑；SimuScene借诊断模拟修形。本文不同点是生成物体的相对深度先反向修正场景点图，再用点图重生成物体。固定错误点图会把错误当硬证据：第一次错在单目估计，第二次错在用它监督生成。【证据边界】这些为作者分类和本批选定比较，未对全部相关代码独立审计，不能声称首次提出双向约束。",
+      "why_needed": "【论文事实，§1/3】输入一张RGB，输出共享相机坐标中的背景表面和各物体的完整mesh。作者关心单视角外观、几何精度与模拟中的姿态保留。为什么轮廓对了椅子仍会倒？第一层是椅腿/地面接触不兼容；第二层是图像投影把深度压掉，独立物体生成先验与单目场景先验又没有共同约束内部比例，刚体位姿/统一scale不能改变腿与座面间的相对结构。这是可观测性与表示/推理路径的共同问题，不只是遮挡比例大。",
+      "why_it_may_work": "先把相同视点下未改变的表面看成同一份几何证据，减少图层之间自相矛盾；再让完整物体先验只提供相对结构，让场景保留整体位置和环境。最后重新生成时，可见表面告诉模型哪里应当有表面，可信背景告诉模型哪里应当排除占据。整个过程不增加真实观测，所以稳定、轮廓一致、真实隐藏形状必须分开判断。",
+      "causal_chain": "同视点RGB层与移除mask→持久patch组/循环置换token→无新增训练，固定encoder注意力与mask规则→先路由再逆路由更新并对齐每层scale→共享表面较一致→mask漏边或修补漂移时错误耦合。\n偏轴物体crop/点图/相机K→同光心虚拟相机与可容纳3D点的cube→投影几何约束，无新增训练→旋转warp与匹配内参后生成→像素特征与3D光线对应→K错误、强透视/遮挡mask错误时破坏对应。\n初始完整prior深度和图层点图→固定SSR中的可优化Φ+rΔ→相对深度loss+位置/context锚定+RMS界→从后向前修正点图并保留环境→改善内部形状与支撑参考→prior结构错或跨实例对应错时自强化。\n修正点图与已重建context→干净观测latent/表面与排除mask→推理时锚定，不新增监督标签→flow更新后向观测/empty编码靠近→完整mesh贴可见证据且少穿环境→修补背景假占据、潜空间非局部性或排除过强时删真形状。",
+      "objective": "【事实，式1–11，§3/附录E】Q为点图，Φ为冻结SSR的图像条件，Δ是归一化特征扰动而非网络权重。式3惩罚log(D(p)d(q)/(D(q)d(p)))，源于同一物体内部深度比应接近prior；整体倍乘D不变，故不能定位物体。式4以物体mean log-depth、继承context、特征L2与RMS上界补上漂移约束，这是推理时优化，不是新增训练。式5以scene编码的干净latent在τ=.91处初始化；式6把每次native flow更新后的latent拉向表面/空占据target，target始终未加噪。式7跨越移除边界的任一B=1就阻断持久关系；式8先route注意力输入、再inverse-route更新，并加回原残差；式9仅旋转相机方向而不平移光心，所以不需要未知深度也能建立homography。读本保留原式并逐项手算；不能把latent数值当米。",
+      "author_contributions_and_evidence": "【作者实验，表1–4/B/C】问题一：轮廓与三维能否一起提高？80个MIDI预处理3D-FRONT场景，native与shared-layer两组；ReGIC/Pixal3D在两组都用相同layers。表1 ReGIC源IoU97.31%，GT-ICP CD4.57cm、F@5cm74.38%，稳定84.48%。问题二：反向修点图是否独立有用？表B在TRIC固定时，one-way→full，post GT-ICP F65.45→67.15但80场仅35赢/45输；稳定83.54→84.48，12赢/57平/11输；碰撞2.71→.63只由2个改善场景驱动。问题三：一致性是否等于准确性？表3 shared error .0132→.0025，但hidden BG AbsRel .0183→.0192略变坏。问题四：相机处理还是单纯扩大crop？表4 H-Rect把IoU88.57→95.70；frame独用CD6.77→7.13更差，两者合用5.76。没有运行复现。",
+      "evidence_boundary": "作者80合成场景与5个真实感输入场景，后者只有2个实拍且无完整几何GT；自定义3图为AI生成。原始权重与GPU实验未复现，迁移均为研究假设。",
+      "dependencies_and_failure": "①持久patch真未变：mask漏边或修补改了阴影会使本来不同表面交换token；根因是二维未改像素不保证同一三维归属。②物体prior相对结构比场景更可信：罕见折叠椅、透明腿会使prior错；反向优化又把先验错写入测量表示，形成伪标签自强化。③排除背景可信：修补树叶可能侵占原椅子占据；生成背景只是先验，其错误被空域约束放大。④1秒刚体稳定覆盖目标功能：评价忽略真实质量、接触摩擦、长时作用力与实例背面真实性。",
+      "target_adaptation": "【未运行的具体改造】对一张桌子遮住40%椅子的RGB+可见mask，插在现有amodal生成器的“可见点图→几何条件”处：保留原始点图为观测证据层，将prior深度比作为可关闭的第二层；优化Δ同时锚可见真实点，以遮挡边界/深度不确定度门控相对loss。输出K个完整mesh、各体素证据来源和冲突mask。目标若为2D完整mask，投影各mesh并输出假设集合，不直接推断隐藏纹理；若为可见3D只读有观测支持的点，不能用生成点填精度；若为完整3D则加入真实多视角hold-out或已知完整mesh监督校准。新增约束是测试时优化；若训练来源门控，才用合成完整mesh/真实遮挡构造source-label BCE与可见深度一致loss。成本按每层10次SSR、每次最多3步Adam、两次对象生成及重加噪周期单列，K倍假设预算需与基线相同总采样比较。",
+      "transferable_mechanism": "冻结模型的双向几何约束、持久表面token路由与虚拟相机",
+      "diagnosis": {
+        "表面症状": "输入视角像真，换视角/加重力却穿地、倒塌或露出错误背面。",
+        "第一层根因": "独立物体生成与单目场景深度在形状、位置和支撑上不兼容。",
+        "第二层根因": "单视图结构相关缺失导致多解；预训练先验各自优化不同目标，图层修补又引入未观测伪证据。",
+        "方法作用点": "冻结encoder的持久token路由、SSR条件特征、生成latent与相机投影约定。",
+        "隐含前提": "未变patch真对应；object prior相对结构可信；修补背景适合作空间排除参考。",
+        "失败触发器": "mask漏边、罕见隐藏结构、背景幻觉、错误K、非刚体或物性/长时评价超出协议。",
+        "迁移必要条件": "分开观测/先验/修补来源，保留可靠相机与实例对应，用完整/新视角真值验证。",
+        "反证实验": "同投影异隐藏结构对+错背景注入；冻结预算看是否一致地删掉真部件，比较one-way/full/来源门控。",
+        "证据边界": "作者80合成场景与5个真实感输入场景，后者只有2个实拍且无完整几何GT；自定义3图为AI生成。原始权重与GPU实验未复现，迁移均为研究假设。"
+      },
+      "pdf_downloaded": true,
+      "longform": "docs/md/longform/2026-12/regic.md",
+      "reader": "docs/md/longform/2026-12/regic-reader/paper.md",
+      "zotero": {
+        "status": "verified",
+        "closed_before_backup_and_import": true,
+        "backup_method": "SQLite Connection.backup; quick_check and foreign keys verified before mutation",
+        "backup": "D:\\CV-Literature\\commen\\.work-2026-12-15\\backups\\zotero.pre-ReGIC-20261215T145802Z.sqlite",
+        "backup_sha256": "46509ae1f4dcce8eddab55f3e60a01422236498f1d8f4c3e581bf540dd4e5c7e",
+        "collection": "每日精读论文/2026/12",
+        "collection_id": 27,
+        "top_level_item_id": 1822,
+        "item_key": "0EWW2JWV",
+        "attachment_id": 1823,
+        "attachment_key": "LEQ9MOOF",
+        "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\LEQ9MOOF\\Kim and Xu - 2026 - ReGIC.pdf",
+        "download_sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+        "storage_sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+        "independent_download_sha256": "614c64521fd663e1b4163883517d5163691117db7a5a272cd2a26fbd384ffa6d",
+        "creators": [
+          "Kim, Jaehyeok",
+          "Xu, Dan"
+        ],
+        "sqlite_quick_check": "ok",
+        "foreign_key_violations": 0
+      },
+      "code_evidence": {
+        "repository": "https://github.com/stevejaehyeok/ReGIC",
+        "revision": "b6dd67cf3a0a2a92f8c7e0066c92844a4245aefe",
+        "files": [
+          {
+            "path": "README.md",
+            "sha256": "2671d6e27da8fa78ada1de2f4d85d9080499b39b0eef751a7cb23bb530b58685"
+          }
+        ],
+        "executed": false,
+        "status": "Public pinned repository contains README and three promotional images only. Implementation has not been released; README explicitly confirms this. No implementation, weights, dependencies or outputs verified.",
+        "implementation_released": false,
+        "availability_evidence": "README: The code has not yet been released. Please stay tuned for updates."
+      },
+      "code_revision": "b6dd67cf3a0a2a92f8c7e0066c92844a4245aefe",
+      "code_availability": "Implementation unreleased; pinned public repository contains README/images only"
+    },
+    {
+      "arxiv": "2609.35539",
+      "role": "browse",
+      "slug": "posreasoner",
+      "version": "v1",
+      "version_date": "2026-09-28",
+      "source_domain": "视频实例分割和长期身份状态",
+      "method_family": "冻结感知器之上的持久对象图、空观测门控与两步验证",
+      "why": "目标缺口是：被遮挡后对象是否仍存在、后来显露的是不是同一对象、哪些新帧值得写入三维证据。选择它因为它显式分离身份与当前可见性，而不是把每帧mask直接当完整对象。",
+      "sections": [
+        [
+          "问题和实际重要性",
+          "【事实，§1–3】拥挤视频中同一物体消失再出现会换ID或被错误抑制。第一层原因是当前帧没有足够匹配像素；第二层是系统把“检测不到”混同“对象不存在”，并把错关联写回记忆，形成伪标签自强化。本文用冻结mask/descriptor上方的轻量对象状态推理处理这个缺口，不负责生成隐藏形状。"
+        ],
+        [
+          "相关工作为什么不够",
+          "【作者定位】冻结视觉感知虽有强局部特征，却没有持久身份和显式遮挡状态；仅阈值筛选不能利用对象间一致关系，逐帧tracker还可能重复积累同一错误。作者增加对象图与Propose/Verify而不重训感知器。【边界】这里的身份维护不同于三维点对应；成功重识别并不证明可安全融合所有历史几何。"
+        ],
+        [
+          "反向重建作者思考路径",
+          "【解释】先问缺的是更强像素，还是对既有像素的状态解释：若检测消失但历史身份仍可信，应保留对象状态；若再次出现但证据矛盾，应先验证再更新。把“提出一个身份修复”与“验证修复”拆开，再共享两步参数，可用较小模型进行第二次一致性检查。这是对设计逻辑的重建。"
+        ],
+        [
+          "核心直觉",
+          "每个对象先有持久状态，再接收当前观测。稀疏图提供其他对象的上下文；空观测null让“没有看到”成为可表达的输入。只有通过验证的内容才能写回记忆。它减少错误传播，不能创造遮挡期间的实际观察。"
+        ],
+        [
+          "用真实输入类型走完整pipeline",
+          "【源任务示例，教学输入】车被公交车挡住十帧后再次出现。冻结模型产生mask和descriptor→历史身份候选与null节点→稀疏关系图→第一步提出Keep/Update/Revive/Suppress→第二步用共享权重验证→门控更新记忆并输出当前实例。若公交车特征误归给车，验证器仍可能受同一冻结descriptor误导；第二次计算不是独立传感器。"
+        ],
+        [
+          "公式来源、变量和优化行为",
+          "【事实，§3】null置信度与写入gate共同限制记忆扰动；null≥.9时gate≤.01的分析约束的是特征位移，不是身份错误概率。Propose/Verify是学习的状态修正算子，两步共享参数；图与动作监督在源训练中学习，推理不读隐藏三维GT。迁移时不能把gate=.01解释为“错误只有1%”，也不能把源动作loss当几何一致loss。"
+        ],
+        [
+          "问题→实验设计→答案",
+          "【作者实验，主表/消融】OVIS从34.6到37.3。细化消融：冻结34.63、仅cue34.82、shuffled34.67、无图36.55、一步36.13、共享两步36.97、full37.31。这支持关系和迭代有额外贡献，但cue自身提升有限。五成员版本约.90M；5.64–5.80ms为A100上reasoner开销，排除冻结感知器。长间隔改进区间跨0，不能宣称已解决长期遮挡。"
+        ],
+        [
+          "真正留下的结论",
+          "【支持】在作者视频分割协议中，持久状态+验证改善身份相关输出；轻量是附加推理层的属性。【不支持】未验证完整mask恢复、隐藏纹理或三维表面；低gate只让记忆改变得慢，不保证记忆本来就正确。作者数值非本地复现。"
+        ],
+        [
+          "最脆弱隐含前提和两层失败原因",
+          "关键前提是descriptor能在重新出现时识别同一物理对象。第一层失败为相似实例交换，第二层为冻结特征缺少可辨身份信号；图会把一致但错误的群体关系强化。折叠椅由展开变折叠时，身份相同而几何不同，持久状态若不含形变会把旧几何当真实当前形状。"
+        ],
+        [
+          "一周最小复现实验",
+          "【未运行计划】第1–2天取12段有遮挡的RGB-D对象视频并核ID/pose；第3天冻结相同观测缓存；第4–5天比较直接descriptor写入、源reasoner门控、加入几何创新残差的门控；第6–7天在同样读帧与reasoner调用预算下统计ID切换、可见深度误差和隐藏mesh误差。缺源实现则只做缓存与协议，不声称复现源指标。"
+        ],
+        [
+          "挑战主张的最强反例",
+          "两个外观完全相同的箱子在全遮挡后交换位置，null和关系图都无法辨认交换；慢更新仍可把错误身份保持得非常稳定。对三维更强反例：同一折叠物改变状态，正确ID也不允许把旧占据无条件融合。"
+        ],
+        [
+          "非增量后续方向",
+          "【研究假设】把“身份持久”与“几何状态持久”分开：对象节点存身份，子状态存可变关节/形状，实测与生成记忆分别管理。新观测先检验形变再决定融合。它改变长期记忆的证据单位，而非简单再加一个attention。"
+        ]
+      ],
+      "variable_map": [
+        [
+          "对象ID与mask",
+          "目标三维实例ID与可见投影；mask不是完整体积"
+        ],
+        [
+          "null与gate",
+          "当前未观察/不可融合；不能把null当对象消失或空域"
+        ],
+        [
+          "descriptor memory",
+          "带相机和时间的实测特征/点；生成几何另存"
+        ],
+        [
+          "图边",
+          "遮挡/相对位置约束；二维邻接未必是三维接触"
+        ]
+      ],
+      "module_chains": [
+        "视频mask/descriptor与历史ID→持久对象图/null→源动作与状态学习信号→两步提出/验证身份修正→减少ID切换→相似实例不可辨时稳定地错。",
+        "验证后对象状态与null分数→写入gate→源门控约束而非三维监督→抑制低证据更新→减少记忆污染→初始记忆错或真实形变被拒时固化旧错。"
+      ],
+      "necessary_conditions": "相机/深度标定、实例ID和姿态可核；实测与生成分开；时间变化能被表示；门控校准数据覆盖真实遮挡。",
+      "counterexample": "相同箱子全遮挡交换；或同ID折叠椅改变几何。低更新率不能弥补不可观测的身份/形变。",
+      "target_pipeline": "【未运行改造】输入桌后椅子的20帧RGB-D。插在tracker→TSDF/点融合之间：reasoner接收mask、descriptor、null以及当前深度与重投影历史深度的创新残差；输出ID、融合gate和形变标记。只把有深度和可验证对应的点写入measured memory，生成后腿进入K个prior分支。训练沿用ID/动作监督，额外用可见深度残差与错误融合标签校准gate；隐藏完整mesh只在训练/评测使用。成本为缓存、图推理和几何重投影，全部计入相同20帧预算；不能只引用源5.8ms。",
+      "three_directions": {
+        "二维完整mask/隐藏外观": "有助于跨帧实例与完整mask候选一致性；不直接生成隐藏纹理。",
+        "可见三维重建": "最直接用来防错融合，但还需pose/深度对应与形变检测。",
+        "完整三维amodal": "维护K个未观测形状假设可以接入；源视频分割没有证明隐藏mesh真实。"
+      },
+      "minimum_experiment": "【未运行】同12视频/20帧/特征骨干/总调用比较直接源reasoner、几何残差改造、删残差但同参数控制；再对旧记忆注入错误、对姿态/形变干预。阳性：ID稳定且可见/隐藏几何误差下降；阴性：ID更稳但形变被抹掉，说明身份不等于形状；无信号：先查null事件和创新残差是否覆盖真正错融合，不能仅以均值无差判无用。",
+      "recommendation": "高优先试验“可见性≠存在、实测记忆门控”；完整三维方案为有条件试验。",
+      "terms": [
+        [
+          "null observation",
+          "有对象但本帧无可靠观察。用于状态表示/写入门控；删掉容易把遮挡当消失；永久丢失与暂时遮挡不可辨时最危险。"
+        ],
+        [
+          "Propose/Verify",
+          "同一证据上先修正再检验；根因是一次动作缺一致性约束。删验证退为一步；共享偏差会让两步同错。"
+        ]
+      ],
+      "diagnostic_card": {
+        "表面症状": "遮挡后换ID或错融合",
+        "第一层根因": "当前像素不足且记忆被错更新",
+        "第二层根因": "身份、可见性与几何状态混用",
+        "方法作用点": "持久图与验证后写入",
+        "隐含前提": "身份特征可辨且几何状态能变化",
+        "失败触发器": "同类交换/折叠形变",
+        "迁移必要条件": "标定和实测/先验来源分开",
+        "反证实验": "交换相似箱子并改变同ID几何",
+        "证据边界": "仅源视频实例分割实验，三维迁移未运行"
+      },
+      "ideas": [
+        {
+          "kind": "隐含前提检验",
+          "title": "身份对了是否仍能融合旧几何",
+          "steps": "同一折叠椅在遮挡中变形，保留ID但标几何状态",
+          "hypothesis": "身份持久与形状持久须分离",
+          "minimum": "固定12段观测和调用数，开关形变状态",
+          "positive": "ID不变且形变深度保留",
+          "negative": "gate固化旧形状",
+          "null": "先核真实变化是否超过深度噪声",
+          "contribution": "定位记忆单位错误",
+          "risk": "关节真值难取",
+          "relation": "挑战源持久状态的几何迁移前提",
+          "minimal_experiment": "固定12段观测和调用数，开关形变状态",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "反事实/失败诊断",
+          "title": "污染记忆后的可恢复性",
+          "steps": "在同一历史位置注入另一实例特征，随后随机显露真实点",
+          "hypothesis": "验证若只依赖旧记忆会自强化",
+          "minimum": "源gate/几何gate/无gate同预算重放",
+          "positive": "新证据可纠错且不牺牲正常视频",
+          "negative": "错误永久保留",
+          "null": "显露点不足则不确定",
+          "contribution": "将慢写入与正确记忆区分",
+          "risk": "人工污染不代表全部实际错误",
+          "relation": "源机制的反事实诊断",
+          "minimal_experiment": "源gate/几何gate/无gate同预算重放",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "amodal/三维连接",
+          "title": "实测记忆加K个隐藏形状分支",
+          "steps": "分开 measured/prior，跨帧只融合已测点，按新显露区域淘汰候选",
+          "hypothesis": "新观测应验证先验而非与先验平均",
+          "minimum": "K与总生成次数固定，对比混合记忆及删来源标签",
+          "positive": "hidden F和可见保真同时改善",
+          "negative": "只提高稳定性不改善背面",
+          "null": "无遮挡显露不足时保留多解",
+          "contribution": "提供证据可追踪的amodal状态",
+          "risk": "K分支成本和身份错误",
+          "relation": "三维扩展假设，未在源论文验证",
+          "minimal_experiment": "K与总生成次数固定，对比混合记忆及删来源标签",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        }
+      ],
+      "related_work_scope": "Official full HTML, author related work and selected mechanism comparisons; no exhaustive independent novelty claim.",
+      "id": "arxiv:2609.35539",
+      "title": "Learning to Reason with Persistent Object States for Video Instance Segmentation",
+      "authors": "Xu, Yongxue; Yang, Boxue; Liu, Ziqian; Zhang, Shaoqiu; Qian, Rui; Chen, Haopeng",
+      "published": "2026-09-28",
+      "first_public_date": "2026-09-28",
+      "publication_year": 2026,
+      "publication_month": "2026-09",
+      "venue_date": null,
+      "venue": "arXiv; formal venue/date not independently verified",
+      "date_basis": "earliest verified official arXiv submission; earlier non-arXiv disclosure not exhaustively excluded",
+      "reading_month": "2026-12",
+      "reading_version": "v1",
+      "source": "https://arxiv.org/abs/2609.35539",
+      "original_source": "https://arxiv.org/abs/2609.35539",
+      "html_url": "https://arxiv.org/html/2609.35539v1",
+      "sources": [
+        "https://arxiv.org/abs/2609.35539",
+        "https://arxiv.org/html/2609.35539v1"
+      ],
+      "evidence_status": "official metadata/full HTML inspected; deep 22-page PDF visually checked; author experiments unreplicated",
+      "transfer_status": "unrun research hypotheses; novelty and independent idea outcome review unconfirmed",
+      "problem_and_gap": "【事实，§1–3】拥挤视频中同一物体消失再出现会换ID或被错误抑制。第一层原因是当前帧没有足够匹配像素；第二层是系统把“检测不到”混同“对象不存在”，并把错关联写回记忆，形成伪标签自强化。本文用冻结mask/descriptor上方的轻量对象状态推理处理这个缺口，不负责生成隐藏形状。",
+      "prior_work_gap": "【作者定位】冻结视觉感知虽有强局部特征，却没有持久身份和显式遮挡状态；仅阈值筛选不能利用对象间一致关系，逐帧tracker还可能重复积累同一错误。作者增加对象图与Propose/Verify而不重训感知器。【边界】这里的身份维护不同于三维点对应；成功重识别并不证明可安全融合所有历史几何。",
+      "why_needed": "【事实，§1–3】拥挤视频中同一物体消失再出现会换ID或被错误抑制。第一层原因是当前帧没有足够匹配像素；第二层是系统把“检测不到”混同“对象不存在”，并把错关联写回记忆，形成伪标签自强化。本文用冻结mask/descriptor上方的轻量对象状态推理处理这个缺口，不负责生成隐藏形状。",
+      "why_it_may_work": "每个对象先有持久状态，再接收当前观测。稀疏图提供其他对象的上下文；空观测null让“没有看到”成为可表达的输入。只有通过验证的内容才能写回记忆。它减少错误传播，不能创造遮挡期间的实际观察。",
+      "causal_chain": "视频mask/descriptor与历史ID→持久对象图/null→源动作与状态学习信号→两步提出/验证身份修正→减少ID切换→相似实例不可辨时稳定地错。\n验证后对象状态与null分数→写入gate→源门控约束而非三维监督→抑制低证据更新→减少记忆污染→初始记忆错或真实形变被拒时固化旧错。",
+      "objective": "【事实，§3】null置信度与写入gate共同限制记忆扰动；null≥.9时gate≤.01的分析约束的是特征位移，不是身份错误概率。Propose/Verify是学习的状态修正算子，两步共享参数；图与动作监督在源训练中学习，推理不读隐藏三维GT。迁移时不能把gate=.01解释为“错误只有1%”，也不能把源动作loss当几何一致loss。",
+      "author_contributions_and_evidence": "【作者实验，主表/消融】OVIS从34.6到37.3。细化消融：冻结34.63、仅cue34.82、shuffled34.67、无图36.55、一步36.13、共享两步36.97、full37.31。这支持关系和迭代有额外贡献，但cue自身提升有限。五成员版本约.90M；5.64–5.80ms为A100上reasoner开销，排除冻结感知器。长间隔改进区间跨0，不能宣称已解决长期遮挡。",
+      "evidence_boundary": "仅源视频实例分割实验，三维迁移未运行",
+      "dependencies_and_failure": "关键前提是descriptor能在重新出现时识别同一物理对象。第一层失败为相似实例交换，第二层为冻结特征缺少可辨身份信号；图会把一致但错误的群体关系强化。折叠椅由展开变折叠时，身份相同而几何不同，持久状态若不含形变会把旧几何当真实当前形状。",
+      "target_adaptation": "【未运行改造】输入桌后椅子的20帧RGB-D。插在tracker→TSDF/点融合之间：reasoner接收mask、descriptor、null以及当前深度与重投影历史深度的创新残差；输出ID、融合gate和形变标记。只把有深度和可验证对应的点写入measured memory，生成后腿进入K个prior分支。训练沿用ID/动作监督，额外用可见深度残差与错误融合标签校准gate；隐藏完整mesh只在训练/评测使用。成本为缓存、图推理和几何重投影，全部计入相同20帧预算；不能只引用源5.8ms。",
+      "transferable_mechanism": "冻结感知器之上的持久对象图、空观测门控与两步验证",
+      "diagnosis": {
+        "表面症状": "遮挡后换ID或错融合",
+        "第一层根因": "当前像素不足且记忆被错更新",
+        "第二层根因": "身份、可见性与几何状态混用",
+        "方法作用点": "持久图与验证后写入",
+        "隐含前提": "身份特征可辨且几何状态能变化",
+        "失败触发器": "同类交换/折叠形变",
+        "迁移必要条件": "标定和实测/先验来源分开",
+        "反证实验": "交换相似箱子并改变同ID几何",
+        "证据边界": "仅源视频实例分割实验，三维迁移未运行"
+      },
+      "pdf_downloaded": false
+    },
+    {
+      "arxiv": "2605.25439",
+      "role": "browse",
+      "slug": "prdim",
+      "version": "v1",
+      "version_date": "2026-05-25",
+      "source_domain": "非随机缺失数据插补",
+      "method_family": "联合完整数据与缺失机制的扩散插补、近似hard EM",
+      "why": "目标缺口是遮挡依赖真实形状和相机，不能假定缺失点随机。它让missingness本身进入生成推断，适合检验遮挡模型究竟补充信息还是强化偏差。",
+      "sections": [
+        [
+          "问题和实际重要性",
+          "【事实】源任务在MNAR下恢复缺失值：看不见的概率与数据内容相关。第一层为什么普通插补偏？训练观察子集与完整总体不同；第二层为什么不能简单多采样？缺失机制隐藏了哪些值更容易不被看到，观测似然可由多个完整分布/选择机制共同解释，存在不可辨识性。"
+        ],
+        [
+          "相关工作为什么不够",
+          "随机mask训练的扩散插补常把缺失位置当外部条件，忽略内容为何缺失；仅学习完整分布的prior可能匹配已观测边缘却错在原始缺失。作者联合缺失模式识别器与扩散，用近似hard EM迭代。它没有给出一般MNAR可识别保证，不应把“显式建模”说成“解决因果识别”。"
+        ],
+        [
+          "反向重建作者思考路径",
+          "【解释】若完整候选能解释观测却总预测错缺失位置，就应降低其支持；若识别器需要完整数据才能学，就交替用当前插补训练它，再让它指导下一轮插补。这个循环利用mask信息，也暴露初始化偏差不断返回训练集的风险。"
+        ],
+        [
+          "核心直觉",
+          "把一个完整候选分成两种检验：它是否符合数据先验、它是否可能产生当前缺失模式。两者合起来引导扩散，已观察值每步恢复固定。缺失mask提供选择信息而非隐藏真值，因此必须检验选择模型本身。"
+        ],
+        [
+          "用真实输入类型走完整pipeline",
+          "【源输入类型】传感器时间序列的高值更容易缺失。初始化缺失值→训练扩散完整数据模型与missing-pattern recognizer→E样式阶段用先验和mask梯度提出单个完整插补→恢复实测位置→M样式阶段在插补完整数据上更新→重复。hard选择只留一个候选，不能表达全部MNAR多解；识别器错会把首轮猜测变成训练标签。"
+        ],
+        [
+          "公式来源、变量和优化行为",
+          "联合似然直觉为pθ(x)pφ(m|x)，观测积分涉及未知x_mis。作者以近似hard EM和扩散/缺失BCE引导替代精确积分；恢复observed entries是推理约束，不等于对真实缺失有监督。原文mask约定在不同位置不一致，迁移必须先用单元样例明确1代表observed还是missing，再实现loss和clamp。"
+        ],
+        [
+          "问题→实验设计→答案",
+          "【作者表格】原始缺失位置MAE：ETT .782→.663、STOCK .406→.254、PEMS .182→.170，五次运行。STOCK去recognizer得.306；同时去recognizer和EM得.406，这是两项连带变化，不能全归因一模块。CelebA仅2.7%缺失不代表重遮挡；ETT训练981→1812s、全测试推理28→46s。80%缺失时有初始化偏差。"
+        ],
+        [
+          "真正留下的结论",
+          "【支持】在作者的选择机制和数据条件下，缺失模式建模对原始缺失指标有益；观察值保持是必要约束。【不支持】高维真实遮挡下唯一识别隐藏形状、跨遮挡物域泛化、后验校准。只报整体MAE还可能由大面积已观察位置稀释，应单报真正缺失区。"
+        ],
+        [
+          "最脆弱隐含前提和两层失败原因",
+          "最脆弱前提为所学p(m|x)在目标相机/遮挡物分布正确。第一层错因是选择机制换域；第二层是遮挡mask由三维相机射线和前景关系决定，源逐元素MNAR不含这些结构。hard EM又在猜测上学习，导致伪标签自强化。"
+        ],
+        [
+          "一周最小复现实验",
+          "【未运行计划】一周内从完整mesh渲染两类遮挡物和相机，固定可见率/数据/骨干；建立先验插补、源recognizer、射线条件recognizer三组，统一扩散步和EM次数。只在训练使用完整mesh，测试随机增加一个真实显露视角作为诊断。先验证mask定义，再统计隐藏误差与观测保持。"
+        ],
+        [
+          "挑战主张的最强反例",
+          "两把椅子可见面相同但隐藏横撑不同，遮挡物和mask也相同。联合模型同样不能区分；若训练把常见横撑补进所有案例，recognizer还会认为这种完整候选更能解释缺失，形成自证。"
+        ],
+        [
+          "非增量后续方向",
+          "【研究假设】将不可识别区显式标出，并用一个随机显露视角或受控遮挡干预分离形状prior与选择机制。研究对象由“单次补值均值”改为“哪些隐藏属性可被当前证据识别”。"
+        ]
+      ],
+      "variable_map": [
+        [
+          "x_obs/x_mis",
+          "可见/隐藏深度或占据；像素缺失不等于体素为空"
+        ],
+        [
+          "m",
+          "相机和遮挡物决定的visibility mask；必须统一编码"
+        ],
+        [
+          "p(m|x)",
+          "渲染/可见性似然而非类别捷径"
+        ],
+        [
+          "hard EM",
+          "交替候选与机制拟合；单候选会丢多解"
+        ]
+      ],
+      "module_chains": [
+        "已观察值和mask→完整候选/缺失识别器→数据先验与缺失BCE→梯度引导扩散并clamp观测→改善结构相关缺失插补→机制错域时自强化。",
+        "上一轮完整猜测→近似hard标签→联合模型更新→单假设返回下一轮→利用更多数据→初始化偏差在高缺失时积累。"
+      ],
+      "necessary_conditions": "有可校验的相机/遮挡模型、完整训练对象或独立显露观测；保持真实可见值；缺失机制覆盖目标域；报告多解而非虚构识别保证。",
+      "counterexample": "同可见证据/同mask而隐藏横撑不同；再改变遮挡物类别，识别器可能依赖背景捷径。",
+      "target_pipeline": "【未运行改造】RGB-D中桌面挡住椅子后腿，插在条件shape diffusion的每一步引导：候选mesh+相机+前景深度经可微visibility得到预测mask，与当前mask比较；只对可靠遮挡边界计算visibility BCE，对实测深度clamp。输出K个完整占据及不可识别区。训练用完整mesh与真实渲染遮挡监督recognizer，不用模型自己补的后腿当真值；若用EM，留独立随机显露集检验。成本包含K次采样、渲染梯度、EM重训；直接源模型和删visibility组匹配总预算。",
+      "three_directions": {
+        "二维完整mask/隐藏外观": "可见性似然可约束完整mask候选；隐藏颜色还需外观prior，不能声称恢复真实。",
+        "可见三维重建": "observed clamp有直接价值；缺失机制不应移动已测几何。",
+        "完整三维amodal": "适合有相机/遮挡模型的多假设占据；不能靠MNAR建模唯一恢复背面。"
+      },
+      "minimum_experiment": "【未运行】同24对象、相同可见率和数据量，对比直接PRDIM式mask识别、射线条件改造、删选择likelihood但参数匹配。跨遮挡物测试；用同投影异形状对和随机显露诊断。阳性：隐藏F/校准改善且可见误差不增；阴性：域内好、换遮挡物坏，说明机制学捷径；无信号：先检查边界梯度、mask编码和可识别样本占比。单报真实缺失区域。",
+      "recommendation": "高优先检验结构相关缺失；完整EM系统有条件试验，需独立证据防自强化。",
+      "terms": [
+        [
+          "MNAR",
+          "缺不缺与缺失内容有关。修正选择偏差；删机制退为忽略缺失成因；相机/遮挡换域最易错。"
+        ],
+        [
+          "hard EM",
+          "用单一完整猜测代替未知分布交替训练。减少积分成本；删迭代仍可单次引导；多峰与坏初始化时易锁错。"
+        ]
+      ],
+      "diagnostic_card": {
+        "表面症状": "插补看似合理但真实缺失区偏",
+        "第一层根因": "选择机制依赖内容",
+        "第二层根因": "观测数据不足识别完整分布且EM自证",
+        "方法作用点": "显式缺失likelihood与观测clamp",
+        "隐含前提": "选择机制正确且有外部识别信息",
+        "失败触发器": "相机/遮挡换域与80%缺失",
+        "迁移必要条件": "可核渲染及独立显露集",
+        "反证实验": "同mask异背面并干预遮挡物",
+        "证据边界": "源插补实验，非真实三维遮挡验证"
+      },
+      "ideas": [
+        {
+          "kind": "隐含前提检验",
+          "title": "相同可见率下替换遮挡成因",
+          "steps": "固定完整mesh和visible ratio，换相机/遮挡物测试",
+          "hypothesis": "机制建模收益依赖正确选择模型",
+          "minimum": "源/射线改造/无机制同预算",
+          "positive": "改造跨域仍改善",
+          "negative": "只记遮挡类别",
+          "null": "先检查可见证据分布是否匹配",
+          "contribution": "区分机制与mask捷径",
+          "risk": "很难完全控制所有图像差异",
+          "relation": "检验源缺失模型迁移前提",
+          "minimal_experiment": "源/射线改造/无机制同预算",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "反事实/失败诊断",
+          "title": "随机显露打破EM自证",
+          "steps": "同一初始猜测分别有/无一个随机真实显露视角",
+          "hypothesis": "错误先验需独立观测纠正",
+          "minimum": "固定总观测像素预算重分配",
+          "positive": "独立显露迅速纠错",
+          "negative": "EM反而压住新证据",
+          "null": "显露未覆盖歧义部位则不能判定",
+          "contribution": "诊断伪标签循环",
+          "risk": "显露成本需计入",
+          "relation": "EM失败诊断",
+          "minimal_experiment": "固定总观测像素预算重分配",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "amodal/三维连接",
+          "title": "visibility条件的K假设占据",
+          "steps": "渲染候选mask、边界likelihood、锁实测点、保多峰",
+          "hypothesis": "结构化缺失比逐元素mask更适合遮挡",
+          "minimum": "24对象三组消融及同投影异横撑对",
+          "positive": "隐藏误差/覆盖和观测保真共同好",
+          "negative": "只生成常见横撑",
+          "null": "不可识别对仍保多解属预期",
+          "contribution": "显式证据/选择模型分离",
+          "risk": "可微渲染梯度偏差",
+          "relation": "三维研究假设",
+          "minimal_experiment": "24对象三组消融及同投影异横撑对",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        }
+      ],
+      "related_work_scope": "Official full HTML, author related work and selected mechanism comparisons; no exhaustive independent novelty claim.",
+      "id": "arxiv:2605.25439",
+      "title": "Missing Pattern Recognized Diffusion Imputation Model for Missing Not At Random",
+      "authors": "Sim, Gyuwon; Lee, Sumin; Bae, Heesun; Na, Byeonghu; Kwon, Doyun; Hwang, Ju-Hee; Lim, Jae-Young; Moon, Il-Chul",
+      "published": "2026-05-25",
+      "first_public_date": "2026-05-25",
+      "publication_year": 2026,
+      "publication_month": "2026-05",
+      "venue_date": null,
+      "venue": "arXiv; formal venue/date not independently verified",
+      "date_basis": "earliest verified official arXiv submission; earlier non-arXiv disclosure not exhaustively excluded",
+      "reading_month": "2026-12",
+      "reading_version": "v1",
+      "source": "https://arxiv.org/abs/2605.25439",
+      "original_source": "https://arxiv.org/abs/2605.25439",
+      "html_url": "https://arxiv.org/html/2605.25439v1",
+      "sources": [
+        "https://arxiv.org/abs/2605.25439",
+        "https://arxiv.org/html/2605.25439v1"
+      ],
+      "evidence_status": "official metadata/full HTML inspected; deep 22-page PDF visually checked; author experiments unreplicated",
+      "transfer_status": "unrun research hypotheses; novelty and independent idea outcome review unconfirmed",
+      "problem_and_gap": "【事实】源任务在MNAR下恢复缺失值：看不见的概率与数据内容相关。第一层为什么普通插补偏？训练观察子集与完整总体不同；第二层为什么不能简单多采样？缺失机制隐藏了哪些值更容易不被看到，观测似然可由多个完整分布/选择机制共同解释，存在不可辨识性。",
+      "prior_work_gap": "随机mask训练的扩散插补常把缺失位置当外部条件，忽略内容为何缺失；仅学习完整分布的prior可能匹配已观测边缘却错在原始缺失。作者联合缺失模式识别器与扩散，用近似hard EM迭代。它没有给出一般MNAR可识别保证，不应把“显式建模”说成“解决因果识别”。",
+      "why_needed": "【事实】源任务在MNAR下恢复缺失值：看不见的概率与数据内容相关。第一层为什么普通插补偏？训练观察子集与完整总体不同；第二层为什么不能简单多采样？缺失机制隐藏了哪些值更容易不被看到，观测似然可由多个完整分布/选择机制共同解释，存在不可辨识性。",
+      "why_it_may_work": "把一个完整候选分成两种检验：它是否符合数据先验、它是否可能产生当前缺失模式。两者合起来引导扩散，已观察值每步恢复固定。缺失mask提供选择信息而非隐藏真值，因此必须检验选择模型本身。",
+      "causal_chain": "已观察值和mask→完整候选/缺失识别器→数据先验与缺失BCE→梯度引导扩散并clamp观测→改善结构相关缺失插补→机制错域时自强化。\n上一轮完整猜测→近似hard标签→联合模型更新→单假设返回下一轮→利用更多数据→初始化偏差在高缺失时积累。",
+      "objective": "联合似然直觉为pθ(x)pφ(m|x)，观测积分涉及未知x_mis。作者以近似hard EM和扩散/缺失BCE引导替代精确积分；恢复observed entries是推理约束，不等于对真实缺失有监督。原文mask约定在不同位置不一致，迁移必须先用单元样例明确1代表observed还是missing，再实现loss和clamp。",
+      "author_contributions_and_evidence": "【作者表格】原始缺失位置MAE：ETT .782→.663、STOCK .406→.254、PEMS .182→.170，五次运行。STOCK去recognizer得.306；同时去recognizer和EM得.406，这是两项连带变化，不能全归因一模块。CelebA仅2.7%缺失不代表重遮挡；ETT训练981→1812s、全测试推理28→46s。80%缺失时有初始化偏差。",
+      "evidence_boundary": "源插补实验，非真实三维遮挡验证",
+      "dependencies_and_failure": "最脆弱前提为所学p(m|x)在目标相机/遮挡物分布正确。第一层错因是选择机制换域；第二层是遮挡mask由三维相机射线和前景关系决定，源逐元素MNAR不含这些结构。hard EM又在猜测上学习，导致伪标签自强化。",
+      "target_adaptation": "【未运行改造】RGB-D中桌面挡住椅子后腿，插在条件shape diffusion的每一步引导：候选mesh+相机+前景深度经可微visibility得到预测mask，与当前mask比较；只对可靠遮挡边界计算visibility BCE，对实测深度clamp。输出K个完整占据及不可识别区。训练用完整mesh与真实渲染遮挡监督recognizer，不用模型自己补的后腿当真值；若用EM，留独立随机显露集检验。成本包含K次采样、渲染梯度、EM重训；直接源模型和删visibility组匹配总预算。",
+      "transferable_mechanism": "联合完整数据与缺失机制的扩散插补、近似hard EM",
+      "diagnosis": {
+        "表面症状": "插补看似合理但真实缺失区偏",
+        "第一层根因": "选择机制依赖内容",
+        "第二层根因": "观测数据不足识别完整分布且EM自证",
+        "方法作用点": "显式缺失likelihood与观测clamp",
+        "隐含前提": "选择机制正确且有外部识别信息",
+        "失败触发器": "相机/遮挡换域与80%缺失",
+        "迁移必要条件": "可核渲染及独立显露集",
+        "反证实验": "同mask异背面并干预遮挡物",
+        "证据边界": "源插补实验，非真实三维遮挡验证"
+      },
+      "pdf_downloaded": false
+    },
+    {
+      "arxiv": "2611.24207",
+      "role": "browse",
+      "slug": "taptactouch",
+      "version": "v1",
+      "version_date": "2026-11-18",
+      "source_domain": "机器人触觉表面重建",
+      "method_family": "多尺度高斯过程隐式表面、非递归伪接触和截面先验",
+      "why": "目标缺口是单图隐藏表面缺独立证据。触觉可在遮挡背面给真接触，GP可同时表达局部证据和结构先验，但源实验有GT辅助定位，必须拆开。",
+      "sections": [
+        [
+          "问题和实际重要性",
+          "【事实】稀疏触觉接触不足以覆盖完整表面。第一层为什么有洞？触点低密度且位置有误差；第二层为什么平滑插值也会造错形状？未接触区有多种表面，平滑核与截面假设选择其中一种，真实拓扑没有被观察。这是可观测性和传感器定位的双重约束。"
+        ],
+        [
+          "相关工作为什么不够",
+          "单尺度GP难同时表达全局轮廓与局部细节，纯触点又稀疏；作者组合多尺度核、伪接触生成PCG、截面先验CSP。相关GPIS是隐式函数建模，不是神经生成器；伪点与截面约束都不能算额外真实接触。"
+        ],
+        [
+          "反向重建作者思考路径",
+          "【解释】先用核尺度分工解决局部/整体表示冲突，再在法向与力可信处延展邻域，避免递归伪点无限扩散；最后在跨层截面相似时补未触区域。每一步增加的是归纳偏置或假设，而非新的触觉采样。"
+        ],
+        [
+          "核心直觉",
+          "真实接触固定“此处是表面”，多尺度核决定证据怎样向周围传播。PCG用局部可靠性扩一点，CSP用截面规律补大洞。若物体隐藏结构不符合截面，必须降低先验而非让更多伪点投票。"
+        ],
+        [
+          "用真实输入类型走完整pipeline",
+          "【源输入类型】桌面上小型3D打印物，机器人逐层触摸。接触位置/法向和力筛选→多尺度GPIS→按可靠规则产生非递归PCG→检查侧点跨层一致性→启用/关闭CSP→查询隐式场并提mesh。作者以GT表面辅助投影触点并加.5mm噪声；不是原始触觉定位端到端成功的证据。"
+        ],
+        [
+          "公式来源、变量和优化行为",
+          "GP后验均值由核矩阵逆传播触点残差，核长.08/.32为归一化尺度、权重.5；启发噪声按q=.6/.3分档×3/×7。PCG要求法向dot≥.93、力≤.5N且不递归。CSP需≥20侧点/≥2层，一致性<.6关闭，幅度≤.35。GP通常O(N³)时间/O(N²)内存；把许多伪点当独立观测会虚假缩小不确定度。"
+        ],
+        [
+          "问题→实验设计→答案",
+          "【作者实验】六个8–10cm宽、≤6cm高、平底打印物。采集约30min/物；49.99s重建排除采集、填补/评估。overall CD1.610mm；unknown区CD4.076→2.133→1.992mm、F71.253→89.705→92.605。CSP-only EMD8.573优于full8.862，说明全组合不是每指标都最优。小范围/GT辅助不能外推大场景。"
+        ],
+        [
+          "真正留下的结论",
+          "【支持】在受限小物和GT辅助接触定位下，多尺度+结构先验改善未触区几何。【不支持】机器人原始定位误差下同样精度、任意拓扑、真实三维amodal实例恢复。unknown是作者定义的未采区域，不应与真实视觉遮挡所有结构混同。"
+        ],
+        [
+          "最脆弱隐含前提和两层失败原因",
+          "最脆弱为接触位置可靠且截面跨层规律成立。第一层为触点投影与实际接触偏离；第二层为机械定位/接触变形未建模。先验失配则把隐藏把手、凹腔填平，PCG和CSP会给同一假设重复支持。"
+        ],
+        [
+          "一周最小复现实验",
+          "【未运行计划】一周先固定6个可取得扫描GT的小物，保持真实接触数和位置预算；分别用raw定位、GT辅助定位，两种输入都运行源GPIS/来源分离改造/删CSP。报告采集、预处理、求解、mesh全部时间以及unknown/observed分开误差。"
+        ],
+        [
+          "挑战主张的最强反例",
+          "外形截面很一致，但背面有一个从未触到的把手孔；CSP可把孔填成实体且后验很自信。平底打印件上成立的截面规律在柔性物或分叉腿上失效。"
+        ],
+        [
+          "非增量后续方向",
+          "【研究假设】把CSP作为可检验的先验均值，把实测触觉作为残差观测；触觉发现冲突后局部撤销先验，再主动触摸最能区分拓扑的点。研究目标改为证据驱动的先验撤销。"
+        ]
+      ],
+      "variable_map": [
+        [
+          "触点/法向",
+          "隐藏表面的真实稀疏几何；须知相机与机器人坐标变换"
+        ],
+        [
+          "GPIS",
+          "占据/距离函数残差，不确定度受核与噪声假设约束"
+        ],
+        [
+          "PCG",
+          "生成约束点，不能计为独立传感器样本"
+        ],
+        [
+          "CSP",
+          "截面先验均值；未触区不能自动可信"
+        ]
+      ],
+      "module_chains": [
+        "真实触点与法向→多尺度隐式函数→表面零值/启发噪声→核后验传播→连接稀疏几何→定位偏差时整体错误。",
+        "可靠接触与跨层截面→PCG/CSP假设→法向/力/一致性规则→受控补未触区→降低洞缺→隐藏拓扑不符合截面时填掉真空腔。"
+      ],
+      "necessary_conditions": "原始接触位姿可校准；物体近刚性；真实/伪触点来源分开；截面先验可撤销；完整GT不用于测试定位。",
+      "counterexample": "背面隐藏孔/把手未被触及，观测外轮廓相同；CSP和PCG一致却补错拓扑。",
+      "target_pipeline": "【未运行改造】视觉RGB-D看不见杯后把手，机器人获取6个真实触点。插在视觉shape prior→隐式场处：prior仅作GP均值，真实深度/接触作残差；PCG进入相关先验而非独立低噪声观测。射线只在首次命中之前标free，命中后为unknown。输出mesh及measured/prior标签；用实测零距离、可见深度残差作约束，完整扫描只评测。机器人动作与求解成本一起计，固定接触数和点位。若安全或标定不满足，不能直接部署触觉动作。",
+      "three_directions": {
+        "二维完整mask/隐藏外观": "完整三维投影可约束mask；触觉不提供隐藏颜色。",
+        "可见三维重建": "多尺度残差可整合可见深度，但必须锁住测量并校准坐标。",
+        "完整三维amodal": "真实隐藏触点能新增证据；其余区域仍是核/截面先验，多解不消失。"
+      },
+      "minimum_experiment": "【未运行】同6对象、6触点、相同点位与核参数预算，直接源GPIS/证据先验分离/删分离三组；raw与GT辅助定位做正交对照。阳性：unknown误差下降且测量残差受控；阴性：仅GT辅助有效或孔被填，定位/先验是瓶颈；无信号：触点没覆盖歧义区域先做信息覆盖检查。报告O(N³)成本和总采集时间。",
+      "recommendation": "有条件试验，优先借来源分离和真实接触验证；不可直接采用GT辅助精度为部署预期。",
+      "terms": [
+        [
+          "GPIS",
+          "用高斯过程表示表面零水平集。解决稀疏点间插值；删核后无空间传播；核失配或触点偏差时不确定度也错。"
+        ],
+        [
+          "pseudo contact",
+          "由规则推出来的表面点。填密表示而非新增测量；删掉约束变少；递归/独立低噪声处理会过度自信。"
+        ],
+        [
+          "cross-section prior",
+          "利用不同高度截面相似。缓解未采洞；删它靠真实点和核；把手/分叉最易失效。"
+        ]
+      ],
+      "diagnostic_card": {
+        "表面症状": "未触表面有洞或被填错",
+        "第一层根因": "触点稀疏和定位偏差",
+        "第二层根因": "拓扑不可观测、核/截面先验错配",
+        "方法作用点": "多尺度GP与受控PCG/CSP",
+        "隐含前提": "截面相似且接触定位可信",
+        "失败触发器": "隐藏孔/柔性变形/raw定位偏",
+        "迁移必要条件": "坐标标定与来源分离",
+        "反证实验": "raw vs GT辅助、隐藏拓扑对",
+        "证据边界": "六小型打印物、GT辅助触点，非部署保证"
+      },
+      "ideas": [
+        {
+          "kind": "隐含前提检验",
+          "title": "截面一致也可能拓扑不同",
+          "steps": "构造相同外轮廓的实心/背孔物，保持触点相同",
+          "hypothesis": "CSP无法识别未测孔",
+          "minimum": "开关CSP且点数预算相同",
+          "positive": "遇冲突撤销先验",
+          "negative": "高置信填孔",
+          "null": "触点没有区别时多解是预期",
+          "contribution": "明确截面先验边界",
+          "risk": "制作对照物成本",
+          "relation": "挑战CSP前提",
+          "minimal_experiment": "开关CSP且点数预算相同",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "反事实/失败诊断",
+          "title": "移除GT辅助触点投影",
+          "steps": "相同触觉日志分别用raw定位/GT投影/.5mm噪声",
+          "hypothesis": "源精度部分依赖定位帮助",
+          "minimum": "固定核/点数比较unknown误差",
+          "positive": "raw仍维持精度",
+          "negative": "误差随定位偏移显著放大",
+          "null": "raw标定误差不确定则不能归因",
+          "contribution": "分离感知与重建贡献",
+          "risk": "需要真实日志",
+          "relation": "源实验外推诊断",
+          "minimal_experiment": "固定核/点数比较unknown误差",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "amodal/三维连接",
+          "title": "可撤销视觉prior加真实触觉残差",
+          "steps": "视觉均值与实测残差分层，冲突时请求一个触点",
+          "hypothesis": "真实证据应能否定先验",
+          "minimum": "固定6触点、K候选、同求解时间",
+          "positive": "hidden拓扑/误差和观测保真改善",
+          "negative": "伪点压过真触点",
+          "null": "触点未触关键结构时保持不确定",
+          "contribution": "证据可核三维补全",
+          "risk": "GP成本与动作预算",
+          "relation": "跨模态研究假设",
+          "minimal_experiment": "固定6触点、K候选、同求解时间",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        }
+      ],
+      "related_work_scope": "Official full HTML, author related work and selected mechanism comparisons; no exhaustive independent novelty claim.",
+      "id": "arxiv:2611.24207",
+      "title": "TapTacTouch: Shape Completion from Sparse Tactile Contacts with Geometric Priors",
+      "authors": "Shin, Yoobin; Lee, Jaeyoung; Kang, Jieun; Song, Hyun; Kim, Woojin; Choi, Andrew Jaeyong",
+      "published": "2026-11-18",
+      "first_public_date": "2026-11-18",
+      "publication_year": 2026,
+      "publication_month": "2026-11",
+      "venue_date": null,
+      "venue": "arXiv; formal venue/date not independently verified",
+      "date_basis": "earliest verified official arXiv submission; earlier non-arXiv disclosure not exhaustively excluded",
+      "reading_month": "2026-12",
+      "reading_version": "v1",
+      "source": "https://arxiv.org/abs/2611.24207",
+      "original_source": "https://arxiv.org/abs/2611.24207",
+      "html_url": "https://arxiv.org/html/2611.24207v1",
+      "sources": [
+        "https://arxiv.org/abs/2611.24207",
+        "https://arxiv.org/html/2611.24207v1"
+      ],
+      "evidence_status": "official metadata/full HTML inspected; deep 22-page PDF visually checked; author experiments unreplicated",
+      "transfer_status": "unrun research hypotheses; novelty and independent idea outcome review unconfirmed",
+      "problem_and_gap": "【事实】稀疏触觉接触不足以覆盖完整表面。第一层为什么有洞？触点低密度且位置有误差；第二层为什么平滑插值也会造错形状？未接触区有多种表面，平滑核与截面假设选择其中一种，真实拓扑没有被观察。这是可观测性和传感器定位的双重约束。",
+      "prior_work_gap": "单尺度GP难同时表达全局轮廓与局部细节，纯触点又稀疏；作者组合多尺度核、伪接触生成PCG、截面先验CSP。相关GPIS是隐式函数建模，不是神经生成器；伪点与截面约束都不能算额外真实接触。",
+      "why_needed": "【事实】稀疏触觉接触不足以覆盖完整表面。第一层为什么有洞？触点低密度且位置有误差；第二层为什么平滑插值也会造错形状？未接触区有多种表面，平滑核与截面假设选择其中一种，真实拓扑没有被观察。这是可观测性和传感器定位的双重约束。",
+      "why_it_may_work": "真实接触固定“此处是表面”，多尺度核决定证据怎样向周围传播。PCG用局部可靠性扩一点，CSP用截面规律补大洞。若物体隐藏结构不符合截面，必须降低先验而非让更多伪点投票。",
+      "causal_chain": "真实触点与法向→多尺度隐式函数→表面零值/启发噪声→核后验传播→连接稀疏几何→定位偏差时整体错误。\n可靠接触与跨层截面→PCG/CSP假设→法向/力/一致性规则→受控补未触区→降低洞缺→隐藏拓扑不符合截面时填掉真空腔。",
+      "objective": "GP后验均值由核矩阵逆传播触点残差，核长.08/.32为归一化尺度、权重.5；启发噪声按q=.6/.3分档×3/×7。PCG要求法向dot≥.93、力≤.5N且不递归。CSP需≥20侧点/≥2层，一致性<.6关闭，幅度≤.35。GP通常O(N³)时间/O(N²)内存；把许多伪点当独立观测会虚假缩小不确定度。",
+      "author_contributions_and_evidence": "【作者实验】六个8–10cm宽、≤6cm高、平底打印物。采集约30min/物；49.99s重建排除采集、填补/评估。overall CD1.610mm；unknown区CD4.076→2.133→1.992mm、F71.253→89.705→92.605。CSP-only EMD8.573优于full8.862，说明全组合不是每指标都最优。小范围/GT辅助不能外推大场景。",
+      "evidence_boundary": "六小型打印物、GT辅助触点，非部署保证",
+      "dependencies_and_failure": "最脆弱为接触位置可靠且截面跨层规律成立。第一层为触点投影与实际接触偏离；第二层为机械定位/接触变形未建模。先验失配则把隐藏把手、凹腔填平，PCG和CSP会给同一假设重复支持。",
+      "target_adaptation": "【未运行改造】视觉RGB-D看不见杯后把手，机器人获取6个真实触点。插在视觉shape prior→隐式场处：prior仅作GP均值，真实深度/接触作残差；PCG进入相关先验而非独立低噪声观测。射线只在首次命中之前标free，命中后为unknown。输出mesh及measured/prior标签；用实测零距离、可见深度残差作约束，完整扫描只评测。机器人动作与求解成本一起计，固定接触数和点位。若安全或标定不满足，不能直接部署触觉动作。",
+      "transferable_mechanism": "多尺度高斯过程隐式表面、非递归伪接触和截面先验",
+      "diagnosis": {
+        "表面症状": "未触表面有洞或被填错",
+        "第一层根因": "触点稀疏和定位偏差",
+        "第二层根因": "拓扑不可观测、核/截面先验错配",
+        "方法作用点": "多尺度GP与受控PCG/CSP",
+        "隐含前提": "截面相似且接触定位可信",
+        "失败触发器": "隐藏孔/柔性变形/raw定位偏",
+        "迁移必要条件": "坐标标定与来源分离",
+        "反证实验": "raw vs GT辅助、隐藏拓扑对",
+        "证据边界": "六小型打印物、GT辅助触点，非部署保证"
+      },
+      "pdf_downloaded": false
+    },
+    {
+      "arxiv": "2608.30096",
+      "role": "browse",
+      "slug": "multifidelity-tmle",
+      "version": "v1",
+      "version_date": "2026-08-31",
+      "source_domain": "多保真计算机模拟与统计校正",
+      "method_family": "指数倾斜、矩约束、TMLE与Feynman-Kac粒子引导",
+      "why": "目标缺口是完整扫描只覆盖容易样本，生成prior在遮挡总体上偏。它提供总体候选重加权思路，适合审计隐藏体积统计；它不提供单实例隐藏拓扑恢复。",
+      "sections": [
+        [
+          "问题和实际重要性",
+          "【事实】高精度模拟昂贵且非随机选样，低精度覆盖广但有系统误差。第一层为高精度样本分布偏；第二层为选择概率依赖结果/条件，有限高精度数据不足直接代表总体。目标是利用可信低保真矩约束校正高保真分布，而非逐例制造真值。"
+        ],
+        [
+          "相关工作为什么不够",
+          "只训练扩散会同时继承选样偏差与密度正则化偏差；低保真结果又不能直接替高保真。作者用KL最小指数倾斜满足矩，再用TMLE对目标泛函定向校正。与一般MNAR不同，这里需要已知r(X)、可靠矩和支持条件，不能不加条件搬到真实遮挡。"
+        ],
+        [
+          "反向重建作者思考路径",
+          "【解释】既然目标只关心若干总体量，不必重训全部生成器；在原分布支持上调整权重，用低保真信息约束可识别部分，再定向修正生成密度误差。代价是未被矩辨别的形状仍无法识别。"
+        ],
+        [
+          "核心直觉",
+          "把候选看成一篮子已有可能性，指数权重提高满足总体约束者的比例。TMLE修的是特定目标对密度估计误差的敏感性。它不能把篮子里根本没有的隐藏拓扑变出来，也不保证每个实例更真实。"
+        ],
+        [
+          "用真实输入类型走完整pipeline",
+          "【源输入类型】少量偏采的高分辨率模拟与较多低分辨率模拟。训练条件score diffusion估高保真基线→构造低保真目标矩/选择修正→Feynman-Kac粒子沿采样路径加权/重采样→SGDA拟合对偶参数→TMLE定向倾斜→估总体目标。原实验使用oracle矩，不能把这个信息预算隐藏。"
+        ],
+        [
+          "公式来源、变量和优化行为",
+          "机制源于最小KL且满足E_P[h(X)]的约束：解在基线F上乘exp(λ·h)，归一化形成P。r(X)相关修正与TMLE按源假设加入。有限支持/positivity是必要条件；低ESS意味着有效候选坍缩。Feynman-Kac粒子有关联，不能当独立大样本；cross-fit和渐近理论在文中仍列未来工作。"
+        ],
+        [
+          "问题→实验设计→答案",
+          "【作者实验】三类toy，N=100、K=8bins，使用oracle矩。gas RMSE biased/noTMLE/full为5.05/3.63/3.50；relax6.74/5.54/5.28；adsorb8.37/5.66/5.47。大部分收益出现在TMLE之前，noTMLE仍有倾斜和矩，不是原始diffusion。矩/CFG记法存在不一致；不自行消解。代码链接存在但本批未检查实现。"
+        ],
+        [
+          "真正留下的结论",
+          "【支持】在源toy与oracle矩条件下，分布校正降低目标RMSE，TMLE有较小增益。【不支持】估计矩噪声、真实缺失选择、任意高维形状和逐实例恢复；总体体积对了不表示每个背面正确。作者结果非本地复现。"
+        ],
+        [
+          "最脆弱隐含前提和两层失败原因",
+          "最脆弱为矩可信且目标在基线支持内。第一层错误是低保真矩带偏；第二层是低保真模拟与真实几何物理域不同，错误约束会强迫权重集中到错候选。若所有候选都没有把手，再调权也无法恢复把手。"
+        ],
+        [
+          "一周最小复现实验",
+          "【未运行计划】一周固定完整扫描审计子集，模拟有偏训练选择，训练/读取同一候选库；用独立完整扫描估矩并保留置信区间；比较原权重、倾斜、倾斜+定向校正，所有组同候选数/渲染预算。先复现scalar toy再谈shape，不能把toy成功当三维结果。"
+        ],
+        [
+          "挑战主张的最强反例",
+          "两个总体有同样隐藏体积分布和面积均值，但一个有把手一个为实心凸起；矩完全匹配却拓扑不同。若先验支持缺把手，任何重权都错；若矩来自同一生成器，校正只是循环自证。"
+        ],
+        [
+          "非增量后续方向",
+          "【研究假设】只对外部审计可识别的几何统计做校正，实例输出仍保留候选集；遇支持不足或ESS低则拒绝校正并转检索/采集新样本。目标从“生成即真值”转为可审计总体保证。"
+        ]
+      ],
+      "variable_map": [
+        [
+          "高保真偏样本",
+          "容易取得的完整扫描；不能当真实遮挡总体"
+        ],
+        [
+          "低保真矩",
+          "独立完整扫描审计的隐藏体积/面积统计"
+        ],
+        [
+          "指数倾斜权重",
+          "候选mesh重加权而非修改已测点"
+        ],
+        [
+          "支持/ESS",
+          "候选是否包含目标拓扑以及重权有效数"
+        ]
+      ],
+      "module_chains": [
+        "偏采模拟与可信矩→扩散基线/指数族权重→KL与矩约束/TMLE目标→粒子重采样→校正总体统计→错矩或支持不足时坍缩。",
+        "有限候选和目标泛函→定向密度扰动→源TMLE校正→改变目标估计而非采集观测→减少目标正则化偏差→依赖粒子和有限样本假设不足。"
+      ],
+      "necessary_conditions": "独立审计矩、已知或可识别选择信息、支持覆盖和足够ESS；只保证被约束统计，不能越级声称实例真实性。",
+      "counterexample": "同体积/面积但不同把手拓扑；或候选库全缺目标拓扑。",
+      "target_pipeline": "【未运行改造】对桌后椅子生成固定K=32完整mesh，锁可见点；插在候选生成后：从独立完整扫描审计集取类别/可见率分层的隐藏体积矩及区间，按指数倾斜重权，输出加权候选与ESS。约束为矩区间/可见深度，训练不加虚构隐藏标签；完整扫描子集只提供外部统计，不从同一生成器取矩。成本含32次候选生成与粒子/权重优化；与直接源统计校正、删除矩校正匹配候选和数据预算。",
+      "three_directions": {
+        "二维完整mask/隐藏外观": "可校正候选mask面积总体统计；不恢复单张隐藏外观。",
+        "可见三维重建": "不应改变实测表面；可审计可见重建的总体误差，但非几何重建器。",
+        "完整三维amodal": "可校正候选总体的隐藏体积等；拓扑/实例背面没有直接保证。"
+      },
+      "minimum_experiment": "【未运行】固定32候选与独立扫描预算，直接源倾斜、矩区间改造、删除关键矩三组；注入矩偏差并造同矩异拓扑对。阳性：外部总体误差减且ESS/可见保真合理；阴性：矩对了拓扑更差或ESS坍缩；无信号：源矩约束已自然满足，不能判定形状机制有效。另报每实例hidden F和最差分层。",
+      "recommendation": "有条件试验统计审计；不作为首选实例补全模块。",
+      "terms": [
+        [
+          "exponential tilting",
+          "在原候选上乘指数权重以满足约束。删它回偏分布；支持外真值永远不可达。"
+        ],
+        [
+          "TMLE",
+          "为某个目标量定向修正密度估计误差，不是所有输出去偏。删它仍保留矩倾斜；小样本/错选择模型最危险。"
+        ],
+        [
+          "ESS",
+          "权重对应的有效样本数量，常用1/Σw²；低值揭示少数候选垄断，不等于测量精度。"
+        ]
+      ],
+      "diagnostic_card": {
+        "表面症状": "候选总体统计偏",
+        "第一层根因": "完整样本非随机选取",
+        "第二层根因": "选择不可识别且低保真矩可能域错配",
+        "方法作用点": "倾斜/矩与定向统计校正",
+        "隐含前提": "矩可信、支持覆盖、选择信息有效",
+        "失败触发器": "错误审计矩/缺拓扑/ESS坍缩",
+        "迁移必要条件": "独立扫描统计和拒绝规则",
+        "反证实验": "同矩异拓扑与错矩梯度干预",
+        "证据边界": "三toy、oracle矩，三维方案未运行"
+      },
+      "ideas": [
+        {
+          "kind": "隐含前提检验",
+          "title": "同矩并不代表同隐藏拓扑",
+          "steps": "构造同体积面积、有无把手候选总体",
+          "hypothesis": "目标矩无法识别拓扑",
+          "minimum": "相同32候选与统计预算",
+          "positive": "方法诚实保多解",
+          "negative": "宣称实例恢复却拓扑错",
+          "null": "矩不足时无辨别是预期",
+          "contribution": "明确统计保证对象",
+          "risk": "精确匹配矩需优化",
+          "relation": "检验源目标对三维的充分性",
+          "minimal_experiment": "相同32候选与统计预算",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "反事实/失败诊断",
+          "title": "错误矩与ESS坍缩阈值",
+          "steps": "逐步偏置外部矩并记录权重/hidden误差",
+          "hypothesis": "错矩比密度正则化更主导误差",
+          "minimum": "倾斜/区间倾斜/删矩同预算",
+          "positive": "区间方法拒绝错矩且保覆盖",
+          "negative": "权重坍缩到错形状",
+          "null": "候选均同矩则无信号",
+          "contribution": "确定拒绝校正范围",
+          "risk": "真实矩误差分布未知",
+          "relation": "源oracle假设的压力测试",
+          "minimal_experiment": "倾斜/区间倾斜/删矩同预算",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "amodal/三维连接",
+          "title": "可见约束下的总体候选审计",
+          "steps": "固定实测面与32mesh，外部扫描估矩，重权但保实例多解",
+          "hypothesis": "分布校正能改善总体而不篡改观测",
+          "minimum": "三个同预算组报总体与实例指标",
+          "positive": "总体偏差减且实例不恶化",
+          "negative": "均值改善掩盖少数严重错",
+          "null": "原候选无偏则预期无增益",
+          "contribution": "将总体和实例证据分开",
+          "risk": "审计扫描昂贵",
+          "relation": "跨域统计假设",
+          "minimal_experiment": "三个同预算组报总体与实例指标",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        }
+      ],
+      "related_work_scope": "Official full HTML, author related work and selected mechanism comparisons; no exhaustive independent novelty claim.",
+      "id": "arxiv:2608.30096",
+      "title": "Multifidelity Computer Model Emulation Via Diffusion Model Steering and Targeted Maximum Likelihood",
+      "authors": "Mun, Jongmin",
+      "published": "2026-08-31",
+      "first_public_date": "2026-08-31",
+      "publication_year": 2026,
+      "publication_month": "2026-08",
+      "venue_date": null,
+      "venue": "arXiv; formal venue/date not independently verified",
+      "date_basis": "earliest verified official arXiv submission; earlier non-arXiv disclosure not exhaustively excluded",
+      "reading_month": "2026-12",
+      "reading_version": "v1",
+      "source": "https://arxiv.org/abs/2608.30096",
+      "original_source": "https://arxiv.org/abs/2608.30096",
+      "html_url": "https://arxiv.org/html/2608.30096v1",
+      "sources": [
+        "https://arxiv.org/abs/2608.30096",
+        "https://arxiv.org/html/2608.30096v1"
+      ],
+      "evidence_status": "official metadata/full HTML inspected; deep 22-page PDF visually checked; author experiments unreplicated",
+      "transfer_status": "unrun research hypotheses; novelty and independent idea outcome review unconfirmed",
+      "problem_and_gap": "【事实】高精度模拟昂贵且非随机选样，低精度覆盖广但有系统误差。第一层为高精度样本分布偏；第二层为选择概率依赖结果/条件，有限高精度数据不足直接代表总体。目标是利用可信低保真矩约束校正高保真分布，而非逐例制造真值。",
+      "prior_work_gap": "只训练扩散会同时继承选样偏差与密度正则化偏差；低保真结果又不能直接替高保真。作者用KL最小指数倾斜满足矩，再用TMLE对目标泛函定向校正。与一般MNAR不同，这里需要已知r(X)、可靠矩和支持条件，不能不加条件搬到真实遮挡。",
+      "why_needed": "【事实】高精度模拟昂贵且非随机选样，低精度覆盖广但有系统误差。第一层为高精度样本分布偏；第二层为选择概率依赖结果/条件，有限高精度数据不足直接代表总体。目标是利用可信低保真矩约束校正高保真分布，而非逐例制造真值。",
+      "why_it_may_work": "把候选看成一篮子已有可能性，指数权重提高满足总体约束者的比例。TMLE修的是特定目标对密度估计误差的敏感性。它不能把篮子里根本没有的隐藏拓扑变出来，也不保证每个实例更真实。",
+      "causal_chain": "偏采模拟与可信矩→扩散基线/指数族权重→KL与矩约束/TMLE目标→粒子重采样→校正总体统计→错矩或支持不足时坍缩。\n有限候选和目标泛函→定向密度扰动→源TMLE校正→改变目标估计而非采集观测→减少目标正则化偏差→依赖粒子和有限样本假设不足。",
+      "objective": "机制源于最小KL且满足E_P[h(X)]的约束：解在基线F上乘exp(λ·h)，归一化形成P。r(X)相关修正与TMLE按源假设加入。有限支持/positivity是必要条件；低ESS意味着有效候选坍缩。Feynman-Kac粒子有关联，不能当独立大样本；cross-fit和渐近理论在文中仍列未来工作。",
+      "author_contributions_and_evidence": "【作者实验】三类toy，N=100、K=8bins，使用oracle矩。gas RMSE biased/noTMLE/full为5.05/3.63/3.50；relax6.74/5.54/5.28；adsorb8.37/5.66/5.47。大部分收益出现在TMLE之前，noTMLE仍有倾斜和矩，不是原始diffusion。矩/CFG记法存在不一致；不自行消解。代码链接存在但本批未检查实现。",
+      "evidence_boundary": "三toy、oracle矩，三维方案未运行",
+      "dependencies_and_failure": "最脆弱为矩可信且目标在基线支持内。第一层错误是低保真矩带偏；第二层是低保真模拟与真实几何物理域不同，错误约束会强迫权重集中到错候选。若所有候选都没有把手，再调权也无法恢复把手。",
+      "target_adaptation": "【未运行改造】对桌后椅子生成固定K=32完整mesh，锁可见点；插在候选生成后：从独立完整扫描审计集取类别/可见率分层的隐藏体积矩及区间，按指数倾斜重权，输出加权候选与ESS。约束为矩区间/可见深度，训练不加虚构隐藏标签；完整扫描子集只提供外部统计，不从同一生成器取矩。成本含32次候选生成与粒子/权重优化；与直接源统计校正、删除矩校正匹配候选和数据预算。",
+      "transferable_mechanism": "指数倾斜、矩约束、TMLE与Feynman-Kac粒子引导",
+      "diagnosis": {
+        "表面症状": "候选总体统计偏",
+        "第一层根因": "完整样本非随机选取",
+        "第二层根因": "选择不可识别且低保真矩可能域错配",
+        "方法作用点": "倾斜/矩与定向统计校正",
+        "隐含前提": "矩可信、支持覆盖、选择信息有效",
+        "失败触发器": "错误审计矩/缺拓扑/ESS坍缩",
+        "迁移必要条件": "独立扫描统计和拒绝规则",
+        "反证实验": "同矩异拓扑与错矩梯度干预",
+        "证据边界": "三toy、oracle矩，三维方案未运行"
+      },
+      "pdf_downloaded": false
+    },
+    {
+      "arxiv": "2610.23508",
+      "role": "browse",
+      "slug": "grassmann-conformal",
+      "version": "v1",
+      "version_date": "2026-10-16",
+      "source_domain": "流形回归与保形不确定性",
+      "method_family": "基不变Grassmann距离、异方差尺度与split conformal",
+      "why": "目标缺口是补全有多解但单mesh没有可靠不确定性。它提示先定义正确的几何状态与距离，再谈覆盖；子空间覆盖不能直接包装为完整形状覆盖。",
+      "sections": [
+        [
+          "问题和实际重要性",
+          "【事实】目标为Grassmann子空间回归并给预测区域。第一层为何欧氏误差不合适？同一子空间有无数正交基，逐矩阵比较会把换基误当不同状态；第二层为表示商空间与损失目标不匹配。另一个问题是不同输入难度不同，统一半径浪费简单样本并漏难例。"
+        ],
+        [
+          "相关工作为什么不够",
+          "普通回归区间忽略流形几何；固定分位数半径不能自适应异方差。作者以基不变距离与学习难度η缩放分数。保形保证仍是exchangeability下的边际子空间覆盖，不能提升为每个样本或解码形状的条件保证。"
+        ],
+        [
+          "反向重建作者思考路径",
+          "【解释】先从表示删去无意义基旋转，再学习哪些输入通常更难，最后用独立校准集校准整体尺度。OOF残差避免在训练残差上学习虚假的容易程度；校准只调区域大小，不为形状增加信息。"
+        ],
+        [
+          "核心直觉",
+          "若Y与YQ只是换坐标基，就应距离为零；真实子空间变化用principal angles比较。难例放大球，易例缩小球，再用一个校准分位数保持总体覆盖。被覆盖的是所定义的子空间状态。"
+        ],
+        [
+          "用真实输入类型走完整pipeline",
+          "【源输入类型】airfoil逆形状设计的条件输入→预测固定rank子空间→五折OOF得到预测距离残差→拟合η=expγ的难度网络→独立calibration计算d/η→取有限样本rank分位数→输出Grassmann metric ball。将球采样1000个再解码得到可视band只是展示，不自动继承形状保证。"
+        ],
+        [
+          "公式来源、变量和优化行为",
+          "Gr(p,n)把Y与YQ视为同一点；距离由主角度定义。score=d(Y,Yhat)/η(x)，rank=ceil((J+1)(1−α))，半径qη。若rank越过可用J需按保形规则处理无穷边界，不能随意截到J获得漂亮窄球。η正值和独立校准是结构条件；过滤候选后覆盖可能被破坏。"
+        ],
+        [
+          "问题→实验设计→答案",
+          "【作者实验】合成Gr(2,4)，1200分480/360/360、100seeds：非自适应→自适应覆盖.906→.905，worst-bin .598→.820，半径.9888→.7025。airfoil8997分4498/2249/2250：覆盖.901均相同，worst .8414→.8453，半径.1678→.1687略增。因此不能说自适应总缩小区域。p>1的volume proxy非精确球体积，Fig6的1000样本band非全形状保证。"
+        ],
+        [
+          "真正留下的结论",
+          "【支持】几何正确的分数能在exchangeable源数据构造边际覆盖；强异方差toy中局部效率改善。【不支持】真实遮挡MNAR换域下覆盖、条件覆盖、隐藏mesh逐点band或真实拓扑覆盖。源代码需向作者请求，本批未复现。"
+        ],
+        [
+          "最脆弱隐含前提和两层失败原因",
+          "最脆弱前提是选择的子空间足以表示真实目标，而且校准与测试可交换。第一层为形状压缩丢掉系数/尺度/位姿；第二层为商掉的基旋转可能只是数学冗余，而几何形变不是冗余。另有遮挡严重度/类别换域破坏exchangeability。"
+        ],
+        [
+          "一周最小复现实验",
+          "【未运行计划】一周固定完整mesh编码器，先检查换基不变性与解码一致性；再按对象ID分train/cal/test防同实例泄漏。比较固定半径/自适应/删难度，保持模型和数据预算。额外单列新相机/遮挡物域，覆盖只在各自可交换条件下描述，不假设迁移保证。"
+        ],
+        [
+          "挑战主张的最强反例",
+          "两个形状张成同一子空间，但系数不同，一个有长后腿一个短后腿；子空间距离为零却解码mesh不同。若只覆盖子空间就宣称隐藏形状覆盖，保证对象已经换了。再按物理可行性删候选，可能把真形状也删掉。"
+        ],
+        [
+          "非增量后续方向",
+          "【研究假设】校准联合状态：子空间+系数+位姿+尺度，并在可证明的解码距离界或直接shape非一致分数上校准。输出应说明保证落在哪个层级，无法证明的mesh band不冒充保证。"
+        ]
+      ],
+      "variable_map": [
+        [
+          "Y∈Gr(p,n)",
+          "对齐形状的固定rank子空间；不含全部形状状态"
+        ],
+        [
+          "YQ等价",
+          "只有换基才应不变，不能商掉真实形变"
+        ],
+        [
+          "η与q",
+          "条件难度和独立校准尺度，非新观测"
+        ],
+        [
+          "metric ball",
+          "被覆盖的几何表示区域；解码覆盖需另证"
+        ]
+      ],
+      "module_chains": [
+        "目标子空间与预测→主角度距离→基不变回归误差→去掉基选择假差异→正确状态比较→系数/位姿丢失时形状仍错。",
+        "OOF残差与独立校准→正难度η和分数d/η→保形rank分位数→输入自适应半径→边际子空间覆盖→MNAR换域/候选后过滤破坏保证。"
+      ],
+      "necessary_conditions": "固定rank/对齐可核；保留系数、pose和scale；按实例拆分；校准与测试可交换；明确覆盖对象，后处理需重校准。",
+      "counterexample": "同子空间不同系数产生不同腿长；子空间覆盖完美而完整mesh错。",
+      "target_pipeline": "【未运行改造】输入遮挡椅子的RGB-D，将K个完整mesh的对齐形状编码分解为子空间、系数、尺度和pose；插在候选生成后的不确定性输出。用独立完整mesh校准联合状态或直接hidden-surface距离分数，输出候选区域与适用分布说明。训练难度网络用OOF隐藏误差，完整GT仅来自训练/校准；推理不读GT。成本为固定K候选、SVD、距离与难度网络，直接源子空间球/联合状态改造/删难度同数据参数预算。物理过滤后必须重检覆盖。",
+      "three_directions": {
+        "二维完整mask/隐藏外观": "可校准完整mask分数；隐藏颜色需另设目标与校准，不能继承子空间保证。",
+        "可见三维重建": "可见点误差可单独校准；需保pose/scale，不只形状子空间。",
+        "完整三维amodal": "适合表达候选不确定性，但完整mesh覆盖要对联合状态/解码指标重新校准。"
+      },
+      "minimum_experiment": "【未运行】按对象分组固定train/cal/test、K和骨干，直接子空间conformal/联合状态改造/删η三组；换基、改系数、遮挡换域和物理过滤逐项干预。阳性：联合状态/mesh覆盖达标且区域有用；阴性：子空间覆盖好而mesh漏真值，说明表示不足；无信号：样本小/半径无穷或难度范围窄，报告区间和失败原因，不能宣称保证成立。",
+      "recommendation": "高优先借“先定义保证对象再校准”；Grassmann形式为有条件试验，不能直接给三维amodal背面保证。",
+      "terms": [
+        [
+          "Grassmannian",
+          "固定维数子空间集合，把换基当同一点。解决表示冗余；删基不变性会惩罚无意义旋转；系数含真实形状时商空间不充分。"
+        ],
+        [
+          "split conformal",
+          "用独立校准残差定分位数。删校准就无有限样本覆盖来源；域偏移/同实例泄漏最易失败。"
+        ],
+        [
+          "marginal coverage",
+          "同分布随机样本总体覆盖率；不是每种遮挡/每个实例保证，分组最差覆盖可能仍低。"
+        ]
+      ],
+      "diagnostic_card": {
+        "表面症状": "区域过宽或难例漏真值",
+        "第一层根因": "欧氏分数不适配子空间且异方差",
+        "第二层根因": "表示商空间/保证目标错配",
+        "方法作用点": "基不变距离+η+独立校准",
+        "隐含前提": "子空间充分且可交换",
+        "失败触发器": "系数丢失/遮挡换域/后过滤",
+        "迁移必要条件": "联合状态与实例拆分",
+        "反证实验": "同子空间异mesh并切换域",
+        "证据边界": "仅源子空间覆盖；shape band/三维迁移未证"
+      },
+      "ideas": [
+        {
+          "kind": "隐含前提检验",
+          "title": "换基不变不等于物理状态不变",
+          "steps": "保持子空间换Q，再保持子空间改系数/pose，核解码",
+          "hypothesis": "保证的表示必须保留真实形状自由度",
+          "minimum": "固定编码器和候选比较两种干预",
+          "positive": "换基输出不变、物理变化可检测",
+          "negative": "不同mesh被判零距离",
+          "null": "编码器本身无变化需查输入",
+          "contribution": "界定可商掉的自由度",
+          "risk": "形状对齐可能泄漏GT",
+          "relation": "检验源表示对三维的充分性",
+          "minimal_experiment": "固定编码器和候选比较两种干预",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "反事实/失败诊断",
+          "title": "MNAR换域和过滤后覆盖",
+          "steps": "相同对象换遮挡物，再开关物理过滤",
+          "hypothesis": "可交换和后处理决定覆盖有效范围",
+          "minimum": "同K/同cal数据报域内外分层",
+          "positive": "重校准恢复目标覆盖",
+          "negative": "源球窄却漏隐藏真值",
+          "null": "小样本区间宽应保留不确定",
+          "contribution": "明确保证何时失效",
+          "risk": "域间难度不易匹配",
+          "relation": "源保证条件压力测试",
+          "minimal_experiment": "同K/同cal数据报域内外分层",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        },
+        {
+          "kind": "amodal/三维连接",
+          "title": "联合几何状态到hidden-surface校准",
+          "steps": "保子空间/系数/尺度/pose，独立mesh校准最终分数",
+          "hypothesis": "直接校准目标可防覆盖对象偷换",
+          "minimum": "三组同预算报覆盖与宽度及visible误差",
+          "positive": "mesh覆盖与效率同时有用",
+          "negative": "只有子空间达标",
+          "null": "难例太少不能证明效率",
+          "contribution": "可核完整三维不确定性",
+          "risk": "GT与候选成本",
+          "relation": "新的目标校准假设",
+          "minimal_experiment": "三组同预算报覆盖与宽度及visible误差",
+          "status": "unrun",
+          "generator": "primary_synthesis",
+          "review_status": "novelty and independent outcome review unconfirmed"
+        }
+      ],
+      "related_work_scope": "Official full HTML, author related work and selected mechanism comparisons; no exhaustive independent novelty claim.",
+      "id": "arxiv:2610.23508",
+      "title": "Adaptive conformal prediction on the Grassmannian",
+      "authors": "Loukrezis, Dimitrios; Grey, Zachary J.; Giovanis, Dimitris G.",
+      "published": "2026-10-16",
+      "first_public_date": "2026-10-16",
+      "publication_year": 2026,
+      "publication_month": "2026-10",
+      "venue_date": null,
+      "venue": "arXiv; formal venue/date not independently verified",
+      "date_basis": "earliest verified official arXiv submission; earlier non-arXiv disclosure not exhaustively excluded",
+      "reading_month": "2026-12",
+      "reading_version": "v1",
+      "source": "https://arxiv.org/abs/2610.23508",
+      "original_source": "https://arxiv.org/abs/2610.23508",
+      "html_url": "https://arxiv.org/html/2610.23508v1",
+      "sources": [
+        "https://arxiv.org/abs/2610.23508",
+        "https://arxiv.org/html/2610.23508v1"
+      ],
+      "evidence_status": "official metadata/full HTML inspected; deep 22-page PDF visually checked; author experiments unreplicated",
+      "transfer_status": "unrun research hypotheses; novelty and independent idea outcome review unconfirmed",
+      "problem_and_gap": "【事实】目标为Grassmann子空间回归并给预测区域。第一层为何欧氏误差不合适？同一子空间有无数正交基，逐矩阵比较会把换基误当不同状态；第二层为表示商空间与损失目标不匹配。另一个问题是不同输入难度不同，统一半径浪费简单样本并漏难例。",
+      "prior_work_gap": "普通回归区间忽略流形几何；固定分位数半径不能自适应异方差。作者以基不变距离与学习难度η缩放分数。保形保证仍是exchangeability下的边际子空间覆盖，不能提升为每个样本或解码形状的条件保证。",
+      "why_needed": "【事实】目标为Grassmann子空间回归并给预测区域。第一层为何欧氏误差不合适？同一子空间有无数正交基，逐矩阵比较会把换基误当不同状态；第二层为表示商空间与损失目标不匹配。另一个问题是不同输入难度不同，统一半径浪费简单样本并漏难例。",
+      "why_it_may_work": "若Y与YQ只是换坐标基，就应距离为零；真实子空间变化用principal angles比较。难例放大球，易例缩小球，再用一个校准分位数保持总体覆盖。被覆盖的是所定义的子空间状态。",
+      "causal_chain": "目标子空间与预测→主角度距离→基不变回归误差→去掉基选择假差异→正确状态比较→系数/位姿丢失时形状仍错。\nOOF残差与独立校准→正难度η和分数d/η→保形rank分位数→输入自适应半径→边际子空间覆盖→MNAR换域/候选后过滤破坏保证。",
+      "objective": "Gr(p,n)把Y与YQ视为同一点；距离由主角度定义。score=d(Y,Yhat)/η(x)，rank=ceil((J+1)(1−α))，半径qη。若rank越过可用J需按保形规则处理无穷边界，不能随意截到J获得漂亮窄球。η正值和独立校准是结构条件；过滤候选后覆盖可能被破坏。",
+      "author_contributions_and_evidence": "【作者实验】合成Gr(2,4)，1200分480/360/360、100seeds：非自适应→自适应覆盖.906→.905，worst-bin .598→.820，半径.9888→.7025。airfoil8997分4498/2249/2250：覆盖.901均相同，worst .8414→.8453，半径.1678→.1687略增。因此不能说自适应总缩小区域。p>1的volume proxy非精确球体积，Fig6的1000样本band非全形状保证。",
+      "evidence_boundary": "仅源子空间覆盖；shape band/三维迁移未证",
+      "dependencies_and_failure": "最脆弱前提是选择的子空间足以表示真实目标，而且校准与测试可交换。第一层为形状压缩丢掉系数/尺度/位姿；第二层为商掉的基旋转可能只是数学冗余，而几何形变不是冗余。另有遮挡严重度/类别换域破坏exchangeability。",
+      "target_adaptation": "【未运行改造】输入遮挡椅子的RGB-D，将K个完整mesh的对齐形状编码分解为子空间、系数、尺度和pose；插在候选生成后的不确定性输出。用独立完整mesh校准联合状态或直接hidden-surface距离分数，输出候选区域与适用分布说明。训练难度网络用OOF隐藏误差，完整GT仅来自训练/校准；推理不读GT。成本为固定K候选、SVD、距离与难度网络，直接源子空间球/联合状态改造/删难度同数据参数预算。物理过滤后必须重检覆盖。",
+      "transferable_mechanism": "基不变Grassmann距离、异方差尺度与split conformal",
+      "diagnosis": {
+        "表面症状": "区域过宽或难例漏真值",
+        "第一层根因": "欧氏分数不适配子空间且异方差",
+        "第二层根因": "表示商空间/保证目标错配",
+        "方法作用点": "基不变距离+η+独立校准",
+        "隐含前提": "子空间充分且可交换",
+        "失败触发器": "系数丢失/遮挡换域/后过滤",
+        "迁移必要条件": "联合状态与实例拆分",
+        "反证实验": "同子空间异mesh并切换域",
+        "证据边界": "仅源子空间覆盖；shape band/三维迁移未证"
+      },
+      "pdf_downloaded": false
+    }
+  ],
+  "complete_analysis_markdown": "docs/md/2026-12-15.md",
+  "retrieval": {
+    "priority": "Zotero/local first, official arXiv metadata/full HTML; deep PDF only",
+    "orientation": {
+      "zotero_database": "C:\\Users\\华硕\\Zotero\\zotero.sqlite",
+      "zotero_matches": [
+        [
+          341,
+          "title",
+          "A comprehensive survey of research towards AI-enabled unmanned aerial systems in pre-, active-, and post-wildfire management"
+        ],
+        [
+          922,
+          "title",
+          "Amodal Completion and Size Constancy in Natural Scenes"
+        ],
+        [
+          923,
+          "title",
+          "Amodal Instance Segmentation"
+        ],
+        [
+          924,
+          "title",
+          "Semantic Amodal Segmentation"
+        ],
+        [
+          925,
+          "title",
+          "Amodal Instance Segmentation With KINS Dataset"
+        ],
+        [
+          925,
+          "url",
+          "https://openaccess.thecvf.com/content_CVPR_2019/html/Qi_Amodal_Instance_Segmentation_With_KINS_Dataset_CVPR_2019_paper.html"
+        ],
+        [
+          927,
+          "title",
+          "Amodal Panoptic Segmentation"
+        ],
+        [
+          927,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2022/html/Mohan_Amodal_Panoptic_Segmentation_CVPR_2022_paper.html"
+        ],
+        [
+          929,
+          "title",
+          "Coarse-to-Fine Amodal Segmentation with Shape Prior"
+        ],
+        [
+          929,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2023/html/Gao_Coarse-to-Fine_Amodal_Segmentation_with_Shape_Prior_ICCV_2023_paper.html"
+        ],
+        [
+          932,
+          "title",
+          "Amodal Ground Truth and Completion in the Wild"
+        ],
+        [
+          932,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2024/html/Zhan_Amodal_Ground_Truth_and_Completion_in_the_Wild_CVPR_2024_paper.html"
+        ],
+        [
+          933,
+          "title",
+          "Towards Efficient Foundation Model for Zero-shot Amodal Segmentation"
+        ],
+        [
+          933,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Towards_Efficient_Foundation_Model_for_Zero-shot_Amodal_Segmentation_CVPR_2025_paper.html"
+        ],
+        [
+          934,
+          "title",
+          "Using Diffusion Priors for Video Amodal Segmentation"
+        ],
+        [
+          934,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Using_Diffusion_Priors_for_Video_Amodal_Segmentation_CVPR_2025_paper.html"
+        ],
+        [
+          901,
+          "title",
+          "Open-World Amodal Appearance Completion"
+        ],
+        [
+          901,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Ao_Open-World_Amodal_Appearance_Completion_CVPR_2025_paper.html"
+        ],
+        [
+          935,
+          "title",
+          "TACO: Taming Diffusion for in-the-wild Video Amodal Completion"
+        ],
+        [
+          935,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2025/html/Lu_TACO_Taming_Diffusion_for_in-the-wild_Video_Amodal_Completion_ICCV_2025_paper.html"
+        ],
+        [
+          936,
+          "title",
+          "PHAC: Promptable Human Amodal Completion"
+        ],
+        [
+          936,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Noh_PHAC_Promptable_Human_Amodal_Completion_CVPR_2026_paper.pdf"
+        ],
+        [
+          937,
+          "title",
+          "Image Guides Images: Consistent Video Amodal Completion with Rectified In-Context Exemplar Guidance"
+        ],
+        [
+          937,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Kong_Image_Guides_Images_Consistent_Video_Amodal_Completion_with_Rectified_In-Context_CVPR_2026_paper.pdf"
+        ],
+        [
+          967,
+          "title",
+          "Amodal Completion via Progressive Mixed Context Diffusion"
+        ],
+        [
+          1003,
+          "title",
+          "Integrating Multimodal Large Language Model Knowledge into Amodal Completion"
+        ],
+        [
+          1007,
+          "title",
+          "pix2gestalt: Amodal Segmentation by Synthesizing Wholes"
+        ],
+        [
+          1034,
+          "title",
+          "NOVA3R: Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction"
+        ],
+        [
+          1035,
+          "title",
+          "Chen et al. - 2026 - NOVA3R Non-Pixel-Aligned Visual Transformer for Amodal 3D Reconstruction.pdf"
+        ],
+        [
+          1361,
+          "title",
+          "MUVA: A New Large-Scale Benchmark for Multi-view Amodal Instance Segmentation in the Shopping Scenario"
+        ],
+        [
+          1363,
+          "title",
+          "Amodal Depth Anything: Amodal Depth Estimation in the Wild"
+        ],
+        [
+          1363,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2025/html/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.html"
+        ],
+        [
+          1364,
+          "title",
+          "Li et al. - 2025 - Amodal Depth Anything.pdf"
+        ],
+        [
+          1364,
+          "url",
+          "https://openaccess.thecvf.com/content/ICCV2025/papers/Li_Amodal_Depth_Anything_Amodal_Depth_Estimation_in_the_Wild_ICCV_2025_paper.pdf"
+        ],
+        [
+          1374,
+          "title",
+          "OccJEPA: Occlusion as Masking for Amodal Video Segmentation"
+        ],
+        [
+          1376,
+          "title",
+          "RelaxFlow: Text-Driven Amodal 3D Generation"
+        ],
+        [
+          1402,
+          "title",
+          "Repurposing Stable Diffusion Attention for Training-Free Unsupervised Interactive Segmentation"
+        ],
+        [
+          1402,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/html/Karmann_Repurposing_Stable_Diffusion_Attention_for_Training-Free_Unsupervised_Interactive_Segmentation_CVPR_2025_paper.html"
+        ],
+        [
+          1565,
+          "url",
+          "https://openaccess.thecvf.com/content/CVPR2025/papers/Karmann_Repurposing_Stable_Diffusion_Attention_for_Training-Free_Unsupervised_Interactive_Segmentation_CVPR_2025_paper.pdf"
+        ],
+        [
+          1645,
+          "title",
+          "Improving Diffusion Inverse Problem Solving with Decoupled Noise Annealing"
+        ],
+        [
+          1666,
+          "title",
+          "Diffusion Posterior Sampling for General Noisy Inverse Problems"
+        ],
+        [
+          1681,
+          "title",
+          "Tuning-Free Amodal Segmentation via the Occlusion-Free Bias of Inpainting Models"
+        ],
+        [
+          1797,
+          "title",
+          "Amodal3R: Amodal 3D Reconstruction from Occluded 2D Images"
+        ],
+        [
+          1808,
+          "title",
+          "Active 3D Shape Reconstruction from Vision and Touch"
+        ],
+        [
+          1818,
+          "title",
+          "AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair"
+        ],
+        [
+          1820,
+          "title",
+          "HoloPart: Generative 3D Part Amodal Segmentation"
+        ]
+      ],
+      "local_libraries": {
+        "papers": [],
+        "literature": []
+      },
+      "warning": "Standard papers/literature libraries contributed no topic PDFs; Zotero metadata searched read-only.",
+      "connector": "no Zotero connector tools exposed; local metadata fallback"
+    },
+    "web_tool": "web.run returned empty payload; saved official HTTPS snapshots used, no invented citation IDs",
+    "dedup_key": "canonical arXiv ID and normalized titles",
+    "search_snapshots": [
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\search-amodal-3D.html",
+        "sha256": "acfeb4c628660b1b2fb38c8068dbd0a350075a20ee099ff30d5d882f5bb7a4b9"
+      },
+      {
+        "path": "D:\\CV-Literature\\commen\\.work-2026-12-15\\search-missing-not-at-random-diffusion.html",
+        "sha256": "18646f4291fac27d942c2be1c4d929105efc12a1f0b3a0219f5fdfa279cdd240"
+      }
+    ]
+  },
+  "workflow": {
+    "effort": "balanced/lite",
+    "order": [
+      "research-lit",
+      "idea-creator"
+    ],
+    "generation": "primary_synthesis",
+    "review_status": "no completed independent idea outcome/novelty review",
+    "gpu_started": false,
+    "pilots": "all unrun",
+    "deviations": "Source research and analytical lenses synthesized; no accepted novelty or invented pilot outcome."
+  },
+  "trace": "research/aris/2026-12-15-trace.json"
+}

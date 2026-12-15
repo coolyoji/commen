@@ -7,3 +7,4 @@
 - [Self-Supervised Conformal Prediction with Equivariant Bootstrapping for Image Uncertainty Quantification](sscb.md)｜阅读 2026-12-08，原始首发 2026-05；[图文双语精读](../../../html/longform/2026-12/sscb-reader.html)（2026-12-15修订：两层概率、零失败风险上界与隐藏误差）
 - [AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair](amodalmate.md)｜阅读 2026-12-09，原始首发 2026-12；[图文双语精读](../../../html/longform/2026-12/amodalmate-reader.html)（2026-12-15修订：消融分母、回滚与指标盲区，保留展开版和手算）
 - [HoloPart](holopart.md)｜阅读 2026-12-14，首发2025-04-10 · [图文双语读本](holopart-reader/paper.md)
+- [ReGIC](regic.md)｜阅读 2026-12-15，首发2026-12-04 · [图文双语伴读](regic-reader/paper.md)

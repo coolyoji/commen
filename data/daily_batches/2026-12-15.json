@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "deep_read": [
+    "arxiv:2612.07983"
+  ],
+  "browse": [
+    "arxiv:2609.35539",
+    "arxiv:2605.25439",
+    "arxiv:2611.24207",
+    "arxiv:2608.30096",
+    "arxiv:2610.23508"
+  ],
+  "status": "year gate passed; transfer unrun",
+  "files": [
+    "docs/md/2026-12-15.md",
+    "docs/html/2026-12-15.html",
+    "docs/md/longform/2026-12/regic.md",
+    "docs/html/longform/2026-12/regic.html",
+    "docs/html/longform/2026-12/regic-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/latest_papers.json",
+    "data/feed_history.json",
+    "data/daily_batches/2026-12-15.json",
+    "research/selection-log/2026-12-15.json",
+    "research/aris/2026-12-15.json",
+    "research/aris/2026-12-15-trace.json",
+    "research/audit/2026-12-15.json",
+    "research/evidence/2026-12-15/primary-sources.json",
+    "docs/md/longform/2026-12/regic-reader/assets/D001.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F002.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F003.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F010.png",
+    "docs/md/longform/2026-12/regic-reader/assets/F011.png",
+    "docs/md/longform/2026-12/regic-reader/assets/T002.png",
+    "docs/md/longform/2026-12/regic-reader/assets/T006.png",
+    "docs/md/longform/2026-12/regic-reader/paper.md",
+    "docs/md/longform/2026-12/regic-reader/source_map.json",
+    "docs/md/longform/2026-12/regic-reader/translation_notes.md"
+  ]
+}

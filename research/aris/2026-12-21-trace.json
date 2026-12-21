@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "processed_at": "2026-12-22T01:04:42.127929+08:00",
+  "sequence": [
+    "research-lit",
+    "idea-creator"
+  ],
+  "effort": "lite/balanced",
+  "gpu_started": false,
+  "selected_ids": [
+    "arxiv:2511.16624",
+    "arxiv:2609.08305",
+    "arxiv:2612.05939",
+    "arxiv:2611.01724",
+    "arxiv:2610.17715",
+    "arxiv:2605.17593"
+  ],
+  "idea_count": 18,
+  "source_evidence": "research/evidence/2026-12-21/primary-sources.json",
+  "all_ideas_unrun": true
+}

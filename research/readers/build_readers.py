@@ -1,4 +1,4 @@
-"""Build the four revised readers while preserving their source text and research essays."""
+"""Build revised readers while preserving their source text and research essays."""
 
 import argparse
 import hashlib
@@ -359,6 +359,7 @@ def render(source, slug, source_map):
         h1.insert_after(details)
         intro = soup.new_tag("p", attrs={"class": "reader-intro"})
         intro.string = {
+            "amodalbox": "从同步图像和稀疏LiDAR出发，跟着一个被遮挡实例走过资产生成、跨模态对齐、时序处理和包围盒标注；重点分清生成先验与真实几何证据。",
             "observation-conditioned-latent-energy": "从32个坐标/SDF测量补出三维形状：先理解观测如何约束解，再看条件先验怎样选择隐藏几何。",
             "omnilatent": "从单图生成带部件的三维资产；重点分清生成几何与给定完整几何的部件补全。",
             "sscb": "给已有重建器加上误差集合：先跟含噪观测走一遍，再核对它能保证什么。",
@@ -459,9 +460,10 @@ def render(source, slug, source_map):
         guides += [("problem", "问题与根因"), ("pipeline", "完整输入"),
                    ("generation", "候选与尺度"), ("repair", "修复与验收"),
                    ("experiments", "实验与对照"), ("transfer", "任务迁移与idea")]
-    else:
+    elif slug != "amodalbox":
         guides.append(("source-reading", "完整逐段对照"))
     lesson_id = {
+        "amodalbox": "lesson-alignment",
         "observation-conditioned-latent-energy": "lesson-energy",
         "omnilatent": "lesson-flow",
         "sscb": "lesson-nullspace",
@@ -476,10 +478,16 @@ def render(source, slug, source_map):
 
     title = source_map["paper"]["title"]
     arxiv_url = source_map["paper"].get("source_url") or source_map["paper"]["source_path"].replace("/pdf/", "/html/")
+    essay = OUTPUT / f"{slug}.html"
+    if slug == "amodalbox" and not essay.exists():
+        reader_path = Path(os.path.relpath(md_path, output.parent)).as_posix()
+        companion_link = f'<a href="{reader_path}">Markdown读本</a>'
+    else:
+        companion_link = f'<a href="{slug}.html">研究长文</a>'
     header = (
         '<div class="topbar"><div class="topbar-inner"><div class="topbar-links">'
         '<a href="../../../index.html">文献归档</a>'
-        f'<a href="{slug}.html">研究长文</a>'
+        f'{companion_link}'
         f'<a href="{html.escape(arxiv_url)}">原论文</a></div>'
         '<div class="language-switch" role="group" aria-label="阅读语言">'
         '<button data-mode="both" aria-pressed="true">中英对照</button>'
@@ -489,9 +497,14 @@ def render(source, slug, source_map):
              '<summary>阅读目录与原文页码</summary><div class="toc-body">'
              f'<strong>图文精读 · 修订 {DATE}</strong>')
     aside += "".join(f'<a href="#{anchor}">{html.escape(name)}</a>' for anchor, name in guides)
-    pages = source_map["paper"].get("pages") or len(source_map["pages"])
+    pages = (source_map["paper"].get("page_count")
+             or source_map["paper"].get("pages") or len(source_map["pages"]))
     aside += '<div class="source-nav"><strong>按原PDF核对</strong>'
-    if slug != "amodalmate":
+    if slug == "amodalbox":
+        aside += "".join(
+            f'<a href="{html.escape(arxiv_url)}#page={i}">PDF p.{i}</a>'
+            for i in range(1, pages + 1))
+    elif slug != "amodalmate":
         aside += "".join(f'<a href="#P{i:02}">p.{i}</a>' for i in range(1, pages + 1))
     else:
         aside += "".join(f'<a href="#page-{i}">p.{i}</a>' for i in range(1, pages + 1))
@@ -500,11 +513,27 @@ def render(source, slug, source_map):
               '<button class="close" aria-label="关闭图表" title="关闭">×</button>'
               '<button class="zoom-size" aria-label="切换原始尺寸" title="原始尺寸 / 适合窗口" aria-pressed="false">⊕</button>'
               '<img alt=""><p class="image-caption"></p></dialog>')
+    if slug == "amodalbox":
+        dialog = ('<dialog id="image-dialog" aria-label="图表放大">'
+                  '<div class="zoom-toolbar">'
+                  '<button class="zoom-size" aria-label="切换原始尺寸" title="原始尺寸 / 适合窗口" aria-pressed="false">⊕</button>'
+                  '<button class="close" aria-label="关闭图表" title="关闭">×</button></div>'
+                  '<div class="zoom-content" tabindex="0" role="region" aria-label="放大图表">'
+                  '<img alt=""><p class="image-caption"></p></div></dialog>')
     config = r'MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]],macros:{mathds:["\\mathbb{#1}",1]}}};'
+    reader_css = CSS
+    if slug == "amodalbox":
+        reader_css += '''
+mjx-container:not([display="true"]){max-width:none;overflow:visible}
+dialog{padding:0;overflow:hidden}dialog[open]{display:flex;flex-direction:column}
+.zoom-toolbar{display:flex;justify-content:space-between;flex-shrink:0;padding:10px 16px;border-bottom:1px solid #cbd8d0;background:white}
+dialog .zoom-toolbar button{position:static;float:none;margin:0}
+.zoom-content{overflow:auto;min-height:0;padding:16px;overscroll-behavior:contain}
+'''
     output.write_text(
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{html.escape(title)} · 图文双语精读</title><style>{CSS}</style>'
+        f'<title>{html.escape(title)} · 图文双语精读</title><style>{reader_css}</style>'
         f'<script>{config}</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>'
         f'</head><body>{header}<div class="layout">{aside}<main>{soup}</main></div>{dialog}'
         f"<script>{SCRIPT}</script></body></html>", encoding="utf-8")

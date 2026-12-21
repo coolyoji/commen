@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-21",
+  "processed_at": "2026-12-22T01:04:42.127929+08:00",
+  "repository": "D:\\CV-Literature\\commen",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "date_attribution": "Scheduled trigger belongs to 2026-12-21; completion checks occurred on 2026-12-22 Asia/Shanghai.",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "year_gate": {
+    "minimum": 2025,
+    "all_selected_pass": true,
+    "dates": {
+      "arxiv:2511.16624": {
+        "first_public_date": "2025-11-20",
+        "venue_date": null
+      },
+      "arxiv:2609.08305": {
+        "first_public_date": "2026-08-01",
+        "venue_date": null
+      },
+      "arxiv:2612.05939": {
+        "first_public_date": "2026-12-03",
+        "venue_date": null
+      },
+      "arxiv:2611.01724": {
+        "first_public_date": "2026-11-01",
+        "venue_date": null
+      },
+      "arxiv:2610.17715": {
+        "first_public_date": "2026-10-13",
+        "venue_date": null
+      },
+      "arxiv:2605.17593": {
+        "first_public_date": "2026-05-17",
+        "venue_date": "2026-07"
+      }
+    }
+  },
+  "reader_revision": "research/audit/2026-12-21-reader-revision.json",
+  "reader_validation": {
+    "status": "passed",
+    "strict_math": "passed",
+    "screen_widths": [
+      390,
+      1440
+    ],
+    "no_page_overflow": true,
+    "image_count": 5,
+    "mathjax_errors": 0,
+    "language_toc_zoom_close": "passed"
+  },
+  "zotero": {
+    "status": "verified",
+    "closed_before_backup_and_import": true,
+    "backup_method": "SQLite Connection.backup; quick_check and foreign keys before and after",
+    "backup": "D:\\CV-Literature\\commen\\.work-2026-12-18\\backups\\zotero.pre-SAM3D-20261218T145653Z.sqlite",
+    "backup_sha256": "64782152cc8fd2c0152f327bde61c895e108dbdf271fc8400223f2804840d075",
+    "collection": "每日精读论文/2026/12",
+    "collection_id": 27,
+    "top_level_item_id": 1824,
+    "item_key": "LTKFLNVG",
+    "attachment_id": 1825,
+    "attachment_key": "M5DGGLZ2",
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\M5DGGLZ2\\SAM 3D Team - 2025 - SAM 3D.pdf",
+    "download_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+    "storage_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+    "independent_download_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+    "creators": [
+      "SAM 3D Team",
+      "Chen, Xingyu",
+      "Chu, Fu-Jen",
+      "Gleize, Pierre",
+      "Liang, Kevin J",
+      "Sax, Alexander",
+      "Tang, Hao",
+      "Wang, Weiyao",
+      "Guo, Michelle",
+      "Hardin, Thibaut",
+      "Li, Xiang",
+      "Lin, Aohan",
+      "Liu, Jiawei",
+      "Ma, Ziqi",
+      "Sagar, Anushka",
+      "Song, Bowen",
+      "Wang, Xiaodong",
+      "Yang, Jianing",
+      "Zhang, Bowen",
+      "Dollár, Piotr",
+      "Gkioxari, Georgia",
+      "Feiszli, Matt",
+      "Malik, Jitendra"
+    ],
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0,
+    "reverified_at": "2026-12-21T15:29:52.823347+00:00",
+    "import_performed_today": false,
+    "historical_import_date": "2026-12-18",
+    "operation_today": "read-only verification; reused existing December item; no database edit or duplicate import",
+    "today_pdf": "D:\\CV-Literature\\commen\\.work-2026-12-21\\download-cache\\SAM-3D-2511.16624v2.pdf",
+    "today_pdf_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4"
+  },
+  "pdf": {
+    "deep": ".work-2026-12-21/download-cache/SAM-3D-2511.16624v2.pdf",
+    "sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+    "storage_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+    "browse_pdf_downloaded": 0
+  },
+  "aris": {
+    "path": "research/aris/2026-12-21.json",
+    "entries": 6,
+    "ideas_per_entry": 3,
+    "gpu_started": false,
+    "status": "all proposals unrun"
+  },
+  "validation": {
+    "daily_count_exact": true,
+    "all_dates_at_least_2025": true,
+    "five_distinct_methods": true,
+    "reader_layout": "passed",
+    "zotero_hashes_match": true,
+    "cross_date_recovery_logged": true
+  },
+  "git": {
+    "commit": "pending",
+    "push": "failed; GitHub HTTPS connection could not be established",
+    "push_attempt": {
+      "command": "git ls-remote origin refs/heads/main",
+      "attempted_at": "2026-12-22T01:13:58+08:00",
+      "result": "fatal: unable to access 'https://github.com/coolyoji/commen.git/': Failed to connect to github.com:443 after 21041 ms: Could not connect to server",
+      "follow_up": "Keep the local commit; retry push after GitHub connectivity returns."
+    }
+  }
+}

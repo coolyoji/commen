@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-21",
+  "processed_at": "2026-12-22T01:04:42.127929+08:00",
+  "counts": {
+    "deep": 1,
+    "browse": 5,
+    "total": 6,
+    "ideas": 18
+  },
+  "year_gate": {
+    "minimum": 2025,
+    "maximum": 2026,
+    "all_selected_pass": true,
+    "basis": "earliest verified public disclosure; arXiv v1/venue dates separate",
+    "first_public_dates": {
+      "arxiv:2511.16624": "2025-11-20",
+      "arxiv:2609.08305": "2026-08-01",
+      "arxiv:2612.05939": "2026-12-03",
+      "arxiv:2611.01724": "2026-11-01",
+      "arxiv:2610.17715": "2026-10-13",
+      "arxiv:2605.17593": "2026-05-17"
+    }
+  },
+  "deep": {
+    "id": "arxiv:2511.16624",
+    "title": "SAM 3D: 3Dfy Anything in Images",
+    "source": "https://arxiv.org/abs/2511.16624",
+    "reason": "从可见mask、图像上下文和可选点图生成包含未见表面的完整三维候选，直接涉及可见三维重建及完整三维amodal候选生成。单张图却无法唯一决定一般物体隐藏面；完整输出不等于测量完整。实验支持论文协议下生成质量和人工偏好提升，不提供逐实例隐藏面独立扫描证明。",
+    "reader": "docs/md/longform/2026-12/sam-3d-reader/paper.md",
+    "longform": "docs/md/longform/2026-12/sam-3d.md",
+    "code_status": {
+      "repository": "https://github.com/facebookresearch/sam-3d-objects",
+      "checked_revision": "f91db411c50efee93d8db7aeb323885650f6f722",
+      "entry_visible": true,
+      "weights_and_execution_verified": false,
+      "local_run": false
+    }
+  },
+  "browse": [
+    {
+      "id": "arxiv:2609.08305",
+      "title": "FPicker: Topology-Guided Evolution for Filament Tracing in Low-SNR Microscopy",
+      "source_domain": "低信噪比Cryo-EM显微图像中的单根丝状结构追踪",
+      "method_family": "拓扑匹配的显式曲线表示、开放边界图卷积与训练课程",
+      "why": "目标能力缺口是细长隐藏结构的连续性与实例归属：椅腿、线缆、杆件在遮挡前后留下的局部段，既可能属于同一根，也可能属于两根对齐的不同结构。FPicker值得选，因为它把失败落到表示本身的错误：框中心可能落在背景、闭环邻接把不相邻的两个端点相连，而不是笼统要求更大模型。可转移的是按目标真实拓扑定义状态和邻接，以及把粗定位误差与局部形变学习分开；源论文没有验证非模态补全，也不提供任意三维拓扑保证。",
+      "first_public_date": "2026-08-01",
+      "transferable_mechanism": [
+        "micrograph及实例轨迹标注→弧长中心热图和端点场→中心focal与GT中心处端点/偏移L1→峰值取实例并采样线性顶点→初值落进细化捕获范围→曲率大/错实例/中心漏检时起点仍错。",
+        "沿初始链取样的局部特征→开放邻接与全局池化表示→顶点Smooth-L1加边长均匀项→反复预测Δv→连续开放轨迹及较少端点缩回→真分支或两实例对齐时连错。",
+        "训练轨迹计算的距离/切向→辅助几何场及共享F→有效fiber mask上的几何误差→使细化查询更偏结构→低信号段仍有全局引导→隐藏场不可观测或伪标签自证时先验被当证据。",
+        "GT扰动链和预测链→β随机选择且同N重采样→课程分布上的同一训练loss→从稳定初值逐渐过渡预测误差→减少冷启动失败→测试proposal误差超课程覆盖时仍失效。"
+      ],
+      "target_adaptation": "【未运行、具体非模态方案】输入：RGB-D中桌面挡住椅子一根细后腿，只见上下两小段。插在可见实例分割/深度提升之后、完整shape decoder之前：从可靠可见点提取有序片段和切向，保留相机射线与遮挡mask；生成K=4个连接/终止/分支候选，其中每条开放边用FPicker式OBC迭代，遮挡内不取桌面特征当腿特征。输出是带source/unknown标签的3D曲线候选和半径，再由局部管状隐式场形成mesh；同一候选投影得到完整2D mask。训练用完整mesh生成的骨架、投影、可见深度，loss为可见重投影/深度保护、隐藏训练曲线拟合、边长正则和连接拓扑监督；完整mesh只在训练/测试评估使用，不作为测试输入。真实新视角只在对应/位姿可信时用于淘汰连接。额外成本是K链形变、特征查询与可微投影；骨干、顶点总数、总迭代和候选渲染次数全部记账，不直接移植源FPS。隐藏颜色没有可靠恢复机制，应明确不输出真实隐藏外观主张。",
+      "necessary_conditions": "目标子结构确为开放、近似非分支链；可见片段实例归属和相机/深度可核；训练完整标注能生成正确距离/切向与可见性；目标遮挡而非仅低SNR时显式保留unknown；可见测量被保护，候选连接可被后来观测推翻。最危险错配是把微弱但存在的电镜信号当成完全遮挡仍有证据，以及将开放链误用于闭合mask或真分支。",
+      "counterexample": "同投影的一根遮挡长杆与两根对齐短杆；或真Y接头与投影交叉。输入无法区分时，一条连续平滑曲线可能更自信地连接错实例。源OMR7.96%已显示连续性不是无代价。",
+      "minimum_experiment": "【未运行】固定24个有细杆完整mesh、3个可见率层、相同RGB-D/相机与训练划分。A直接将源开放链用于可见片段延伸，B使用可见性/候选连接图改造，C删B的可见性与来源区分但用同数dummy通道/同参数；另有周期边界单因素控制。三组固定骨干、K=4候选、总顶点512、总形变计算与可微投影次数，不能用B多采样冒充机制优势。分开报告visible depth、hidden surface F、连接拓扑、OMR、完整mask IoU、候选覆盖与选择准确率；对同投影反例另报组。阳性：B在相同预算下减少错连接且保护可见段，新视角可推翻错边；阴性：仅连通性更好而OMR升高，说明过强连续偏置；无信号：先核初始proposal覆盖、目标真分支数量和歧义样本是否足够，不能凭全局均值断言机制无关。数据、CPU预检查与预算设计可一周完成；训练和采集未启动。",
+      "evidence_status": "最早已核官方arXiv公开为2026-09-08v1；页面记ECCV2026接收并给DOI10.1007/978-3-032-37232-1_7，正式出版日期与更早非arXiv披露未由本条独立穷尽核查。事实依据官方全文§1–5、式1–9、图1–6及表1–4。源论文的物理机制解释不全是独立因果证据；源代码仅核论文所给入口。所有目标改造/预算/实验为计划，无GPU或实验结果。",
+      "sources": [
+        "https://arxiv.org/abs/2609.08305",
+        "https://arxiv.org/html/2609.08305v1",
+        "https://doi.org/10.1007/978-3-032-37232-1_7",
+        "https://github.com/tomzhaosky/FPicker",
+        "https://github.com/tomzhaosky/FPicker/commit/4ae9c7c45e71e3e05a77203007e45b800ec436c2",
+        "https://github.com/tomzhaosky/FPicker/commit/475d679e5fb9e1845c9544f100a35140a0315a12",
+        "https://openaccess.thecvf.com/content/ICCV2025/papers/Liu_NETracer_A_Topology-Aware_Iterative_Tracing_Approach_for_Tubular_Structure_Extraction_ICCV_2025_paper.pdf"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05939",
+      "title": "ESTA-Mem: Compiling Multi-Agent Trajectories into Auditable Memory for High-Resolution Visual Reasoning",
+      "source_domain": "高分辨率图像视觉问答中的多智能体证据记忆与在线状态维护",
+      "method_family": "事件溯源、类型化来源图、候选账本与按角色编译的记忆视图",
+      "why": "目标能力缺口是视频/跨视角amodal系统把“实际看见、模型猜到、后来否定”混写为同一种几何记忆，导致一个错误后腿在多次复述后被当成测量。ESTA-Mem针对同构的关系缺失：记录都在，却不知道哪条观察支持哪个候选、来自哪个区域、当前是否已被否定。它值得迁移的是证据和假设的身份、来源与状态，不是把视觉问答agent直接称为三维重建器。",
+      "first_public_date": "2026-12-03",
+      "transferable_mechanism": [
+        "agent记录与视觉asset→七类型不可变事件/观察frame→schema与引用规则、无新增训练loss→按日志重放内容和状态→减少来源/任务混绑→原crop或身份已错时合法地保留错。",
+        "新观察/候选/拒绝/重复动作→audit上下文与五操作提案→validator全事务类型/范围检查及verifier优先级→追加记录再replay→允许关系纠正且保留历史→共享模型偏差或错误拒绝时权威判断仍错。",
+        "当前S/G/L及任务角色→确定性read-only view→格式/范围约束而非学习新loss→只交付决策相关状态→减少混合历史重建负担→关键弱证据被投影丢掉时短而错。",
+        "当前可用观察与候选演化→terminal source-aware view→冻结answerer与原控制规则→依来源重新判断而非多数票→更可追踪的最终答案→所有来源共同错或无辨识观测时仍不能恢复真实隐藏状态。"
+      ],
+      "target_adaptation": "【未运行、具体非模态方案】输入桌后椅子的20帧RGB-D，首帧shape prior猜两根后腿，后来一帧显露横撑。插在tracker/深度提升与完整mesh候选更新之间：每个真实mask、深度块和相机位姿写measured事件，生成后腿写prior事件，记录依赖；每个K=4完整mesh登记产生时证据。验证器只在相机/身份可信时，用可见深度重投影、首次命中前free-space和新显露横撑对候选做review；不把命中后未知空间标为空，不把生成深度当measured。来源图把反证传播到相关面片，局部撤销后再生成，输出mesh加measured/prior/disputed标签。源方法无新训练loss；本方案若训练检验gate，用可见重投影残差及人工/合成错误对应标签校准，隐藏GT仅训练/评测。成本含事件存储、投影、audit调用与K候选重算，全部计入同20帧、同生成次数、同总模型调用；可先用确定性几何规则替代VLM审计。",
+      "necessary_conditions": "每个实测asset有可核ID/像素区域、时间、相机和实例对应；measured、generated、free-space、unknown明确不同类型；负review与过时状态可传播并撤销候选；几何正确性由独立深度/射线/后续观察检验，不能让schema通过代替物理验证。最危险错配是把文字问答中的source-binding等同于三维点对应正确，以及同ID跨时间一律几何不变。",
+      "counterexample": "同类椅子遮挡后交换或同椅折叠；错误tracker/相机给所有记录一致但错误的绑定，完整来源图和确定性replay照样输出错误mesh。单次决定性显露若在角色投影中丢失，压缩率很好也可能失去唯一反证。",
+      "minimum_experiment": "【未运行】12段RGB-D、每段20帧缓存固定，K=4和总候选生成次数固定，配同一种冻结骨干。A直接源式S/G/L但仅文本来源，B增加measured/prior类型、相机/时间/状态和几何反证，C删B的类型/来源区分但匹配通道与文本预算；另设简单来源表控制，以判断复杂编译是否必要。固定总角色输入token、模型调用与新增视角数，audit调用从总预算扣。注入一次错身份、一次错相机、一次错误prior，再给固定真实显露帧。报告引用合法率、物理绑定正确率、可见深度、隐藏F、反证后错误候选存活率、延迟和总存储。阳性：B减少错误几何传播并能由新实测纠正，超A/C且不损visible；阴性：来源恢复高但几何无改善，说明记忆不是主要瓶颈，或错对应使审计自证；无信号：若缓存未出现冲突/显露或候选库根本无真解，不能判编译机制无效。所有数值预算为计划，不是作者或本地实验结果。",
+      "evidence_status": "最早已核arXiv公开为2026-12-03v1，正式venue未核，更早非arXiv披露不作穷尽保证。官方全文方法§3式1–9、主实验§4、附录B/C/E/F/G/H已核读；未下载泛读PDF、未运行源代码，文末仅称将发布实现。均值正改进与显著性、结构合法与视觉真值、交付text与总算力严格区分。所有目标方案与预算属未运行研究假设，新颖性未独立确认。",
+      "sources": [
+        "https://arxiv.org/abs/2612.05939",
+        "https://arxiv.org/html/2612.05939v1",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f09ab24aa37ae2664b3d923cdb0319b5-Abstract-Conference.html",
+        "https://arxiv.org/abs/2506.07398",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/hash/136a45cd9b841bf785625709a19c6508-Abstract-Conference.html",
+        "https://arxiv.org/abs/2608.10108"
+      ]
+    },
+    {
+      "id": "arxiv:2611.01724",
+      "title": "Beyond Imputation: Mask-Adaptive Conformal Prediction via Tree Embeddings on General Missing Data Mechanisms",
+      "source_domain": "统计学习、缺失协变量回归与分布无关不确定性量化",
+      "method_family": "缺失模式自适应的树表示、正则分位数拟合与conformal预测集合",
+      "why": "完整形状补全在重遮挡组可能系统性过度自信，整体平均覆盖率却仍好看。它提供的可迁移结构是：把可见性模式保留为条件，针对定义清楚的隐藏属性或候选误差校准预测集合。它不负责补出形状，也不能把统计覆盖率变成单个实例的隐藏几何真实性证明。相比再找一种生成骨干，本篇直接对应“怎样知道补得有多不确定、怎样避免少数组失保”的能力缺口。",
+      "first_public_date": "2026-11-01",
+      "transferable_mechanism": [
+        "带NA训练记录→树叶值embedding+原始mask+截距→仅proper training学习表示/上下分位数→测试沿缺失路由产生特征→保留误差组异质性→若粗mask混淆遮挡物/视角，组内偏差仍隐藏。",
+        "校准真值残差+候选测试分数→候选增强pinball凸问题→由J选择惩罚/不惩罚方向→dual路径确定候选接受边界→相应条件下控制误覆盖→校准泄漏、非对称拟合或分布漂移破坏依据。",
+        "完整mask模式与树表示→已见字典或归一化mask指示逼近→精确组平衡或带Δ项的稳定性界→为不同模式调整集合宽度→减少小组欠覆盖→罕见/新mask、表示退化或无正概率时界无信息。"
+      ],
+      "target_adaptation": "【具体非模态方案，研究假设未运行】输入RGB-D中被桌子挡住后腿的椅子、可见mask、相机标定。插在冻结amodal生成器之后，不改生成器：固定K个mesh、提取可见残差/类别/射线块可见性，定义Y为相机坐标中椅子隐藏最大深度（米），训练两个分位数模型和树embedding。完整扫描训练对象提供Y，独立完整扫描校准对象提供S；部署不读取背面。把部件缺失保留为M=1，按源程序拟合阈值并输出Y区间，同时展示所有mesh只是候选。若需要完整mask输出，另定义像素集合或全mask nonconformity并重做保证，不能照搬标量。损失是上下分位数损失与候选增强pinball+惩罚，不新增几何loss；可见深度约束由原生成器保持。额外成本为树推理/校准CPU及候选dual，K与生成步固定；不应对百万体素各解一次dual。危险错配是结构相关遮挡被粗mask压扁，以及单目估深与传感器深度证据等级混淆。",
+      "necessary_conditions": "先有固定可复核的目标标签Y及nonconformity，实例级独立训练/校准切分，校准和部署联合分布可交换；所有特征/λ选择在校准前固定；使用相应J与候选增强程序；粗化mask必须说明改变了条件事件；真值来自完整扫描/受控渲染，生成先验不当真值。",
+      "counterexample": "相同可见证据和mask的两把椅子有不同隐藏拓扑，但隐藏体积相同：标量覆盖成功仍可完整mesh错误。新传感器/俯视遮挡改变误差与mask联合分布时，旧校准不能担保新域。",
+      "minimum_experiment": "【未运行，同预算】固定同一冻结生成器、K=8候选、同一组完整扫描实例、相同1000校准对象和100个树内选择候选上限，A直接使用源tree+mask标量CP，B改造为射线/部件来源明确的可见性mask与测量残差，C删除mask/来源而保持树数、输入维数占位、调参次数与候选生成预算相同；另设全局split CP参考。测试在实例级隔离的正常、罕见mask和新遮挡物三个预登记组，报告分母、标量覆盖/长度/shortfall、可见/隐藏几何误差和CPU时。阳性：B在等长度或覆盖长度曲线上降低最差组欠覆盖，且几何原输出未被误称变好；阴性：区间更宽而分组仍欠覆盖，说明表示/分布前提失效；无信号：先查样本量、mask重复率及Y是否对隐藏差异敏感，再判断机制。新域结果只作压力测试，不声称原定理覆盖。",
+      "evidence_status": "v2官方全文HTML、式2–8、§3各层保证、§4与附录E实验/成本已核。arXiv v1于2026-11-01；未穷尽可能更早非arXiv披露，正式会议日期未核为null。只将第一方论证视作作者主张；全部视觉迁移为未运行研究假设，标量覆盖不证明完整隐藏形状恢复。",
+      "sources": [
+        "https://arxiv.org/abs/2611.01724",
+        "https://arxiv.org/html/2611.01724v2",
+        "https://github.com/jrfan/mask_conditional_coverage"
+      ]
+    },
+    {
+      "id": "arxiv:2610.17715",
+      "title": "MissPath-FM: Flow Matching with Structured Priors for Partially Observed Time Series",
+      "source_domain": "部分观测的多变量时间序列、生成式插补与连续流匹配",
+      "method_family": "观测条件源分布、缺失感知的非均匀概率路径与条件速度回归",
+      "why": "你的补全生成器常把已观测表面也重新生成，浪费建模预算并可能破坏可见几何。本篇把“可见证据已知、隐藏部分不确定”的不对称性放进生成源和路径，而不只把mask拼进网络。可迁移的是观测保留和未知区运输设计；时间插值本身并不适合跨深度断层、遮挡边界或未知拓扑，须改变表示并保留来源。",
+      "first_public_date": "2026-10-13",
+      "transferable_mechanism": [
+        "部分数值+观测mask→插值均值和观测/缺失异方差Gaussian源（或可替换GP后验）→源构造无新增学习参数→观测位置从证据附近起步→减少无意义运输→长缺口、跨表面或错误观测使起点先验偏。",
+        "源z0+训练完整目标+mask→逐位置α_i路径/目标速度ut→全部CFM与.1观测速度误差→网络学习已知早收敛、未知持续修正→更聚焦缺失区→时间连续先验或mask含义错误会教错速度。",
+        "xt+mask+gap→Transformer条件速度→训练时速度回归，推理无新训练→Euler20积分并末端恢复观测→生成K个补全用于统计→错测量被restore锁住、粗网格或长遮挡保留不可辨识多解。"
+      ],
+      "target_adaptation": "【具体非模态方案，未运行假设】输入传感器RGB-D中的桌后椅子、实例mask、相机内外参。插入冻结可见点重建之后/完整占据生成之前：先把观测映射到对象坐标粗16³网格，沿相机射线区分已证free、实测surface邻域与unknown；unknown不是空。A源基线按网格行套用时间插值，B改造只在同物体可信surface邻域构造距离场均值，unknown以宽分布/条件形状prior起步，三态mask和到可信证据距离作为条件。完整mesh渲染训练提供占据目标，训练用源CFM与观测速度回归，再预登记free/surface一致约束；新增项明确是目标改造而非原loss。测试Euler20、K=8，末端只恢复可信实测，另保存传感器噪声下软约束分支。输出K个完整占据/mesh以及来源标记，不输出“真实背面已恢复”。成本含体素化、ray carving、先验构造、20K次网络前向与内存；不能照搬序列约3.9M模型成本。最危险的是实例mask/pose错与遮挡相关缺失训练域错配。",
+      "necessary_conditions": "必须有可信、坐标对齐、身份正确的观测集合与训练完整目标；明确m=1是observed；已证free space、测得surface、unknown三者分开；训练mask覆盖结构相关遮挡；先验只在有同构连续性的域使用。低噪声起点和硬restore适用于可靠测量，单目估深不能无条件等同。",
+      "counterexample": "相邻可见像素分别属于前景桌腿和后方椅腿，直接插值把两个对象连成桥；背后真实后腿无证据。若错归属点又被硬标observed，生成路径和restore会稳定保存错误。",
+      "minimum_experiment": "【未运行，四组匹配】同完整mesh实例与遮挡渲染、同16³分辨率、同参数量速度网络、训练步、Euler20、K=8、总生成调用；A直接按行插值+源MA path，B三态射线/来源改造，C删三态/来源而保持输入槽和参数量，D保留B源但s_obs=s_miss的路径消融。再以Gaussian标准路径作参考。训练实例与测试实例隔离，在相同可见比例下分长连通遮挡、跨对象边界、测量噪声，记录还原前/后可见深度误差、hidden-only F、假桥率、分支覆盖/多样性和wall time。阳性：B降低假桥/可见破坏且同K下隐藏误差不退化，D回退支持路径作用；阴性：只更平滑、真实细部更差，说明prior/目标错配；无信号：先看表示是否能表达薄腿、源与消融的实际运输差别是否存在，不能以整体IoU不变就否认观测机制。所有预算为提案，不是已完成实验。",
+      "evidence_status": "主数值来自作者v1全文。29/32为T=48四数据集设置，45/48加入ETTm1两个额外长度；三seed仅三个代表条件。主结果用插值，GP只替代源并见消融；transport路程不是资源节省定量证据。最早已核arXiv2026-10-13，官方备注NeurIPS2026，精确venue日与更早非arXiv披露未穷尽核验。未运行三维迁移、未证实idea新颖性。",
+      "sources": [
+        "https://arxiv.org/abs/2610.17715",
+        "https://arxiv.org/html/2610.17715v1",
+        "https://zgp110.github.io/misspath-fm/"
+      ]
+    },
+    {
+      "id": "arxiv:2605.17593",
+      "title": "Motion-Uncertainty-Aware Next-Best-View Planning for Moving Object Reconstruction",
+      "source_domain": "机器人主动感知；运动目标的在线三维表面重建与下一最佳视角（next-best-view, NBV）规划。",
+      "method_family": "由固定滞后稀疏Gaussian Process状态平滑提供执行时belief，用各向异性不确定性椭圆生成候选，再以belief下的Monte Carlo期望覆盖分数选择可达视角。",
+      "why": "用户目标任务中的一个真实能力缺口，是遮挡后仍有多个完整三维形状解释时，系统能否主动挑选一个确实有机会区分候选的新视角；动态场景里，计划时看似信息丰富的相机位姿，执行时可能因物体移动而变成重复视角。本文针对后一类结构给出可核对的流程。它与三维重建/三维amodal有直接的主动观测联系，但论文优化的是可达视角下的可见表面覆盖，不负责生成隐藏面、完整mask或隐藏外观。选择理由是机制与“何时、从哪观察”同构，不是把运动不确定性误称为遮挡补全方法。",
+      "first_public_date": "2026-05-17",
+      "transferable_mechanism": [
+        "最近L个带噪目标中心+刚体平面运动先验→固定滞后GP的[位置,速度]后验均值/协方差→MAP数据拟合先验与观测似然→一周期预测均值和协方差→对执行延迟下目标相对位姿定分布→急转、间歇检测、目标自转或错时钟触发模型错配。",
+        "预测位置covariance+名义切向heading→按轴向标准差扩展ellipse、离散候选相机→没有新增训练loss，使用stand-off/运动学约束→过滤一步不可达姿态→让候选覆盖高概率区域→椭圆仍可能遗漏多模态分布或带来过宽不可用候选。",
+        "当前点云融合的occupied/free/unknown和frontier→GMM簇加包围椭球、图像投影区域→PB-NBV面积加减及深度rank权重→估计确定性候选view score→偏向未知frontier显著的视角→薄结构、强自遮挡、深度误差和proxy与真实新点不同触发失败。",
+        "未来目标状态Gaussian + 每个可达世界系camera candidate→MC样本下的relative camera-object transforms→对确定性coverage score取样本均值，而非训练目标→argmax candidate再执行→在非线性可见性下选择更稳定有用视角→belief失准或样本数预算低会精确优化错误期望。",
+        "amodal目标输入RGB-D/相机位姿+完整形状候选→实测表面与先验形状分开、候选可见分歧区域→拟议pose NLL/真实深度更新/隐藏完整GT只供训练评估→可达view下选择能观测和区分候选的动作→望获得新真实表面或淘汰不相容形状→先验漏真、所有视角遮挡或跨视角身份错时无恢复保证。"
+      ],
+      "target_adaptation": "【目标迁移设计；研究假设，未运行】输入例：移动机器人跟随一把平面滑动、桌面部分挡住后腿的椅子；输入当前RGB-D与逐帧相机位姿、外部椅子中心/时间戳、一个只由当前可见表面拟合出的K个mesh候选（例如K=4，设计预算，不是论文超参）。插入点在实例跟踪/当前点云融合之后、下一相机动作执行之前。第一阶段用GP式运动状态模型预测每个候选视角到达时的椅子中心及协方差；如果实机轨迹呈转弯/停走多模态，改用能表示多峰belief，不能为迁移强保Gaussian。第二阶段建立测得表面和unknown体素；把候选mesh仅投影用于计算“哪一视角会显露候选分歧/未观测区域”，不能提前将mesh补全区域融入occupied。第三阶段在动作执行时刻样本pose belief，生成固定总数I个相机候选，过滤相同运动/安全约束；采用候选分歧信息或保留视角实测增益取代/补充原PB-NBV frontier-area surrogate。目标输出为一个视角动作、当前可见三维测量、K个带概率完整形状候选和各区证据来源；mask/隐藏外观另行定义，不把mesh相交自动当2D纹理恢复。监督方面，GP可按独立标定轨迹拟合/评pose NLL；可见深度只约束当前实测表面；若有完整扫描，仅用训练GT计算view usefulness/候选差异及最终隐藏误差，测试决策不读取它。新增代价包括K个candidate投影、I个视角、N个未来pose样本的可见性/投影，近似O(KIN)，另有相机移动和真实采集时长；直接版本保持与源相同I、N、候选proposal及真实RGB-D次数，对照版本同成本删掉未来pose期望或隐藏候选分歧机制。可见表面必须硬保护，unknown保留unknown，永不可见部分只报不确定性。",
+      "necessary_conditions": "需要运动目标近似为刚体且在短预测窗内平面运动；外部中心测量时间戳/噪声模型基本可靠；robot pose、camera extrinsics、深度和object-centric map配准准确；GP belief能覆盖执行时合理状态；当前地图Unknown/Free/Occupied状态有效；候选场景和单步reachability符合真实机器人约束；若迁移完整三维amodal，还要有完整候选的来源/置信标签、可达视角确实对隐藏候选有区分观测、分开记录实际测得与生成推断，并且评测有独立隐藏面真值或清楚说明不可识别。",
+      "counterexample": "目标旋转但中心位置不变，或目标在执行延迟中突然急转；源GP/heading模型无法表达朝向变化或多模态路线，ellipse与expected coverage可能偏向错误面。另如隐藏后腿在所有可达视角都被不可穿透桌体遮住，任何视角score都不能把不可观测形状恢复成真值；高可见surface-completeness也不等于完整三维amodal正确。",
+      "minimum_experiment": "【同预算最小实验提案，未运行】在有独立完整mesh与标定运动轨迹的固定对象集上，为每个对象生成当前RGB-D起始视角和相同数量I个合法候选视角；先用同一仿真/深度缓存计算所有候选在未来执行时间的真实可见surface集合。比较：(A)直接源式motion-aware NBV（GP belief、椭圆proposal、reachable filtering、PB面积分数、N次belief samples）；(B)目标改造（相同状态估计、I候选及N样本、真实可见新表面+候选隐藏分歧评分）；(C)删除belief机制（固定预测均值/当前时刻打分）且保留其他模块、总参数和渲染数量不变；可再含随机可达view和tracking-only diagnostic。每对象相同深度获取次数/轮数、动作可达性、相机移动预算、候选I、N、地图分辨率、生成候选K和墙钟上限，所有计算都计入开销。主指标分别报告参考可见surface voxel completeness、与独立真mesh的隐藏表面误差、可见误差保护、真候选保留率、错误候选被新测量淘汰率和总动作/测量成本；不可用一个全局分数替代。阳性：B只在视角确实能区分隐藏候选的组提高真值隐藏评估，且不损伤已见面，支持“主动真实证据”迁移。阴性：表面覆盖提高而隐藏mesh误差/真候选保留率无改善，说明coverage不是amodal质量；若A和B只提升旧视角分数，不支持改造价值。无信号：可能因为候选从头就唯一、所有候选视角相同、动作不可达、样本数不足或GT/配准噪声过高；先检查分组和信号，再决定是否是机制被反证。全组设计先缓存CPU评测，不启动GPU。",
+      "evidence_status": "首发日期经两处arXiv官方版本记录核验：abs提交历史显示v1于2026-05-17 UTC提交；Atom API entry id明确2605.17593v1/published 2026-05-17T18:45:38Z，题名与作者相符，符合2025+门槛。API comment为accepted RSS 2026；GitHub作者组织README称RSS 2026 accepted并在BibTeX给出month=jul，因此venue_date存2026-07，不伪造具体会议日。公开全文HTML读到主要公式/章节/表格/实验/limitations；没有下载泛读PDF。该论文的定量实验只证明其受控动态移动物体下、对作者voxel reference cloud的coverage提升趋势，仿真曲线给10 seed，实机测量噪声每档四trial；不提供amodal隐藏面真值保证。本分析没有运行作者代码，没有启动GPU，没有运行ideas，也未完成独立全面新颖性搜索。论文全文和README extraction paths are cache files listed below; cache hashes use SHA256.",
+      "sources": [
+        "https://arxiv.org/abs/2605.17593",
+        "https://arxiv.org/html/2605.17593v1",
+        "https://export.arxiv.org/api/query?id_list=2605.17593",
+        "https://github.com/Harvard-REACT/mua-nbv",
+        "https://raw.githubusercontent.com/Harvard-REACT/mua-nbv/main/README.md",
+        "https://doi.org/10.1109/LRA.2025.3573631"
+      ]
+    }
+  ],
+  "diversity": {
+    "method_families": [
+      "拓扑匹配的显式曲线表示、开放边界图卷积与训练课程",
+      "事件溯源、类型化来源图、候选账本与按角色编译的记忆视图",
+      "缺失模式自适应的树表示、正则分位数拟合与conformal预测集合",
+      "观测条件源分布、缺失感知的非均匀概率路径与条件速度回归",
+      "由固定滞后稀疏Gaussian Process状态平滑提供执行时belief，用各向异性不确定性椭圆生成候选，再以belief下的Monte Carlo期望覆盖分数选择可达视角。"
+    ],
+    "distinct_family_count": 5,
+    "explanation": "拓扑曲线、视觉证据记忆、MNAR校准、时间序列生成及主动三维观测五类。"
+  },
+  "search_gaps": [
+    "FPicker 2026-08-01为作者官方GitHub历史中最早找到的论文特定公开披露；没有穷尽ECCV程序/摘要档案。",
+    "Beyond Imputation与MissPath-FM的GitHub时间戳只作线索，不证明更早公众可访问；门槛按已核arXiv v1。",
+    "ESTA-Mem全文说代码将发布；本次未确认公开可运行实现。",
+    "NBV主要优化可见表面coverage；非模态迁移需要能区分隐藏候选的实测。",
+    "实验未运行，idea新颖性未穷尽核验。"
+  ],
+  "historical_duplicate_ids": [],
+  "evidence": "research/evidence/2026-12-21/primary-sources.json"
+}

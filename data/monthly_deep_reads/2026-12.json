@@ -1,5 +1,16 @@
 {
   "month": "2026-12",
+  "reader_only_revisions": [
+    {
+      "date": "2026-12-18",
+      "slug": "amodalbox",
+      "reading_draft_date": "2026-12-16",
+      "markdown": "docs/md/longform/2026-12/amodalbox-reader/paper.md",
+      "html": "docs/html/longform/2026-12/amodalbox-reader.html",
+      "audit": "research/audit/2026-12-18-reader-revision.json",
+      "scope": "Reader teaching and navigation revision; not a new completed daily batch, Zotero import, or replication."
+    }
+  ],
   "deep_reads": [
     {
       "date": "2026-12-03",
@@ -311,6 +322,21 @@
       "reading_month": "2026-12",
       "date": "2026-12-15",
       "path": "docs/md/longform/2026-12/regic.md"
+    },
+    {
+      "date": "2026-12-21",
+      "id": "arxiv:2511.16624",
+      "title": "SAM 3D: 3Dfy Anything in Images",
+      "slug": "sam-3d",
+      "original_source": "https://arxiv.org/abs/2511.16624",
+      "first_public_date": "2025-11-20",
+      "publication_year": 2025,
+      "publication_month": "2025-11",
+      "venue_date": null,
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/sam-3d.md",
+      "reader": "docs/md/longform/2026-12/sam-3d-reader/paper.md",
+      "pdf_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4"
     }
   ]
 }

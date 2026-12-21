@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-21",
   "essays": [
     {
-      "slug": "regic",
-      "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
-      "path": "docs/md/longform/2026-12/regic.md",
-      "reader": "docs/md/longform/2026-12/regic-reader/paper.md",
-      "html": "docs/html/longform/2026-12/regic.html",
-      "status": "source-grounded; transfer unrun"
+      "slug": "sam-3d",
+      "title": "SAM 3D: 3Dfy Anything in Images",
+      "path": "docs/md/longform/2026-12/sam-3d.md",
+      "reader": "docs/md/longform/2026-12/sam-3d-reader/paper.md",
+      "html": "docs/html/longform/2026-12/sam-3d-reader.html",
+      "status": "source-grounded; transfer hypotheses unrun"
     }
   ]
 }

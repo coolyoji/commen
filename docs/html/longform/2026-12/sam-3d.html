@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAM 3D｜完整研究长文</title><style>*{box-sizing:border-box}body{margin:0;color:#242424;background:#fff;font:16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}main,nav{max-width:1080px;margin:auto;padding:18px 24px}nav{border-bottom:1px solid #bbb;font-size:14px}h1{font-size:28px;line-height:1.4}h2{font-size:23px;margin-top:2em;border-bottom:1px solid #ccc}h3{font-size:20px;margin-top:1.6em}a{color:#075c9b}img{max-width:100%;height:auto}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px;overflow-wrap:normal}th,td{border:1px solid #bbb;padding:7px 10px;min-width:100px;vertical-align:top}th{background:#edf2f4}pre{overflow:auto}@media(max-width:600px){main,nav{padding:12px}body{font-size:15px}h1{font-size:24px}h2{font-size:21px}h3{font-size:18px}}</style><script>MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><nav><a href="../../../index.html">文献归档</a></nav><main><h1>SAM 3D：从单张照片生成完整物体，何时是三维重建，何时仍是补全假设</h1>
+<p><strong>阅读日期：</strong> 2026-12-21<br />
+<strong>原始出处：</strong> <em>SAM 3D: 3Dfy Anything in Images</em>，arXiv:2511.16624v2<br />
+<strong>首发日期：</strong> 2025-11-20；<strong>本次阅读版本：</strong> v2，2026-06-02；正式会议/期刊日期未核<br />
+<strong>作者：</strong> SAM 3D Team<br />
+<strong>代码：</strong> <a href="https://github.com/facebookresearch/sam-3d-objects">Meta官方仓库</a>，本次核到提交 <code>f91db411c50efee93d8db7aeb323885650f6f722</code>。入口可见，但模型权重、依赖可运行性和推理尚未在本机验证。<br />
+<strong>来源文件：</strong> <a href="sam-3d-reader.html">独立中英图文读本</a> · <a href="sam-3d-reader.html">可交互读本</a> · <a href="../../../md/longform/2026-12/sam-3d-reader/source_map.json">逐段来源映射</a></p>
+<h2>核心判断</h2>
+<p>这篇论文和研究目标的联系是直接的：它从自然图像中一个物体的可见 mask 出发，输出包含不可见表面的完整三维候选，而不是只把图像中可见表面抬升到 2.5D。因此它可作为 amodal 任务的生成候选器和数据引擎案例，也能作为单图三维重建的现代系统参考。</p>
+<p>但输出的“完整”不能直接读作“隐藏面已实测”。单张投影把深度和背面信息丢掉；模型需要用训练分布、相似物体部件、对称/物理常识以及人工偏好选出某种解释。SAM 3D 的实验有力支持相对论文基线的自然图像重建质量与偏好提升，却没有逐个真实实例的独立扫描来证明所有隐藏表面恢复正确。</p>
+<p>所以对用户的三条主线，判断分别是：</p>
+<ul>
+<li><strong>二维完整 mask：机制有关，但论文没有直接解决完整二维 mask 或遮挡区纹理恢复。</strong> 由一个三维候选投影得到的轮廓只是一个候选。</li>
+<li><strong>可见三维重建：直接有关。</strong> 局部物体 crop、全图上下文、mask 和可选点图共同驱动形状与相机布局。但可见面也要和真实深度分开评价。</li>
+<li><strong>完整三维 amodal：结构高度相似，也是最有迁移价值的部分。</strong> 论文学习了自然图像到完整几何候选的条件分布；对于某个实例的隐藏面真值，仍需要后续视角、扫描、CAD 身份或其它独立证据核验。</li>
+</ul>
+<h2>问题从哪里来</h2>
+<p>经典多视角几何把多视角对应作为三维形状的主要来源。单张自然图的难点则是遮挡、背景杂乱、对象尺寸与视角各异，同时缺少大规模“自然图像—真实完整三维网格”配对。过去的单图到三维模型在孤立物体合成图上可以学到大量几何词汇，但目标被桌面挡住、很小或出现在真实场景中时，域差就会同时打在输入分布、对象 mask 和标注质量上。</p>
+<p>第一层根因是<strong>监督来源不匹配</strong>：真实物体完整扫描昂贵，常见数据主要是孤立资产和渲染图。第二层根因是<strong>观测不可辨识</strong>：相机把多种不同的背面与内部形状投影到近似相同的可见像素。多收真实图能缩小先验误差，却不能从相同单视图中凭空造出唯一的隐藏实例真值。</p>
+<p>作者的设计响应不只是扩大网络，而是把三类信息分开组织：先用海量合成资产学基础几何分布；再通过 render-and-paste 让完整真值与自然场景、遮挡同时出现；最后用模型给候选、人类选形和专家修难例，建立真实图像对齐数据。这样产生的高分辨率偏好信号与几何真值不是一回事，这个区分对使用结果特别关键。</p>
+<h2>用一把椅子跟完整流程</h2>
+<p>以下是教学假设，不是论文实验样本：室内 RGB 照片里，椅座、两条前腿可见，桌沿把两条后腿和某条横撑遮住；用户给目标物体的二值可见 mask。</p>
+<ol>
+<li><strong>输入 I 与 M。</strong> 模型同时取被 mask 定位的物体 crop 和全图/全图 mask。前者使局部细节占据更多表示容量；后者保留“在桌旁”“贴近地面”“附近存在另一张椅子”等视觉上下文。此处没有新增深度观测。若 mask 把桌腿划进椅子，错归属会随条件 token 一起进入生成；全图上下文也可能把罕见椅子拉回常见类别模板。</li>
+<li><strong>条件 token → Geometry 粗形状与 layout。</strong> 论文把形状表示为粗 $64^3$ 占据对象，另预测连续 6D 旋转、平移与尺度。约 1.2B 参数的 Geometry flow transformer 给出一个条件生成分布。粗表示减轻开始阶段直接生成高分辨率细节的负担，但细小横撑或薄边可能被分辨率吃掉。</li>
+<li><strong>粗 occupancy → Texture &amp; Refinement。</strong> 约 600M 参数的稀疏 latent flow transformer 以 active voxels 和图像/Mask 条件继续生成细几何与纹理，再由 VAE decoder 生成 mesh 或 3D Gaussian splats。若 Geometry 根本没有提议某条隐藏横撑，后级条件依赖它就不能保证凭空修对；若形状对而纹理缺少从未观察过的背面材料，照片也不能提供该背面材料观测。</li>
+<li><strong>可选点图 P。</strong> 传感器 LiDAR/深度与单目网络估计点图都能作为条件，但证据地位不同。传感器的有效测量是可能的新观测；单目估深仍是另一个推断。把估计值误作 ground truth，会把来源模型的尺度/遮挡偏差传给目标模型。</li>
+<li><strong>输出完整 mesh ≠ 真值声明。</strong> 渲染另一个视角可检验形状是否可组合、是否在当前视角解释图像；它本身不能验证当前从未看到的背面是否与桌下这把椅子真实一致。</li>
+</ol>
+<p>因此，完整的因果链是：<code>RGB + 目标 mask +（可选点图） → crop/global token → shape + layout latent → 粗占据生成 → 细化几何/外观 → mesh/splats → 另视角渲染候选</code>。训练监督主要来自不同来源的 mesh、姿态与人工偏好；每来源提供的信息强度不同。失败可从 mask 错归、上下文偏见、粗分辨率损失、数据飞轮候选覆盖不足，逐级传到隐藏表面。</p>
+<h2>训练目标与损失不能混读</h2>
+<p>论文的条件 rectified flow matching 目标 (Appendix C.2, Eq. 1) 对 shape、rotation、translation、scale 等模态预测速度场。将噪声样本 $x_0$ 与训练目标 $x_1$ 连成 $x_\tau=\tau x_1+(1-\tau)x_0$，监督速度 $v=x_1-x_0$；模型从输入条件 $c=(I,M)$ 和部分噪声状态预测该速度。训练损失衡量生成路径速度误差，不是推理时直接拿单张像素拟合隐藏网格的几何目标。</p>
+<p>一个仅用于理解符号的手算：对某 latent 坐标假设 $x_0=1.2$、$x_1=0.2$、$\tau=.25$，则 $x_\tau=.95$，目标速度 $v=-1.0$。把 $\tau$ 增至 <code>.75</code> 的一步 Euler 示意为 <code>.95 + .5×(-1)=.45</code>。这是教学数值，非作者实验/坐标。它解释网络学的是条件生成路径方向；若同一正面支持两种背面拓扑，速度学习的样本频率和先验会决定哪种被优先采样，单次输出没有证明哪个属于此实例。</p>
+<p>DPO 的 Eq. (2)–(3) 在同一图像与 mask 下比较优选、不优选输出相对冻结参考流场的误差差异，再用 logistic 目标优化偏好。它能减少破洞、缺失对称等被评审否决的结果，但“更讨人喜欢”是排序标签，不会成为隐藏面三维扫描。原公式采样下标在 PDF 上密集，读本把公式原页局部裁图保留下来，避免误抄。</p>
+<p>shortcut 蒸馏 Eq. (4) 把普通 flow matching 与更大时间步的 self-consistency 项并入 Geometry shortcut 模型，目的在减少 Geometry 的函数评估步数。附录报告 Geometry 的 1/4 步对照 25 步有速度收益；最终 Texture &amp; Refinement 模型没有使用该蒸馏。因此不能称为整个系统的 <code>38×</code> 端到端加速，更不能把少走推理步误说成多得到观测。</p>
+<h2>数据引擎：能扩规模，也能限制候选支持集</h2>
+<p>论文报告的基础预训练约 270 万个 mesh、24 个渲染视角，以及极大 token 规模；RP-3DO render-and-paste 约 6100 万样本、约 280 万 mesh。自然图像后训练标注累计近 100 万张图，约 314 万未纹理网格和 10 万左右纹理网格。数据来源和规模支持“如何把孤立合成学习迁到复杂自然图”这一贡献判断。</p>
+<p>面向自然图标注，非专家可以从候选中选较像的一种，八候选 best-of-N 也与模型筛选结合；失败难例再交给 3D artist。选出的训练网格、评分和负候选构成 SFT 与偏好对齐数据；新版本继续进入标注，形成飞轮。</p>
+<p>这里存在两个不同方向的系统机制：</p>
+<ul>
+<li><strong>信息新增的部分：</strong> 半合成样本在渲染时知道完整 mesh，因此训练标签可覆盖合成遮挡背后的形状；专家可直接编辑一些特别困难样本。</li>
+<li><strong>无法自证的部分：</strong> 对自然照片从候选中排序，只对候选集合提供偏好。如果正确隐藏拓扑不在八个候选里，评审无法挑出集合外的真形状；奖励模型再过滤还可能优先删少见候选。专家照同一张照片补背面也会使用形状常识。</li>
+</ul>
+<p>所以数据飞轮是提升真实域生成的有效工程路径，但提升并不等价于隐藏真值观测。作者的 SA-3DAO 包含 1,000 个艺术家创建的对象网格作为参照，而不是对每个被挡物体做实物背面扫描。这个 benchmark 适合评估视觉锚定与艺术家判断的一致性，不是唯一实例隐藏几何定理。</p>
+<h2>实验：报告提高了什么</h2>
+<p>Table 2 在 SA-3DAO 对比单图到三维基线。SAM 3D 几何列为 F1@.01 <code>.2344</code>、vIoU <code>.2311</code>、Chamfer <code>.0400</code>、EMD <code>.1211</code>，表内优于列出的 Hi3DGen 等方法。这里 Chamfer/EMD 越低越好；指标在作者归一化和对齐协议中计算，F1 的 <code>.01</code> 是标准化坐标阈值，不是现实中的一厘米。它支持相对于同协议艺术家参照更近的三维形状，不支持实际场景尺度或每个隐藏部件都真实正确。</p>
+<p>Table 4 逐阶段增加训练来源：ISO-3DO 后的 F1 <code>.1349</code>，加 RP-3DO 为 <code>.1705</code>，加 MITL SFT 为 <code>.2027</code>，后续偏好/艺术家阶段总体继续改善，最终 F1 <code>.2344</code>。这张累积链不是随机 factorial，不能把相邻一行差值完全归因于唯一模块。完整模型对比最强基线、累积 stage 和额外 knockouts 各回答不同问题，不可统称“一项机制单独带来全部差值”。最后一轮 DPO 后 F1/CD/EMD更好而 vIoU从 <code>.2337</code> 到 <code>.2311</code>；确有指标不一致，不能挑一项美化为全面单调。</p>
+<p>真实图偏好约 5:1、场景偏好约 6:1 表示论文规定比较中的人类选择比例，不是准确率，也不是 hidden surface accuracy。layout render-and-compare 的一项附录设置接收 554/1027 个案例，筛选后数值不能外推为全部 1027 项的无条件改善。Geometry shortcut 的速度分支和整个含纹理网格的总时延也需要分开。</p>
+<p>最关键的实验答案是：“数据引擎和两段式条件生成可令单图真实场景中的完整 3D 候选更受偏好、并更贴近艺术家参照”。尚未回答的是：“对被挡的这件对象，独立背面扫描下 hidden CD、细部拓扑和跨视角身份是否也提高”。论文没有提供这种全实例独立验证，也不是每一项训练阶段都做了完全匹配的单因子消融。</p>
+<h2>迁移到三条主线：哪些环节可以试，哪些不能直搬</h2>
+<h3>二维 amodal mask / 隐藏外观</h3>
+<p><strong>源机制和对应：</strong> 给可见 mask 条件生成完整 3D 候选，再渲染 silhouette，结构上类似从 modal mask 预测全轮廓。</p>
+<p><strong>具体改造假设：</strong> 输入可见物体 RGB 与 mask；在现有分割器输出可见实例后，调用冻结 SAM 3D 生成候选 mesh，和可见 mask 做当前视角投影对齐，输出 2D 完整 silhouette 候选。可见区域用真实 mask 监督；被遮挡区只有已知完整 mask、CAD 或同物体扫描时才上隐藏监督，不可见区域不能因“照片中无前景像素”标作 background。纹理输出最多是 prior，不是隐藏真实外观。推理成本包含 3D 生成、解码/投影和候选 K 的保存/评价。</p>
+<p><strong>必要条件 / 反例：</strong> 实例 mask 正确、相机对齐可用、完整 2D 标签覆盖结构相关遮挡。相同正面轮廓、不同后续轮廓物体是最强反例；mesh看上去合理不能决定二维被挡边界是真值。</p>
+<h3>可见三维重建</h3>
+<p><strong>源机制和对应：</strong> crop与full-frame上下文并行，shape/layout联合生成，点图允许从场景上下文给相机/深度约束。</p>
+<p><strong>具体改造假设：</strong> 输入RGB、物体可见mask、标定相机、真实RGB-D/LiDAR可见点。生成后仅对可见可信点对应的表面加 depth/normal consistency 或点到 mesh 约束；保留原始图像条件的生成先验，不用单目估深伪装传感器真值。评估可见 surface CD、米制尺度、旋转/平移和重投影误差，并记渲染/优化的推理成本。此处需要是真实传感器点和相机标定监督。</p>
+<p><strong>必要条件 / 反例：</strong> 点/mesh实例关联、外参和深度尺度可信。测到桌面点却错分到椅子会将错深度压给 mesh；若只报归一化后几何分数，绝对位置问题被抵消。SAM 3D 本身已有可选点图入口，不能把另一个估深器意见自动当数据一致。</p>
+<h3>完整三维 amodal</h3>
+<p><strong>源机制和同构结构：</strong> 可见mask下生成完整mesh，形状先验解决“未观测区域如何形成合法候选”；用户需要保留“此实例背后实际是什么”与“常见对象更可能是什么”的区分。</p>
+<p><strong>目标改造方案：</strong> 对桌下椅子输入首帧RGB/mask、同步相机外参与可见深度，加入候选 mesh prior。在网格表面维护三类来源：<code>observed</code>（真实测量表面）、<code>occluded-but-constrained</code>（遮挡边界/射线只施加部分几何关系）、<code>unobserved</code>（无证据，保留不确定候选）。训练时真实可见点只监督可见面；完整扫描/CAD允许时才监督隐藏几何；无标签隐藏区不以模型自己生成的伪标签迭代自教。每个新视角如果有跨帧实例和相机对应，再以实测深度、free-space ray 与可见面约束候选；显示多候选和来源，不输出未经证实的唯一背面真值。</p>
+<p><strong>预算与验证：</strong> 同一个 frozen generator、同一 CAD/扫描对象划分、K、flow步数、渲染次数、训练数据和总参数上限。A 直接 SAM3D 单视图；B 增加可见性/来源编码、真实深度约束与未知态；C 用相同参数预算但删来源可见性，把所有未观察表面混作空/背景。分别报 visible CD、hidden CD、细部连通/拓扑、跨视角一致性、候选覆盖率、错误候选被真实新视角淘汰率、全系统时间和显存。</p>
+<ul>
+<li>阳性：B只在有独立新测量/扫描的隐藏区域提升，而且可见 surface 不退化，C更差；能支持这条来源管理机制。</li>
+<li>阴性：图像偏好更高但独立扫描 hidden error不变；说明学到更好看的 prior，不是实例恢复。若C同样改善，则来源状态未显示必要性。</li>
+<li>无信号：分测试对象所有给定视角本来也看不到目标面，真值在该输入下不可判定；不得把任一合理生成当成功。若同对象身份/外参错，则先修对应实验而不是声称候选机制失败。</li>
+</ul>
+<h2>作者为什么这样设计：PaperForge 十二段检查</h2>
+<ol>
+<li><strong>问题与重要性：</strong> 自然场景里的完整物体几何难测，单图图像到3D是很多编辑、场景恢复系统需要的接口。</li>
+<li><strong>既有工作不足：</strong> 单物体/合成训练不够真实；真实配对网格有限；孤立生成器不直接处理目标 mask、遮挡与场景 layout。</li>
+<li><strong>设计路径重建：</strong> 合成先建立形状词汇 → render-paste教遮挡 → 人与模型产生真实图候选标注 → 专家修复长尾 → SFT/DPO利用结果 → 让新模型回来辅助标注。</li>
+<li><strong>核心直觉：</strong> 用更丰富和更真实的数据把单图条件下“可能的完整形状”学扎实，而不让模型直接从少量真实图零起点学 3D。</li>
+<li><strong>完整例子：</strong> 见“用一把椅子跟完整流程”；误mask、错误点图和粗体素漏掉横撑会逐级影响细化。</li>
+<li><strong>公式：</strong> Flow matching 是训练速度；DPO 是输出偏好；shortcut一致性是 Geometry蒸馏。三者任务不同，不能混成某个观测拟合loss。</li>
+<li><strong>实验设计：</strong> 完整模型 vs prior SOTA、逐渐增加数据源的stage comparison、部分knockout、human preference；分别回答整体质量、累积系统和人偏好。</li>
+<li><strong>真正结论：</strong> 数据飞轮可提升自然图像里单图完整3D候选和场景layout；它建立视觉锚定生成能力而非单图隐藏面的直接测量。</li>
+<li><strong>脆弱前提：</strong> 候选集合足以含真值/可不断扩展；艺术家或人工偏好与目标实例所需隐藏真值足够一致。</li>
+<li><strong>一周最低复现：</strong> 不复刻1.2B和600M的训练；拿公开CAD对象做受控遮挡与相机渲染，校验mask/视角/mesh映射，先做一个真实可见面约束和未知面候选追踪小试验；明确不是作者模型复现。</li>
+<li><strong>最强反例：</strong> 可见正面完全一致的“有横撑”和“无横撑”椅子，一张照片与同一mask无法区分；若评价者从同张输入偏好一类，那是类别/外观先验选择。</li>
+<li><strong>非增量后续方向：</strong> 把单一mesh评分改成有证据来源的可撤销表面假设账本：任何新深度能否实际推翻 prior，哪个隐藏部分还不可辨识，系统何时要请求新视角或拒绝确定性回答。</li>
+</ol>
+<h2>三个可证伪研究 idea</h2>
+<h3>Idea A：隐藏面偏好信号能否辨别同投影的实例拓扑</h3>
+<p><strong>步骤：</strong> 制作完全同正视投影但背面有无横撑不同的对象对，给 blinded reviewers 只看同一正面图与生成候选；一组只做选择偏好，另一组再提供第二视角，完整扫描留作评估。锁定候选K与标注预算。<br />
+<strong>假设：</strong> 没有新增视角时，偏好更能排序闭合/形态自然，而不是识别不可见实例拓扑。<br />
+<strong>最小实验：</strong> 按同一物体配对采样，测人选与扫描真值的关系、隐藏面CD、横撑有无分类、可见面保持；报告每对分母。<br />
+<strong>阳性 / 阴性 / 无信号：</strong> 若偏好不随真值拓扑、增加第二视角才与真值对齐，支持证据/偏好分离；若单图偏好已稳定准确且扫面验证，则削弱前提；若两种拓扑未能保证投影相同，此试验无效。<br />
+<strong>贡献与风险：</strong> 给数据飞轮增加可辨识性诊断；人工审美、熟悉物体和纹理可能混淆，需要盲评/配对控制。与原文的关系是检验其偏好数据能说明什么，不是称原文无效。未运行，非新颖性确认。</p>
+<h3>Idea B：缺候选真值的飞轮会不会把错拓扑越筛越窄</h3>
+<p><strong>步骤：</strong> 人工构造初始proposal set，使它包括投影近似的替代形状但故意不含部分真隐藏拓扑；执行best-of-N选择/拒绝回流的离线闭环，并加两种负对照：允许拒绝全部并转专家，允许加一张显露关键部件的新图。<br />
+<strong>假设：</strong> 只有选择与偏好回流时，某些少见隐藏连接会因为候选覆盖缺失而持续没有监督；模型不会仅凭相同图像生成真实的不可观测细节。<br />
+<strong>最小实验：</strong> 配对同实例划分、同生成K和专家标注额度，测各回合候选覆盖率、隐藏拓扑Recall、偏好分数的置信变化和新视角纠错。<br />
+<strong>阳性 / 阴性 / 无信号：</strong> 错拓扑变得更常见、更高偏好且第二视角能纠正，说明候选支持集是关键瓶颈；若飞轮产生了原来不在池内的正确拓扑并受扫描验证，则削弱风险；若初始候选已经含真值，则没有检验这条隐含前提。<br />
+<strong>贡献与风险：</strong> 衡量自训练偏移而不是笼统“会坍塌”；模拟审查规程可能与线上人工行为不同。研究假设、未运行。</p>
+<h3>Idea C：来源隔离的可见性账本是否支持实例级三维 amodal</h3>
+<p><strong>步骤：</strong> 输入遮挡椅子的同步RGB、mask、两帧外参与真实深度。SAM3D先给K个完整候选；每个面的状态记实测、遮挡约束或未知，未来新帧只有确认实例和对应后才更新观测几何。<br />
+<strong>假设：</strong> 来源隔离可同时保留 visible evidence 和多个 hidden hypotheses，并使实测新视角淘汰错误拓扑；若无视角见到隐藏面，正确的系统行为是保留不确定，而非给生成结果盖真值章。<br />
+<strong>最小实验：</strong> 24个有扫描/CAD的完整对象，固定生成器和视角预算，比较直接源、来源账本改造、删掉来源类型的同参数变体。报告visible/hidden误差、候选coverage、错误候选淘汰率、推理耗时与失败分组。<br />
+<strong>阳性 / 阴性 / 无信号：</strong> 有独立面观测时hidden error改善且visible不退，支持机制；只提升主视图偏好则不支持实例恢复；所有给定图都看不到差异结构时无判别信号，不把多解保留当错。<br />
+<strong>贡献与风险：</strong> 把生成“完整感”转成每一片几何的证据责任，可能更可审计；身份、外参与动态变形错误会污染几何，需要最先控制。与 SAM3D 的关系是保留其生成先验但改变证据更新契约。未运行、新颖性未核。</p>
+<h2>深层诊断卡</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面症状</td>
+<td>轮廓/外观合理，隐藏面、内部支撑或尺度可能不符合具体实例。</td>
+</tr>
+<tr>
+<td>第一层根因</td>
+<td>单视图遮挡了像素与几何约束，目标mask只标可见像素；点图也可能是估计而不是测量。</td>
+</tr>
+<tr>
+<td>第二层根因</td>
+<td>多种形状同投影；监督标签和偏好回流更常学习先验，候选池若不含真值便无法选择真值。</td>
+</tr>
+<tr>
+<td>方法作用点</td>
+<td>crop/full-image条件、粗Geometry到细化、flow生成、合成→半合成→真实人工标注的数据引擎。</td>
+</tr>
+<tr>
+<td>最脆弱隐含前提</td>
+<td>真实人类对齐标注能持续给模型有用的实例条件形状信号，且生成候选支持集覆盖重要长尾拓扑。</td>
+</tr>
+<tr>
+<td>失败触发器</td>
+<td>结构相关遮挡、mask错归、深度源被误作测量、稀有拓扑、细部低分辨率、候选池不含真形状、不同帧实例对应错。</td>
+</tr>
+<tr>
+<td>迁移必要条件</td>
+<td>可见/遮挡/未知有区分；保留观测硬约束和来源；有扫描/CAD/后续视角检验隐藏候选；多视角身份、相机尺度正确。</td>
+</tr>
+<tr>
+<td>反证实验</td>
+<td>同可见投影的不同隐藏拓扑对象对；只偏好/有新视角配对；同预算有无来源机制比较，直接计隐藏面的独立真值误差。</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>论文直接支持其数据/生成系统的SA-3DAO参照吻合、人偏好与报告的布局结果。它不证明单图隐藏实例面唯一正确；本文迁移是假设，未运行任何模型或GPU实验。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>证据与未解决问题</h2>
+<p><strong>论文事实：</strong> 1.2B Geometry与约600M Texture &amp; Refinement采用条件 flow matching；输入图像和mask，可选点图；合成、render-paste、MITL和艺术家数据进入多阶段训练；SA-3DAO用艺术家创建的1000对象做自然图配对评估；表格分数和人类选择按论文协议报告。</p>
+<p><strong>基于证据的解释：</strong> SAM 3D首先是一套面向自然图像的学习型完整物体候选生成系统，不是严格可辨识的单视图逆问题求解器。分阶段数据和人工选择能填补训练域缺口，但“真实视觉锚定”与“隐藏面物理真值”仍不是同一证据。</p>
+<p><strong>本研究迁移：</strong> 可作为mask到全形候选的prior，或作为真实遮挡分布下生成基线；若目标是恢复具体隐藏表面，必须搭配可见性状态、独立传感器/视角/扫描评测、不可观测区域多解报告。</p>
+<p>仍待验证：不同可见性比例对hidden error的配对变化；罕见内部结构是否在数据引擎里有足够proposal召回；在跨视角中实例一致性如何；模型置信与真实隐藏表面误差是否校准；哪些几何在所有输入视角均不可见，应如何输出拒答或多候选。</p>
+<h2>来源</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2511.16624">arXiv摘要和版本历史</a></li>
+<li><a href="https://arxiv.org/html/2511.16624v2">arXiv v2 HTML全文</a></li>
+<li><a href="https://arxiv.org/pdf/2511.16624v2">arXiv PDF v2</a></li>
+<li><a href="https://github.com/facebookresearch/sam-3d-objects">Meta官方项目仓库</a></li>
+</ul></main></body></html>

@@ -1,0 +1,114 @@
+{
+  "record_date": "2026-12-21",
+  "processed_at": "2026-12-22T01:04:42.127929+08:00",
+  "actual_test_date": "2026-12-22",
+  "paper": "SAM 3D: 3Dfy Anything in Images",
+  "source_format": "selectable-text PDF, 44 pages",
+  "pdf_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+  "outputs": {
+    "markdown": "docs/md/longform/2026-12/sam-3d-reader/paper.md",
+    "html": "docs/html/longform/2026-12/sam-3d-reader.html",
+    "source_map": "docs/md/longform/2026-12/sam-3d-reader/source_map.json"
+  },
+  "scope": "Source-grounded bilingual explanatory companion, not full-paper republication/translation.",
+  "reader_structure": {
+    "aligned_english_paraphrase_chinese_pairs": 11,
+    "figures": [
+      "F002 p.3",
+      "F004 p.5",
+      "F006 p.8"
+    ],
+    "equations": [
+      "E001 p.31, source-verified and mobile line-broken",
+      "E002/E003 p.32 source crop",
+      "E004 p.32 source crop"
+    ],
+    "tables": [
+      "Table 2 p.10",
+      "Table 4 p.12"
+    ],
+    "source_map_json": "valid",
+    "math_validation": "strict passed"
+  },
+  "layout_validation": {
+    "status": "passed",
+    "tested_at": "2026-12-22T01:01:51.7584887+08:00",
+    "source": "file:///D:/CV-Literature/commen/docs/html/longform/2026-12/sam-3d-reader.html",
+    "runs": [
+      {
+        "width": 390,
+        "layout": {
+          "width": 390,
+          "documentWidth": 390,
+          "bodyWidth": 390,
+          "language": {
+            "left": 266,
+            "right": 376,
+            "width": 110
+          },
+          "pairs": 11,
+          "duplicateIds": [],
+          "missingAnchors": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 0
+        },
+        "imageCount": 5,
+        "mathNodes": 1,
+        "mathErrors": [],
+        "chineseToggle": true,
+        "bilingualToggle": true,
+        "tocTargetFound": true,
+        "zoomOpened": true,
+        "nativeSizeToggle": true,
+        "closeButton": true,
+        "escapeClose": true,
+        "failures": []
+      },
+      {
+        "width": 1440,
+        "layout": {
+          "width": 1440,
+          "documentWidth": 1425,
+          "bodyWidth": 1425,
+          "language": {
+            "left": 1263,
+            "right": 1401,
+            "width": 138
+          },
+          "pairs": 11,
+          "duplicateIds": [],
+          "missingAnchors": [],
+          "tables": 5,
+          "unwrappedTables": 0,
+          "workedExamples": 0
+        },
+        "imageCount": 5,
+        "mathNodes": 1,
+        "mathErrors": [],
+        "chineseToggle": true,
+        "bilingualToggle": true,
+        "tocTargetFound": true,
+        "zoomOpened": true,
+        "nativeSizeToggle": true,
+        "closeButton": true,
+        "escapeClose": true,
+        "failures": []
+      }
+    ]
+  },
+  "screenshots": [
+    ".work-2026-12-21-reader/sam-3d-top-390.png",
+    ".work-2026-12-21-reader/sam-3d-top-1440.png",
+    ".work-2026-12-21-reader/sam-3d-F002-390.png",
+    ".work-2026-12-21-reader/sam-3d-F004-1440.png",
+    ".work-2026-12-21-reader/sam-3d-F006-1440.png",
+    ".work-2026-12-21-reader/sam-3d-E001-390.png",
+    ".work-2026-12-21-reader/sam-3d-zoom-390.png"
+  ],
+  "limitations": [
+    "DPO equations are retained as source crop rather than guessed transcription.",
+    "Bibliography is not reproduced; supporting appendices are explained with page pointers.",
+    "Model weights, source experiments and all transfer ideas remain unrun."
+  ]
+}

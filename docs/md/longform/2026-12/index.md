@@ -1,5 +1,6 @@
 # 2026-12 精读
 
+- [AmodalBox图文读本](../../../html/longform/2026-12/amodalbox-reader.html)｜既有阅读草稿2026-12-16，读本修订2026-12-18；新增像素到三维、尺度到跨帧的逐步演算与教学图。本条是读本修订入口，未声明新增每日批次或独立研究长文。
 - [DiffComplete: Diffusion-based Generative 3D Shape Completion](diffcomplete.md)｜阅读 2026-12-03，原始首发 2023-06
 - [Active 3D Shape Reconstruction from Vision and Touch](active-3d-vision-touch.md)｜阅读 2026-12-04，原始首发 2021-07
 - [Observation-Conditioned Latent Energy Priors for Sparse Implicit Neural Shape Completion](observation-conditioned-latent-energy.md)｜阅读 2026-12-06，原始首发 2026-09；[图文双语精读](../../../html/longform/2026-12/observation-conditioned-latent-energy-reader.html)（2026-12-15修订：训练终点、梯度负号与两种错配，保留手算）
@@ -8,3 +9,4 @@
 - [AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair](amodalmate.md)｜阅读 2026-12-09，原始首发 2026-12；[图文双语精读](../../../html/longform/2026-12/amodalmate-reader.html)（2026-12-15修订：消融分母、回滚与指标盲区，保留展开版和手算）
 - [HoloPart](holopart.md)｜阅读 2026-12-14，首发2025-04-10 · [图文双语读本](holopart-reader/paper.md)
 - [ReGIC](regic.md)｜阅读 2026-12-15，首发2026-12-04 · [图文双语伴读](regic-reader/paper.md)
+- [SAM 3D: 3Dfy Anything in Images](sam-3d.md)｜阅读 2026-12-21，首发2025-11-20 · [中英图文读本](sam-3d-reader/paper.md)

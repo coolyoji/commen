@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-21",
+  "deep_read": [
+    "arxiv:2511.16624"
+  ],
+  "browse": [
+    "arxiv:2609.08305",
+    "arxiv:2612.05939",
+    "arxiv:2611.01724",
+    "arxiv:2610.17715",
+    "arxiv:2605.17593"
+  ],
+  "status": "year gate passed; source grounded; transfers unrun",
+  "files": [
+    "docs/md/2026-12-21.md",
+    "docs/html/2026-12-21.html",
+    "docs/md/longform/2026-12/sam-3d.md",
+    "docs/html/longform/2026-12/sam-3d.html",
+    "docs/md/longform/2026-12/sam-3d-reader/paper.md",
+    "docs/html/longform/2026-12/sam-3d-reader.html",
+    "docs/md/longform/2026-12/index.md",
+    "docs/index.html",
+    "docs/literature.md",
+    "data/feed_history.json",
+    "data/latest_papers.json",
+    "data/daily_browse_notes.json",
+    "data/daily_deep_read.json",
+    "data/daily_longform_essays.json",
+    "data/daily_paper_notes.json",
+    "data/monthly_deep_reads/2026-12.json",
+    "data/daily_batches/2026-12-21.json",
+    "research/evidence/2026-12-21/primary-sources.json",
+    "research/selection-log/2026-12-21.json",
+    "research/aris/2026-12-21.json",
+    "research/aris/2026-12-21-trace.json",
+    "research/audit/2026-12-21.json",
+    "research/audit/2026-12-21-reader-revision.json",
+    "docs/md/longform/2026-12/sam-3d-reader/source_map.json",
+    "docs/md/longform/2026-12/sam-3d-reader/translation_notes.md",
+    "docs/md/longform/2026-12/sam-3d-reader/assets/E002-003-dpo.png",
+    "docs/md/longform/2026-12/sam-3d-reader/assets/E004-shortcut.png",
+    "docs/md/longform/2026-12/sam-3d-reader/assets/F002-architecture.png",
+    "docs/md/longform/2026-12/sam-3d-reader/assets/F004-stages.png",
+    "docs/md/longform/2026-12/sam-3d-reader/assets/F006-comparison.png",
+    "docs/md/longform/2026-12/sam-3d-reader/paper.md",
+    "docs/md/longform/2026-12/sam-3d-reader/source_map.json",
+    "docs/md/longform/2026-12/sam-3d-reader/translation_notes.md"
+  ]
+}

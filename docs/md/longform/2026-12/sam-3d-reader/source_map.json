@@ -1,0 +1,511 @@
+{
+  "paper": {
+    "title": "SAM 3D: 3Dfy Anything in Images",
+    "venue": null,
+    "source_type": "pdf",
+    "language": "en",
+    "source_url": "https://arxiv.org/html/2511.16624v2",
+    "source_path": ".work-2026-12-21/download-cache/SAM-3D-2511.16624v2.pdf",
+    "sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+    "page_count": 44,
+    "first_public_date": "2025-11-20",
+    "reading_version": "arXiv v2, 2026-06-02",
+    "venue_date": null
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "type": "editorial_paraphrase",
+      "order": 1,
+      "english_paraphrase": "SAM 3D is directly relevant to single-image 3D reconstruction and to the *mechanics* of amodal completion: it uses a visible-object mask, context, learned shape priors, and staged supervision to produce a whole 3D candidate. It is not evidence that the hidden surfaces of an individual object have been measured correctly. Its benchmark’s unseen geometry is completed by artists, who also use recognition, symmetry, and physical plausibility.",
+      "translation": "SAM 3D 与单图三维重建直接相关，也与非模态补全的“方法机制”有关：它用可见物体的 mask、场景上下文、学习到的形状先验和分阶段监督，生成一个完整三维候选。但它没有证明某个实例的不可见表面已被真实测量。基准里的隐藏几何由艺术家补齐；艺术家同样会使用物体识别、对称性和物理合理性等先验。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF pp. 1–3, 35–37, 42；摘要、§1–2、附录 D 与 §F。",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "S002",
+      "page": 3,
+      "type": "editorial_paraphrase",
+      "order": 2,
+      "english_paraphrase": "The input is an image `I` and a target mask `M`. SAM 3D encodes both a masked object crop and the full image with its mask, yielding four groups of conditioning tokens. A Geometry model predicts coarse 3D occupancy and camera-relative layout. A second Texture & Refinement model conditions on that coarse shape to predict higher-resolution geometry and appearance, which a decoder turns into a mesh or Gaussian splats. An optional point map can provide scene-depth context.",
+      "translation": "输入是一张图像 `I` 和目标 mask `M`。SAM 3D 分别编码被 mask 截取的物体区域，以及带 mask 的完整图像，形成四组条件 token。Geometry 模型预测粗三维占据形状和相机相对布局。第二个 Texture & Refinement 模型以该粗形状为条件，生成更高分辨率几何与外观，最后由解码器输出网格或 Gaussian splats。可选点图还能提供场景深度上下文。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF pp. 3–6, Fig. 2 and §2.1–2.2; PDF pp. 31–32, Appendix C.1–C.2.",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "C001",
+      "page": 3,
+      "type": "caption_paraphrase",
+      "order": 1,
+      "english_paraphrase": "The upper branch fuses object-image and mask cues, optionally with a point map, to predict coarse shape and layout. The lower branch uses the coarse-shape tokens with image and mask cues to refine shape and appearance. Separate decoders produce a mesh or a Gaussian representation.",
+      "translation": "上方分支融合物体图像和 mask 线索，并可选接入点图，预测粗形状和布局。下方分支以粗形状 token 为条件，结合图像与 mask 线索细化形状及外观。不同解码器把结果变成 mesh 或 Gaussian 表示。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF p. 3, Fig. 2.  ",
+      "evidence_status": "Caption paraphrase; figure itself is the cited source crop"
+    },
+    {
+      "id": "E001",
+      "page": 31,
+      "type": "equation",
+      "equation_number": "1",
+      "latex": "\\begin{aligned}\n\\mathcal L_{\\mathrm{CFM}}\n&=\\sum_{m\\in\\mathcal M}\\lambda_m\\;\\mathbb E_{\\tau,x_0^m}\\\\\n&\\quad \\left\\|v_m-v_\\theta^m(x_\\tau^m,c,\\tau)\\right\\|_2^2,\\\\\n\\mathcal M&=\\{S,R,t,s\\},\\qquad c=(I,M).\\\\\nx_\\tau^m&=\\tau x_1^m+(1-\\tau)x_0^m,\\\\\nx_0^m&\\sim\\mathcal N(0,I),\\\\\nv_m&=\\frac{d x_\\tau^m}{d\\tau}=x_1^m-x_0^m,\\qquad \\tau\\in[0,1].\n\\end{aligned}",
+      "confidence": "high",
+      "source_pointer": "Appendix C.2, Eq. (1), interpolation and velocity definitions"
+    },
+    {
+      "id": "S003",
+      "page": 5,
+      "type": "editorial_paraphrase",
+      "order": 3,
+      "english_paraphrase": "The authors stage supervision from isolated synthetic assets, through render-pasted natural images, to model-in-the-loop annotations and artist-created examples. The later data supply real-image alignment and human preference, but the human annotations themselves are reconstructions from partial evidence rather than physical scans of every hidden surface.",
+      "translation": "作者把监督安排为多个阶段：先用孤立合成资产，再用贴入自然图像的半合成数据，最后使用模型辅助标注与艺术家创作样本。后期数据提供真实图像对齐和人类偏好信号；但标注本身仍是依据不完整视觉证据进行的重建，不是每个隐藏面的实物扫描。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF pp. 5–9, Figs. 4–5, Table 1; pp. 29–30, Appendix B.2; pp. 35–36, Appendix D.1.",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "C002",
+      "page": 5,
+      "type": "caption_paraphrase",
+      "order": 2,
+      "english_paraphrase": "Training begins on rendered 3D assets, adds semi-synthetic scenes, then uses real-image annotations for supervised fine-tuning and preference alignment. The current model is also reused in the annotation loop.",
+      "translation": "训练先从渲染的三维资产开始，加入半合成场景，之后用真实图像标注开展监督微调和偏好对齐。当前模型还会再次进入数据标注循环。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF p. 5, Fig. 4.  ",
+      "evidence_status": "Caption paraphrase; figure itself is the cited source crop"
+    },
+    {
+      "id": "S004",
+      "page": 9,
+      "type": "editorial_paraphrase",
+      "order": 4,
+      "english_paraphrase": "Preference alignment compares a human-preferred candidate with a less-preferred one relative to a frozen reference model. It can reduce outputs that people reject, such as open or visibly defective meshes. The supervision is preference ordering; it does not add a measurement of the hidden back side.",
+      "translation": "偏好对齐会把人更喜欢的候选与不太喜欢的候选，放在冻结参考模型的比较下进行学习。它能减少人会否决的输出，例如开口或存在明显缺陷的网格。监督信号是偏好次序；它不会新增对物体背面的测量。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF pp. 9, 31–32, §3.2.2 and Appendix C.3.",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "E002",
+      "page": 32,
+      "type": "equation_crop",
+      "printed_equation": "(2)",
+      "image_path": "assets/E002-003-dpo.png",
+      "confidence": "medium",
+      "source_pointer": "Appendix C.3, Eq. (2)"
+    },
+    {
+      "id": "E003",
+      "page": 32,
+      "type": "equation_crop",
+      "printed_equation": "(3)",
+      "image_path": "assets/E002-003-dpo.png",
+      "confidence": "medium",
+      "source_pointer": "Appendix C.3, Eq. (3)"
+    },
+    {
+      "id": "S005",
+      "page": 32,
+      "type": "editorial_paraphrase",
+      "order": 5,
+      "english_paraphrase": "The preferred and less-preferred outputs are compared under the same image-mask condition. Their difference, Δ, contrasts the learned and frozen-reference flow-matching errors; the logistic preference objective then changes their relative likelihood. This trains a preference ordering, not a hidden-surface measurement.",
+      "translation": "人类更偏好和较不偏好的输出在同一图像与 mask 条件下比较。Δ 对照训练模型与冻结参考模型在两种输出上的 flow-matching 误差差；随后 logistic 偏好目标调整二者的相对倾向。它训练的是偏好排序，不是隐藏表面的测量。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF p. 32, Appendix C.3, Eqs. (2)–(3). 版式中的采样下标较密，下面保留源页局部图；不确定符号不重抄成猜测公式。",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "C003",
+      "page": 8,
+      "type": "caption_paraphrase",
+      "order": 3,
+      "english_paraphrase": "Figure 6 compares object reconstructions for natural images against several image-to-3D systems and an artist-created reference on SA-3DAO. Rows illustrate different objects and occlusion conditions.",
+      "translation": "图 6 在 SA-3DAO 上，把自然图像中多个不同物体的重建，与几种图像到三维方法及艺术家创建的参照形状并列。各行包含不同物体和遮挡条件。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF p. 8, Fig. 6; benchmark setup PDF pp. 35–37.",
+      "evidence_status": "Caption paraphrase; figure itself is the cited source crop"
+    },
+    {
+      "id": "S006",
+      "page": 9,
+      "type": "editorial_paraphrase",
+      "order": 6,
+      "english_paraphrase": "The evaluation asks whether the full system improves shape, layout, texture preference, and perceived scene quality against selected baselines. It supports better benchmark agreement and human preference in the reported settings. It does not isolate every stage, establish a physical-truth measure for hidden surfaces, or show cross-view identity consistency.",
+      "translation": "评测检验完整系统相对所选基线，能否改善形状、布局、纹理偏好和场景观感。报告结果支持其在这些设置下提升基准几何一致性与人类偏好。它没有隔离每一个训练阶段，也没有建立隐藏表面的物理真值测量，更没有证明跨视角同一实例几何始终一致。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF pp. 9–12, Table 2–4 and Fig. 8; pp. 37–39, Appendix D–E.",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "E004",
+      "page": 32,
+      "type": "equation_crop",
+      "printed_equation": "(4)",
+      "image_path": "assets/E004-shortcut.png",
+      "confidence": "high",
+      "source_pointer": "Appendix C.4, Eq. (4)"
+    },
+    {
+      "id": "S007",
+      "page": 32,
+      "type": "editorial_paraphrase",
+      "order": 7,
+      "english_paraphrase": "Equation (4) combines the ordinary flow-matching velocity loss at a zero shortcut interval with a consistency loss for a larger interval. It trains a Geometry shortcut model; it is not an additional geometric reconstruction loss and does not describe the Texture & Refinement model's reported end-to-end speed.",
+      "translation": "公式 (4) 把零 shortcut 间隔下的普通 flow-matching 速度损失，与较大间隔下的一致性损失相加。它训练的是 Geometry shortcut 模型，不是额外的几何重建损失，也不代表 Texture & Refinement 的端到端速度。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF p. 32, Appendix C.4, Eq. (4).",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    },
+    {
+      "id": "S008",
+      "page": 22,
+      "type": "editorial_paraphrase",
+      "order": 8,
+      "english_paraphrase": "The appendices describe image and object sourcing, a model-assisted proposal suite, expert routing for difficult meshes, pose alignment, render-and-paste occlusion variants, reward-model search, self-training relations, and training-stage knockouts. These details show where the supervision comes from and which costs or selection effects a high-level pipeline diagram can hide.",
+      "translation": "附录说明图像/物体来源、模型辅助候选方案、困难网格的专家路由、姿态对齐、render-and-paste 遮挡变体、奖励模型搜索、自训练关系和阶段消融。这些细节能追到监督从哪里来，也能看见总览图容易隐藏的成本和选择效应。",
+      "confidence": "high",
+      "source_pointer": "**Source:** PDF pp. 22–30, Appendices A–B; PDF pp. 38–41, Appendix E.",
+      "evidence_status": "Independent source-grounded paraphrase; not original paper text"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": []
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S002",
+        "C001"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": []
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S003",
+        "C002"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": []
+    },
+    {
+      "page": 7,
+      "block_ids": []
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "C003"
+      ]
+    },
+    {
+      "page": 9,
+      "block_ids": [
+        "S004",
+        "S006"
+      ]
+    },
+    {
+      "page": 10,
+      "block_ids": []
+    },
+    {
+      "page": 11,
+      "block_ids": []
+    },
+    {
+      "page": 12,
+      "block_ids": []
+    },
+    {
+      "page": 13,
+      "block_ids": []
+    },
+    {
+      "page": 14,
+      "block_ids": []
+    },
+    {
+      "page": 15,
+      "block_ids": []
+    },
+    {
+      "page": 16,
+      "block_ids": []
+    },
+    {
+      "page": 17,
+      "block_ids": []
+    },
+    {
+      "page": 18,
+      "block_ids": []
+    },
+    {
+      "page": 19,
+      "block_ids": []
+    },
+    {
+      "page": 20,
+      "block_ids": []
+    },
+    {
+      "page": 21,
+      "block_ids": []
+    },
+    {
+      "page": 22,
+      "block_ids": [
+        "S008"
+      ]
+    },
+    {
+      "page": 23,
+      "block_ids": []
+    },
+    {
+      "page": 24,
+      "block_ids": []
+    },
+    {
+      "page": 25,
+      "block_ids": []
+    },
+    {
+      "page": 26,
+      "block_ids": []
+    },
+    {
+      "page": 27,
+      "block_ids": []
+    },
+    {
+      "page": 28,
+      "block_ids": []
+    },
+    {
+      "page": 29,
+      "block_ids": []
+    },
+    {
+      "page": 30,
+      "block_ids": []
+    },
+    {
+      "page": 31,
+      "block_ids": [
+        "E001"
+      ]
+    },
+    {
+      "page": 32,
+      "block_ids": [
+        "E002",
+        "E003",
+        "S005",
+        "E004",
+        "S007"
+      ]
+    },
+    {
+      "page": 33,
+      "block_ids": []
+    },
+    {
+      "page": 34,
+      "block_ids": []
+    },
+    {
+      "page": 35,
+      "block_ids": []
+    },
+    {
+      "page": 36,
+      "block_ids": []
+    },
+    {
+      "page": 37,
+      "block_ids": []
+    },
+    {
+      "page": 38,
+      "block_ids": []
+    },
+    {
+      "page": 39,
+      "block_ids": []
+    },
+    {
+      "page": 40,
+      "block_ids": []
+    },
+    {
+      "page": 41,
+      "block_ids": []
+    },
+    {
+      "page": 42,
+      "block_ids": []
+    },
+    {
+      "page": 43,
+      "block_ids": []
+    },
+    {
+      "page": 44,
+      "block_ids": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "F002",
+      "page": 3,
+      "caption_id": "C001",
+      "image_path": "assets/F002-architecture.png",
+      "bbox": [
+        94.4,
+        63.8,
+        517.6,
+        237.2
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S002",
+      "alt_text": "原论文图2：SAM 3D Geometry粗形状/布局分支与Texture & Refinement细化分支。"
+    },
+    {
+      "id": "F004",
+      "page": 5,
+      "caption_id": "C002",
+      "image_path": "assets/F004-stages.png",
+      "bbox": [
+        70.9,
+        63.8,
+        541.1,
+        181.7
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S003",
+      "alt_text": "原论文图4：合成预训练、render-paste、真实数据对齐、偏好优化与模型参与标注的数据引擎。"
+    },
+    {
+      "id": "F006",
+      "page": 8,
+      "caption_id": "C003",
+      "image_path": "assets/F006-comparison.png",
+      "bbox": [
+        82.6,
+        63.8,
+        529.4,
+        310.7
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S005",
+      "alt_text": "原论文图6：SA-3DAO定性比较；最右列是艺术家创建的参照形状。"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T002",
+      "page": 10,
+      "image_path": null,
+      "markdown_table_in_reader": true,
+      "source_pointer": "Table 2, SA-3DAO geometry columns; shape metric protocol in Appendix D.3.1"
+    },
+    {
+      "id": "T004",
+      "page": 12,
+      "image_path": null,
+      "markdown_table_in_reader": true,
+      "source_pointer": "Table 4, cumulative stage comparison; not a factorial single-component ablation"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 31,
+      "equation_number": "1",
+      "confidence": "high",
+      "image_path": null,
+      "source_pointer": "Appendix C.2, Eq. (1), interpolation and velocity definitions"
+    },
+    {
+      "id": "E002",
+      "page": 32,
+      "equation_number": "(2)",
+      "confidence": "medium",
+      "image_path": "assets/E002-003-dpo.png",
+      "source_pointer": "Appendix C.3; paired source crop contains Eqs. (2)-(3)"
+    },
+    {
+      "id": "E003",
+      "page": 32,
+      "equation_number": "(3)",
+      "confidence": "medium",
+      "image_path": "assets/E002-003-dpo.png",
+      "source_pointer": "Appendix C.3; paired source crop contains Eqs. (2)-(3)"
+    },
+    {
+      "id": "E004",
+      "page": 32,
+      "equation_number": "4",
+      "confidence": "high",
+      "image_path": "assets/E004-shortcut.png",
+      "source_pointer": "Appendix C.4, shortcut-model distillation"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Amodal completion",
+      "translation": "非模态补全",
+      "note": "推断被遮挡区域；完整输出不等于该实例隐藏面已被测量。"
+    },
+    {
+      "term": "Conditional Flow Matching",
+      "translation": "条件流匹配",
+      "note": "训练条件生成速度场；不是单个测试网格的像素拟合或新观测。"
+    },
+    {
+      "term": "MITL",
+      "translation": "model-in-the-loop，模型参与标注",
+      "note": "模型生成候选供人选择和回流；候选未覆盖真值时无法选择出真值。"
+    },
+    {
+      "term": "DPO",
+      "translation": "Direct Preference Optimization，直接偏好优化",
+      "note": "学习候选偏好排序，不等于隐藏几何真值监督。"
+    },
+    {
+      "term": "Point map",
+      "translation": "点图",
+      "note": "传感器点图与单目模型估计需区分证据等级。"
+    },
+    {
+      "term": "ICP alignment",
+      "translation": "ICP对齐",
+      "note": "归一化/对齐后指标不能支持绝对场景尺度准确度。"
+    }
+  ],
+  "reader_scope": {
+    "mode": "independent Chinese-English explanatory companion",
+    "full_original_reproduction": false,
+    "omitted_material": "Bibliography pages 15-21 are not translated. Appendices A-B, C, D and E are discussed by source pointer rather than republished in full.",
+    "source_anchors_added": true,
+    "new_experiments": false
+  }
+}

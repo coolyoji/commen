@@ -1,0 +1,875 @@
+{
+  "paper": {
+    "title": "AmodalBox: Automated 3D Bounding Box Annotation under Partial Visibility",
+    "authors": [
+      "In-Jae Lee",
+      "Namtae Kim",
+      "Robert Exley",
+      "Kwonyoung Ryu",
+      "Jaesik Park"
+    ],
+    "venue": "CoRL 2026 (as stated on the paper's first page; publication date not independently verified)",
+    "first_public_version": "2026-11-07",
+    "version": "arXiv:2611.10821v1",
+    "source_type": "pdf",
+    "language": "en",
+    "source_path": ".work-2026-12-16/download-cache/AmodalBox-2611.10821v1.pdf",
+    "source_url": "https://arxiv.org/pdf/2611.10821v1",
+    "license": "CC BY 4.0",
+    "page_count": 19,
+    "sha256": "d8527325eed4025b58534b6ca9533650c1c32331673a58226ed82bbb0fc6bd75",
+    "reader_revision_date": "2026-12-18"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "type": "paragraph",
+      "order": 1,
+      "original_text": "Abstract and introduction claim: image-generated amodal assets are aligned to partial LiDAR to produce 3D boxes; the evaluated target is box annotation.",
+      "translation": "摘要与引言的主张：将图像生成的amodal资产对齐到部分LiDAR观测以生成三维框；实际评测目标是包围盒标注。",
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ]
+    },
+    {
+      "id": "S002",
+      "page": 1,
+      "type": "paragraph",
+      "order": 2,
+      "original_text": "The problem is open-vocabulary 3D box annotation under partial visibility in driving scenes.",
+      "translation": "问题是在驾驶场景的部分可见条件下进行开放词汇三维框标注。",
+      "confidence": "high"
+    },
+    {
+      "id": "S003",
+      "page": 2,
+      "type": "paragraph",
+      "order": 3,
+      "original_text": "The introduction distinguishes missing spatial extent from temporal smoothing and identifies truncated annotations as a source of downstream supervision error.",
+      "translation": "引言区分了空间范围缺失与时间平滑问题，并指出截短的标注会形成下游监督误差。",
+      "confidence": "high"
+    },
+    {
+      "id": "S004",
+      "page": 3,
+      "type": "paragraph",
+      "order": 4,
+      "original_text": "Related work covers open-vocabulary detection, unsupervised 3D annotation, and generated 3D shape priors.",
+      "translation": "相关工作讨论开放词汇检测、无监督三维标注和生成式三维形状先验。",
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ]
+    },
+    {
+      "id": "S005",
+      "page": 4,
+      "type": "paragraph",
+      "order": 5,
+      "original_text": "Figure 2 and Section 3 present the pipeline from synchronized observations through instance/motion cues, generated asset, matching/alignment, and box fitting.",
+      "translation": "图2与第3节展示从同步观测、实例/运动线索、生成资产、匹配/对齐到包围盒拟合的流程。",
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ]
+    },
+    {
+      "id": "S006",
+      "page": 4,
+      "type": "note",
+      "order": 6,
+      "original_text": "Worked teaching trace: one partially occluded vehicle; the example is illustrative, not a paper experiment.",
+      "translation": "贯穿式教学案例：一辆部分遮挡的车辆；此例用于解释，不是论文实验样本。",
+      "confidence": "high",
+      "refs": [
+        "F002",
+        "F003"
+      ]
+    },
+    {
+      "id": "S007",
+      "page": 4,
+      "type": "paragraph",
+      "order": 7,
+      "original_text": "Equations (1)-(3) define instance cues, associated LiDAR point sets, and one canonical asset generated from an anchor image and mask.",
+      "translation": "式(1)–(3)定义实例线索、关联LiDAR点集，以及由锚点图像和mask生成的规范资产。",
+      "confidence": "high",
+      "refs": [
+        "E001"
+      ]
+    },
+    {
+      "id": "S008",
+      "page": 5,
+      "type": "paragraph",
+      "order": 8,
+      "original_text": "Equations (4)-(6) map projected LiDAR-supported image pixels to rendered asset pixels, then lift using rendered depth.",
+      "translation": "式(4)–(6)将LiDAR支持的投影像素映射到资产渲染像素，再通过渲染深度提升到三维。",
+      "confidence": "high",
+      "refs": [
+        "E002",
+        "F003"
+      ]
+    },
+    {
+      "id": "S009",
+      "page": 6,
+      "type": "paragraph",
+      "order": 9,
+      "original_text": "Equation (7) estimates a positive scale, yaw rotation, and 3D translation with robust correspondence selection.",
+      "translation": "式(7)通过鲁棒对应估计正尺度、偏航旋转和三维平移。",
+      "confidence": "high",
+      "refs": [
+        "E003"
+      ]
+    },
+    {
+      "id": "S010",
+      "page": 6,
+      "type": "paragraph",
+      "order": 10,
+      "original_text": "Equations (8)-(11) aggregate static observations and propagate anchor scale for dynamic instances.",
+      "translation": "式(8)–(11)合并静态实例观测，并为动态实例传播锚点尺度。",
+      "confidence": "high",
+      "refs": [
+        "E004",
+        "E005",
+        "F003"
+      ]
+    },
+    {
+      "id": "S011",
+      "page": 7,
+      "type": "table",
+      "order": 11,
+      "original_text": "Tables 1-5 compare detector results, direct annotations, incremental modules, correspondence/prior choices, and robustness perturbations.",
+      "translation": "表1–5比较检测器结果、直接标注、模块增量、对应/先验选择及鲁棒性扰动。",
+      "confidence": "high",
+      "refs": [
+        "T004-005"
+      ]
+    },
+    {
+      "id": "S012",
+      "page": 8,
+      "type": "paragraph",
+      "order": 12,
+      "original_text": "Sparse pedestrian observations motivate a density-conditioned fallback; appendix reports point-count stratification and runtime details.",
+      "translation": "极稀疏行人观测促使作者采用密度条件回退；附录报告点数分层与运行时间。",
+      "confidence": "high",
+      "refs": [
+        "T009",
+        "T011"
+      ]
+    },
+    {
+      "id": "S013",
+      "page": 9,
+      "type": "paragraph",
+      "order": 13,
+      "original_text": "Qualitative results, failure examples, visibility-conditioned detection, conclusion, and limitations are distributed across Figures 4-6 and the appendix.",
+      "translation": "定性结果、失败案例、按可见度分组的检测结果、结论与局限分布于图4–6及附录。",
+      "confidence": "high",
+      "refs": [
+        "F004",
+        "F005",
+        "F006",
+        "T011"
+      ]
+    },
+    {
+      "id": "S014",
+      "page": 9,
+      "type": "paragraph",
+      "order": 14,
+      "original_text": "Annotation runtime is reported for four NVIDIA B200 GPUs and complete training splits; it is not a per-object or local-hardware guarantee.",
+      "translation": "标注耗时按四张NVIDIA B200 GPU及完整训练拆分报告；不能当作单对象或本机硬件的耗时保证。",
+      "confidence": "high",
+      "refs": [
+        "T009"
+      ]
+    },
+    {
+      "id": "S015",
+      "page": 4,
+      "type": "note",
+      "order": 15,
+      "original_text": "Causal-chain interpretation of the method modules and their failure triggers.",
+      "translation": "对方法模块因果链及失效触发条件的解释。",
+      "confidence": "medium",
+      "refs": [
+        "F002",
+        "F003",
+        "T004-005"
+      ]
+    },
+    {
+      "id": "S016",
+      "page": 5,
+      "type": "note",
+      "order": 16,
+      "original_text": "Proposed transfer protocol is an independent research hypothesis, not a result reported by the paper.",
+      "translation": "提出的迁移验证协议是独立研究假设，不是论文报告的结果。",
+      "confidence": "high"
+    },
+    {
+      "id": "S017",
+      "page": 8,
+      "type": "note",
+      "order": 17,
+      "original_text": "Three proposed research ideas extend the paper's mechanisms; none has been run.",
+      "translation": "三个研究idea从论文机制出发延伸；均未运行验证。",
+      "confidence": "high",
+      "refs": [
+        "T004-005"
+      ]
+    },
+    {
+      "id": "S018",
+      "page": 6,
+      "type": "note",
+      "order": 18,
+      "original_text": "A one-week mechanism-level replication plan; author code, weights, and full annotation pipeline were unavailable at review time.",
+      "translation": "一周机制级复现实验计划；阅读时作者代码、权重和完整标注流程尚未提供。",
+      "confidence": "high"
+    },
+    {
+      "id": "S019",
+      "page": 9,
+      "type": "paragraph",
+      "order": 19,
+      "original_text": "Conclusion and evidence boundary: evidence supports box annotation and downstream detection under the paper's protocols, not verified hidden-surface reconstruction.",
+      "translation": "结论与证据边界：证据支持论文协议下的框标注和下游检测，不支持已验证的隐藏表面重建。",
+      "confidence": "high",
+      "refs": [
+        "F004",
+        "F005",
+        "F006",
+        "T011"
+      ]
+    },
+    {
+      "id": "C002",
+      "page": 4,
+      "type": "caption",
+      "order": 20,
+      "original_text": "Figure 2: synchronized images and LiDAR; instance and motion cues; generated amodal 3D asset; feature matching and motion-aware alignment; 3D box annotation.",
+      "translation": "图2：同步图像和LiDAR；实例与运动线索；生成的amodal三维资产；特征匹配和运动感知对齐；三维框标注。",
+      "confidence": "high",
+      "refs": [
+        "F002"
+      ]
+    },
+    {
+      "id": "C003",
+      "page": 5,
+      "type": "caption",
+      "order": 21,
+      "original_text": "Figure 3: anchor-frame 3D-3D correspondence, static instance alignment, and dynamic instance alignment.",
+      "translation": "图3：锚点帧三维对应、静态实例对齐、动态实例对齐。",
+      "confidence": "high",
+      "refs": [
+        "F003"
+      ]
+    },
+    {
+      "id": "C004",
+      "page": 9,
+      "type": "caption",
+      "order": 22,
+      "original_text": "Figure 4: red boxes are human annotations, blue boxes are automated annotations, and colored points are from the aligned amodal asset.",
+      "translation": "图4：红框为人工标注，蓝框为自动标注，彩色点来自对齐后的amodal资产。",
+      "confidence": "high",
+      "refs": [
+        "F004"
+      ]
+    },
+    {
+      "id": "C005",
+      "page": 18,
+      "type": "caption",
+      "order": 23,
+      "original_text": "Figure 5: representative failures from vision-foundation-model grounding, motion estimation, and image matching in adverse weather.",
+      "translation": "图5：视觉基础模型定位、运动估计和恶劣天气图像匹配导致的代表性失败。",
+      "confidence": "high",
+      "refs": [
+        "F005"
+      ]
+    },
+    {
+      "id": "C006",
+      "page": 19,
+      "type": "caption",
+      "order": 24,
+      "original_text": "Figure 6: camera-visibility-conditioned mAP in four official nuScenes visibility bins.",
+      "translation": "图6：nuScenes官方四个相机可见度分组下的mAP。",
+      "confidence": "high",
+      "refs": [
+        "F006"
+      ]
+    },
+    {
+      "id": "T004-005",
+      "page": 8,
+      "type": "table",
+      "order": 25,
+      "original_text": "Tables 4-5: incremental module ablation, dense matching versus ICP, scale-prior settings, asset perturbations, and motion-state flips.",
+      "translation": "表4–5：模块增量消融、稠密匹配与ICP、尺度先验设置、资产扰动及运动状态翻转。",
+      "confidence": "high",
+      "image_path": "assets/T004-005.png",
+      "refs": [
+        "S011"
+      ]
+    },
+    {
+      "id": "T009",
+      "page": 17,
+      "type": "table",
+      "order": 26,
+      "original_text": "Table 9 reports annotation runtime by stage for the nuScenes and WOD training splits on four NVIDIA B200 GPUs.",
+      "translation": "表9按阶段报告四张NVIDIA B200 GPU上nuScenes与WOD训练拆分的标注耗时。",
+      "confidence": "high",
+      "image_path": "assets/T009.png",
+      "refs": [
+        "S014"
+      ]
+    },
+    {
+      "id": "T011",
+      "page": 18,
+      "type": "table",
+      "order": 27,
+      "original_text": "Table 11 reports mAP and NDS by distance and class-specific LiDAR-point visibility percentiles; boxes with zero LiDAR points are excluded.",
+      "translation": "表11按距离及类别内LiDAR点数可见度分位报告mAP与NDS；排除框内无LiDAR点的样本。",
+      "confidence": "high",
+      "image_path": "assets/T011.png",
+      "refs": [
+        "S012",
+        "S013"
+      ]
+    },
+    {
+      "id": "F002",
+      "page": 4,
+      "type": "figure",
+      "order": 28,
+      "original_text": "Overview of the AmodalBox pipeline.",
+      "translation": "AmodalBox流程总览。",
+      "confidence": "high",
+      "image_path": "assets/F002.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S005",
+      "alt_text": "Five-stage pipeline from synchronized image and LiDAR input to 3D bounding-box annotation."
+    },
+    {
+      "id": "F003",
+      "page": 5,
+      "type": "figure",
+      "order": 29,
+      "original_text": "Motion-aware alignment: anchor correspondence construction, static aggregation, and dynamic scale propagation.",
+      "translation": "运动感知对齐：锚点对应构造、静态聚合和动态尺度传播。",
+      "confidence": "high",
+      "image_path": "assets/F003.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S006",
+      "alt_text": "Three panels showing anchor 3D correspondences, static alignment, and dynamic alignment."
+    },
+    {
+      "id": "F004",
+      "page": 9,
+      "type": "figure",
+      "order": 30,
+      "original_text": "Qualitative annotation visualization on nuScenes and WOD.",
+      "translation": "nuScenes与WOD上的定性标注可视化。",
+      "confidence": "high",
+      "image_path": "assets/F004.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "Human and automated 3D boxes over nuScenes and WOD point clouds."
+    },
+    {
+      "id": "F005",
+      "page": 18,
+      "type": "figure",
+      "order": 31,
+      "original_text": "Representative failure cases: false detection from reflection, motion misclassification, and adverse-weather mismatch.",
+      "translation": "代表性失败案例：反光误检、运动状态误分类及恶劣天气匹配失败。",
+      "confidence": "high",
+      "image_path": "assets/F005.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "Three failure rows with corresponding camera images and point-cloud boxes."
+    },
+    {
+      "id": "F006",
+      "page": 19,
+      "type": "figure",
+      "order": 32,
+      "original_text": "mAP by official camera-visibility bin.",
+      "translation": "按官方相机可见度区间统计的mAP。",
+      "confidence": "high",
+      "image_path": "assets/F006.png",
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "Bar chart comparing AmodalBox and OV-SCAN mAP across four visibility bins."
+    },
+    {
+      "id": "E001",
+      "page": 4,
+      "equation_number": "1-3",
+      "latex": "\\mathcal{S}_{t}^{n}=h(f(I_{t}^{n},\\mathcal{T})),\\quad \\mathbb{P}_{t}^{n}=\\{\\mathcal{P}_{t}^{n,k}\\}_{k=1}^{K_{t}^{n}},\\quad \\mathcal{G}^{k}=\\psi(I_{anchor,k},M_{anchor,k}).",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\begin{aligned}\n\\mathcal{S}_{t}^{n}&=h(f(I_{t}^{n},\\mathcal{T})),\\\\\n\\mathbb{P}_{t}^{n}&=\\{\\mathcal{P}_{t}^{n,k}\\}_{k=1}^{K_{t}^{n}},\\\\\n\\mathcal{G}^{k}&=\\psi(I_{anchor,k},M_{anchor,k}).\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled.",
+      "type": "equation",
+      "order": 33
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "equation_number": "4-6",
+      "latex": "\\begin{aligned}\nW_t&=\\Phi(I_t,I_{render}),\\\\\nu_t^{render}&=W_t(u_t^{real}),\\\\\nu_{t,j}^{real}&=\\pi_t(\\mathbf x_j),\\\\\nu_{t,j}^{render}&=W_t(u_{t,j}^{real}),\\\\\nd_{t,j}^{render}&=D_{render}(u_{t,j}^{render}),\\\\\n\\mathbf p_{t,j}^{amodal}\n&=\\Pi_{render}^{-1}(u_{t,j}^{render},d_{t,j}^{render}).\n\\end{aligned}",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\begin{aligned}\nW_t&=\\Phi(I_t,I_{render}),\\\\\nu_t^{render}&=W_t(u_t^{real}),\\\\\nu_{t,j}^{real}&=\\pi_t(\\mathbf x_j),\\\\\nu_{t,j}^{render}&=W_t(u_{t,j}^{real}),\\\\\nd_{t,j}^{render}&=D_{render}(u_{t,j}^{render}),\\\\\n\\mathbf p_{t,j}^{amodal}\n&=\\Pi_{render}^{-1}(u_{t,j}^{render},d_{t,j}^{render}).\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled.",
+      "type": "equation",
+      "order": 34
+    },
+    {
+      "id": "E003",
+      "page": 6,
+      "equation_number": "7",
+      "latex": "\\mathbf{p}^{partial}_{t,j}\\approx sR_{yaw}(\\theta)\\mathbf{p}^{amodal}_{t,j}+\\mathbf{t},\\qquad s>0,\\quad \\mathbf t\\in\\mathbb R^3.",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\begin{aligned}\n\\mathbf{p}^{partial}_{t,j}\n&\\approx sR_{yaw}(\\theta)\\mathbf{p}^{amodal}_{t,j}+\\mathbf{t},\\\\\n&s>0,\\quad \\mathbf t\\in\\mathbb R^3.\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled.",
+      "type": "equation",
+      "order": 35
+    },
+    {
+      "id": "E004",
+      "page": 6,
+      "equation_number": "8",
+      "latex": "\\mathcal C^{agg}_{a}=\\bigcup_{t\\in\\mathcal N_a}\\{(\\mathbf p^{amodal}_{t,j},E_{t\\to a}\\mathbf p^{partial}_{t,j})\\}_{j=1}^{L_t}.",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\mathcal C^{agg}_{a}=\\bigcup_{t\\in\\mathcal N_a}\n\\{(\\mathbf p^{amodal}_{t,j},E_{t\\to a}\\mathbf p^{partial}_{t,j})\\}_{j=1}^{L_t}.\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled.",
+      "type": "equation",
+      "order": 36
+    },
+    {
+      "id": "E005",
+      "page": 6,
+      "equation_number": "9-11",
+      "latex": "(s^*,\\theta_a^*,\\mathbf t_a^*)=\\arg\\min_{s>0,\\theta,\\mathbf t}\\sum_j\\rho(\\|\\mathbf p^{partial}_{a,j}-(sR_{yaw}(\\theta)\\mathbf p^{amodal}_{a,j}+\\mathbf t)\\|_2)+\\lambda(s-s_0)^2;\\quad (\\theta_\\tau,\\mathbf t_\\tau)=\\arg\\min_{\\theta,\\mathbf t}\\sum_j\\rho(\\|\\mathbf p^{partial}_{\\tau,j}-(s^*R_{yaw}(\\theta)\\mathbf p^{amodal}_{\\tau,j}+\\mathbf t)\\|_2).",
+      "confidence": "high",
+      "image_path": "assets/equations/E005.png",
+      "reader_latex": [
+        "\n\\begin{aligned}\n\\mathbf r_{a,j}(s,\\theta,\\mathbf t)\n&=\\mathbf p^{partial}_{a,j}\\\\\n&\\quad-\\bigl(sR_{yaw}(\\theta)\\mathbf p^{amodal}_{a,j}\\\\\n&\\qquad+\\mathbf t\\bigr).\n\\end{aligned}\n",
+        "\n\\begin{aligned}\n(s^\\star,\\theta_a^\\star,\\mathbf t_a^\\star)\n&=\\arg\\min_{s>0,\\theta,\\mathbf t}\\\\\n&\\quad\\sum_{j=1}^{L_a}\\rho\\!\\left(\\|\\mathbf r_{a,j}(s,\\theta,\\mathbf t)\\|_2\\right)\\\\\n&\\quad+\\lambda(s-s_0)^2.\n\\end{aligned}\n",
+        "\n\\begin{aligned}\n(\\theta_\\tau,\\mathbf t_\\tau)\n&=\\arg\\min_{\\theta,\\mathbf t}\\\\\n&\\quad\\sum_{j=1}^{L_\\tau}\\rho\\!\\left(\\|\\mathbf r_{\\tau,j}(s^\\star,\\theta,\\mathbf t)\\|_2\\right).\n\\end{aligned}\n",
+        "\n\\begin{aligned}\n\\mathbf p^{partial}_{\\tau,j}\n&\\approx s^\\star R_{yaw}(\\theta_\\tau)\\mathbf p^{amodal}_{\\tau,j}\\\\\n&\\quad+\\mathbf t_\\tau.\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled.",
+      "bbox": [
+        102,
+        382,
+        515,
+        549
+      ],
+      "source_visual_rechecked": "2026-12-18",
+      "rho_definition": "Robust penalty induced by the RANSAC inlier criterion (source p.6); no analytic implementation invented.",
+      "source_equation_11": "\\mathbf p^{partial}_{\\tau,j}\\approx s^\\star R_{yaw}(\\theta_\\tau)\\mathbf p^{amodal}_{\\tau,j}+\\mathbf t_\\tau",
+      "type": "equation",
+      "order": 37
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S003"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S004"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S005",
+        "S006",
+        "S007",
+        "C002",
+        "F002",
+        "E001"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S008",
+        "C003",
+        "F003",
+        "E002"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S009",
+        "S010",
+        "E003",
+        "E004",
+        "E005"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S011"
+      ]
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "S011",
+        "T004-005"
+      ]
+    },
+    {
+      "page": 9,
+      "block_ids": [
+        "S013",
+        "S019",
+        "C004",
+        "F004"
+      ]
+    },
+    {
+      "page": 17,
+      "block_ids": [
+        "S014",
+        "T009"
+      ]
+    },
+    {
+      "page": 18,
+      "block_ids": [
+        "S013",
+        "C005",
+        "F005",
+        "T011"
+      ]
+    },
+    {
+      "page": 19,
+      "block_ids": [
+        "S013",
+        "C006",
+        "F006"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "F002",
+      "page": 4,
+      "caption_id": "C002",
+      "image_path": "assets/F002.png",
+      "bbox": [
+        92,
+        42,
+        520,
+        208
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S005",
+      "alt_text": "Five-stage AmodalBox pipeline overview."
+    },
+    {
+      "id": "F003",
+      "page": 5,
+      "caption_id": "C003",
+      "image_path": "assets/F003.png",
+      "bbox": [
+        88,
+        45,
+        522,
+        295
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S006",
+      "alt_text": "Anchor correspondence and static/dynamic alignment branches."
+    },
+    {
+      "id": "F004",
+      "page": 9,
+      "caption_id": "C004",
+      "image_path": "assets/F004.png",
+      "bbox": [
+        95,
+        50,
+        520,
+        285
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "Qualitative box comparison on nuScenes and WOD."
+    },
+    {
+      "id": "F005",
+      "page": 18,
+      "caption_id": "C005",
+      "image_path": "assets/F005.png",
+      "bbox": [
+        105,
+        65,
+        515,
+        470
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "Reflection, motion-state, and adverse-weather failure cases."
+    },
+    {
+      "id": "F006",
+      "page": 19,
+      "caption_id": "C006",
+      "image_path": "assets/F006.png",
+      "bbox": [
+        125,
+        60,
+        485,
+        320
+      ],
+      "placement_hint": "near_first_mention",
+      "placed_after": "S013",
+      "alt_text": "mAP versus four official nuScenes visibility bins."
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 4,
+      "equation_number": "1-3",
+      "latex": "\\mathcal{S}_{t}^{n}=h(f(I_{t}^{n},\\mathcal{T})),\\quad \\mathbb{P}_{t}^{n}=\\{\\mathcal{P}_{t}^{n,k}\\}_{k=1}^{K_{t}^{n}},\\quad \\mathcal{G}^{k}=\\psi(I_{anchor,k},M_{anchor,k}).",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\begin{aligned}\n\\mathcal{S}_{t}^{n}&=h(f(I_{t}^{n},\\mathcal{T})),\\\\\n\\mathbb{P}_{t}^{n}&=\\{\\mathcal{P}_{t}^{n,k}\\}_{k=1}^{K_{t}^{n}},\\\\\n\\mathcal{G}^{k}&=\\psi(I_{anchor,k},M_{anchor,k}).\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled."
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "equation_number": "4-6",
+      "latex": "\\begin{aligned}\nW_t&=\\Phi(I_t,I_{render}),\\\\\nu_t^{render}&=W_t(u_t^{real}),\\\\\nu_{t,j}^{real}&=\\pi_t(\\mathbf x_j),\\\\\nu_{t,j}^{render}&=W_t(u_{t,j}^{real}),\\\\\nd_{t,j}^{render}&=D_{render}(u_{t,j}^{render}),\\\\\n\\mathbf p_{t,j}^{amodal}\n&=\\Pi_{render}^{-1}(u_{t,j}^{render},d_{t,j}^{render}).\n\\end{aligned}",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\begin{aligned}\nW_t&=\\Phi(I_t,I_{render}),\\\\\nu_t^{render}&=W_t(u_t^{real}),\\\\\nu_{t,j}^{real}&=\\pi_t(\\mathbf x_j),\\\\\nu_{t,j}^{render}&=W_t(u_{t,j}^{real}),\\\\\nd_{t,j}^{render}&=D_{render}(u_{t,j}^{render}),\\\\\n\\mathbf p_{t,j}^{amodal}\n&=\\Pi_{render}^{-1}(u_{t,j}^{render},d_{t,j}^{render}).\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled."
+    },
+    {
+      "id": "E003",
+      "page": 6,
+      "equation_number": "7",
+      "latex": "\\mathbf{p}^{partial}_{t,j}\\approx sR_{yaw}(\\theta)\\mathbf{p}^{amodal}_{t,j}+\\mathbf{t},\\qquad s>0,\\quad \\mathbf t\\in\\mathbb R^3.",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\begin{aligned}\n\\mathbf{p}^{partial}_{t,j}\n&\\approx sR_{yaw}(\\theta)\\mathbf{p}^{amodal}_{t,j}+\\mathbf{t},\\\\\n&s>0,\\quad \\mathbf t\\in\\mathbb R^3.\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled."
+    },
+    {
+      "id": "E004",
+      "page": 6,
+      "equation_number": "8",
+      "latex": "\\mathcal C^{agg}_{a}=\\bigcup_{t\\in\\mathcal N_a}\\{(\\mathbf p^{amodal}_{t,j},E_{t\\to a}\\mathbf p^{partial}_{t,j})\\}_{j=1}^{L_t}.",
+      "confidence": "high",
+      "image_path": null,
+      "reader_latex": [
+        "\n\\mathcal C^{agg}_{a}=\\bigcup_{t\\in\\mathcal N_a}\n\\{(\\mathbf p^{amodal}_{t,j},E_{t\\to a}\\mathbf p^{partial}_{t,j})\\}_{j=1}^{L_t}.\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled."
+    },
+    {
+      "id": "E005",
+      "page": 6,
+      "equation_number": "9-11",
+      "latex": "(s^*,\\theta_a^*,\\mathbf t_a^*)=\\arg\\min_{s>0,\\theta,\\mathbf t}\\sum_j\\rho(\\|\\mathbf p^{partial}_{a,j}-(sR_{yaw}(\\theta)\\mathbf p^{amodal}_{a,j}+\\mathbf t)\\|_2)+\\lambda(s-s_0)^2;\\quad (\\theta_\\tau,\\mathbf t_\\tau)=\\arg\\min_{\\theta,\\mathbf t}\\sum_j\\rho(\\|\\mathbf p^{partial}_{\\tau,j}-(s^*R_{yaw}(\\theta)\\mathbf p^{amodal}_{\\tau,j}+\\mathbf t)\\|_2).",
+      "confidence": "high",
+      "image_path": "assets/equations/E005.png",
+      "reader_latex": [
+        "\n\\begin{aligned}\n\\mathbf r_{a,j}(s,\\theta,\\mathbf t)\n&=\\mathbf p^{partial}_{a,j}\\\\\n&\\quad-\\bigl(sR_{yaw}(\\theta)\\mathbf p^{amodal}_{a,j}\\\\\n&\\qquad+\\mathbf t\\bigr).\n\\end{aligned}\n",
+        "\n\\begin{aligned}\n(s^\\star,\\theta_a^\\star,\\mathbf t_a^\\star)\n&=\\arg\\min_{s>0,\\theta,\\mathbf t}\\\\\n&\\quad\\sum_{j=1}^{L_a}\\rho\\!\\left(\\|\\mathbf r_{a,j}(s,\\theta,\\mathbf t)\\|_2\\right)\\\\\n&\\quad+\\lambda(s-s_0)^2.\n\\end{aligned}\n",
+        "\n\\begin{aligned}\n(\\theta_\\tau,\\mathbf t_\\tau)\n&=\\arg\\min_{\\theta,\\mathbf t}\\\\\n&\\quad\\sum_{j=1}^{L_\\tau}\\rho\\!\\left(\\|\\mathbf r_{\\tau,j}(s^\\star,\\theta,\\mathbf t)\\|_2\\right).\n\\end{aligned}\n",
+        "\n\\begin{aligned}\n\\mathbf p^{partial}_{\\tau,j}\n&\\approx s^\\star R_{yaw}(\\theta_\\tau)\\mathbf p^{amodal}_{\\tau,j}\\\\\n&\\quad+\\mathbf t_\\tau.\n\\end{aligned}\n"
+      ],
+      "reader_layout_note": "E005 uses explicitly defined residual shorthand; original equations 9-11 are displayed as a source-PDF crop. Other displays use equivalent line breaks. Teaching calculations are separately labelled.",
+      "bbox": [
+        102,
+        382,
+        515,
+        549
+      ],
+      "source_visual_rechecked": "2026-12-18",
+      "rho_definition": "Robust penalty induced by the RANSAC inlier criterion (source p.6); no analytic implementation invented.",
+      "source_equation_11": "\\mathbf p^{partial}_{\\tau,j}\\approx s^\\star R_{yaw}(\\theta_\\tau)\\mathbf p^{amodal}_{\\tau,j}+\\mathbf t_\\tau"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "AmodalBox",
+      "translation": "AmodalBox",
+      "note": "论文方法名；自动开放词汇三维包围盒标注框架。"
+    },
+    {
+      "term": "amodal asset",
+      "translation": "amodal候选资产",
+      "note": "从图像生成的完整候选几何；未知面仍是生成先验，不是真值。"
+    },
+    {
+      "term": "canonical space",
+      "translation": "规范坐标系",
+      "note": "与相机/世界坐标分离的资产局部坐标。"
+    },
+    {
+      "term": "3D Gaussian",
+      "translation": "三维Gaussian表示",
+      "note": "论文从生成资产Gaussian中心取amodal点表示。"
+    },
+    {
+      "term": "dense warp",
+      "translation": "稠密像素对应映射",
+      "note": "建立真实图像与资产渲染视图之间的二维对应。"
+    },
+    {
+      "term": "LO-RANSAC",
+      "translation": "局部优化RANSAC",
+      "note": "利用一致对应抵抗误匹配的鲁棒变换估计。"
+    },
+    {
+      "term": "Sim(3)",
+      "translation": "三维相似变换",
+      "note": "尺度、旋转和平移；本文再将旋转限于偏航角。"
+    },
+    {
+      "term": "VFM",
+      "translation": "视觉基础模型",
+      "note": "Visual Foundation Model；此处用于开放词汇实例线索。"
+    },
+    {
+      "term": "WOD",
+      "translation": "Waymo Open Dataset",
+      "note": "论文的第二个驾驶数据集。"
+    },
+    {
+      "term": "mAP / NDS",
+      "translation": "平均精度 / nuScenes检测分数",
+      "note": "下游检测指标，不等价于隐藏表面误差。"
+    },
+    {
+      "term": "unprojection",
+      "translation": "反投影",
+      "note": "由像素、光轴深度及相机几何恢复该坐标系中的三维点；渲染深度仍是先验。"
+    },
+    {
+      "term": "canonical unit",
+      "translation": "规范坐标单位",
+      "note": "生成资产局部长度单位；经尺度s转换后才与米制LiDAR比较。"
+    }
+  ],
+  "editorial_note": "Markdown English blocks are independent source-grounded paraphrases aligned with their Chinese counterparts, not verbatim quotations or a full-paper translation. Teaching explanations and transfer hypotheses are explicitly separated in the reader.",
+  "nearby_teaching_blocks": [
+    {
+      "id": "lesson-lifting",
+      "revision_date": "2026-12-18",
+      "markdown": "<a id=\"lesson-lifting\"></a>\n\n### 式(4)–(6)逐点算：像素对应为什么还不是三维对应\n\n**English:** For an illustrative pinhole camera, let $f_x=f_y=100$ pixels and $(c_x,c_y)=(100,100)$ pixels. Put a real LiDAR point at $(1,0.5,5)$ metres in the real camera frame. It projects to $(120,110)$ pixels. Suppose the matcher maps that pixel to $(140,120)$ in an asset rendering whose depth is 4 canonical units. With the same intrinsics and an identity render-camera pose for this example, unprojection gives the asset point $(1.6,0.8,4)$ in canonical units. The real point is measured; the asset point and its depth come from the generated prior.\n\n**中文：** 用一个教学针孔相机，设$f_x=f_y=100$像素，主点$(c_x,c_y)=(100,100)$像素。真实LiDAR点在真实相机坐标中为$(1,0.5,5)$米，投影到$(120,110)$像素。假设匹配器把它对应到资产渲染图的$(140,120)$，该处渲染深度是4个规范坐标单位。本例假设渲染相机内参相同、位姿为单位变换，反投影得到资产点$(1.6,0.8,4)$，单位是规范坐标单位。真实点来自测量；资产点及其深度来自生成先验。\n\n**中文教学解释：先把坐标和单位放好。** 真实相机采用$X$向右、$Y$向下、$Z$向前的约定，深度指光轴方向的$Z$，不是到相机中心的欧氏距离。为避免一开始就混入外参，本例把LiDAR点预先转换到了真实相机坐标，并让资产局部坐标恰好等于渲染相机坐标。真实流程不能省略这两侧的外参；不同坐标中的三元组不能直接相减。这里的规范单位尚未标定为米，因此不能把下面的4与真实深度5相减，声称物体位置差1米。\n\n1. **把真实三维点压到真实图像。** 横坐标为$100\\times1/5+100=120$，纵坐标为$100\\times0.5/5+100=110$，所以$u^{real}=(120,110)$。除以$Z$是透视投影：同样大小的物体越远，成像越小。这一步只在图像上查出真实点出现在哪里，原来的LiDAR三维坐标仍然保留。\n2. **在这个位置查询对应，而不是复制坐标。** 教学假设$W_t(120,110)=(140,120)$。这里的20像素和10像素变化是跨图像的对应位移，既不是物体运动，也不是三维平移。两个相机/视图不同，所以同一个物体部位不必出现在相同像素。\n3. **从渲染图读取深度。** 教学假设$D_{render}(140,120)=4$。渲染深度回答“这个候选资产表面沿渲染光轴有多远”，没有增加一次真实传感器观测。若读到无效深度或背景，就不能构造有效点对；论文在形成对应集合前会丢弃无效投影、warp采样和深度。\n4. **把资产像素拉回资产三维。** 先去主点、再除焦距，得到射线横向比值$(140-100)/100=0.4$与$(120-100)/100=0.2$；再乘深度4，得到$X=1.6$、$Y=0.8$、$Z=4$。因此最终点对是“资产点$(1.6,0.8,4)$ ↔ 实测点$(1,0.5,5)$”，分别保留各自坐标和单位，交给式(7)估尺度、偏航及平移。\n\n![原创教学图：从实测点到真实像素，再到资产像素和规范三维点；所有数值均为假设](assets/TEACH-lifting.png)\n\n**English caption paraphrase:** Independent teaching illustration, based on the operations in E002 and Fig. 3A. Teal identifies measured LiDAR evidence; rust identifies the generated asset. All numbers are invented for the calculation and are not author results. Arrows show an operation or assumed correspondence, not a measured motion.\n\n**中文图注释义：** 根据E002与Fig. 3A中的操作独立绘制的教学图。青绿色表示真实LiDAR证据，赭色表示生成资产。数字均为演算假设，不是作者实验；箭头表示运算或假设对应，不代表测得的运动。\n\n**带着图回看：** 沿箭头依次检查三件事：第一步保留了哪个真实点；中间像素对应是否真的指向同一物体部位；最后深度来自传感器还是生成资产。资产侧深度即使数值精确，也只能精确地表示“这个候选模型”的表面。一个点对只提供局部约束，不足以唯一确定完整5自由度变换；需要足够数量、空间分布和一致性都可靠的对应。\n\n**删项与失败诊断：** 不读渲染深度，只能得到一条资产相机射线，沿射线有无限多个三维点；不保留LiDAR，只剩图像外观相似性，米制位置与尺度缺少实测锚点。即使两者都有，若$W_t$指向相似邻车，系统仍会产生数值完整却语义错误的点对。RANSAC可排斥不一致的少量错配，但当大部分错配共同支持同一辆邻车时，它也可能稳定地得到错误答案。下面的式(7)拟合不能自动验证被遮挡背面。",
+      "source_refs": [
+        "E002",
+        "F003"
+      ],
+      "evidence_status": "Independent numerical teaching example; all values hypothetical, no author experiments or model execution."
+    },
+    {
+      "id": "lesson-scale-propagation",
+      "revision_date": "2026-12-18",
+      "markdown": "<a id=\"lesson-scale-propagation\"></a>\n\n### 式(9)–(11)逐帧算：固定了什么，又把什么错误带到了下一帧\n\n**English:** Continue the earlier ground-plane example with canonical asset points $p_1=(1,0)$ and $p_2=(0,1)$. At the anchor, the measured pair is $q_{a,1}=(10,7)$ and $q_{a,2}=(8,5)$ metres. The distance ratio gives scale 2 metres per canonical unit; yaw $90^\\circ$ and translation $(10,5)$ metres fit both points. Assume the scale prior is also 2 and that both correct matches are accepted. At the next frame, measurements $(13,6)$ and $(11,8)$ metres are fitted with that same scale, yaw $0^\\circ$, and translation $(11,6)$ metres. The scale stays fixed; the object's position and orientation change.\n\n**中文：** 接着前面的地面示例，资产点为$p_1=(1,0)$与$p_2=(0,1)$。锚点实测对应是$q_{a,1}=(10,7)$与$q_{a,2}=(8,5)$米。两点距离之比给出每规范单位2米的尺度；偏航$90^\\circ$、平移$(10,5)$米能同时对上两点。假设类别尺度先验也为2，且这两个正确对应均被接纳。下一帧实测点$(13,6)$与$(11,8)$米，用相同尺度、偏航$0^\\circ$和平移$(11,6)$米即可拟合。固定的是尺度，物体的位置和朝向仍可变化。\n\n**中文教学解释：这是低维演示，不是作者求解器的复现。** 只取水平地面$(x,z)$，沿用前例$R_{90}(x,z)=(-z,x)$的符号约定；不把这套符号直接当作数据集坐标。假定正确匹配、刚体、非零水平跨度，竖直位置已固定。本例用点对距离和方向理解参数，未运行LO-RANSAC，也没有给$\\rho$补造解析实现。资产坐标规范单位与真实米制之间的换算由$s$承担。\n\n1. **锚点先决定尺度。** 资产两点差$p_1-p_2=(1,-1)$，长度为$\\sqrt2$规范单位；实测两点差$q_{a,1}-q_{a,2}=(2,2)$，长度为$\\sqrt8$米。旋转和平移都不改变两点距离，因此$s=\\sqrt8/\\sqrt2=2$米/规范单位。两点方向再给出本例的$90^\\circ$偏航，而$t_a=q_{a,1}-2R_{90}p_1=(10,5)$米。类别先验取$s_0=2$时，尺度项为零，正确几何与先验相容。\n2. **下一帧仍有真实观测，不是把盒子原地复制。** 固定$s^\\star=2$，从该帧对应估$\\theta_\\tau=0^\\circ$、$t_\\tau=(11,6)$米。于是$p_1\\to(2,0)+(11,6)=(13,6)$米；$p_2\\to(0,2)+(11,6)=(11,8)$米。这是式(10)估参数、式(11)应用参数；尺度锁住不代表位置和姿态锁住。\n3. **删掉固定尺度会怎样。** 假设再下一帧因为部分可见或对应误差，两个被关联点的距离看起来变成$\\sqrt{9.68}$米。若每帧独立估尺度，就得到$\\sqrt{9.68}/\\sqrt2=2.2$，相对于锚点放大10%。规范资产长度若为2单位，输出长度将从4米变为4.4米。固定尺度可阻止这一类尺寸跳变，但不能让错点变对；本帧残差可能上升，应检查对应与拒绝机制，而不是把低抖动当真值验证。\n4. **锚点错了会怎样。** 反过来，若初始尺度误估为1.8，并固定传播，2单位长的候选资产始终只有3.6米，真实教学长度是4米，沿轨迹持续偏小0.4米。偏航和平移保留两点距离，不能把$1.8\\sqrt2$变成$2\\sqrt2$。即使把质心对齐到下一帧的$(12,7)$，两个预测点也只是$(12.9,6.1)$和$(11.1,7.9)$米；相对正确实测点各差$\\sqrt{0.02}\\approx0.141$米。这是给定姿态/质心的残差演示，不是对原鲁棒目标最优解的宣称。\n\n![原创教学图：尺度在锚点估一次，后续更新位姿；锚点尺度偏差会持续传播](assets/TEACH-scale-propagation.png)\n\n**English caption paraphrase:** Independent teaching illustration for E005. The first two rows use scale 2; the counterexample fixes an erroneous scale of 1.8. Positions, units, and all numerical values are hypothetical. The diagram distinguishes temporal size stability from correct metric size; it does not report a paper experiment.\n\n**中文图注释义：** 对应E005的独立教学图。前两行使用尺度2，反例固定错误尺度1.8；位置、单位及所有数字均为假设。图用来区分尺寸随时间稳定和米制尺寸正确，不是论文实验结果。\n\n**这一步为什么存在、又没有解决什么：** 两层根因分别是稀疏观测改变可见点分布，以及尺度与对应误差能够互相补偿。逐帧重估尺度可能把观测变化误解释为物体变大变小；固定尺度减少这一自由度，却把“锚点尺度足够可信、目标近似刚体”变成强前提。折叠椅展开、行人姿态改变、错误track ID、锚点先验失配都可能破坏它。论文没有因此解决真实形变，也没有增加隐藏表面的新观测。\n\n**一个可反证的目标试验（研究假设，未运行）：** 对同一批遮挡车辆轨迹，固定资产、对应、帧数与迭代预算，比较逐帧估尺度、固定锚点尺度、固定错误尺度三组。人工注入锚点尺度偏差，分别测尺寸抖动、真实尺寸误差、可见点残差和隐藏面误差。抖动变小但尺寸/隐藏面仍错，是“稳定地错”的阴性证据；抖动与真实误差都下降才支持目标迁移；若每帧都充分可见而各组无差异，则测试没有触及稀疏观测前提。该设计只借机制，不把box稳定性偷换成完整三维amodal正确性。",
+      "source_refs": [
+        "E005",
+        "F003"
+      ],
+      "evidence_status": "Independent numerical teaching example; all values hypothetical, no author experiments or model execution."
+    }
+  ],
+  "teaching_figures": [
+    {
+      "id": "TEACH-lifting",
+      "image_path": "assets/TEACH-lifting.png",
+      "placement": "lesson-lifting",
+      "source_refs": [
+        "E002",
+        "F003"
+      ],
+      "sha256": "421e0f7210b6db5797eb0ddc4276ae176ccf1db060a48ef7d4eabc513e6b51c1",
+      "creator": "Independent editorial teaching illustration",
+      "evidence_status": "Invented numbers, simplified geometry; not a source-paper figure or measured result."
+    },
+    {
+      "id": "TEACH-scale-propagation",
+      "image_path": "assets/TEACH-scale-propagation.png",
+      "placement": "lesson-scale-propagation",
+      "source_refs": [
+        "E005",
+        "F003"
+      ],
+      "sha256": "27d8bf5e47f1ac664f3ebd7d78e8a9c3ed98f226aa32f8810a07054aa2881e2a",
+      "creator": "Independent editorial teaching illustration",
+      "evidence_status": "Invented numbers, simplified geometry; not a source-paper figure or measured result."
+    }
+  ],
+  "revision": {
+    "date": "2026-12-18",
+    "scope": "AmodalBox reader only; expand geometric teaching and repair reader navigation.",
+    "source_pdf_sha256_rechecked": true,
+    "source_equation_pages_visually_rechecked": [
+      5,
+      6
+    ],
+    "historical_figure_table_checks_not_rerun": true,
+    "new_publication_or_code_verification": false,
+    "zotero_reimport": false,
+    "gpu_or_author_experiments": false,
+    "audit": "research/audit/2026-12-18-reader-revision.json",
+    "page_navigation": "PDF page links open the source PDF; internal links address actual reader sections."
+  }
+}

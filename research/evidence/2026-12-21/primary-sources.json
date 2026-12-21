@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-21",
+  "retrieved_and_verified_on": "2026-12-22T01:04:42.127929+08:00",
+  "date_rule": "earliest verified public paper disclosure, with arXiv v1 and venue date separate",
+  "dedup_key": "canonical arXiv ID; versions merged",
+  "entries": [
+    {
+      "id": "arxiv:2511.16624",
+      "title": "SAM 3D: 3Dfy Anything in Images",
+      "first_public_date": "2025-11-20",
+      "arxiv_first_submission_date": null,
+      "venue_date": null,
+      "reading_version": "arXiv v2, 2026-06-02",
+      "sources_deduplicated": [
+        "https://arxiv.org/abs/2511.16624",
+        "https://arxiv.org/html/2511.16624v2",
+        "https://arxiv.org/pdf/2511.16624v2",
+        "https://github.com/facebookresearch/sam-3d-objects"
+      ],
+      "official_local_snapshots": [
+        {
+          "path": ".work-2026-12-18/2511.16624-abs.html",
+          "sha256": "f4ddf23e7e580a4bca99dfe17ab44a4b85f6dd3ad36c9cf1c8b167e5800e5a3d"
+        },
+        {
+          "path": ".work-2026-12-20/2511.16624.html",
+          "sha256": "fe267f3faede83b6cf63ae75944dedc4436269ff16d263337680c29486d837a0"
+        },
+        {
+          "path": ".work-2026-12-18/2511.16624.txt",
+          "sha256": "099aeff98e2eeb86111ff7b230cef97d155bc9e4e98dd4ddba47f7f79ee5343a"
+        },
+        {
+          "path": ".work-2026-12-20/2511.16624-extracted.json",
+          "sha256": "41793b3f76574e65a0a626aea002babb678602ca07c772eb15461b66e79eb35a"
+        },
+        {
+          "path": ".work-2026-12-20/2511.16624-metadata.json",
+          "sha256": "db8890d0b4dee87906cbb12b095f0958e0bd074f46f23299333cf7b5a745fcad"
+        },
+        {
+          "path": ".work-2026-12-20/2511.16624-related.json",
+          "sha256": "841197f14e7db88f5014d585d3b0694673655117a2d7a30bb497e32d89ccaec6"
+        }
+      ],
+      "author_code_status": {
+        "repository": "https://github.com/facebookresearch/sam-3d-objects",
+        "checked_revision": "f91db411c50efee93d8db7aeb323885650f6f722",
+        "entry_visible": true,
+        "weights_and_execution_verified": false,
+        "local_run": false
+      },
+      "pdf_downloaded_this_batch": true
+    },
+    {
+      "id": "arxiv:2609.08305",
+      "title": "FPicker: Topology-Guided Evolution for Filament Tracing in Low-SNR Microscopy",
+      "first_public_date": "2026-08-01",
+      "arxiv_first_submission_date": "2026-09-08",
+      "venue_date": null,
+      "reading_version": "v1 (2026-09-08)",
+      "sources_deduplicated": [
+        "https://arxiv.org/abs/2609.08305",
+        "https://arxiv.org/html/2609.08305v1",
+        "https://doi.org/10.1007/978-3-032-37232-1_7",
+        "https://github.com/tomzhaosky/FPicker",
+        "https://github.com/tomzhaosky/FPicker/commit/4ae9c7c45e71e3e05a77203007e45b800ec436c2",
+        "https://github.com/tomzhaosky/FPicker/commit/475d679e5fb9e1845c9544f100a35140a0315a12",
+        "https://openaccess.thecvf.com/content/ICCV2025/papers/Liu_NETracer_A_Topology-Aware_Iterative_Tracing_Approach_for_Tubular_Structure_Extraction_ICCV_2025_paper.pdf"
+      ],
+      "official_local_snapshots": [
+        {
+          "path": ".work-2026-12-18/2609.08305-abs.html",
+          "sha256": "9396fe861f7c6a11cd296a0978f2f67d9e42bfb79e8924f52b88c2fbbf40000d"
+        },
+        {
+          "path": ".work-2026-12-20/2609.08305.html",
+          "sha256": "79f847ff17ddf582929cdf82a136145ae70af622c93301636b5aa16dd39e64ec"
+        },
+        {
+          "path": ".work-2026-12-18/2609.08305.txt",
+          "sha256": "cb4b88ac7a1b380ab3bd748adefcfb59c5f50a3ba0fbbb951b037c3014bcda69"
+        },
+        {
+          "path": ".work-2026-12-20/2609.08305-extracted.json",
+          "sha256": "a451e6296def33382beabd24e3704860452694973a7a11830db3c816db16495e"
+        },
+        {
+          "path": ".work-2026-12-20/2609.08305-metadata.json",
+          "sha256": "f5d7ed9b3fa5a3ed482701c0db82d1afc1310970f58a716a32e16d3ffd93877c"
+        },
+        {
+          "path": ".work-2026-12-20/2609.08305-related.json",
+          "sha256": "0f698385d082b7f6d82e1d001f04854e39d26d08f0f5c1688997922f379be723"
+        }
+      ],
+      "author_code_status": {
+        "checked_on": "2026-12-21",
+        "status": "Official public GitHub repository and implementation files verified; source was not executed.",
+        "evidence": [
+          "Official repository is public; commit 475d679e5fb9e1845c9544f100a35140a0315a12 (2026-09-07 08:31:21 UTC) says 'Upload complete source codes of FPicker'.",
+          "Current repository tree includes train.py, eval.py, test.py, demo.py, models/evolution.py, models/fpicker.py, and utils/loss.py.",
+          "README reports code GPL-3.0; datasets, annotations, masks, and pretrained weights CC BY-NC 4.0. These are distinct license scopes."
+        ],
+        "boundary": "Repository and file presence do not establish that dependencies, checkpoints, or the full training pipeline run successfully in this environment."
+      },
+      "pdf_downloaded_this_batch": false
+    },
+    {
+      "id": "arxiv:2612.05939",
+      "title": "ESTA-Mem: Compiling Multi-Agent Trajectories into Auditable Memory for High-Resolution Visual Reasoning",
+      "first_public_date": "2026-12-03",
+      "arxiv_first_submission_date": "2026-12-03",
+      "venue_date": null,
+      "reading_version": "v1 (2026-12-03)",
+      "sources_deduplicated": [
+        "https://arxiv.org/abs/2612.05939",
+        "https://arxiv.org/html/2612.05939v1",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f09ab24aa37ae2664b3d923cdb0319b5-Abstract-Conference.html",
+        "https://arxiv.org/abs/2506.07398",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/hash/136a45cd9b841bf785625709a19c6508-Abstract-Conference.html",
+        "https://arxiv.org/abs/2608.10108"
+      ],
+      "official_local_snapshots": [
+        {
+          "path": ".work-2026-12-18/2612.05939-abs.html",
+          "sha256": "f9d303285276567a60fbaa70d14332ff26aaac3eb46f1ae73b1f7732357916c2"
+        },
+        {
+          "path": ".work-2026-12-20/2612.05939.html",
+          "sha256": "30b7f57a2f32f5659692d25f3a74e6e22fd37d26ab0cef94a10647c12468cfdf"
+        },
+        {
+          "path": ".work-2026-12-18/2612.05939.txt",
+          "sha256": "91790ceca8efecabe2c73060034ca2a804477c4d4e5c2e7d6e61547719d8b06b"
+        },
+        {
+          "path": ".work-2026-12-20/2612.05939-extracted.json",
+          "sha256": "f72e4b3350919fbc72ffee899f3c77e83cf2e88c9e402eb90a868ed2150d8dec"
+        },
+        {
+          "path": ".work-2026-12-20/2612.05939-metadata.json",
+          "sha256": "1006addc844d68bd0d60ca6edf1773cf56699e1006339f6df1c6287349793a1c"
+        },
+        {
+          "path": ".work-2026-12-20/2612.05939-related.json",
+          "sha256": "585b7c5148f2f20213268f392be6d3af5472c70a21643862fd6f8d70b6bdbcf7"
+        }
+      ],
+      "author_code_status": {
+        "checked_on": "2026-12-21",
+        "status": "No public source-code repository or runnable implementation link was confirmed from the paper's official page/full text.",
+        "evidence": [
+          "Official paper full text, checked locally from .work-2026-12-18/2612.05939.txt; authors state: 'We will soon release our code with implementation details, including agent prompts and inference settings.'"
+        ],
+        "boundary": "Do not describe the method as publicly runnable or locally executed based on that future-tense statement."
+      },
+      "pdf_downloaded_this_batch": false
+    },
+    {
+      "id": "arxiv:2611.01724",
+      "title": "Beyond Imputation: Mask-Adaptive Conformal Prediction via Tree Embeddings on General Missing Data Mechanisms",
+      "first_public_date": "2026-11-01",
+      "arxiv_first_submission_date": "2026-11-01",
+      "venue_date": null,
+      "reading_version": "v2 (2026-12-16)",
+      "sources_deduplicated": [
+        "https://arxiv.org/abs/2611.01724",
+        "https://arxiv.org/html/2611.01724v2",
+        "https://github.com/jrfan/mask_conditional_coverage"
+      ],
+      "official_local_snapshots": [
+        {
+          "path": ".work-2026-12-18/2611.01724-abs.html",
+          "sha256": "306799b4a38bf70d27da083e6270502d8e0465004aafad9c930187f87fd67690"
+        },
+        {
+          "path": ".work-2026-12-20/2611.01724.html",
+          "sha256": "4542fed596b43ac130cb8bf9959fdde2695ab2f3f2edf36bcf7c3bfc68028202"
+        },
+        {
+          "path": ".work-2026-12-18/2611.01724.txt",
+          "sha256": "15e29846395ad14de0030066beb67aa52d10f8ee4ba9d65f26a032b817bfb303"
+        },
+        {
+          "path": ".work-2026-12-20/2611.01724-extracted.json",
+          "sha256": "968192dd9cc93e80067a4e22912eb72d3ed54b2dd822180f8ec0a3e5c59a5e56"
+        },
+        {
+          "path": ".work-2026-12-20/2611.01724-metadata.json",
+          "sha256": "392315a778ddd3e22d94645464092f1ecbed826ea03ec12a4f127d459363a8c6"
+        },
+        {
+          "path": ".work-2026-12-20/2611.01724-related.json",
+          "sha256": "78d73435576a4258538167530b1d9cd70104a671767d8c3b2036af97c6fbb11e"
+        }
+      ],
+      "author_code_status": {
+        "repository": "https://github.com/jrfan/mask_conditional_coverage",
+        "public_at_check": true,
+        "default_branch": "main",
+        "latest_visible_commit": "dc48e714043f4502ef88f9f4aca06c9a6770fb65",
+        "latest_visible_commit_date": "2026-10-07T14:06:15Z",
+        "created_at": "2026-10-07T14:04:11Z",
+        "license": "GitHub repository API reports no root license (null); visible code availability is not an affirmative reuse license.",
+        "verified_files": [
+          "engines/part1/conditionalconformal/condconf.py",
+          "engines/part2/conditionalconformal/condconf.py",
+          "main.py",
+          "configs/experiments.json",
+          "run_01.sh through run_09.sh",
+          "README.md"
+        ],
+        "execution": "未clone、未运行；仅读README/tree及公开源码片段。"
+      },
+      "pdf_downloaded_this_batch": false
+    },
+    {
+      "id": "arxiv:2610.17715",
+      "title": "MissPath-FM: Flow Matching with Structured Priors for Partially Observed Time Series",
+      "first_public_date": "2026-10-13",
+      "arxiv_first_submission_date": "2026-10-13",
+      "venue_date": null,
+      "reading_version": "v1 (2026-10-13)",
+      "sources_deduplicated": [
+        "https://arxiv.org/abs/2610.17715",
+        "https://arxiv.org/html/2610.17715v1",
+        "https://zgp110.github.io/misspath-fm/"
+      ],
+      "official_local_snapshots": [
+        {
+          "path": ".work-2026-12-18/2610.17715-abs.html",
+          "sha256": "cba79405fc777f5d67479d7ca4e7782350c9765e3a0951502a36c38af71c6b4e"
+        },
+        {
+          "path": ".work-2026-12-20/2610.17715.html",
+          "sha256": "3abfd9c8d9e492700a7696dee6cb3207641a1cda1cc7e5703f176ef30693d428"
+        },
+        {
+          "path": ".work-2026-12-18/2610.17715.txt",
+          "sha256": "a379fa9d0855fffed898a9b3b8ebe165867177b66de53b94c36a35a109067824"
+        },
+        {
+          "path": ".work-2026-12-20/2610.17715-extracted.json",
+          "sha256": "28305705cd301a6891381d44d2608df38336518347cddac14f90406a91cb6ef1"
+        },
+        {
+          "path": ".work-2026-12-20/2610.17715-metadata.json",
+          "sha256": "f1289f1ba35117ef2aed78deabf485b5665647ff940b8e93f4a3d3de7bcca07f"
+        },
+        {
+          "path": ".work-2026-12-20/2610.17715-related.json",
+          "sha256": "07b5bba9356442f5882b7fe031f7da1305ddbf9c9e9bc2115bbb9a9ea99d8f9d"
+        }
+      ],
+      "author_code_status": {
+        "repository": "https://github.com/zgp110/misspath-fm",
+        "public_at_check": true,
+        "default_branch": "main",
+        "latest_visible_commit": "da6647502630bae0a38d2e4e6bcf06e09bddd6d8",
+        "latest_visible_commit_date": "2026-10-13T04:33:07Z",
+        "created_at": "2026-07-28T17:38:16Z",
+        "license": "MIT",
+        "verified_files": [
+          "model.py",
+          "data.py",
+          "engine.py",
+          "train.py",
+          "evaluate.py",
+          "scripts/smoke_test.sh",
+          "scripts/run_main_table.sh",
+          "scripts/run_ablation.sh"
+        ],
+        "execution": "未clone、未运行；README声称smoke test可CPU运行且无需外部数据，但本任务未执行。GitHub tree含论文PDF资产；仅读目录元数据，未打开/下载PDF。"
+      },
+      "pdf_downloaded_this_batch": false
+    },
+    {
+      "id": "arxiv:2605.17593",
+      "title": "Motion-Uncertainty-Aware Next-Best-View Planning for Moving Object Reconstruction",
+      "first_public_date": "2026-05-17",
+      "arxiv_first_submission_date": "2026-05-17",
+      "venue_date": "2026-07",
+      "reading_version": "v1 (2026-05-17); accepted RSS 2026",
+      "sources_deduplicated": [
+        "https://arxiv.org/abs/2605.17593",
+        "https://arxiv.org/html/2605.17593v1",
+        "https://export.arxiv.org/api/query?id_list=2605.17593",
+        "https://github.com/Harvard-REACT/mua-nbv",
+        "https://raw.githubusercontent.com/Harvard-REACT/mua-nbv/main/README.md",
+        "https://doi.org/10.1109/LRA.2025.3573631"
+      ],
+      "official_local_snapshots": [
+        {
+          "path": ".work-2026-12-21/2605.17593-abs.html",
+          "sha256": "e4ffbacc8485279425e8a4d7179607009bf525a35f8b26543c35ab1367a4791d"
+        },
+        {
+          "path": ".work-2026-12-21/2605.17593-api.xml",
+          "sha256": "691d084113c4b0304b499fa464bfb845013d0a7c1384ac5048fd6c2b2b0345a9"
+        },
+        {
+          "path": ".work-2026-12-21/2605.17593.html",
+          "sha256": "0bbdc33e18bfc4ce411a0562a1a86a85a1fd8191d084aa2a236e82bb7e22db69"
+        },
+        {
+          "path": ".work-2026-12-21/2605.17593.txt",
+          "sha256": "f1547c7891bfb41dcafd2ba510d01051ec77db93eb790dc9addde919de8fb82b"
+        }
+      ],
+      "author_code_status": null,
+      "pdf_downloaded_this_batch": false
+    },
+    {
+      "id": "arxiv:2511.16624",
+      "pdf_path": ".work-2026-12-21/download-cache/SAM-3D-2511.16624v2.pdf",
+      "pdf_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+      "zotero": {
+        "status": "verified",
+        "closed_before_backup_and_import": true,
+        "backup_method": "SQLite Connection.backup; quick_check and foreign keys before and after",
+        "backup": "D:\\CV-Literature\\commen\\.work-2026-12-18\\backups\\zotero.pre-SAM3D-20261218T145653Z.sqlite",
+        "backup_sha256": "64782152cc8fd2c0152f327bde61c895e108dbdf271fc8400223f2804840d075",
+        "collection": "每日精读论文/2026/12",
+        "collection_id": 27,
+        "top_level_item_id": 1824,
+        "item_key": "LTKFLNVG",
+        "attachment_id": 1825,
+        "attachment_key": "M5DGGLZ2",
+        "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\M5DGGLZ2\\SAM 3D Team - 2025 - SAM 3D.pdf",
+        "download_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+        "storage_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+        "independent_download_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4",
+        "creators": [
+          "SAM 3D Team",
+          "Chen, Xingyu",
+          "Chu, Fu-Jen",
+          "Gleize, Pierre",
+          "Liang, Kevin J",
+          "Sax, Alexander",
+          "Tang, Hao",
+          "Wang, Weiyao",
+          "Guo, Michelle",
+          "Hardin, Thibaut",
+          "Li, Xiang",
+          "Lin, Aohan",
+          "Liu, Jiawei",
+          "Ma, Ziqi",
+          "Sagar, Anushka",
+          "Song, Bowen",
+          "Wang, Xiaodong",
+          "Yang, Jianing",
+          "Zhang, Bowen",
+          "Dollár, Piotr",
+          "Gkioxari, Georgia",
+          "Feiszli, Matt",
+          "Malik, Jitendra"
+        ],
+        "sqlite_quick_check": "ok",
+        "foreign_key_violations": 0,
+        "reverified_at": "2026-12-21T15:29:52.823347+00:00",
+        "import_performed_today": false,
+        "historical_import_date": "2026-12-18",
+        "operation_today": "read-only verification; reused existing December item; no database edit or duplicate import",
+        "today_pdf": "D:\\CV-Literature\\commen\\.work-2026-12-21\\download-cache\\SAM-3D-2511.16624v2.pdf",
+        "today_pdf_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4"
+      },
+      "reader_source_map": "docs/md/longform/2026-12/sam-3d-reader/source_map.json",
+      "reader_math_validation": "strict passed"
+    }
+  ],
+  "browse_pdf_downloaded": false,
+  "gpu_started": false
+}

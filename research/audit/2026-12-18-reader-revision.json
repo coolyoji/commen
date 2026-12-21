@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "revision_date": "2026-12-18",
+  "status": "completed_verified_local_reader_revision",
+  "automation_id": "cv",
+  "paper": "AmodalBox",
+  "reading_draft_date": "2026-12-16",
+  "scope": "One illustrated bilingual reader revision; not a new daily literature batch.",
+  "time_provenance": {
+    "revision_date_source": "Current task environment_context.current_date (2026-12-18); not inferred from the scheduled heartbeat.",
+    "observed_clock_utc": "2026-12-17 18:46:58 UTC",
+    "clock_source": "clock__curr_time",
+    "date_discrepancy": "The task environment date and observed UTC clock differ. Both are preserved; this is a revision date, not a newly verified publication timestamp.",
+    "external_heartbeat_utc": "2026-12-17T14:04:21.384Z"
+  },
+  "repository": {
+    "path": "D:/CV-Literature/commen",
+    "base_commit": "e4d3653b48a5070ab6d97face7c5fda46522a1c9"
+  },
+  "source": {
+    "format": "pdf-text",
+    "path": ".work-2026-12-16/download-cache/AmodalBox-2611.10821v1.pdf",
+    "page_count": 19,
+    "sha256": "d8527325eed4025b58534b6ca9533650c1c32331673a58226ed82bbb0fc6bd75",
+    "hash_rechecked": true,
+    "visually_rechecked_pages": [
+      5,
+      6
+    ],
+    "newly_rechecked_evidence": [
+      "Source equations and method flow on pp.5-6.",
+      "The p.6 robust penalty rho is induced by the RANSAC inlier criterion; no Huber form, numerical threshold, or analytic implementation was invented."
+    ],
+    "historical_checks_not_rerun": [
+      "Initial publication and conference metadata.",
+      "Project page and code availability.",
+      "Full-document extraction, earlier figure/table numeric checks, and original PDF acquisition provenance."
+    ],
+    "source_crop": {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/assets/equations/E005.png",
+      "page": 6,
+      "bbox_pdf_points": [
+        102,
+        382,
+        515,
+        549
+      ],
+      "render_scale": 3
+    }
+  },
+  "changes": [
+    "Follow one concrete vehicle input through asset generation, image/render matching, lifting, geometry fitting, temporal processing, and box output; identify constraints and error propagation.",
+    "Add a hand-calculable lifting example beside E002, distinguishing optical-axis depth, simplified extrinsics, real metres, canonical asset units, and rendered prior versus sensor evidence.",
+    "Add anchor/next-frame scale calculations beside E005, including independent-scale drift and a wrong fixed-scale counterexample; separate stability from correctness.",
+    "Add two independently drawn teaching PNGs with explicitly hypothetical numbers; source equations (9)-(11) remain available as a PDF crop.",
+    "Align English paraphrases and Chinese paragraphs; separate additional Chinese instruction and unrun migration hypotheses.",
+    "Expand figure/table interpretation, ablation limits, and concrete transfer modifications for 2D amodal masks/hidden appearance, visible 3D reconstruction, and complete 3D amodal reconstruction.",
+    "Repair collapsed-body, missing-anchor, PDF-page-navigation, inline-math clipping, and image-toolbar overlap problems.",
+    "Update source mapping, extraction notes, monthly entry, and reader indexes without inventing a separate AmodalBox research essay."
+  ],
+  "teaching_calculations": [
+    {
+      "id": "lesson-lifting",
+      "evidence_status": "Independent teaching calculation; invented numbers, not author measurements.",
+      "details": "K uses fx=fy=100 px, cx=cy=100 px. A real point (1,0.5,5) m projects to (120,110) px. A hypothetical warp selects (140,120) px; depth 4 canonical units gives asset point (1.6,0.8,4). One pair cannot determine the complete transform."
+    },
+    {
+      "id": "lesson-scale-propagation",
+      "evidence_status": "Independent teaching calculation; invented numbers, not author measurements.",
+      "details": "Two asset points determine illustrative scale 2 with yaw 90 degrees/translation (10,5) at the anchor, and yaw 0/translation (11,6) at the next frame. Free scale 2.2 changes length 4 to 4.4 m. Wrong fixed scale 1.8 stays 3.6 m with centred residual approximately 0.141 m per point. Stability does not establish truth."
+    }
+  ],
+  "validation": {
+    "browser": {
+      "status": "passed",
+      "report": ".work-2026-12-18-reader/amodalbox-layout-validation.json",
+      "checked_html_sha256": "3551543ced4515fecf67692325dbaf75c5e77c2ff07de14d9025a8d3a8900aef",
+      "widths_px": [
+        360,
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "bilingual_pairs": 27,
+      "loaded_images": 11,
+      "tables": 5,
+      "mathjax_nodes": 146,
+      "source_pdf_page_links": 19,
+      "checks": [
+        "Body remains visible outside provenance.",
+        "Chinese-left desktop and Chinese-first mobile paragraph alignment.",
+        "All local links and in-document anchors resolve; no duplicate IDs.",
+        "Inline/display math renders without detected clipping or math errors.",
+        "No whole-page horizontal overflow; tables use local scrolling.",
+        "Every image loads, opens, switches between fit/native size, and closes.",
+        "Toolbar stays visible separately from panning image content.",
+        "Enter/Escape and focus return work.",
+        "Language modes, TOC navigation, and mobile TOC collapse work."
+      ],
+      "failures": []
+    },
+    "strict_math": {
+      "status": "passed",
+      "command": "python -X utf8 C:/Users/华硕/.codex/skills/nature-reader/scripts/validate_reader_math.py docs/md/longform/2026-12/amodalbox-reader/paper.md --source-map docs/md/longform/2026-12/amodalbox-reader/source_map.json --strict",
+      "result": "No math validation findings. Ready: yes"
+    },
+    "visual_inspection": {
+      "status": "completed",
+      "screenshots": [
+        ".work-2026-12-18-reader/amodalbox-top-1440.png",
+        ".work-2026-12-18-reader/amodalbox-top-390.png",
+        ".work-2026-12-18-reader/amodalbox-E002-1440.png",
+        ".work-2026-12-18-reader/amodalbox-E005-390.png",
+        ".work-2026-12-18-reader/amodalbox-lesson-lifting-1440.png",
+        ".work-2026-12-18-reader/amodalbox-lesson-lifting-390.png",
+        ".work-2026-12-18-reader/amodalbox-lesson-scale-propagation-1440.png",
+        ".work-2026-12-18-reader/amodalbox-lesson-scale-propagation-390.png",
+        ".work-2026-12-18-reader/amodalbox-guide-experiments-1440.png",
+        ".work-2026-12-18-reader/amodalbox-guide-experiments-390.png",
+        ".work-2026-12-18-reader/amodalbox-guide-evidence-1440.png",
+        ".work-2026-12-18-reader/amodalbox-TEACH-lifting-zoom-390.png",
+        ".work-2026-12-18-reader/amodalbox-TEACH-scale-propagation-zoom-1440.png",
+        ".work-2026-12-18-reader/amodalbox-source-p05.png",
+        ".work-2026-12-18-reader/amodalbox-source-p06.png"
+      ],
+      "additional_assets": [
+        "docs/md/longform/2026-12/amodalbox-reader/assets/TEACH-lifting.png",
+        "docs/md/longform/2026-12/amodalbox-reader/assets/TEACH-scale-propagation.png",
+        "docs/md/longform/2026-12/amodalbox-reader/assets/equations/E005.png"
+      ],
+      "note": "Representative desktop/mobile screenshots were visually inspected. Native-size zoom intentionally shows a scrollable portion of the full-resolution image."
+    },
+    "final_integrity": {
+      "status": "passed",
+      "hashes_checked": 38,
+      "all_hashes_match": true,
+      "browser_report_matches_html": true,
+      "missing_referenced_local_files": [],
+      "monthly_reader_revision_entries": 1
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/paper.md",
+      "sha256": "7d49143390c716c4ae7109ede2aa41ab7acfe4c133a9d53a241bf3a036d1a94e"
+    },
+    {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/source_map.json",
+      "sha256": "eb764be61f61a9755b4e169bfc2dd49970f591b347f9e055495b265a396f87a3"
+    },
+    {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/translation_notes.md",
+      "sha256": "b57d9543b9db7284f59dc24d8e6c02ad0bbaf7bc5e008df55faa332213a21c1b"
+    },
+    {
+      "path": "docs/html/longform/2026-12/amodalbox-reader.html",
+      "sha256": "3551543ced4515fecf67692325dbaf75c5e77c2ff07de14d9025a8d3a8900aef"
+    },
+    {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/assets/TEACH-lifting.png",
+      "sha256": "421e0f7210b6db5797eb0ddc4276ae176ccf1db060a48ef7d4eabc513e6b51c1"
+    },
+    {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/assets/TEACH-scale-propagation.png",
+      "sha256": "27d8bf5e47f1ac664f3ebd7d78e8a9c3ed98f226aa32f8810a07054aa2881e2a"
+    },
+    {
+      "path": "docs/md/longform/2026-12/amodalbox-reader/assets/equations/E005.png",
+      "sha256": "4f2b385bda50d0a903744e186328eb453ff91a8b17c72d48b966a89a2e351b3e"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-layout-validation.json",
+      "sha256": "82068962eaa05be15d0d33b8274aaf71d1176479a90f88331b21b76cddd4e036"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-E002-1440.png",
+      "sha256": "6164f211579e8d3ec3704326d31357c3e79a904342293c757da5f92e95737225"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-E002-390.png",
+      "sha256": "cac4af3035c43718e7805804130c7b323687ad4530d5106aaa502eebe3f2fced"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-E005-1440.png",
+      "sha256": "6ebc3f1c0a4b903920344e22f21f196d9de40a3a705dfd56477839ab51a2e469"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-E005-390.png",
+      "sha256": "7dbb5b418f3f4243b65854ddc5c87aa97d9a438f66d19cde9cdcb162d9968fb9"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-guide-evidence-1440.png",
+      "sha256": "60c825b2c371f29c59d08ec8152ec03be7a6419910f3393d6913764a94787b50"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-guide-evidence-390.png",
+      "sha256": "1e293e90cb9ba632a02b5744dd76bbb2f2d7987dc41fc8405f4964fb54357e16"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-guide-experiments-1440.png",
+      "sha256": "157fd96b18f94b9b135869ed76e2312ab78297c738e3ac99404c583007377c98"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-guide-experiments-390.png",
+      "sha256": "9a7b06562e7d0a1bbc77aa59704d514526145f78cbe2f5b406205f8d98b429a7"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-lesson-lifting-1440.png",
+      "sha256": "abaf7feb9269620eb492b18562d167c3cbf459a8106137cdbec48069ab27c880"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-lesson-lifting-390.png",
+      "sha256": "8c34fdb0d9b9d87055d140cc51a3f8d277a612c2d3455164962070edf05f4d2c"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-lesson-scale-propagation-1440.png",
+      "sha256": "c953efe9e24532ffcbfda5e9bb5bf6cd428ffa6ae1cac005194630ec756ee032"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-lesson-scale-propagation-390.png",
+      "sha256": "9ec062e7182a2a4df2a8b0f04e99a24895035107a4200d6f4f2788b2fb6ee968"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-source-p05.png",
+      "sha256": "c43dc7cfffae4173e90e0719f842bf0df726c546173ebbe85fc3a6cd783156e3"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-source-p06.png",
+      "sha256": "2fe7b2a871dca699bbad4fc9f8545dcc03f5419919fd6628e9d205c197097ea2"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-TEACH-lifting-zoom-1440.png",
+      "sha256": "b3373802e7290653e06ba046c7c771b9ec78017e20569af0ee2b5a0d7b900193"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-TEACH-lifting-zoom-390.png",
+      "sha256": "e1ee05f55830fbf3cfaf42552878aa5dcb8ab8ed868fe34beddb058dccc871a9"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-TEACH-scale-propagation-zoom-1440.png",
+      "sha256": "1c09e0d5d55fc4f68c28836d4212200bfdc03ff0b256fc2c5e4a8e4a7e4c59a7"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-TEACH-scale-propagation-zoom-390.png",
+      "sha256": "489afdab7b9821b750afe78450dc4470d3a05da7e02a431125bde9b18c5e7e08"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-top-1440.png",
+      "sha256": "cb12a8852b4a99e0b46ed81241158a5b76bf0150ec984edd3d62d003e25ac75d"
+    },
+    {
+      "path": ".work-2026-12-18-reader/amodalbox-top-390.png",
+      "sha256": "07c7c1fc27cc254d90f1be4b98169f9056a00f3200196b1b466df1c98072b171"
+    }
+  ],
+  "preservation": {
+    "research_essays": [
+      {
+        "path": "docs/md/longform/2026-12/active-3d-vision-touch.md",
+        "sha256_before": "97273cda9084da8fe59fd38991c02dd1a355087ab70a4c8fbad5c919f77d70af",
+        "sha256_after": "97273cda9084da8fe59fd38991c02dd1a355087ab70a4c8fbad5c919f77d70af",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/amodalmate.md",
+        "sha256_before": "ef9c832f1c6a50fdc241513b705b9b2cb3fb001818a8dace9f9100ac151a6959",
+        "sha256_after": "ef9c832f1c6a50fdc241513b705b9b2cb3fb001818a8dace9f9100ac151a6959",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/diffcomplete.md",
+        "sha256_before": "baf63c2e95fd65532cef973526eaebfc919e910debac886364f9546c1caf3774",
+        "sha256_after": "baf63c2e95fd65532cef973526eaebfc919e910debac886364f9546c1caf3774",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/holopart.md",
+        "sha256_before": "9f6bd68b0170ee30f01ec2c83b6660c5faf5dcec44b5d992050a2daaa19a54c3",
+        "sha256_after": "9f6bd68b0170ee30f01ec2c83b6660c5faf5dcec44b5d992050a2daaa19a54c3",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/neuralrecon.md",
+        "sha256_before": "9c5f1d48d489778f3d89b29fb4ddcb47de63f510488e91fac4f27b7fe4251339",
+        "sha256_after": "9c5f1d48d489778f3d89b29fb4ddcb47de63f510488e91fac4f27b7fe4251339",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/observation-conditioned-latent-energy.md",
+        "sha256_before": "54fe49ba59da5e791dd185dbeaefcf9fb9e9f17ef85e76ae10afb0bf38b75949",
+        "sha256_after": "54fe49ba59da5e791dd185dbeaefcf9fb9e9f17ef85e76ae10afb0bf38b75949",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/omnilatent.md",
+        "sha256_before": "d26ada3c101b4cf8a321ce16c33b2f9e249c385926fc3a31e289fe3ed0c52c99",
+        "sha256_after": "d26ada3c101b4cf8a321ce16c33b2f9e249c385926fc3a31e289fe3ed0c52c99",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/regic.md",
+        "sha256_before": "3302e4515384236dfcba12719c6ed0510a6af7ea6067096f60a77f7da21fbb2e",
+        "sha256_after": "3302e4515384236dfcba12719c6ed0510a6af7ea6067096f60a77f7da21fbb2e",
+        "unchanged": true
+      },
+      {
+        "path": "docs/md/longform/2026-12/sscb.md",
+        "sha256_before": "1b971c5db9734ee8ca945bfb8c9d5b22e8150b8d723b5b578885de41a432a627",
+        "sha256_after": "1b971c5db9734ee8ca945bfb8c9d5b22e8150b8d723b5b578885de41a432a627",
+        "unchanged": true
+      }
+    ],
+    "all_nine_research_essays_unchanged": true,
+    "amodalbox_independent_research_essay_present": false,
+    "research_essays_shortened": false,
+    "preexisting_user_changes_preserved": [
+      "Deletion of docs/md/longform/2026-12/amodalmate-reader/guide.md.",
+      "Deletion of docs/md/longform/2026-12/sscb-reader/guide.md.",
+      "Preexisting changes in research/readers/build_readers.py and initial AmodalBox reader draft."
+    ],
+    "batch_builder_run": false,
+    "other_readers_regenerated": false
+  },
+  "evidence_boundaries": [
+    "English/Chinese text is an independently worded companion, not a claim of full-paper verbatim translation.",
+    "Generated plausible hidden geometry and a correct bounding box are not verified recovery of the true hidden surface.",
+    "Migration ideas, falsification designs, and minimal experiments are unrun research hypotheses.",
+    "Historical publication/code checks are retained as historical; this revision did not newly verify availability.",
+    "Browser rendering uses the reader's existing external MathJax dependency; the checks describe the tested environment."
+  ],
+  "actions": {
+    "daily_six_paper_batch": false,
+    "new_paper_selection": false,
+    "pdf_download": false,
+    "zotero_import": false,
+    "zotero_database_mutation": false,
+    "author_experiments": false,
+    "gpu_started": false,
+    "git_commit": false,
+    "git_push": false
+  },
+  "delivery": {
+    "html": "docs/html/longform/2026-12/amodalbox-reader.html",
+    "markdown": "docs/md/longform/2026-12/amodalbox-reader/paper.md",
+    "source_map": "docs/md/longform/2026-12/amodalbox-reader/source_map.json",
+    "notes": "docs/md/longform/2026-12/amodalbox-reader/translation_notes.md",
+    "state": "Local result ready; no commit or push performed for this targeted revision."
+  }
+}

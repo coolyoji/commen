@@ -1,3 +1,15 @@
+## 图文双语读本修订 · 2026-12-18
+
+[AmodalBox图文读本](html/longform/2026-12/amodalbox-reader.html) · [Markdown](md/longform/2026-12/amodalbox-reader/paper.md)：沿用既有2026-12-16阅读草稿，本次展开式(4)–(6)的像素投影、深度反投影，以及式(9)–(11)的锚点尺度估计和逐帧传播。新增两张明确标为假设的教学图、原式裁剪与失败演算；修复正文折叠、章节目录和PDF页码入口。独立英文释义与中文逐段对应，额外中文计算另列。只报告本篇修订，不代表新完成每日六篇、Zotero导入或作者系统复现。[本次核验记录](../research/audit/2026-12-18-reader-revision.json)。
+
+
+
+## 2026-12-21
+
+精读 **SAM 3D: 3Dfy Anything in Images**（最早已核公开2025-11-20；读v2日期2026-06-02）：[研究长文](md/longform/2026-12/sam-3d.md)、[图文双语读本](html/longform/2026-12/sam-3d-reader.html)。跟一把遮挡椅子走完整pipeline；重点图就近带读，flow matching按小屏分行并手算，DPO/shortcut和评测边界核原页。读本是独立英文释义与中文逐段对应，不冒充全文翻译。隐藏面真实性无逐实例独立扫描证据。PDF与既有Zotero storage哈希一致，未重复导入；代码入口可见但权重/运行未核。
+
+五篇泛读（均为2026首发或已核披露）：FPicker（拓扑曲线）、ESTA-Mem（视觉证据记忆）、Beyond Imputation（MNAR校准）、MissPath-FM（缺失时间序列生成）、Motion-Uncertainty-Aware NBV（主动三维观测），分属五种方法家族。[六篇与18项未运行idea](md/2026-12-21.md) · [网页](html/2026-12-21.html) · [ARIS](../research/aris/2026-12-21.json)。本批归属12月21日，隔日完成收尾。
+
 ## 2026-12-15
 
 精读 **ReGIC**（首发2026-12-04）：[研究长文](md/longform/2026-12/regic.md)、[图文双语伴读](html/longform/2026-12/regic-reader.html)。同一把遮挡椅子追踪完整pipeline，11式就地手算、6张必要来源裁剪与1张原创流程图。English paraphrase/中文对应，独立教学另列；非CC BY，不冒充全文翻译。公开仓库实现未发布。

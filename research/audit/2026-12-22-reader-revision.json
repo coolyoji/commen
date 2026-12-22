@@ -118,14 +118,18 @@
     "gpu_started": false
   },
   "git": {
-    "local_commit": "1eb0de8",
+    "local_commit": "86ea5f7 (reader and publication audit)",
     "branch": "main",
     "remote": "origin",
     "push_status": "failed; local commit retained",
-    "push_attempt": {
+    "push_attempts": [{
       "command": "git push origin main",
       "result": "fatal: unable to access 'https://github.com/coolyoji/commen.git/': Recv failure: Connection was reset",
       "remote_reachable": false
-    }
+    }, {
+      "command": "git push origin main",
+      "result": "Failed to connect to github.com:443 after 21090 ms: Could not connect to server",
+      "remote_reachable": false
+    }]
   }
 }

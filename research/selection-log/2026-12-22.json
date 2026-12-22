@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-22",
+  "deep": {
+    "id": "arxiv:2609.25654",
+    "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+    "first_public_date": "2026-09-22",
+    "why": "它直接把未分割 RGB-D 场景补成共享坐标系的完整网格，再分解环境/移动对象，和可见三维重建、三维 amodal 候选生成有直接结构联系。可迁移价值是推迟实例身份决策、让真实可见深度锚定生成；限制是隐藏几何仍由生成先验给出，未由单帧测得。"
+  },
+  "browse": [
+    {
+      "id": "arxiv:2611.35636",
+      "title": "Deconfounded Bellman Planning for Budgeted Active Feature Acquisition",
+      "first_public_date": "2026-11-26",
+      "source_domain": "医院化验项目的预算型主动获取；医生选择造成临床 MNAR",
+      "method_family": "因果去混杂 + Bellman 序贯规划 + budgeted active feature acquisition",
+      "why": "只能有条件借鉴主动获取的决策结构：临床上未做某项化验可能包含医生判断，几何上未见某表面由形状、视角及遮挡物决定；二者都不是随机缺失，但生成机制并不同构。借鉴点是审查观察策略与缺失偏差，而非把临床 MNAR 公式直接用于遮挡恢复。",
+      "causal_chain": "已测特征+检测指示+剩余预算 → 双尺度 belief predictor 与反事实质心 → Bregman 正交去偏、闭式潜势及 Area-Bellman 训练目标 → 获取下一特征组或停止 → 改善源协议的获取轨迹面积/群体配额折中 → 质心、可用组或迁移校准假设不满足会破坏效用解释。此链不把医生判断替换成几何遮挡真值。",
+      "target_pipeline": "未运行目标改造：遮挡椅子 RGB-D → K=8 个形状候选及 measured/unknown 来源图 → 在候选后增加视角决策器，状态含相机轨迹、实际可见性、对象对应和剩余成本，动作仅为可达离散相机位姿。新帧通过标定/身份门控后更新可见表面，输出下一视角或停止，不输出隐藏真值。训练价值目标可由完整扫描离线衡量隐藏拓扑辨别增益，并扣移动/采集/推理成本；部署只用学习价值与新实测，不能查询扫描。观察策略的选择概率要实际记录，只有存在可识别混杂及覆盖时才考虑去混杂项，否则先用无去混杂规划基线。",
+      "conditions": "序贯日志或模拟环境覆盖可达动作，记录动作/观测/奖励/预算；潜在混杂假设可审查且目标价值不外推到无覆盖动作；对象身份/相机坐标可靠。去混杂不能替代动作支持集。",
+      "mismatch": "特征缺失和空间遮挡不是同一分布；主动动作会改变视场并可能改变物体状态，MNAR 模型外推和 reward proxy 可能错。",
+      "counterexample": "策略反复去看模型最不确定但视角被玩具永久遮挡的方向；估计 acquisition reward 高，却永远没有新增几何证据。",
+      "minimum_experiment": "同一 24 个完整扫描对象、同一初始视角、最多 4 次视角、相同总移动距离与推理预算比较 random、entropy-greedy、LIBRA直接视角离散化、候选 disagreement + LIBRA 改造、去掉 deconfounding 消融；报告新增可见面积、hidden part ambiguity reduction、真实拓扑识别、动作成本与失败组。",
+      "evidence_status": "Official arXiv v1 record and source paper checked; no PDF downloaded; no local code or transfer experiment run.",
+      "sources": [
+        "https://arxiv.org/abs/2611.35636",
+        "https://arxiv.org/html/2611.35636v1"
+      ]
+    },
+    {
+      "id": "arxiv:2512.04954",
+      "title": "Amortized Inference of Multi-Modal Posteriors using Likelihood-Weighted Normalizing Flows",
+      "first_public_date": "2025-12-04",
+      "source_domain": "非线性逆问题中的多峰贝叶斯后验近似",
+      "method_family": "likelihood-weighted normalizing flows + 多模态/混合先验的摊销后验采样",
+      "why": "单视角隐藏形状不是一个唯一答案；最危险的是回归或单峰解码把两种拓扑平均成不存在的折中。该文研究多峰后验与观测似然怎样共同保留多种解释，结构上接近 shape prior 与 RGB-D/silhouette evidence 的分离。",
+      "causal_chain": "可见轮廓/深度 y → shape latent x 与明确 forward model g(x) → p(y|x) likelihood 与 p(x) prior 下加权训练/采样 → 输出按证据权重排序的多 mesh posterior candidates → 不再平均不可兼容形状 → renderer 或误差模型错时会自信地重排错误候选。",
+      "target_pipeline": "输入一把被桌子挡住的椅子 mask、可见 RGB-D、相机参数；完整形状 latent x 经可微/可近似投影器产生可见 silhouette、depth、free-space residual。把 normalizing flow 插在现有 mesh prior 与观测拟合之间，输出 K 个 mesh 及权重；可见深度监督/渲染 likelihood 使用传感器误差，隐藏扫描只作训练和 held-out 评测。",
+      "conditions": "需要可核 forward operator、真实深度/轮廓噪声模型、训练分布支持替代拓扑、候选权重和覆盖率有独立验证。",
+      "mismatch": "论文逆问题测量模型与真实RGB遮挡、实例身份和结构相关缺失可能不同；渲染一致性不能充分监督背面真实外观。",
+      "counterexample": "两种背面结构在所有已观察视角下投影完全相同，错误 prior 给某种椅子概率更大；后验多峰完整保留但没有新测量仍不能知道哪个实例是真的。",
+      "minimum_experiment": "同一完整扫描椅子/遮挡视角和同参数预算比较单点回归、原 LWNF 映射、目标 likelihood+显式mask/unknown改造、删 likelihood weight 消融；固定K与总 flow evaluations。测可见残差、隐藏 surface/topology、mode coverage、权重校准、推理时延。",
+      "evidence_status": "Official arXiv v1 public 2025-12-04; source method and evaluation inspected; no PDF download or target run.",
+      "sources": [
+        "https://arxiv.org/abs/2512.04954",
+        "https://arxiv.org/html/2512.04954v1"
+      ]
+    },
+    {
+      "id": "arxiv:2505.06182",
+      "title": "Apple: Toward General Active Perception via Reinforcement Learning",
+      "first_public_date": "2025-05-09",
+      "source_domain": "强化学习驱动的通用主动感知",
+      "method_family": "任务奖励下的 sequential active perception / RL policy learning",
+      "why": "补全器常把观察固定成一张图，但隐藏形状可能要通过转相机或触碰才能辨别。APPLE适合作为“下一步该观测什么”的来源方法；其 RL 策略不会自动成为完整三维形状生成器。",
+      "causal_chain": "当前图像与任务状态 → action-conditioned belief/policy → RL reward及长期return → 选视角/动作 → 取得可能减少歧义的新观测 → 奖励或仿真偏差会学到方便但不揭示隐藏结构的动作。",
+      "target_pipeline": "输入被遮挡的杯子/椅子 RGB-D 与 K 个 shape candidates；在第一次几何候选后插入policy，动作是可达相机位姿或一次触觉接触，状态含可见面、unknown mask、候选差异、identity/pose置信和成本。新观测仅写入可见证据层，输出更新后的候选分布。训练用带CAD/扫描与模拟遮挡的序贯轨迹，部署 reward 不读隐藏 GT。计入动作时间、可见面积与模型调用。",
+      "conditions": "有可靠动作/观测模型、身份跟踪、可达性、不会改变目标几何或明确建模动作影响，reward不泄漏隐藏真值。",
+      "mismatch": "active perception策略可以预测何时/看哪，不负责输出完整mesh；静态可见重建易得到 reward，但隐藏补全要用扫描另行评测。",
+      "counterexample": "策略不断观察同一高纹理正面，因为它快速降低分类损失，却始终看不到椅背横撑；策略成功率上升，完整隐藏拓扑无进展。",
+      "minimum_experiment": "冻结同一重建器和K=8候选，最多3次视角动作、同移动距离/采集时长/计算预算比较 random、entropy、active-RL原式离散视角、候选差异reward改造和去掉unknown状态消融。测可见面增益、扫描隐藏拓扑/几何、错误候选淘汰率和动作成本。",
+      "evidence_status": "Versioned metadata checked via official arXiv API; v1 and v6 share authors but have different titles, with TAP appearing as the v1 method acronym. Venue not independently verified. No PDF downloaded and no transfer experiment run.",
+      "sources": [
+        "https://arxiv.org/abs/2505.06182v1",
+        "https://arxiv.org/abs/2505.06182v6",
+        "https://arxiv.org/html/2505.06182v6"
+      ]
+    },
+    {
+      "id": "arxiv:2610.18113",
+      "title": "When Missingness Follows the Graph: Beyond Feature Propagation for Missing Features",
+      "first_public_date": "2026-10-13",
+      "source_domain": "图节点特征的结构相关缺失与图表示学习",
+      "method_family": "graph-conditioned missingness representation / PEMix；区分 feature propagation 与缺失结构建模",
+      "why": "遮挡缺失受空间图关系控制，不是均匀随机mask；目标可把节点换成部件、边换成接触/连接关系，研究缺失模式如何影响表示。它提供的是结构化推断机制，不会直接生成遮挡后的真实几何。",
+      "causal_chain": "部分观测节点特征+图结构+mask → 缺失机制条件化的表示/混合先验 → 图监督/缺失预测信号 → 对未知节点使用关系而非简单复制 → 可能减少结构相关missingness bias → 错图边、错误对象归属或无可观察邻居会形成先验泄漏与平滑过度。",
+      "target_pipeline": "输入被遮挡家具的可见部件特征和候选部件图，节点=椅腿/横撑/座面、边=支撑/连接；visibility mask 单独作为缺失过程，unknown节点不当负样本。PEMix式表示插入部件特征编码器后、形状decoder前，输出部件属性/可见状态分布；训练用合成完整CAD遮挡标签和真实可见一致性，完整隐藏面仅由扫描评估。成本是图编码/边状态和拓扑构建。",
+      "conditions": "部件图真实反映结构、节点/边有身份标签、遮挡过程作为条件输入、训练涵盖图拓扑变化。",
+      "mismatch": "网络节点属性插补并不等于补空间几何；完整闭合外轮廓与开放部件链的拓扑不能统一平滑，缺失图特征统计也不一定代表像素遮挡。",
+      "counterexample": "两个零件相互靠近但不连接，误建一条边后，图传播把遮挡物外观/错误部件属性复制给目标隐藏节点，结果拓扑更连贯却更错。",
+      "minimum_experiment": "同一对象/图节点/hidden labels，匹配节点维数、边数、参数量、训练更新和候选数比较 source PEMix直接、部件图改造、删除缺失模式分支、普通feature propagation。按随机/MNAR/图拓扑偏移三组报告 missing attribute、mask/部件拓扑、visible depth、hidden scan误差和时延。",
+      "evidence_status": "Official arXiv v1 date/title and paper's graph-missingness scope checked; no PDF download or target experiment.",
+      "sources": [
+        "https://arxiv.org/abs/2610.18113",
+        "https://arxiv.org/html/2610.18113v1"
+      ]
+    },
+    {
+      "id": "arxiv:2612.08018",
+      "title": "Beyond the Visible: Learning Dense 4D Motion in Contact-Rich Deformable Worlds",
+      "first_public_date": "2026-10-01",
+      "source_domain": "接触丰富可变形物体的稠密4D位移场预测",
+      "method_family": "vision-conditioned implicit displacement fields + ADYTON volumetric material-point supervision",
+      "why": "DELPHI明确预测可见点以外的变形位移场；和动态三维 amodal 状态有关，但它预测的是随时间变化的运动，不是静态完整外形生成器。它可启发如何让 query 坐标脱离输入点集，但不会凭空证明隐藏形状真值。",
+      "causal_chain": "monocular RGB-D与时间状态 → 连续空间query q + vision-conditioned displacement field → 模拟材料点监督/动态损失 → 对visible或unobserved coordinate预测Δx(q,t) → 扩展到未观测的运动状态 → 若身份/接触/模拟材料错配，连续场也会平滑传播错误运动；其输出仍是motion，不是static hidden surface evidence。",
+      "target_pipeline": "输入两帧被遮挡的可变形布料 RGB-D 与对象身份；在追踪器输出后，用候选初始形状 latent 提供 query coordinates，预测可见与未知区域 Δx(q,t)。可见深度/光流为传感器约束，模拟材料点轨迹只作训练监督；未知区域标prior-driven dynamics，不更新成measured geometry。输出动态候选场和残差，不把流场当完整网格。成本包括时间采样、连续query、材料/身份关联和模拟数据生成。",
+      "conditions": "对象身份/时间对应可靠，材料与接触条件训练覆盖，模拟到真实域差用真实多视角/触觉验证，初始几何误差单独管理。",
+      "mismatch": "4D motion field预测非静态形状；均匀平滑的位移可在隐藏连接错误时仍让动画好看。模拟中完整 material correspondence 是现实传感器通常没有的 privileged signal。",
+      "counterexample": "布料背面真实有夹层/接触点，模拟训练没这种接触；模型生成连续平滑位移但把两个物理上分离层连成同一运动，visible flow看似准而隐藏结构错误。",
+      "minimum_experiment": "同一动态扫描/CAD变形序列、相同帧/点数/implicit queries和参数预算比较 point baseline、原DELPHI可用公开实现、加静态shape/evidence labels改造、去contact或hidden query supervision消融。按可见/遮挡表面/体内分层测位移、拓扑、接触错误、跨材质泛化与时延。",
+      "evidence_status": "Official arXiv page reports v1 2026-10-01; identifier month is 2612 and external records show later December timing, so exact earliest public date remains unresolved. 2026 year gate passes either way. Abstract/full-text source read; no PDF download or local experiment.",
+      "sources": [
+        "https://arxiv.org/abs/2612.08018",
+        "https://arxiv.org/html/2612.08018v1"
+      ]
+    }
+  ],
+  "method_diversity": {
+    "count": 5,
+    "families": [
+      "因果去混杂 + Bellman 序贯规划 + budgeted active feature acquisition",
+      "likelihood-weighted normalizing flows + 多模态/混合先验的摊销后验采样",
+      "任务奖励下的 sequential active perception / RL policy learning",
+      "graph-conditioned missingness representation / PEMix；区分 feature propagation 与缺失结构建模",
+      "vision-conditioned implicit displacement fields + ADYTON volumetric material-point supervision"
+    ],
+    "shortfall": null
+  },
+  "date_gate": {
+    "minimum": 2025,
+    "all_selected_pass": true,
+    "delphi_anomaly": "arXiv ID month 2612 conflicts with v1 history date 2026-10-01; year remains 2026 under either date, exact first public date unresolved"
+  },
+  "not_selected": "Classical papers were background only. Selection favored transfer-mechanism diversity and verifiable source text; no old paper substituted for a recent one."
+}

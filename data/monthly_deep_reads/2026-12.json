@@ -337,6 +337,18 @@
       "path": "docs/md/longform/2026-12/sam-3d.md",
       "reader": "docs/md/longform/2026-12/sam-3d-reader/paper.md",
       "pdf_sha256": "e0b8cf4668efa243227d28ebcf3e02adcce3a84d3d20eb42951e66cc084b82c4"
+    },
+    {
+      "id": "arxiv:2609.25654",
+      "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+      "slug": "coda",
+      "original_source": "https://arxiv.org/abs/2609.25654",
+      "first_public_date": "2026-09-22",
+      "publication_year": 2026,
+      "publication_month": "2026-09",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/coda.md",
+      "reader": "docs/md/longform/2026-12/coda-reader/paper.md"
     }
   ]
 }

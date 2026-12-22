@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "sources": [
+    {
+      "id": "arxiv:2609.25654",
+      "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+      "first_public_date": "2026-09-22",
+      "first_public_title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+      "version": "arXiv v1 (2026-09-22)",
+      "sources": [
+        "https://arxiv.org/abs/2609.25654",
+        "https://arxiv.org/html/2609.25654v1",
+        "https://dongwon-son.github.io/coda-project-page/"
+      ],
+      "evidence_status": "9-page selectable-text PDF fully read; equations and selected figures/tables checked; official project code/data still marked coming soon; transfer proposals unrun.",
+      "metadata_anomaly": null
+    },
+    {
+      "id": "arxiv:2611.35636",
+      "title": "Deconfounded Bellman Planning for Budgeted Active Feature Acquisition",
+      "first_public_date": "2026-11-26",
+      "first_public_title": "Deconfounded Bellman Planning for Budgeted Active Feature Acquisition",
+      "version": "arXiv v1 (2026-11-26)",
+      "sources": [
+        "https://arxiv.org/abs/2611.35636",
+        "https://arxiv.org/html/2611.35636v1"
+      ],
+      "evidence_status": "Official arXiv v1 record and source paper checked; no PDF downloaded; no local code or transfer experiment run.",
+      "metadata_anomaly": null
+    },
+    {
+      "id": "arxiv:2512.04954",
+      "title": "Amortized Inference of Multi-Modal Posteriors using Likelihood-Weighted Normalizing Flows",
+      "first_public_date": "2025-12-04",
+      "first_public_title": "Amortized Inference of Multi-Modal Posteriors using Likelihood-Weighted Normalizing Flows",
+      "version": "arXiv v1 (2025-12-04)",
+      "sources": [
+        "https://arxiv.org/abs/2512.04954",
+        "https://arxiv.org/html/2512.04954v1"
+      ],
+      "evidence_status": "Official arXiv v1 public 2025-12-04; source method and evaluation inspected; no PDF download or target run.",
+      "metadata_anomaly": null
+    },
+    {
+      "id": "arxiv:2505.06182",
+      "title": "Apple: Toward General Active Perception via Reinforcement Learning",
+      "first_public_date": "2025-05-09",
+      "first_public_title": "Active Perception for Tactile Sensing: A Task-Agnostic Attention-Based Approach",
+      "version": "arXiv v6 (2026-05-11), Apple; v1 (2025-05-09) used the TAP acronym",
+      "sources": [
+        "https://arxiv.org/abs/2505.06182v1",
+        "https://arxiv.org/abs/2505.06182v6",
+        "https://arxiv.org/html/2505.06182v6"
+      ],
+      "evidence_status": "Versioned metadata checked via official arXiv API; v1 and v6 share authors but have different titles, with TAP appearing as the v1 method acronym. Venue not independently verified. No PDF downloaded and no transfer experiment run.",
+      "metadata_anomaly": null
+    },
+    {
+      "id": "arxiv:2610.18113",
+      "title": "When Missingness Follows the Graph: Beyond Feature Propagation for Missing Features",
+      "first_public_date": "2026-10-13",
+      "first_public_title": "When Missingness Follows the Graph: Beyond Feature Propagation for Missing Features",
+      "version": "arXiv v1 (2026-10-13)",
+      "sources": [
+        "https://arxiv.org/abs/2610.18113",
+        "https://arxiv.org/html/2610.18113v1"
+      ],
+      "evidence_status": "Official arXiv v1 date/title and paper's graph-missingness scope checked; no PDF download or target experiment.",
+      "metadata_anomaly": null
+    },
+    {
+      "id": "arxiv:2612.08018",
+      "title": "Beyond the Visible: Learning Dense 4D Motion in Contact-Rich Deformable Worlds",
+      "first_public_date": "2026-10-01",
+      "first_public_title": "Beyond the Visible: Learning Dense 4D Motion in Contact-Rich Deformable Worlds",
+      "version": "arXiv v1 (official history says 2026-10-01; ID-month conflict unresolved)",
+      "sources": [
+        "https://arxiv.org/abs/2612.08018",
+        "https://arxiv.org/html/2612.08018v1"
+      ],
+      "evidence_status": "Official arXiv page reports v1 2026-10-01; identifier month is 2612 and external records show later December timing, so exact earliest public date remains unresolved. 2026 year gate passes either way. Abstract/full-text source read; no PDF download or local experiment.",
+      "metadata_anomaly": "arXiv identifier 2612 conflicts with displayed v1 history date 2026-10-01; preserve source-disclosed date but do not claim date is resolved."
+    }
+  ]
+}

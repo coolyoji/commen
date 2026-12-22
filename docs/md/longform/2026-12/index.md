@@ -10,3 +10,4 @@
 - [HoloPart](holopart.md)｜阅读 2026-12-14，首发2025-04-10 · [图文双语读本](holopart-reader/paper.md)
 - [ReGIC](regic.md)｜阅读 2026-12-15，首发2026-12-04 · [图文双语伴读](regic-reader/paper.md)
 - [SAM 3D: 3Dfy Anything in Images](sam-3d.md)｜阅读 2026-12-21，首发2025-11-20 · [中英图文读本](sam-3d-reader/paper.md)
+- [CODA: Depth-Aligned Scene Completion and Object Decomposition](coda.md)｜阅读 2026-12-22，首发2026-09-22 · [中英图文读本](coda-reader/paper.md)

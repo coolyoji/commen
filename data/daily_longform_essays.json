@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "essays": [
     {
-      "slug": "sam-3d",
-      "title": "SAM 3D: 3Dfy Anything in Images",
-      "path": "docs/md/longform/2026-12/sam-3d.md",
-      "reader": "docs/md/longform/2026-12/sam-3d-reader/paper.md",
-      "html": "docs/html/longform/2026-12/sam-3d-reader.html",
+      "slug": "coda",
+      "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+      "path": "docs/md/longform/2026-12/coda.md",
+      "reader": "docs/md/longform/2026-12/coda-reader/paper.md",
+      "html": "docs/html/longform/2026-12/coda-reader.html",
       "status": "source-grounded; transfer hypotheses unrun"
     }
   ]

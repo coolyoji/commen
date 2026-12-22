@@ -1,0 +1,486 @@
+{
+  "paper": {
+    "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+    "authors": [
+      "Dongwon Son",
+      "Junhyek Han",
+      "Yoontae Cho",
+      "Minseok Lee",
+      "Hong-seok Choi",
+      "Jiwook Choi",
+      "Hyungjin Kim",
+      "Beomjoon Kim"
+    ],
+    "source_type": "pdf",
+    "language": "en",
+    "source_url": "https://arxiv.org/html/2609.25654v1",
+    "source_path": ".work-2026-12-22/download-cache/CODA-2609.25654v1.pdf",
+    "source_sha256": "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963",
+    "page_count": 9,
+    "first_public_date": "2026-09-22",
+    "reading_date": "2026-12-22",
+    "version": "arXiv v1",
+    "venue_date": null,
+    "reader_scope": "Chinese-first teaching companion with paragraph-aligned independent English paraphrases, source-linked figures/tables, and separately labelled reader derivations; not a full-paper reproduction or verbatim translation."
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "type": "editorial_paraphrase",
+      "order": 1,
+      "english_paraphrase": "Robots need complete scene geometry to manipulate objects in clutter, but one RGB-D view exposes only part of the scene. CODA completes a scene from an unsegmented RGB-D observation and then separates the reconstructed surface into the environment and movable objects. It adds two depth-grounding mechanisms to reduce drift from measured surfaces. The paper reports comparisons on HomebrewedDB and a newly collected cluttered-scene dataset.",
+      "translation": "机器人在杂乱环境里操作物体，需要的不只是当前看见的表面。单帧 RGB-D 只测到部分几何。CODA 从未分割的 RGB-D 观测生成完整场景，再把生成表面分解为环境和可移动物体。它增加两种深度锚定机制，减少生成几何偏离传感器测量表面的情况。论文在 HomebrewedDB 与新采集的拥挤场景数据集上进行比较。",
+      "confidence": "high",
+      "source_pointer": "PDF p.1, Abstract and Introduction; arXiv HTML v1"
+    },
+    {
+      "id": "S002",
+      "page": 1,
+      "type": "editorial_paraphrase",
+      "order": 2,
+      "english_paraphrase": "The task is not merely to reconstruct the target object. A collision-aware scene model needs the target, nearby movable objects, and the support structure in a shared frame and scale. Occlusion makes both hidden shape and object count ambiguous.",
+      "translation": "任务不只是重建目标物体。若要判断抓取碰撞，目标、附近可移动物体和支撑结构必须处于同一坐标系、同一尺度。遮挡会让隐藏形状甚至物体数量都变得模糊。",
+      "confidence": "high",
+      "source_pointer": "PDF p.1, Introduction"
+    },
+    {
+      "id": "S006",
+      "page": 2,
+      "type": "editorial_paraphrase",
+      "order": 3,
+      "english_paraphrase": "Object-first pipelines depend on their initial masks: a missed object remains missing, and a mask merging two objects can cause a fused reconstruction. Independently generated meshes can also be misaligned or intersect. Scene-first systems can use neighboring and supporting geometry jointly, but some do not return separate object meshes, and some voxel-based outputs lack fine surface detail.",
+      "translation": "“先分物体再重建”的流程受初始 mask 限制：漏掉的物体不会被重建；把两个物体合成一个 mask 时，重建也可能粘成一个。各物体独立生成的网格还可能坐标错位或互相穿插。“先补场景”的方法可以联合利用邻物和支撑面，但有的不给独立物体网格，有的体素输出细节不足。",
+      "confidence": "high",
+      "source_pointer": "PDF pp.1-2, Introduction and Related Work"
+    },
+    {
+      "id": "S010",
+      "page": 3,
+      "type": "editorial_paraphrase",
+      "order": 4,
+      "english_paraphrase": "CODA has three stages. An occupancy flow predicts coarse occupied regions. A shape flow generates a detailed scene mesh on that sparse support. A texture flow, conditioned on the shape, repurposes material attributes as object-identity codes and partitions the mesh with nearest-code assignment. RGB-D features condition all stages, while observed-surface initialization and depth-guided feature matching explicitly connect measured geometry to 3D tokens.",
+      "translation": "CODA 分三阶段。占据流预测粗略的占据区域；形状流在这些稀疏支撑位置生成细节场景网格；纹理流以形状为条件，把材质属性重新用作对象身份代码，再用最近代码把网格切分。RGB-D 特征贯穿三阶段；观测表面初始化和深度引导特征匹配把测量几何显式连到三维 token。",
+      "confidence": "high",
+      "source_pointer": "PDF p.3, Method and Fig.2"
+    },
+    {
+      "id": "S020",
+      "page": 4,
+      "type": "editorial_paraphrase",
+      "order": 5,
+      "english_paraphrase": "For observed-surface initialization, depth and camera calibration back-project valid pixels into world coordinates. Encoded observed geometry initializes latent sites that coincide with measured locations; other sites receive independent Gaussian noise. For feature matching, projected image features are assigned to voxels containing the back-projected points, averaged per voxel, and added to matching voxel tokens before each transformer block.",
+      "translation": "观测表面初始化先用深度和相机标定把有效像素反投影到世界坐标。编码后的观测几何初始化与测量位置相符的 latent 位置，其他位置使用独立高斯噪声。特征匹配则把投影后的图像特征分配给包含反投影点的体素，在每个体素内平均，再于每个 transformer block 前加到匹配的体素 token。",
+      "confidence": "high",
+      "source_pointer": "PDF p.4, observed-surface initialization"
+    },
+    {
+      "id": "S021",
+      "page": 4,
+      "type": "editorial_paraphrase",
+      "order": 6,
+      "english_paraphrase": "Initialization uses $x_{init}=m_{obs}\\odot x_{obs}+(1-m_{obs})\\odot\\epsilon$. Here $m_{obs}$ is a binary mask for observed locations, $x_{obs}$ contains their encoded measured geometry, and $\\epsilon$ is independent standard-normal noise. The symbol $\\odot$ denotes elementwise multiplication, with the mask broadcast across feature channels.",
+      "translation": "初始化使用上式；$m_{obs}$ 是观测位置的二值 mask，$x_{obs}$ 是这些位置编码的观测几何，$\\epsilon$ 是独立标准正态噪声，$\\odot$ 表示逐元素乘法，mask 沿特征维广播。",
+      "confidence": "high",
+      "source_pointer": "PDF p.4, depth-guided feature matching"
+    },
+    {
+      "id": "S022",
+      "page": 4,
+      "type": "editorial_paraphrase",
+      "order": 7,
+      "english_paraphrase": "A fixed six-channel codebook represents environment and movable-object identities. Ground-truth surface cells are assigned codes under a fixed object ordering. At inference, decoded vertex attributes are averaged per triangle, and the triangle is assigned to its nearest code in Euclidean distance. The split changes ownership labels, not the underlying geometry.",
+      "translation": "固定的六通道码本表示环境和可移动物体身份。按固定对象顺序为真值表面单元分配代码。推理时把解码出的顶点属性按三角面平均，再按欧氏距离分给最近代码。这个切分改变面片归属标签，不改变底层几何。",
+      "confidence": "high",
+      "source_pointer": "PDF p.4, instance decomposition"
+    },
+    {
+      "id": "S025",
+      "page": 4,
+      "type": "editorial_paraphrase",
+      "order": 8,
+      "english_paraphrase": "Using depth and camera calibration, CODA maps each valid image pixel to a point in world coordinates. It assigns the projected image feature to the voxel containing that point, averages features within each voxel, and adds learned projections to the corresponding 3D tokens before the transformer blocks.",
+      "translation": "CODA 用深度和相机标定，把每个有效图像像素映到世界坐标中的三维点。它将投影后的图像特征放入包含该点的体素，在每个体素内取平均，再把学习到的投影特征加到相应三维 token 上，位置在 Transformer block 之前。",
+      "confidence": "high",
+      "source_pointer": "PDF p.4, observed-surface initialization and direct image-to-3D feature matching"
+    },
+    {
+      "id": "E001",
+      "page": 4,
+      "type": "reader_teaching_derivation",
+      "confidence": "high",
+      "confidence_basis": "Reader derivation only; valid under the stated pinhole and axial-depth assumptions, not an author equation or experiment.",
+      "source_pointer": "Reader derivation from PDF p.4 S025; not a displayed paper equation"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "type": "equation",
+      "equation_number": "(1)",
+      "latex": "p(\\Omega,Z,A\\mid\\mathcal{O})=p_{\\theta}(\\Omega\\mid\\mathcal{O})\\,p_{\\phi}(Z\\mid\\Omega,\\mathcal{O})\\,p_{\\psi}(A\\mid Z,\\mathcal{O})",
+      "confidence": "high",
+      "source_pointer": "PDF p.3, Eq. (1); checked against arXiv HTML v1",
+      "translation": "给定观测 $\\mathcal{O}$ 后，模型按上式依次描述占据 $\\Omega$、形状 latent $Z$ 和材质/身份 latent $A$。参数组 $\\theta,\\phi,\\psi$ 分别对应占据流、形状流和以形状为条件的纹理流。",
+      "english_paraphrase": "Given observation $\\mathcal{O}$, the factorization above describes occupancy $\\Omega$, shape latent $Z$, and material/identity latent $A$ in sequence. Parameter groups $\\theta,\\phi,\\psi$ belong to the occupancy flow, shape flow, and shape-conditioned texture flow, respectively."
+    },
+    {
+      "id": "C001",
+      "page": 1,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Fig. 1 compares missing or fused objects, pose/support inconsistencies, missing instance separation or detail, and drift from observed depth. Its final panel shows generated object meshes and cyan depth-grounded points; the selected example retains 13 evaluated objects over a two-second simulation.",
+      "translation": "图 1。重建挑战与 CODA。(a–c) 展示对象漏检/融合、位姿或支撑不一致、实例切分或细节缺失，以及几何偏离实测深度。(d) 显示 CODA 从局部点云生成完整对象网格；青色点表示深度锚定位置。图中的 13 个对象在预测书架上经过 2 秒模拟后仍稳定。",
+      "confidence": "high",
+      "source_pointer": "PDF p.1, Fig.1 caption"
+    },
+    {
+      "id": "C002",
+      "page": 3,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Fig. 2 starts with unsegmented RGB-D, camera intrinsics $K$, and the camera-to-world transform $T_{wc}$. The occupancy stage generates $\\Omega$, whose occupied cells supply sparse support for the shape stage. The shape flow generates latent $Z$ and a decoded scene mesh. Conditioned on $Z$, the pretrained texture flow produces latent $A$, repurposing material attributes as identity codes; nearest-code assignment under the fixed codebook $\\mathcal{C}$ separates environment and object surfaces. For the first two stages, observed-surface initialization uses encoded geometry $x_{obs}$ at measured latent locations selected by mask $m$, and Gaussian noise $\\epsilon$ elsewhere; the third stage starts from noise. RGB-D conditioning includes DINO and point-map features. Depth-guided matching back-projects image features into observed voxels and adds them to corresponding voxel tokens before every DiT block in all three flows.",
+      "translation": "图 2。给定未分割 RGB-D、内参 $K$ 和相机到世界变换 $T_{wc}$，第一阶段生成粗占据 $\\Omega$，其占据单元决定第二阶段的稀疏支撑。形状流生成 latent $Z$ 并解码为场景网格。第三阶段以 $Z$ 为条件，让预训练纹理流生成 latent $A$，将纹理属性改作对象身份代码。通过固定码本 $\\mathcal{C}$ 最近邻分配，把场景网格切成环境与物体表面。观测表面初始化让第一、二阶段在 mask $m$ 标出的实测 latent 位置使用编码几何 $x_{obs}$，其余位置用高斯噪声 $\\epsilon$；第三阶段仍从噪声开始。RGB-D 条件包含 DINO 和点图特征；深度引导匹配将图像特征反投影到观测体素，在三种 flow 的每个 DiT block 前加至对应体素 token。",
+      "confidence": "high",
+      "source_pointer": "PDF p.3, Fig.2 caption"
+    },
+    {
+      "id": "C003",
+      "page": 5,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Table I reports reconstruction, pose retention, and runtime. Object-first methods use SAM 3.1 masks unless marked GT; bold/underline indicate the best and second-best within each group.",
+      "translation": "表 I。重建、位姿保留和运行时间。object-first 方法除标 GT 外使用 SAM 3.1 mask。每组中的粗体/下划线分别表示第一/第二名。",
+      "confidence": "high",
+      "source_pointer": "PDF p.5, Table I caption"
+    },
+    {
+      "id": "C004",
+      "page": 5,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Fig. 5 shows selected SAM 3.1 proposal failures on HomebrewedDB: a heavily occluded target has no positive-overlap proposal, while another proposal covers two annotated objects. In these examples RecGen cannot associate or separate the targets, whereas CODA projects distinct instances.",
+      "translation": "图 5。HomebrewedDB 上 SAM 3.1 实例提案的代表性投影失败。上排目标严重遮挡且没有与其正向重叠的提案，因此 RecGen 无法关联重建；CODA scene 投影出一个独立实例。下排单个提案覆盖了两个标注对象，RecGen 仍把它们融合，CODA scene 则投影出两个分离实例。",
+      "confidence": "high",
+      "source_pointer": "PDF p.5, Fig.5 caption"
+    },
+    {
+      "id": "C005",
+      "page": 6,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Table II reports HomebrewedDB ablations; I denotes initialization and M denotes matching.",
+      "translation": "表 II。HomebrewedDB 消融。I 表示初始化，M 表示图像到三维特征匹配。",
+      "confidence": "high",
+      "source_pointer": "PDF p.6, Table II caption"
+    },
+    {
+      "id": "C006",
+      "page": 6,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Fig. 6 shows object stability under simulated gravity. Green checks and red crosses mark retention or failure after two seconds; CODA retains all objects shown in these selected scenes.",
+      "translation": "图 6。模拟重力下的物体稳定性。绿勾与红叉分别表示物体在 2 秒后保持或未保持初始位置。在这两个选中示例中，CODA 保留了所有被评对象。",
+      "confidence": "high",
+      "source_pointer": "PDF p.6, Fig.6 caption"
+    },
+    {
+      "id": "C007",
+      "page": 7,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Table III compares object-wise YCB reconstruction and diversity over eight random seeds.",
+      "translation": "表 III。YCB 对象级重建与多样性（八个随机种子/生成样本）。按与无遮挡轮廓的可见比例分 easy 75–100%、mid 40–<75%、hard 10–<40%。每组分别有 91、90、93 个对象实例，总计 274。",
+      "confidence": "high",
+      "source_pointer": "PDF p.7, Table III caption"
+    },
+    {
+      "id": "C008",
+      "page": 7,
+      "type": "caption_paraphrase",
+      "english_paraphrase": "Fig. 7 shows stochastic completions for two heavily occluded YCB objects. Colored contours are eight fixed-seed predictions over observed surface points; the paired view shows the oracle GT-best sample against the ground-truth silhouette.",
+      "translation": "图 7。两个重遮挡 YCB 对象的随机补全。彩色轮廓是在实测表面点上方显示的八个固定随机种子预测；配对视图将由真值选出的最佳样本与真值轮廓比较。",
+      "confidence": "high",
+      "source_pointer": "PDF p.7, Fig.7 caption"
+    },
+    {
+      "id": "F001",
+      "page": 1,
+      "type": "figure",
+      "image_path": "assets/fig1-reconstruction-challenges.png",
+      "confidence": "high",
+      "source_pointer": "PDF p.1, Fig.1"
+    },
+    {
+      "id": "F002",
+      "page": 3,
+      "type": "figure",
+      "image_path": "assets/fig2-pipeline.png",
+      "confidence": "high",
+      "source_pointer": "PDF p.3, Fig.2"
+    },
+    {
+      "id": "F005",
+      "page": 5,
+      "type": "figure",
+      "image_path": "assets/fig5-instance-projection-failures.png",
+      "confidence": "high",
+      "source_pointer": "PDF p.5, Fig.5"
+    },
+    {
+      "id": "T001",
+      "page": 5,
+      "type": "table",
+      "confidence": "high",
+      "source_pointer": "PDF p.5, Table I; selected fields retyped in the reader"
+    },
+    {
+      "id": "T002",
+      "page": 6,
+      "type": "table",
+      "confidence": "high",
+      "source_pointer": "PDF p.6, Table II; ablations retyped in the reader"
+    },
+    {
+      "id": "F006",
+      "page": 6,
+      "type": "figure",
+      "image_path": "assets/fig6-gravity-stability.png",
+      "confidence": "high",
+      "source_pointer": "PDF p.6, Fig.6"
+    },
+    {
+      "id": "T003",
+      "page": 7,
+      "type": "table",
+      "confidence": "high",
+      "source_pointer": "PDF p.7, Table III; selected fields retyped in the reader"
+    },
+    {
+      "id": "F007",
+      "page": 7,
+      "type": "figure",
+      "image_path": "assets/fig7-stochastic-completion.png",
+      "confidence": "high",
+      "source_pointer": "PDF p.7, Fig.7"
+    },
+    {
+      "id": "S031",
+      "page": 7,
+      "type": "editorial_transfer_analysis",
+      "order": 8,
+      "confidence": "high",
+      "source_pointer": "Reader synthesis from PDF pp.1-7; not a paper claim"
+    },
+    {
+      "id": "S039",
+      "page": 7,
+      "type": "editorial_reproduction_plan",
+      "order": 9,
+      "confidence": "high",
+      "source_pointer": "Reader synthesis; plan only, no model execution"
+    },
+    {
+      "id": "S044",
+      "page": 7,
+      "type": "editorial_glossary_and_diagnosis",
+      "order": 10,
+      "confidence": "high",
+      "source_pointer": "Reader synthesis grounded in cited paper sections"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 1,
+      "caption_id": "C001",
+      "image_path": "assets/fig1-reconstruction-challenges.png",
+      "placement_hint": "near first discussion",
+      "placed_after": "S006",
+      "alt_text": "Object-first and scene-first reconstruction challenges and CODA's scene completion example."
+    },
+    {
+      "id": "F002",
+      "page": 3,
+      "caption_id": "C002",
+      "image_path": "assets/fig2-pipeline.png",
+      "placement_hint": "near first discussion",
+      "placed_after": "S010",
+      "alt_text": "Three dependent flow stages, RGB-D conditioning, observed-surface initialization and depth matching."
+    },
+    {
+      "id": "F005",
+      "page": 5,
+      "caption_id": "C004",
+      "image_path": "assets/fig5-instance-projection-failures.png",
+      "placement_hint": "near experiment discussion",
+      "placed_after": "S022",
+      "alt_text": "Missed/merged mask examples compared with CODA's projected object decomposition."
+    },
+    {
+      "id": "F006",
+      "page": 6,
+      "caption_id": "C006",
+      "image_path": "assets/fig6-gravity-stability.png",
+      "placement_hint": "near pose-retention discussion",
+      "placed_after": "T002",
+      "alt_text": "Selected two-second gravity simulation examples; green checks and red crosses mark retention or failure."
+    },
+    {
+      "id": "F007",
+      "page": 7,
+      "caption_id": "C008",
+      "image_path": "assets/fig7-stochastic-completion.png",
+      "placement_hint": "near eight-seed discussion",
+      "placed_after": "T003",
+      "alt_text": "Eight stochastic candidates for two heavily occluded YCB objects and oracle GT-best comparison."
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 5,
+      "caption_id": "C003",
+      "image_path": null,
+      "markdown_table_in_reader": true,
+      "source_pointer": "PDF p.5, Table I; selected fields retyped."
+    },
+    {
+      "id": "T002",
+      "page": 6,
+      "caption_id": "C005",
+      "image_path": null,
+      "markdown_table_in_reader": true,
+      "source_pointer": "PDF p.6, Table II; selected ablation fields retyped."
+    },
+    {
+      "id": "T003",
+      "page": 7,
+      "caption_id": "C007",
+      "image_path": null,
+      "markdown_table_in_reader": true,
+      "source_pointer": "PDF p.7, Table III; selected object groups and metrics retyped."
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 4,
+      "equation_number": null,
+      "type": "reader_teaching_derivation",
+      "latex": "X_c=(u-c_x)z/f_x, Y_c=(v-c_y)z/f_y, Z_c=z",
+      "confidence": "high",
+      "confidence_basis": "Reader derivation only; valid under the stated pinhole and axial-depth assumptions, not an author equation or experiment.",
+      "image_path": null,
+      "source_pointer": "Reader derivation from the operation described on PDF p.4; not a displayed or numbered paper equation"
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "equation_number": "(1)",
+      "latex": "p(\\Omega,Z,A\\mid\\mathcal{O})=p_{\\theta}(\\Omega\\mid\\mathcal{O})\\,p_{\\phi}(Z\\mid\\Omega,\\mathcal{O})\\,p_{\\psi}(A\\mid Z,\\mathcal{O})",
+      "confidence": "high",
+      "image_path": null,
+      "source_pointer": "PDF p.3, Eq. (1); checked against arXiv HTML v1"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "S002",
+        "S006",
+        "C001",
+        "F001"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S006"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S010",
+        "E002",
+        "C002",
+        "F002"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S020",
+        "S021",
+        "S022",
+        "S025",
+        "E001"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "C003",
+        "T001",
+        "C004",
+        "F005"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "C005",
+        "T002",
+        "C006",
+        "F006"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "C007",
+        "T003",
+        "C008",
+        "F007",
+        "S031",
+        "S039",
+        "S044"
+      ]
+    },
+    {
+      "page": 8,
+      "block_ids": []
+    },
+    {
+      "page": 9,
+      "block_ids": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Scene-first reconstruction",
+      "translation": "先场景后对象重建",
+      "note": "先在共享坐标系联合补场景，再分解对象身份；不能解除隐藏面的不可观测性。"
+    },
+    {
+      "term": "Observed-surface initialization",
+      "translation": "观测表面初始化",
+      "note": "实测 latent 与未知位置从不同初值开始；错误深度可能因此被锚定。"
+    },
+    {
+      "term": "Depth-guided feature matching",
+      "translation": "深度引导特征匹配",
+      "note": "用深度/相机显式把图像特征投至三维体素；标定错误会形成错误对应。"
+    },
+    {
+      "term": "Conditional flow",
+      "translation": "条件流生成",
+      "note": "逐步生成条件 latent；先验生成完整表面不等于该实例表面已测量。"
+    },
+    {
+      "term": "Nearest-code decomposition",
+      "translation": "最近码身份分解",
+      "note": "按属性码本分面片归属，不再改变几何。"
+    },
+    {
+      "term": "Unknown vs free space",
+      "translation": "未知区与自由空间",
+      "note": "对有效首个深度返回，在标定与传感假设成立时，相机到返回表面之前的射线段可约束为自由空间；返回表面之后通常是未知区，不是已证空域。"
+    }
+  ]
+}

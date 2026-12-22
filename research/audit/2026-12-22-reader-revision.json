@@ -1,0 +1,123 @@
+{
+  "reading_date": "2026-12-22",
+  "revision_date": "2026-12-23",
+  "paper": {
+    "id": "arxiv:2609.25654",
+    "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
+    "first_public_date": "2026-09-22",
+    "reading_version": "arXiv v1 (2026-09-22)"
+  },
+  "reader_changes": [
+    "Added a fully worked pixel-to-camera-to-world-to-coarse-voxel example with units and explicit axial-depth/calibration assumptions.",
+    "Linked the example to DINO feature assignment and the coarse-support-to-fine-shape dependency; stated that occluded pixels are not hidden-surface measurements.",
+    "Added a labelled toy nearest-code calculation showing that identity assignment changes ownership, not mesh geometry.",
+    "Re-labelled English paragraphs and figure/table captions as independent paraphrases and kept Chinese teaching notes distinct.",
+    "Preserved docs/md/longform/2026-12/coda.md; only the companion reader, renderer, source map, daily record and audit were revised."
+  ],
+  "evidence": {
+    "paper_equation_E002": "PDF p.3 Eq. (1), checked against arXiv HTML v1.",
+    "reader_derivation_E001": "Not a paper equation; standard pinhole teaching derivation with stated assumptions.",
+    "input_example": "Hypothetical numbers only; not a CODA training example or reported result.",
+    "assets": "Five locally extracted paper figures remain linked; selected tables are marked as partial transcriptions."
+  },
+  "zotero": {
+    "status": "verified",
+    "operation": "new preprint and PDF attachment imported",
+    "closed_before_backup_and_import": true,
+    "backup_path": "D:\\CV-Literature\\commen\\.work-2026-12-22\\zotero-backup\\zotero.sqlite",
+    "backup_sha256": "75946b0fb41f952b2604e3f92847e8c2141501b96b28aea072b5470c0aeaa7ac",
+    "collection": "每日精读论文/2026/12",
+    "collection_id": 27,
+    "top_level_item_id": 1826,
+    "attachment_id": 1827,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\IRJY5V7D\\Son et al. - 2026 - CODA.pdf",
+    "download_sha256": "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963",
+    "independent_download_sha256": "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963",
+    "storage_sha256": "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963",
+    "creators": [
+      "Son, Dongwon",
+      "Han, Junhyek",
+      "Cho, Yoontae",
+      "Lee, Minseok",
+      "Choi, Hong-seok",
+      "Choi, Jiwook",
+      "Kim, Hyungjin",
+      "Kim, Beomjoon"
+    ],
+    "sqlite_quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "visual_acceptance": {
+    "browser_access": "unavailable in this conversation",
+    "desktop_screenshot": "not performed",
+    "mobile_screenshot": "not performed",
+    "directory_navigation": "not verified in a live browser",
+    "language_toggle": "not verified in a live browser",
+    "figure_zoom_and_close": "not verified in a live browser",
+    "mathjax_rendering": "not verified in a live browser",
+    "status": "unverified; do not interpret static checks as visual pass"
+  },
+  "static_validation": {
+    "status": "passed",
+    "checked_at": "2026-12-23T01:22:52.506495+08:00",
+    "result": {
+      "papers": 6,
+      "deep_count": 1,
+      "browse_count": 5,
+      "all_first_public_years_2025_or_newer": true,
+      "ideas_per_paper": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "all_papers_have_three_ideas": true,
+      "source_map_blocks": 29,
+      "missing_source_anchors": [],
+      "markdown_images": 5,
+      "missing_markdown_assets": [],
+      "html_bilingual_pairs": 17,
+      "source_map_pair_mismatches": [],
+      "duplicate_html_ids": [],
+      "english_pairs_labelled_as_paraphrase": true,
+      "html_tables": 5,
+      "html_images": 5,
+      "missing_html_anchor_targets": [],
+      "missing_daily_html_links": [],
+      "missing_html_images": [],
+      "missing_source_map_assets": [],
+      "reader_has_mathjax": true,
+      "mobile_css_breakpoints_present": true,
+      "reader_has_chinese_mode": true,
+      "reader_has_image_dialog": true,
+      "display_equation_blocks": 2,
+      "equation_map_ids": [
+        "E001",
+        "E002"
+      ],
+      "equation_anchors_all_mapped": true,
+      "apple_first_public_metadata_consistent": true,
+      "download_verify_storage_sha256": [
+        "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963",
+        "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963",
+        "74b3b2f199ff9fc2961199a61852a059720eb7c55756e77877845030e8daa963"
+      ],
+      "all_pdf_hashes_equal": true,
+      "zotero_backup_sha256": "75946b0fb41f952b2604e3f92847e8c2141501b96b28aea072b5470c0aeaa7ac",
+      "zotero_backup_matches_manifest": true,
+      "json_files_parsed": 13,
+      "json_files_missing": [],
+      "visual_browser_test": "not performed; browser unavailable"
+    },
+    "scope": "JSON/asset/anchor/link/count/source-map/math-block presence and CSS breakpoint checks only; no browser layout or interaction result implied."
+  },
+  "transfer_experiments": {
+    "run": false,
+    "gpu_started": false
+  },
+  "git": {
+    "commit_and_push": "pending"
+  }
+}

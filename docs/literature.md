@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-22
+
+精读 **CODA**（arXiv v1 首发2026-09-22）：[研究长文](md/longform/2026-12/coda.md) · [图文中英读本](md/longform/2026-12/coda-reader/paper.md) · [交互网页](html/longform/2026-12/coda-reader.html)。重点是共享场景几何、可见深度锚和对象分解；生成隐藏面不是实例级真实测量。PDF已导入Zotero 2026/12，下载与storage SHA-256相同；代码/数据入口仍未核为可运行。
+
+五篇泛读（均2025–2026首发）：LIBRA（MNAR与预算Bellman）、Likelihood-Weighted Normalizing Flows（逆问题多峰后验）、APPLE（RL主动感知）、PEMix（图结构缺失）、DELPHI（稠密4D形变运动）。方法家族共五类；DELPHI官方v1日期与arXiv编号月份冲突，已保留未解状态。[当日分析](md/2026-12-22.md) · [ARIS](../research/aris/2026-12-22.json) · [审计](../research/audit/2026-12-22.json)。所有迁移实验未运行。
+
 ## 2026-12-21
 
 精读 **SAM 3D: 3Dfy Anything in Images**（最早已核公开2025-11-20；读v2日期2026-06-02）：[研究长文](md/longform/2026-12/sam-3d.md)、[图文双语读本](html/longform/2026-12/sam-3d-reader.html)。跟一把遮挡椅子走完整pipeline；重点图就近带读，flow matching按小屏分行并手算，DPO/shortcut和评测边界核原页。读本是独立英文释义与中文逐段对应，不冒充全文翻译。隐藏面真实性无逐实例独立扫描证据。PDF与既有Zotero storage哈希一致，未重复导入；代码入口可见但权重/运行未核。

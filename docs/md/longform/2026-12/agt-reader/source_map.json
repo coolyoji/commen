@@ -1,0 +1,715 @@
+{
+  "paper": {
+    "title": "AGT: Amodal 4D Reconstruction from Obstructed Driving Videos",
+    "venue": "arXiv v1",
+    "source_type": "pdf-text",
+    "language": "en",
+    "source_path": ".work-2026-12-24/download-cache/AGT-2612.12136v1.pdf",
+    "source_url": "https://arxiv.org/html/2612.12136v1",
+    "page_count": 26,
+    "sha256": "572406016db640edf7214993101f4e25e5bb16d8688063fbb1b6cd65f631a163",
+    "reader_mode": "independent bilingual explanatory companion; no verbatim full-text reproduction"
+  },
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "type": "paragraph",
+      "order": 1,
+      "original_text": null,
+      "translation": "论文的实际问题是：网络视频规模大、地域和罕见事件丰富，但车盖、仪表台、反光和水印附着在相机上；普通三维/四维重建假设每个像素都属于世界，于是会把遮挡物重建进场景。AGT试图在一次前向推理中恢复相机、深度、动态和Gaussian场景，并只对永远不可见的部分做生成补全。",
+      "english_paraphrase": "The paper asks how to reconstruct a usable 4D driving scene from abundant but obstructed web videos. Camera-attached occluders violate the usual assumption that every pixel belongs to the world; AGT therefore separates recoverable scene evidence from regions that remain unobserved and must be generated.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "F001",
+      "page": 1,
+      "type": "figure",
+      "order": 2,
+      "original_text": null,
+      "translation": null,
+      "english_paraphrase": null,
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [],
+      "image_path": "assets/teaser.png"
+    },
+    {
+      "id": "C001",
+      "page": 1,
+      "type": "caption",
+      "order": 3,
+      "original_text": null,
+      "translation": "AGT把有车盖、反光或水印的野外驾驶视频变成可供驾驶仿真的4D Gaussian场景。先用跨帧几何重建能观测的内容，再给所有输入帧都未看到的区域做生成补全。",
+      "english_paraphrase": "AGT converts obstructed in-the-wild driving videos into 4D Gaussian scenes for driving simulation. It first reconstructs content supported by cross-frame geometry, then generatively fills regions unseen in every input frame.\n\n  \n**读图：** 左侧输入里车盖/反光占据固定图像位置；中间是“observed reconstruction”和“unobserved completion”的分工；右侧比较普通DGGT把遮挡当场景与AGT去除伪影的差异。图能支持“遮挡物不应写入场景”的可视化论点，但不能单凭清晰外观证明生成的背面是真实实例表面。\n\n### 逐段英文释义的阅读规则\n\n下面每个 `Source` 块都保留页码锚点。`中文`先讲清原文语义；`English paraphrase`只做对应释义；其后的`中文教学解释`才是为了让你跟上变量、监督、失效传播而加入的教学内容。",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [
+        "F001"
+      ]
+    },
+    {
+      "id": "S003",
+      "page": 3,
+      "type": "paragraph",
+      "order": 4,
+      "original_text": null,
+      "translation": "作者从互联网驾驶视频中分离相机附着的遮挡层，再把这些层合成到Waymo、nuScenes等有相机、深度和运动标注的干净驾驶片段上，形成像素对齐的遮挡/干净配对数据。",
+      "english_paraphrase": "The dataset pipeline harvests camera-attached occluder layers from web dashcam videos and composites them onto clean, fully annotated driving clips. This creates pixel-aligned obstructed and clean counterparts together with geometry and motion supervision.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "F002",
+      "page": 3,
+      "type": "figure",
+      "order": 5,
+      "original_text": null,
+      "translation": null,
+      "english_paraphrase": null,
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [],
+      "image_path": "assets/data_wide.png"
+    },
+    {
+      "id": "C002",
+      "page": 3,
+      "type": "caption",
+      "order": 6,
+      "original_text": null,
+      "translation": "AmodalDrive从互联网行车视频分离相机固定的遮挡层，修正不透明区域，再合成到有干净图像和几何标注的驾驶片段，形成遮挡/干净配对。",
+      "english_paraphrase": "AmodalDrive extracts camera-attached occluder layers from web dashcam videos, refines opaque regions, and composites them onto annotated clean driving clips to create paired obstructed and clean data.\n\n  \n**读图：** 先看左侧 raw dashcam 与 layer pool，再看中间的 opaque/translucent 判定，最后看右侧 clean frame + layer 得到 composed frame。它支持“遮挡层可以与干净场景配对”的数据设计，但不能证明互联网遮挡层分解对所有夜间反光、动态雨滴或水印都无偏。\n\n### Eq. (1)：把移动世界和相机固定图层分开",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [
+        "F002"
+      ]
+    },
+    {
+      "id": "E001",
+      "page": 4,
+      "type": "equation",
+      "order": 7,
+      "original_text": null,
+      "translation": "对每一帧$t$，用移动的场景Gaussian渲染$B_t(\\mathcal G)$和图像坐标中固定的遮挡层$(\\alpha,O)$一起解释输入$I_t$，并最小化L1重建残差。$\\alpha$是遮挡层不透明度，$O$是它的颜色。",
+      "english_paraphrase": "Across frames, the method jointly fits a moving Gaussian scene and an image-coordinate-fixed occluder layer to the observed video using an L1 reconstruction objective. The layer has opacity $\\alpha$ and color $O$.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "S004",
+      "page": 4,
+      "type": "paragraph",
+      "order": 8,
+      "original_text": null,
+      "translation": "AGT沿用前向4D重建器：每个像素由深度和相机提升到3D并成为一个Gaussian中心；动态头预测运动概率。遮挡输入会先经过masked attention和干净输入教师蒸馏，目标是恢复正确深度、相机和动态地图。",
+      "english_paraphrase": "AGT starts from a feed-forward 4D reconstruction pipeline. Pixels are lifted with predicted depth and camera parameters into 3D Gaussian centers, while a dynamic head predicts motion. Geometry is trained first so that later appearance reconstruction does not build on corrupted depth or poses.\n\n### Eq. (2)：mask只阻断 key/value，不阻断 query",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "type": "equation",
+      "order": 9,
+      "original_text": null,
+      "translation": "$Q,K,V$ 是跨帧token，$M$ 是遮挡patch集合。$b_j=-\\infty$ 让任何token不能读取遮挡token的内容，但遮挡token仍能作为query去读取可见token。删掉该项，车盖的颜色/纹理就会进入其他token，几何预测可能把车盖当路面；把query也删掉，则遮挡位置无法从跨帧可见信息得到深度。",
+      "english_paraphrase": "The attention bias sets the key/value contribution of masked patches to negative infinity. Masked patches cannot contaminate other tokens, yet they may still query visible tokens from other frames and infer geometry for their locations.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "E003",
+      "page": 6,
+      "type": "equation",
+      "order": 10,
+      "original_text": null,
+      "translation": "式 (3) 是几何蒸馏损失：$D,\\Pi$ 是遮挡输入学生网络的深度和相机预测，$\\hat D,\\hat\\Pi$ 来自对应干净片段的冻结教师；对数深度项使误差按比例而非绝对米数比较。紧接着的原文另说明，动态头用AmodalDrive运动标签计算二元交叉熵，阶段总损失为 $L_{geo}+L_{dyn}$；这两项不是都印在式 (3) 中。教师和干净片段只在训练时提供监督，推理时没有它们。",
+      "english_paraphrase": "Equation (3) contains the geometric distillation loss for depth and camera prediction. The following prose separately specifies a binary cross-entropy loss for the dynamic head and states that the stage objective is their sum. The frozen clean-input teacher is available during training, not inference.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "F003",
+      "page": 5,
+      "type": "figure",
+      "order": 11,
+      "original_text": null,
+      "translation": null,
+      "english_paraphrase": null,
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [],
+      "image_path": "assets/pipeline_v10.png"
+    },
+    {
+      "id": "C003",
+      "page": 5,
+      "type": "caption",
+      "order": 12,
+      "original_text": null,
+      "translation": "AGT先用遮挡token屏蔽和clean-input teacher恢复几何，再按跨帧可观测性重建有证据的外观，最后对始终未观测区域生成补全并写回Gaussian场景。",
+      "english_paraphrase": "AGT first recovers geometry using occluder-token masking and a clean-input teacher, then reconstructs appearance where cross-frame evidence exists, and finally generates and writes back completion only for regions never observed.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [
+        "F003"
+      ]
+    },
+    {
+      "id": "S005",
+      "page": 6,
+      "type": "paragraph",
+      "order": 13,
+      "original_text": null,
+      "translation": "被遮挡目标像素分为两类：另一帧真实看到的场景点，以及所有输入帧都没有看到的场景点。AGT只在前一类上训练外观重建，把后一类留给生成补全。",
+      "english_paraphrase": "Occluded target pixels are split into points that another input frame truly observes and points that no input frame observes. Appearance reconstruction is supervised only on the first set; the second set is deferred to generative completion.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "F004",
+      "page": 6,
+      "type": "figure",
+      "order": 14,
+      "original_text": null,
+      "translation": null,
+      "english_paraphrase": null,
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [],
+      "image_path": "assets/observability.png"
+    },
+    {
+      "id": "C004",
+      "page": 6,
+      "type": "caption",
+      "order": 15,
+      "original_text": null,
+      "translation": "上帧绿色点被直接看到；下一帧同一点被遮挡，但由于它曾在上帧出现，仍属于已观测区域。红色点在任何输入帧中都没有出现，因此留给生成补全。",
+      "english_paraphrase": "The green point is visible in the upper frame. It is occluded in the next frame but remains observed because it appeared earlier. Red points unseen in every input frame are left for generative completion.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [
+        "F004"
+      ]
+    },
+    {
+      "id": "E004",
+      "page": 6,
+      "type": "equation",
+      "order": 16,
+      "original_text": null,
+      "translation": "$U_t$ 是所有帧都没观测的像素；$S_t$ 是其余区域，包括本帧直接可见和跨帧可见区域。关键是“scene point”而不是“pixel location”：必须用深度和相机把像素抬到3D，再投影到其他帧，并通过遮挡mask和深度一致性检查。",
+      "english_paraphrase": "The unobserved set contains pixels inside the occluder whose corresponding 3D point is not seen by any other input frame. The observed set is the complement in the image domain.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "E005",
+      "page": 7,
+      "type": "equation",
+      "order": 17,
+      "original_text": null,
+      "translation": "原式只定义在已观测区域 $S$ 上的光度项：$L_1$ 保留像素级颜色，$L_{LPIPS}$ 约束感知相似。论文紧接着说明，这个阶段的总损失还额外加入 $L_{sky}$（天空由sky model承载）和 $L_{life}$（寿命正则）；它们不是式 (5) 里省略号或右侧的另一项。删除 $S$ gate 后，clean target会强迫模型拟合没有观测的区域，生成误差可能污染可见内容。",
+      "english_paraphrase": "Equation (5) defines the photometric term as L1 plus LPIPS over the observed set. The surrounding text separately states that the full stage objective also includes sky and Gaussian-lifespan terms. The observation mask prevents never-observed pixels from being treated as measured appearance.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "S006",
+      "page": 7,
+      "type": "paragraph",
+      "order": 18,
+      "original_text": null,
+      "translation": "对于U区域，AGT在第一输入视角渲染空洞R1，用FLUX.1 Fill依据U1 mask完成图像，再仅优化Gaussian的颜色和opacity把补全写回场景。因为相机向前移动，后续帧仍未见的区域是第一帧未知区域的子集。",
+      "english_paraphrase": "For the never-observed set, AGT renders a hole at the first input view, fills it with FLUX.1 Fill, and writes the result back by optimizing Gaussian colors and opacities. The authors exploit the forward motion of the camera so later never-observed regions are contained in the first-frame unknown area.\n\n### Eq. (9)：深度一致性阈值",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "E006",
+      "page": 20,
+      "type": "equation",
+      "order": 19,
+      "original_text": null,
+      "translation": "`z'`是从源帧投影到目标帧的点深度，`D_{t'}(p')`是目标帧预测深度。0.05是相对误差阈值；无有效深度直接算未观测。阈值不是新的传感器信息，只是把几何预测转成可见性判定的程序规则。",
+      "english_paraphrase": "A reprojected point is accepted as visible in another frame only when its relative depth disagreement is below 0.05; missing depth is treated as unobserved.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "E007",
+      "page": 21,
+      "type": "equation",
+      "order": 20,
+      "original_text": null,
+      "translation": "第一视角对齐扩散完成图 $ \\hat C_1 $；后续帧在 $S_t$ 上用 preservation term 保持原有可观测内容。作者在实现中固定几何，只优化颜色和opacity，再重新估计运动。这个约束避免“补一个洞”时把已正确重建的道路和车辆一起改坏。",
+      "english_paraphrase": "The first view is matched to the diffusion-completed image, while later views are constrained to preserve their previously reconstructed observed content. Geometry is frozen during this write-back stage.",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "S007",
+      "page": 9,
+      "type": "paragraph",
+      "order": 21,
+      "original_text": null,
+      "translation": "作者在Waymo AmodalDrive测试集上用四帧输入、12帧留出帧进行novel-view synthesis，分别报告full frame、observed region S、unobserved region U和深度指标；真实BDD100K/MM-AU没有clean ground truth，只做定性比较。",
+      "english_paraphrase": "The main evaluation uses four obstructed frames and twelve held-out frames on the Waymo split, reporting full-frame, observed-region, unobserved-region, and depth metrics. Real BDD100K and MM-AU clips have no clean ground truth and are evaluated qualitatively only.\n\n### Table 1 的可核对结论\n\n| 方法 | Full PSNR | Observed PSNR | Unobserved PSNR | AbsRel |\n|---|---:|---:|---:|---:|\n| DGGT | 18.52 | 20.05 | 13.63 | 0.177 |\n| AGT w/o completion | 21.87 | 22.65 | 19.52 | 0.122 |\n| AGT | 22.46 | 22.65 | 22.90 | 0.114 |",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": []
+    },
+    {
+      "id": "F005",
+      "page": 9,
+      "type": "figure",
+      "order": 22,
+      "original_text": null,
+      "translation": null,
+      "english_paraphrase": null,
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [],
+      "image_path": "assets/ours.png"
+    },
+    {
+      "id": "C005",
+      "page": 9,
+      "type": "caption",
+      "order": 23,
+      "original_text": null,
+      "translation": "上方是AmodalDrive合成片段，下方是没有clean ground truth的真实行车视频。与几种基线相比，AGT画面中的道路连续性更好。",
+      "english_paraphrase": "The upper rows show synthetic AmodalDrive clips; the lower rows show real dashcam videos without clean ground truth. AGT produces visually more continuous roads than the displayed baselines.\n\n  \n**读图：** 先比较普通方法在车盖下方留下的颜色团或结构断裂，再看AGT的道路连续性。图支持视觉伪影差异，但没有独立深度扫描，不能证明隐藏三维形状逐点正确。\n\n## 8. 迁移到你的三条主线：能做什么、不能做什么",
+      "confidence": "high",
+      "source_mode": "independent_explanatory_paraphrase; not verbatim source text",
+      "refs": [
+        "F005"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001",
+        "F001",
+        "C001",
+        "F001"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S003",
+        "F002",
+        "C002",
+        "F002"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "E001",
+        "S004"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "E002",
+        "F003",
+        "C003",
+        "F003"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "E003",
+        "S005",
+        "F004",
+        "C004",
+        "E004",
+        "F004"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "E005",
+        "S006"
+      ]
+    },
+    {
+      "page": 9,
+      "block_ids": [
+        "S007",
+        "F005",
+        "C005",
+        "F005"
+      ]
+    },
+    {
+      "page": 20,
+      "block_ids": [
+        "E006"
+      ]
+    },
+    {
+      "page": 21,
+      "block_ids": [
+        "E007"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "caption_id": "C001",
+      "page": 1,
+      "image_path": "assets/teaser.png",
+      "placement_hint": "near_first_mention",
+      "alt_text": "AGT teaser: obstructed driving input, observed reconstruction, generative completion, and comparison."
+    },
+    {
+      "id": "F002",
+      "caption_id": "C002",
+      "page": 3,
+      "image_path": "assets/data_wide.png",
+      "placement_hint": "near_first_mention",
+      "alt_text": "AmodalDrive occluder extraction, opacity refinement, and paired-data composition."
+    },
+    {
+      "id": "F003",
+      "caption_id": "C003",
+      "page": 5,
+      "image_path": "assets/pipeline_v10.png",
+      "placement_hint": "near_first_mention",
+      "alt_text": "AGT architecture with amodal geometry recovery, observability propagation, observed appearance, and generative completion."
+    },
+    {
+      "id": "F004",
+      "caption_id": "C004",
+      "page": 6,
+      "image_path": "assets/observability.png",
+      "placement_hint": "near_first_mention",
+      "alt_text": "A scene point observed in one frame remains observed when occluded in another; never-observed pixels are separated."
+    },
+    {
+      "id": "F005",
+      "caption_id": "C005",
+      "page": 9,
+      "image_path": "assets/ours.png",
+      "placement_hint": "near_first_mention",
+      "alt_text": "Qualitative comparison on synthetic AmodalDrive and real dashcam clips without ground truth."
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 4,
+      "equation_number": "1",
+      "latex": "\\min_{\\mathcal G,\\alpha,O}\\sum_t\\left\\|I_t-\\left[(1-\\alpha)B_t(\\mathcal G)+\\alpha O\\right]\\right\\|_1.",
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "equation_number": "2",
+      "latex": "\\operatorname{Attn}(Q,K,V)=\\operatorname{softmax}\\left(\\frac{QK^\\top}{\\sqrt d}+\\mathbf{1}b^\\top\\right)V.",
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E003",
+      "page": 6,
+      "equation_number": "3",
+      "latex": "\\mathcal L_{geo}=\\|\\log D-\\log\\hat D\\|_1+\\|\\Pi-\\hat\\Pi\\|_1.",
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E004",
+      "page": 6,
+      "equation_number": "4",
+      "latex": "\\mathcal{U}_{t}=\\{p\\in M\\mid\\text{no frame }t^{\\prime}\\neq t\\text{ observes }p\\},\\qquad\n\\mathcal{S}_{t}=\\Omega\\setminus\\mathcal{U}_{t}.",
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E005",
+      "page": 7,
+      "equation_number": "5",
+      "latex": "\\mathcal L_{pho}=\\mathcal L_1^{\\mathcal S}+\\lambda\\mathcal L_{LPIPS}^{\\mathcal S}.",
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E006",
+      "page": 20,
+      "equation_number": "9",
+      "latex": "\\frac{|z'-D_{t'}(p')|}{z'}<0.05.",
+      "confidence": "high",
+      "image_path": null
+    },
+    {
+      "id": "E007",
+      "page": 21,
+      "equation_number": "10",
+      "latex": "\\mathcal L_{opt}=\\frac1T\\left[\\mathcal L_1(R'_1,\\hat C_1)+0.2\\mathcal L_{LPIPS}(R'_1,\\hat C_1)+\\sum_{t=2}^{T}\\mathcal L_1^{\\mathcal S_t}(R'_t,R_t)\\right].",
+      "confidence": "high",
+      "image_path": null
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "论文的实际问题是：网络视频规模大、地域和罕见事件丰富，但车盖、仪表台、反光和水印附着在相机上；普通三维/四维重建假设每个像素都属于世界，于是会把遮挡物重建进场景。AGT试图在一次前向推理中恢复相机、深度、动态和Gaussian场景，并只对永远不可见的部分做生成补全。",
+      "english_text": "The paper asks how to reconstruct a usable 4D driving scene from abundant but obstructed web videos. Camera-attached occluders violate the usual assumption that every pixel belongs to the world; AGT therefore separates recoverable scene evidence from regions that remain unobserved and must be generated.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "C001",
+      "page": 1,
+      "chinese_text": "AGT把有车盖、反光或水印的野外驾驶视频变成可供驾驶仿真的4D Gaussian场景。先用跨帧几何重建能观测的内容，再给所有输入帧都未看到的区域做生成补全。",
+      "english_text": "AGT converts obstructed in-the-wild driving videos into 4D Gaussian scenes for driving simulation. It first reconstructs content supported by cross-frame geometry, then generatively fills regions unseen in every input frame.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "S003",
+      "page": 3,
+      "chinese_text": "作者从互联网驾驶视频中分离相机附着的遮挡层，再把这些层合成到Waymo、nuScenes等有相机、深度和运动标注的干净驾驶片段上，形成像素对齐的遮挡/干净配对数据。",
+      "english_text": "The dataset pipeline harvests camera-attached occluder layers from web dashcam videos and composites them onto clean, fully annotated driving clips. This creates pixel-aligned obstructed and clean counterparts together with geometry and motion supervision.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "C002",
+      "page": 3,
+      "chinese_text": "AmodalDrive从互联网行车视频分离相机固定的遮挡层，修正不透明区域，再合成到有干净图像和几何标注的驾驶片段，形成遮挡/干净配对。",
+      "english_text": "AmodalDrive extracts camera-attached occluder layers from web dashcam videos, refines opaque regions, and composites them onto annotated clean driving clips to create paired obstructed and clean data.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "E001",
+      "page": 4,
+      "chinese_text": "对每一帧 $t$ ，用移动的场景Gaussian渲染 $B_t(\\mathcal G)$ 和图像坐标中固定的遮挡层 $(\\alpha,O)$ 一起解释输入 $I_t$ ，并最小化L1重建残差。 $\\alpha$ 是遮挡层不透明度， $O$ 是它的颜色。",
+      "english_text": "Across frames, the method jointly fits a moving Gaussian scene and an image-coordinate-fixed occluder layer to the observed video using an L1 reconstruction objective. The layer has opacity $\\alpha$ and color $O$ .",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "E001",
+      "page": 4,
+      "chinese_text": "假设某像素通道的观测 $I_t=0.25$ ，场景渲染 $B_t=0.20$ ，图层颜色 $O=0.30$ 且 $\\alpha=0.5$ ，则合成值 $0.5\\cdot0.20+0.5\\cdot0.30=0.25$ ，该帧残差为0。单帧虽拟合完美，却不能判断画面里到底有一层半透明反射还是两部分场景；跨帧固定性/运动差异才提供分解线索。",
+      "english_text": "In an illustrative single-channel example, a scene value of 0.20 and layer value of 0.30 mixed with opacity 0.5 produce 0.25, exactly matching the observed pixel. A perfect single-frame fit does not identify which content belongs to the layer; temporal motion provides the separating evidence.",
+      "chinese_label": "手算混合像素（教学值）：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S004",
+      "page": 4,
+      "chinese_text": "AGT沿用前向4D重建器：每个像素由深度和相机提升到3D并成为一个Gaussian中心；动态头预测运动概率。遮挡输入会先经过masked attention和干净输入教师蒸馏，目标是恢复正确深度、相机和动态地图。",
+      "english_text": "AGT starts from a feed-forward 4D reconstruction pipeline. Pixels are lifted with predicted depth and camera parameters into 3D Gaussian centers, while a dynamic head predicts motion. Geometry is trained first so that later appearance reconstruction does not build on corrupted depth or poses.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "E002",
+      "page": 5,
+      "chinese_text": "$Q,K,V$ 是跨帧token， $M$ 是遮挡patch集合。 $b_j=-\\infty$ 让任何token不能读取遮挡token的内容，但遮挡token仍能作为query去读取可见token。删掉该项，车盖的颜色/纹理就会进入其他token，几何预测可能把车盖当路面；把query也删掉，则遮挡位置无法从跨帧可见信息得到深度。",
+      "english_text": "The attention bias sets the key/value contribution of masked patches to negative infinity. Masked patches cannot contaminate other tokens, yet they may still query visible tokens from other frames and infer geometry for their locations.",
+      "chinese_label": "中文说明：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "E002",
+      "page": 5,
+      "chinese_text": "令遮挡token、路面、卡车这三个key的缩放后logit都为0，因此未屏蔽时softmax权重各为 $1/3$ 。假设它们的value依次为 [9,0] 、 [0,9] 、 [0,9] ：不屏蔽输出为 $\\frac{1}{3}[9,0]+\\frac{1}{3}[0,9]+\\frac{1}{3}[0,9]=[3,6]$ 。遮挡token被设为 $-\\infty$ 后，它的权重变成0，另外两项重新归一为 $1/2$ ，输出变成 $\\frac{1}{2}[0,9]+\\frac{1}{2}[0,9]=[0,9]$ 。所以被挡token的伪特征不再拉动表示；这只是对attention门控的教学计算，不是论文实测，也不证明路面和卡车token一定对应正确。",
+      "english_text": "In an illustrative three-token calculation, all scaled logits are zero, so the unmasked attention weights are one third each. With the stated values, the output is [3, 6] . Setting the occluder key's bias to negative infinity removes its weight and renormalizes the road and truck weights to one half each, producing [0, 9] . This isolates the effect of the attention gate; it is not a paper-reported measurement and does not verify the cross-frame matches.",
+      "chinese_label": "用三个token手算Eq. (2)（示意数值）：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "E003",
+      "page": 6,
+      "chinese_text": "式 (3) 是几何蒸馏损失： $D,\\Pi$ 是遮挡输入学生网络的深度和相机预测， $\\hat D,\\hat\\Pi$ 来自对应干净片段的冻结教师；对数深度项使误差按比例而非绝对米数比较。紧接着的原文另说明，动态头用AmodalDrive运动标签计算二元交叉熵，阶段总损失为 $L_{geo}+L_{dyn}$ ；这两项不是都印在式 (3) 中。教师和干净片段只在训练时提供监督，推理时没有它们。",
+      "english_text": "Equation (3) contains the geometric distillation loss for depth and camera prediction. The following prose separately specifies a binary cross-entropy loss for the dynamic head and states that the stage objective is their sum. The frozen clean-input teacher is available during training, not inference.",
+      "chinese_label": "中文说明：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "C003",
+      "page": 5,
+      "chinese_text": "AGT先用遮挡token屏蔽和clean-input teacher恢复几何，再按跨帧可观测性重建有证据的外观，最后对始终未观测区域生成补全并写回Gaussian场景。",
+      "english_text": "AGT first recovers geometry using occluder-token masking and a clean-input teacher, then reconstructs appearance where cross-frame evidence exists, and finally generates and writes back completion only for regions never observed.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "C003",
+      "page": 5,
+      "chinese_text": "左侧橙色输入帧和mask进入聚合器；紫色Masked Global Attention只禁止遮挡token作为key/value被读取，仍允许它作为query从别帧取证。下方clean frames送入冻结teacher，深度/相机预测作为训练目标。中间observability map把mask内像素分成“别帧看过”和“所有帧没看过”。右侧Observed Appearance用训练帧/留出帧的clean target只监督前者；Generative Completion才填后一类，并只调Gaussian颜色与opacity。图支持这个分阶段数据流，但图示本身不能证明各阶段在真实视频上都获得几何真值。",
+      "english_text": "The input frames and occluder mask feed the aggregator. Masked global attention prevents occluder tokens from being read as keys or values while allowing them to query visible evidence in other frames. A frozen clean-input teacher provides geometry targets during training. The observability map separates occluded pixels that another frame has revealed from pixels never seen in any input. Appearance loss supervises the former; generative completion fills the latter and optimizes only Gaussian color and opacity. The diagram documents this staged design, not ground-truth recovery of every hidden surface.",
+      "chinese_label": "逐区读图：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S005",
+      "page": 6,
+      "chinese_text": "被遮挡目标像素分为两类：另一帧真实看到的场景点，以及所有输入帧都没有看到的场景点。AGT只在前一类上训练外观重建，把后一类留给生成补全。",
+      "english_text": "Occluded target pixels are split into points that another input frame truly observes and points that no input frame observes. Appearance reconstruction is supervised only on the first set; the second set is deferred to generative completion.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B014",
+      "source_anchor": "C004",
+      "page": 6,
+      "chinese_text": "上帧绿色点被直接看到；下一帧同一点被遮挡，但由于它曾在上帧出现，仍属于已观测区域。红色点在任何输入帧中都没有出现，因此留给生成补全。",
+      "english_text": "The green point is visible in the upper frame. It is occluded in the next frame but remains observed because it appeared earlier. Red points unseen in every input frame are left for generative completion.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B015",
+      "source_anchor": "E004",
+      "page": 6,
+      "chinese_text": "$U_t$ 是所有帧都没观测的像素； $S_t$ 是其余区域，包括本帧直接可见和跨帧可见区域。关键是“scene point”而不是“pixel location”：必须用深度和相机把像素抬到3D，再投影到其他帧，并通过遮挡mask和深度一致性检查。",
+      "english_text": "The unobserved set contains pixels inside the occluder whose corresponding 3D point is not seen by any other input frame. The observed set is the complement in the image domain.",
+      "chinese_label": "中文说明：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B016",
+      "source_anchor": "E005",
+      "page": 7,
+      "chinese_text": "原式只定义在已观测区域 $S$ 上的光度项： $L_1$ 保留像素级颜色， $L_{LPIPS}$ 约束感知相似。论文紧接着说明，这个阶段的总损失还额外加入 $L_{sky}$ （天空由sky model承载）和 $L_{life}$ （寿命正则）；它们不是式 (5) 里省略号或右侧的另一项。删除 $S$ gate 后，clean target会强迫模型拟合没有观测的区域，生成误差可能污染可见内容。",
+      "english_text": "Equation (5) defines the photometric term as L1 plus LPIPS over the observed set. The surrounding text separately states that the full stage objective also includes sky and Gaussian-lifespan terms. The observation mask prevents never-observed pixels from being treated as measured appearance.",
+      "chinese_label": "中文说明：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B017",
+      "source_anchor": "S006",
+      "page": 7,
+      "chinese_text": "对于U区域，AGT在第一输入视角渲染空洞R1，用FLUX.1 Fill依据U1 mask完成图像，再仅优化Gaussian的颜色和opacity把补全写回场景。因为相机向前移动，后续帧仍未见的区域是第一帧未知区域的子集。",
+      "english_text": "For the never-observed set, AGT renders a hole at the first input view, fills it with FLUX.1 Fill, and writes the result back by optimizing Gaussian colors and opacities. The authors exploit the forward motion of the camera so later never-observed regions are contained in the first-frame unknown area.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B018",
+      "source_anchor": "E006",
+      "page": 20,
+      "chinese_text": "z' 是从源帧投影到目标帧的点深度， D_{t'}(p') 是目标帧预测深度。0.05是相对误差阈值；无有效深度直接算未观测。阈值不是新的传感器信息，只是把几何预测转成可见性判定的程序规则。",
+      "english_text": "A reprojected point is accepted as visible in another frame only when its relative depth disagreement is below 0.05; missing depth is treated as unobserved.",
+      "chinese_label": "中文说明：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B019",
+      "source_anchor": "E007",
+      "page": 21,
+      "chinese_text": "第一视角对齐扩散完成图 $ \\hat C_1 $ ；后续帧在 $S_t$ 上用 preservation term 保持原有可观测内容。作者在实现中固定几何，只优化颜色和opacity，再重新估计运动。这个约束避免“补一个洞”时把已正确重建的道路和车辆一起改坏。",
+      "english_text": "The first view is matched to the diffusion-completed image, while later views are constrained to preserve their previously reconstructed observed content. Geometry is frozen during this write-back stage.",
+      "chinese_label": "中文说明：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B020",
+      "source_anchor": "equation-index",
+      "page": null,
+      "chinese_text": "投影到下一帧的点深度 $z'=12.00$ m，目标图该像素 $D_{t'}(p')=11.98$ m，则相对差 $0.02/12.00=0.00167$ ，小于0.05。若目标像素在遮挡mask内或没有有效深度，即使数值接近也不满足可见条件。阈值只决定接受哪条几何证据，不会改善深度本身。",
+      "english_text": "Equation (9) accepts a reprojected point only when the target-frame depth differs by less than five percent relative to the projected depth. In the illustrative example, a 12.00 m point compared with 11.98 m gives a relative difference of about 0.00167. The point must also land inside the image, outside the occluder mask, and have valid depth. This rule audits a correspondence; it does not create a new measurement.",
+      "chinese_label": "Eq. (9)再跟算一次（示意值）：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B021",
+      "source_anchor": "S007",
+      "page": 9,
+      "chinese_text": "作者在Waymo AmodalDrive测试集上用四帧输入、12帧留出帧进行novel-view synthesis，分别报告full frame、observed region S、unobserved region U和深度指标；真实BDD100K/MM-AU没有clean ground truth，只做定性比较。",
+      "english_text": "The main evaluation uses four obstructed frames and twelve held-out frames on the Waymo split, reporting full-frame, observed-region, unobserved-region, and depth metrics. Real BDD100K and MM-AU clips have no clean ground truth and are evaluated qualitatively only.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B022",
+      "source_anchor": "C005",
+      "page": 9,
+      "chinese_text": "上方是AmodalDrive合成片段，下方是没有clean ground truth的真实行车视频。与几种基线相比，AGT画面中的道路连续性更好。",
+      "english_text": "The upper rows show synthetic AmodalDrive clips; the lower rows show real dashcam videos without clean ground truth. AGT produces visually more continuous roads than the displayed baselines.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "camera-attached occluder",
+      "translation": "相机附着遮挡物",
+      "note": "在图像坐标近似固定、随相机移动而非随世界移动的遮挡层。"
+    },
+    {
+      "term": "observability propagation",
+      "translation": "可观测性传播",
+      "note": "将目标帧遮挡点投影至其他输入帧，并审计是否存在真实可见对应。"
+    },
+    {
+      "term": "observed region S",
+      "translation": "已观测区域 S",
+      "note": "包含本帧可见与其他输入帧已看见的点；允许外观监督。"
+    },
+    {
+      "term": "unobserved region U",
+      "translation": "未观测区域 U",
+      "note": "所有输入帧均无对应可见证据的目标像素；论文只用生成先验补外观。"
+    },
+    {
+      "term": "generative completion",
+      "translation": "生成式补全",
+      "note": "基于模型先验提出合理内容，不构成隐藏表面的独立测量。"
+    }
+  ],
+  "reader_revision": {
+    "date": "2026-12-25",
+    "quality_policy": "docs/deep-reader-quality-policy.md",
+    "original_source_units_preserved": false,
+    "source_text_reproduced": false,
+    "status": "expanded source-located bilingual explanatory companion; not a full verbatim translation"
+  }
+}

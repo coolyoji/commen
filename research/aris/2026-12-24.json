@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-24",
+  "papers": [
+    {
+      "id": "arxiv:2612.12136",
+      "sequence": [
+        "aris:research-lit",
+        "aris:idea-creator"
+      ],
+      "status": "source-grounded; ideas unrun",
+      "ideas": [
+        {
+          "title": "Evidence-source labels for 3D amodal candidates",
+          "type": "test hidden assumption and connect to 3D amodal",
+          "steps": "Attach measured, free-space, cross-view-observed, prior-generated, and unknown labels to surface/occupancy tokens; supervise geometry only from measured evidence and validated free-space constraints; keep multiple generated candidates elsewhere.",
+          "hypothesis": "Separating evidence sources reduces prior-to-measurement contamination without harming visible reconstruction.",
+          "minimal_experiment": "On the same scanned objects, occluder renders, candidate count, parameter budget, and training steps, compare AGT-style binary observability, source labels, and a width-matched model with labels removed. Report visible depth, hidden scan error, candidate coverage, calibration, and latency.",
+          "positive_negative_no_signal": "Positive: hidden scan error/calibration improve while visible error stays stable. Negative: PSNR rises but scan geometry does not. No signal: the candidate set omits the true mode or the evaluation scan does not match the input instance.",
+          "contribution": "Makes evidence provenance explicit in the 3D state rather than a binary mask.",
+          "risk": "Source labels may be noisy near depth/mask boundaries and create false confidence.",
+          "relation_to_source": "Extends AGT's S/U distinction; not claimed by AGT and unrun."
+        },
+        {
+          "title": "Can new evidence roll back generated geometry?",
+          "type": "counterfactual failure diagnostic",
+          "steps": "Generate a hidden candidate from four frames, then reveal a fifth frame with a genuinely visible hidden surface; compare hard-writeback, soft-prior, and rollback-capable updates.",
+          "hypothesis": "Treating a generated appearance as hard geometry leaves persistent contradictions when later evidence arrives.",
+          "minimal_experiment": "Match candidate count, camera sequence, optimizer steps, and compute. Measure conflict area, newly visible surface error, rollback frequency, and preserved visible-region error.",
+          "positive_negative_no_signal": "Positive: rollback reduces conflicts and visible degradation. Negative: all policies agree because the fifth view adds no discriminating evidence. No signal: the fifth frame does not observe the disputed surface.",
+          "contribution": "Tests whether a completion system can revise an unsupported hypothesis.",
+          "risk": "A simplistic rollback rule may confuse identity switches with true evidence conflict.",
+          "relation_to_source": "Challenges AGT's one-time scene writeback; unrun."
+        },
+        {
+          "title": "Observability propagation for deformable objects",
+          "type": "transfer hypothesis",
+          "steps": "Replace rigid depth reprojection with tracked object coordinates or scene-flow correspondences; promote a hidden pixel to observed only after identity, motion, mask, and depth consistency checks.",
+          "hypothesis": "Correct object-coordinate tracking can reduce unnecessary generation for non-rigid objects, but correspondence errors can propagate false evidence.",
+          "minimal_experiment": "Use fixed frame counts, scene-flow compute, and object splits; compare 2D-mask-only, rigid-depth, and tracked-correspondence gates on visible, cross-frame-seen, and never-seen regions.",
+          "positive_negative_no_signal": "Positive: more verified cross-frame evidence with no increase in false correspondences. Negative: observed-area gains come with worse hidden scan error. No signal: the sequence never reveals the same material point or the tracking annotation is unreliable.",
+          "contribution": "Defines conditions for extending the paper's evidence gate beyond rigid scene geometry.",
+          "risk": "Non-rigid surface identity can be unidentifiable under deformation and occlusion.",
+          "relation_to_source": "Generalizes the observability test, not the original method; unrun."
+        }
+      ],
+      "zotero_evidence": {
+        "top_level_items": 1,
+        "collection": "每日精读论文/2026/12",
+        "pdf_child": "verified",
+        "download_sha256": "572406016db640edf7214993101f4e25e5bb16d8688063fbb1b6cd65f631a163",
+        "storage_sha256": "572406016db640edf7214993101f4e25e5bb16d8688063fbb1b6cd65f631a163"
+      },
+      "problem_and_gap": "Camera-attached occluders create structure-dependent missing evidence. AGT directly addresses cross-frame visible reconstruction; it does not establish true instance-specific surfaces where every input frame is blind.",
+      "why_method_may_work": "Masked attention limits occluder-token contamination, clean-input teacher distillation gives geometry targets, reprojection audits whether a 3D point is observed elsewhere, and generation is restricted to the remaining unobserved region.",
+      "authors_contribution_and_evidence": "The paper proposes AGT and AmodalDrive, evaluates novel-view synthesis on synthetic paired driving clips, reports zero-shot datasets and qualitative real-video results, and includes closed-loop simulation. Real videos have no clean ground truth.",
+      "unresolved_gap_and_boundary": "The hidden region may be multimodal and the generated completion is a prior-conditioned candidate. There is no independent per-instance scan proving all never-observed surface geometry."
+    },
+    {
+      "id": "arxiv:2501.17468",
+      "sequence": [
+        "aris:research-lit",
+        "aris:idea-creator"
+      ],
+      "status": "source-grounded; ideas unrun",
+      "ideas": [
+        {
+          "title": "实际残差协方差是否解释 hidden error 的变化",
+          "kind": "检验隐含前提",
+          "steps": "在可见/隐藏区域记录 measurement-fit residual covariance；等 evaluation budget 比较 colored、white 和 no-renoise，并分层估计去噪器输出误差。",
+          "hypothesis": "只有当实际 colored covariance 与隐藏误差变化同向时，协方差匹配才是机制而非采样偶然。",
+          "minimum_experiment": "固定数据、denoiser、seed、线性求解器和 1000 evaluations；报告协方差距离、visible residual、hidden scan error 和 latency。",
+          "positive": "colored covariance mismatch 与 hidden error 同时下降，且去掉 colored 分支退化。",
+          "negative": "白化改善但隐藏几何不变，说明统计匹配不是形状证据。",
+          "null": "协方差估计噪声大或隐藏区域没有独立 GT，实验不可判别。",
+          "contribution_and_risk": "把源方法的白噪声前提转成可测审计；风险是样本估计与渲染误差混杂。",
+          "risk": "协方差估计本身可能受到错误 visibility mask 影响。",
+          "relation_to_source": "直接检验 FIRE 的 covariance-matching 假设，不宣称原论文已覆盖 3D amodal。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "更强 measurement fit 是否会在错误标定下伤害隐藏结构",
+          "kind": "反事实/失败诊断",
+          "steps": "固定 shape prior，仅逐级扰动 depth noise 与 extrinsics；记录 visible residual 是否下降而 hidden scan error 是否上升。",
+          "hypothesis": "likelihood misspecification 可能让模型更自信地拟合错误传感器，从而损害未知区。",
+          "minimum_experiment": "同一场景、同一预算、0/小/中等标定扰动，比较 full fit、弱 fit、white/no-renoise；报告 residual、hidden error、候选熵和停止判定。",
+          "positive": "visible residual 降而 hidden error 随扰动增大，定位传感器模型错配。",
+          "negative": "在校准范围内两者都稳健，说明该误差不是首要瓶颈。",
+          "null": "扰动太小或太大导致所有方法失效，不能归因。",
+          "contribution_and_risk": "揭示‘拟合更多=更真实’的反事实边界；风险是标定误差同时改变候选对应。",
+          "risk": "需要独立的传感器噪声模型和扫描真值。",
+          "relation_to_source": "将其 measurement fitting 机制置于 amodal 传感器审计中。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "局部线性化多候选拟合能否服务三维 amodal 验证",
+          "kind": "amodal/三维连接",
+          "steps": "保留 K 个 SDF/occupancy 候选；对每个候选使用局部线性 measurement operator 和 FIRE 更新；新视角真实深度只重加权/淘汰候选。",
+          "hypothesis": "在可区分、可线性化的隐藏结构上，协方差匹配可改善候选排序，但不能修复支持集漏掉的拓扑。",
+          "minimum_experiment": "匹配 denoiser、candidate count、evaluation count、linear-solver budget、scene split 和 seeds；对比 source solver、visibility-aware adaptation、white/no-renoise。",
+          "positive": "hidden scan error 和 true-candidate retention 改善，visible residual 不升。",
+          "negative": "只提升渲染/LPIPS，不提升扫描或拓扑。",
+          "null": "真实结构不在候选或新视角无法看到差异。",
+          "contribution_and_risk": "把源机制用于可审计候选验证，而非凭空恢复；风险是局部线性化和候选渲染成本。",
+          "risk": "z-buffer 和拓扑变化可能使线性算子失效。",
+          "relation_to_source": "是目标改造研究假设，非 DDfire 原文结论。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2507.16107",
+      "sequence": [
+        "aris:research-lit",
+        "aris:idea-creator"
+      ],
+      "status": "source-grounded; ideas unrun",
+      "ideas": [
+        {
+          "title": "同缺失率下，随机遮挡与几何相关遮挡是否产生不同错误",
+          "kind": "检验隐含前提",
+          "steps": "保持总缺失率不变，分别生成随机、邻接部件成簇、由几何/视角决定的三类 R；比较 MAR baseline、oracle graph 和 misspecified graph。",
+          "hypothesis": "缺失率本身不足以描述遮挡难度；只有显式建模结构相关 missingness 才可能改善支持 pattern 下的属性分布。",
+          "minimum_experiment": "同一 CAD 图、节点数、样本量、参数、估计器和预算，按部件属性 calibration、topology 和 hidden scan error 分层。",
+          "positive": "PM-ID+ 只在有效 graph/MNAR 组改善，且可见面不退。",
+          "negative": "所有组相同，说明 graph 条件没有提供额外信息或粒度不当。",
+          "null": "部件属性/支持 pattern 太稀，实验无法区分识别失败与表示失败。",
+          "contribution_and_risk": "把结构缺失从总体缺失率中分离；风险是合成遮挡过于规则。",
+          "risk": "oracle graph 可能比真实部署获得更多先验。",
+          "relation_to_source": "检验论文关于 pattern support 与 MNAR identification 的核心前提。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "隐藏部件改变自身可见性时，支持模式借用是否自信出错",
+          "kind": "反事实/失败诊断",
+          "steps": "固定 observed attributes，逐级改变 hidden handle/brace 对 visibility 的因果作用；比较正确 graph、错误 graph、unrestricted borrowing 的置信度和后来新视角揭示错误率。",
+          "hypothesis": "self-censoring 会让 unsupported borrowing 产生高置信错误；PM-ID+ fail 只能说明当前假设/支持不足，不能证明问题不可识别。",
+          "minimum_experiment": "同一对象和观测，控制隐藏值对 R 的效应强度，匹配 candidate count、采样和推理预算；报告 calibration、错误早停和后续反证率。",
+          "positive": "hidden-to-R 效应增强时，错误 graph 的置信度上升而新视角推翻率升高。",
+          "negative": "在受控 self-censoring 下仍稳健，需检查是否有额外观测泄漏。",
+          "null": "没有可区分的后续观测或 support 图未改变。",
+          "contribution_and_risk": "把识别假设变成可反驳的可见性干预；风险是隐藏值干预可能改变对象姿态/遮挡。",
+          "risk": "难以在真实数据中独立操纵 visibility mechanism。",
+          "relation_to_source": "对应论文对 no-self-censoring 和 graph misspecification 的限制。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "supported pattern recursion 作为三维 amodal 候选入口",
+          "kind": "amodal/三维连接",
+          "steps": "先从部件级 MISPR 分布生成 K 个属性/拓扑候选，再送固定 SDF/mesh decoder；新视角只更新 measured evidence 并淘汰候选。",
+          "hypothesis": "可识别的 pattern recursion 能减少部件关系错误，但不能补回不在离散图或候选支持集中的真实拓扑。",
+          "minimum_experiment": "固定对象类别、CAD/scan 划分、节点粒度、K、decoder 参数和推理预算；比较 source direct、camera-aware adaptation、unrestricted borrowing 和删除 supported-pattern 分支。",
+          "positive": "候选属性 calibration、hidden topology/scan error 同时改善且 visible residual 不升。",
+          "negative": "只提升结构连贯/先验自然度，扫描误差无变化。",
+          "null": "真实部件不在图表示或所有视角都不可识别。",
+          "contribution_and_risk": "将统计缺失识别转为可审计的候选前端；风险是图标注和 support coverage 成本高。",
+          "risk": "离散部件图可能遗漏连续曲面和形变。",
+          "relation_to_source": "目标改造研究假设，不是 MISPR 已完成 2D/3D amodal。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2610.17422",
+      "sequence": [
+        "aris:research-lit",
+        "aris:idea-creator"
+      ],
+      "status": "source-grounded; ideas unrun",
+      "ideas": [
+        {
+          "title": "群一致性低是否意味着真实相机变换正确",
+          "kind": "检验隐含前提",
+          "steps": "固定群与网络，比较已知相机变换、相机变换被打乱、仅同分布tuple；对同一输入检查群误差与物理重投影。",
+          "hypothesis": "数据分布与群公理可能容许非物理但自洽解。",
+          "minimum_experiment": "固定参数、K、steps、seeds和渲染次数，按对称/非对称对象分层。",
+          "positive": "低群误差但重投影错，直接识别不可识别性。",
+          "negative": "群误差和重投影共同变好，支持当前数据中的可用作用。",
+          "null": "相机范围太窄，错误群也近似不变。",
+          "contribution_and_risk": "可区分代数一致性与几何真实性。",
+          "risk": "标定误差混杂。",
+          "relation_to_source": "检验原文群一致性到物理意义之间的边界。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "错误身份的记忆能否被群约束放大",
+          "kind": "反事实/失败诊断",
+          "steps": "把相同类别不同椅子的下一帧随机替换；观察tuple匹配是否仍低，并以实例扫描检查。",
+          "hypothesis": "群约束不承担数据关联，错对应可自强化。",
+          "minimum_experiment": "同对象/错对象tuple各等量，固定其余预算；比较完整模型与去composition。",
+          "positive": "错对应时隐藏误差升而群误差仍低，定位身份瓶颈。",
+          "negative": "模型拒绝错tuple，检查是否靠背景或外观泄漏。",
+          "null": "两实例外观与几何完全相同，无法判别。",
+          "contribution_and_risk": "给出不能靠一致性修复的错误类型。",
+          "risk": "需要精确身份标签。",
+          "relation_to_source": "是源方法在video amodal中的反事实压力测试。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "候选shape与相机动作耦合而非镜像背面",
+          "kind": "amodal/三维连接",
+          "steps": "保留K个SDF，合法相机动作使每个候选重投影；训练耦合latent，真实新深度淘汰候选。",
+          "hypothesis": "耦合可减少坐标不一致，不应压掉未观测的不对称候选。",
+          "minimum_experiment": "同K/decoder/数据/渲染成本比较源tuple、visibility-aware改造、去composition。",
+          "positive": "cross-view和hidden scan共同改善且非对称候选保留。",
+          "negative": "仅可见渲染变好而隐藏扫描不变。",
+          "null": "真形状不在K候选或新视角无法显露差异。",
+          "contribution_and_risk": "把对称学习用于候选变换审计而非生成真实性。",
+          "risk": "成本K倍解码及动作覆盖要求。",
+          "relation_to_source": "目标改造，非原文已证明的三维补全。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2510.11245",
+      "sequence": [
+        "aris:research-lit",
+        "aris:idea-creator"
+      ],
+      "status": "source-grounded; ideas unrun",
+      "ideas": [
+        {
+          "title": "真实表面是否满足所施加的flat cycle一致性",
+          "kind": "检验隐含前提",
+          "steps": "固定拓扑和噪声，分别生成flat与非flat传输；逐步增强一致性并查真实关系误差。",
+          "hypothesis": "一致性是模型假设，不是普遍几何真理。",
+          "minimum_experiment": "同V/n/M、初值、分解预算比较SCGL与放松cycle。",
+          "positive": "flat组改进而非flat组系统偏差上升，确认适用边界。",
+          "negative": "两组均无差异，检查正则未起作用或数据未区分。",
+          "null": "可见信号不足以辨识传输。",
+          "contribution_and_risk": "把核心假设变成模型诊断。",
+          "risk": "合成曲率与真实局部特征关系不完全等价。",
+          "relation_to_source": "检验原文consistent CG前提。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "局部一致的跨实例假连接能否骗过平滑目标",
+          "kind": "反事实/失败诊断",
+          "steps": "保持杆件位置和局部特征不变，仅替换实例身份；比较有/无身份边约束。",
+          "hypothesis": "光滑和cycle一致不能承担实例关联。",
+          "minimum_experiment": "同图候选和decoder预算，报假边率、hidden topology与total variation。",
+          "positive": "total variation低但假边率高，暴露指标盲区。",
+          "negative": "身份信息未加入也能区分，检查外观捷径。",
+          "null": "两种图在全部可见证据上严格等价，需新视角。",
+          "contribution_and_risk": "揭示一致性自证而非真实连接。",
+          "risk": "反例构造需避免额外几何差异。",
+          "relation_to_source": "将源图学习置于amodal最危险错配。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "多连接图候选能否保存三维细杆的未知拓扑",
+          "kind": "amodal/三维连接",
+          "steps": "每个遮挡段保留连接/断开/分支候选，图内传输融合，再用新视角深度淘汰。",
+          "hypothesis": "候选表示比强制单图更适合不可观测连接。",
+          "minimum_experiment": "同K/V/n/decoder与总预算比较直接SCGL、来源分层改造、去传输。",
+          "positive": "隐藏拓扑和扫描同时改善且visible不损。",
+          "negative": "只提高连贯外观，真实拓扑不改善。",
+          "null": "真拓扑不在候选或视角不可辨。",
+          "contribution_and_risk": "提供可反证的图前端而非完整恢复口号。",
+          "risk": "候选图数和谱分解成本。",
+          "relation_to_source": "目标研究假设，原文未处理缺节点或shape decoder。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2510.06481",
+      "sequence": [
+        "aris:research-lit",
+        "aris:idea-creator"
+      ],
+      "status": "source-grounded; ideas unrun",
+      "ideas": [
+        {
+          "title": "Fisher信息是否真的对应隐藏形状消歧",
+          "kind": "检验隐含前提",
+          "steps": "对相同候选视角同时算源Fisher与真实新深度淘汰候选数，区分高纹理与几何差异区。",
+          "hypothesis": "渲染参数信息可能偏好颜色而非隐藏几何。",
+          "minimum_experiment": "同view库/K/帧数/渲染预算，报排名相关与hidden scan。",
+          "positive": "高Fisher但低消歧，推翻直接迁移依据。",
+          "negative": "分数与几何消歧一致，支持受限设置。",
+          "null": "所有view都不显露差异，不能评评分。",
+          "contribution_and_risk": "把源代理目标与目标真实收益对齐审计。",
+          "risk": "真实视角库和几何真值成本。",
+          "relation_to_source": "检验原文EIG用于amodal时的目标错配。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "支持集外细杆会不会触发错误早停",
+          "kind": "反事实/失败诊断",
+          "steps": "保持可见图相同，加入所有候选漏掉的横杆；测风险、Fisher饱和与后来观测/近失。",
+          "hypothesis": "低参数不确定性不等于未知空间安全。",
+          "minimum_experiment": "同K/预算，对比源早停、固定反证视角、unknown-space探测。",
+          "positive": "源早停漏杆而反证视角发现，定位支持集盲区。",
+          "negative": "均能发现，检查源是否已有该杆splat证据。",
+          "null": "全部可达视角都看不到横杆。",
+          "contribution_and_risk": "把模型确信与观测充分分开。",
+          "risk": "透明细杆深度失败会混入传感限制。",
+          "relation_to_source": "对源模型与风险假设的强反例。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "从任务局部NBV到三维amodal候选验证",
+          "kind": "amodal/三维连接",
+          "steps": "以候选隐藏深度差代替全场纹理信息，风险过滤真实可达view，执行后重加权K候选。",
+          "hypothesis": "有限预算下应优先获得可推翻错误隐藏结构的观测。",
+          "minimum_experiment": "source-Fisher、目标改造、去mask、随机四组同路径/帧数/K成本。",
+          "positive": "真实候选保留和hidden topology改善且visible与风险不损。",
+          "negative": "只减少候选数却淘汰真值或scan不改善。",
+          "null": "真值未入候选或差异不可达。",
+          "contribution_and_risk": "形成可审计的主动补全闭环。",
+          "risk": "候选渲染与机器人运动成本。",
+          "relation_to_source": "目标改造而非原文已验证完整形状恢复。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ]
+    }
+  ]
+}

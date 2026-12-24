@@ -1,13 +1,12 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "essays": [
     {
-      "slug": "coda",
-      "title": "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image",
-      "path": "docs/md/longform/2026-12/coda.md",
-      "reader": "docs/md/longform/2026-12/coda-reader/paper.md",
-      "html": "docs/html/longform/2026-12/coda-reader.html",
-      "status": "source-grounded; transfer hypotheses unrun"
+      "slug": "agt",
+      "title": "AGT: Amodal 4D Reconstruction from Obstructed Driving Videos",
+      "path": "docs/md/longform/2026-12/agt.md",
+      "reader": "docs/md/longform/2026-12/agt-reader/paper.md",
+      "html": "docs/html/longform/2026-12/agt-reader.html"
     }
   ]
 }

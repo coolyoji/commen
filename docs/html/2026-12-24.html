@@ -1,0 +1,513 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-24 CV文献更新</title><style>*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:24px;color:#252b29;background:#fff;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:#146a70}h1{font-size:28px;line-height:1.4}h2{font-size:23px;margin-top:2.1em;border-top:1px solid #d6dfdb;padding-top:18px}h3{font-size:19px}table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}th,td{border:1px solid #bcc8c2;padding:8px 10px;min-width:120px;vertical-align:top}th{background:#edf4ef}li{margin:12px 0}code{overflow-wrap:anywhere}.math,.inline-math{max-width:100%;overflow-x:auto;overflow-y:hidden}.inline-math{display:inline-block;vertical-align:middle}@media(max-width:520px){body{padding:15px;font-size:16px}h1{font-size:24px}h2{font-size:21px}}</style><script>MathJax={tex:{inlineMath:[["$","$"], ["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><p><a href="../index.html">文献归档</a> · <a href="../md/longform/2026-12/agt-reader/paper.md">图文双语精读</a> · <a href="../md/2026-12-24.md">Markdown</a></p><h1>2026-12-24｜1 篇精读 + 5 篇跨领域泛读</h1>
+<p>本批精读 AGT（首发 2026-12-07），PDF全文26页。它与任务最直接的连接是遮挡视频中的<strong>可见三维重建和跨帧证据传播</strong>；对完整三维 amodal 的连接仅限把“已测量”和“生成先验”分开，不能把补出的隐藏面说成该实例真实恢复。图文双语读本为中文教学伴读 + 英文独立释义，不冒充全文翻译。</p>
+<ul>
+<li><a href="../md/longform/2026-12/agt.md">精读长文</a></li>
+<li><a href="../md/longform/2026-12/agt-reader/paper.md">图文双语精读（中文先行，可切中文、放大图表）</a></li>
+<li><a href="longform/2026-12/agt-reader.html">交互网页</a></li>
+<li><a href="../md/longform/2026-12/agt-reader/source_map.json">来源映射</a></li>
+</ul>
+<p><strong>Zotero：</strong> 顶层条目已核，归档于 <code>每日精读论文/2026/12</code>；PDF子附件、storage文件与下载件SHA-256一致。迁移实验未运行，未启动GPU。</p>
+<h2>精读结论</h2>
+<p>AGT不是把所有遮挡区域都直接交给生成模型。它先用mask-aware attention和clean-input teacher恢复深度/相机，再把被遮挡的场景点投影到其他输入帧，通过mask与深度一致性判断是否曾被看见。至少一帧有真实对应的点进入 observed set <span class="inline-math">$S$</span>，外观监督只在<span class="inline-math">$S$</span>上做；所有帧都没看见的<span class="inline-math">$U$</span>才经FLUX生成，并作为颜色/opacity写回Gaussian。可迁移的是这套证据资格审计，不是把生成背面当测量。</p>
+<h2>五篇泛读</h2>
+<p>五篇为DDfire逆问题协方差匹配、MISPR缺失机制识别、MIRROR交互等变、SCGL连接图局部坐标传输、Risk-NBV任务主动感知，共五类。不是五个三维生成模型。2025+首发已核验；仅MIRROR为2026，其余四篇为2025。经典工作只作背景。</p>
+<h1>Solving Inverse Problems using Diffusion with Iterative Colored Renoising</h1>
+<p>首发：2025-01-29；阅读版本：arXiv v4；正式发表日期：未独立核验。</p>
+<p>原文事实、我们的解释和未运行迁移假设分开；以下目标实验均未运行。</p>
+<h2>1. 问题和实际重要性</h2>
+<p>遮挡补全常把传感器拟合与生成先验简单串联；本方法研究测量拟合后误差协方差与预训练去噪器先验不匹配的问题，因而可作为‘证据层与先验层如何交替’的候选机制。它不是 amodal 形状恢复方法，迁移只能从观测模型和不确定性校准切入。</p>
+<p>第一层根因是一次 denoiser evaluation 不能充分近似 measurement-conditional denoiser，尤其在反向扩散早期。第二层根因是测量拟合产生各向异性/colored 估计误差，而预训练 denoiser 假定 white Gaussian 噪声；错误协方差会让先验把测量残差当成自然噪声或反之。</p>
+<h2>2. 相关工作为何不够</h2>
+<p>论文比较 DDIM 内的 measurement fitting、renoising、DDRM、DAPS、DiffPIR 等逆问题方法；本记录只把其协方差匹配机制与遮挡观测分离联系，不把不同退化、不同采样预算下的排名解释为普遍最优。</p>
+<h2>3. 反向重建作者思考路径</h2>
+<p>先观察反扩散早期条件denoiser近似差，再允许每个diffusion step多次估计；measurement fit引入colored error，因此按互补协方差renoise，使预训练denoiser继续面对近似白噪声。不是通过重新训练增加隐藏信息。</p>
+<h2>4. 核心直觉</h2>
+<p>测量拟合使不同方向误差大小不同，直接交给只见过白噪声的denoiser会失配。FIRE在拟合与去噪之间补回经过设计的噪声，让统计接口相容；这改善算法更新，不区分完全同观测的两种真实背面。</p>
+<h2>5. 真实源输入走完整pipeline</h2>
+<p>固定观测y和A，当前diffusion状态经denoiser得到先验估计；在高斯近似下拟合测量并估计残差协方差；注入互补colored noise后反复去噪，再进入下一DDIM步。这里NFE是去噪器调用预算，不等于wall time或新的传感帧。</p>
+<h2>6. 公式、变量和优化行为</h2>
+<p>Eq.(11)为推理时的measurement fitting，不是新增训练损失。Eq.(14)/(15)用估计误差协方差构造renoising；补偿必须使协方差可行，估计误差白高斯/独立近似关系到结论。A在inpainting是选择像素的算子，3D可见性切换时不能直接视为全局固定线性矩阵。</p>
+<h2>7. 问题→对照→答案：实验读法</h2>
+<p>作者在 256x256 FFHQ/ImageNet 上测试 128x128 box inpainting、Gaussian/motion blur、4x super-resolution 和 Fourier phase retrieval。Table 1 的 100-image noisy FFHQ inpainting ablation（1000 evaluations）报告 DDfire PSNR 24.31、LPIPS 0.1127、34.37s；无 renoising 为 18.48/0.2349/34.37s；white renoising 为 23.64/0.1553/34.37s；无 adaptive nu 为 23.02/0.1755。Table 2 的 FFHQ box test 为 24.75/0.1101/FID 25.26，对照 DAPS 为 23.61/0.1415/FID 31.51。并非所有任务/指标最好：ImageNet Gaussian deblur 中 DAPS PSNR 23.91 高于 DDfire 23.71，super-resolution 中 DDRM 24.49 高于 DDfire 23.58。作者还指出对 inpainting 等非全局退化，超参数敏感。</p>
+<h2>8. 论文真正留下什么</h2>
+<p>源证据支持若干已知成像退化下的统计接口匹配与质量/预算改善，不支持从未观测实例表面唯一恢复。</p>
+<p>证据边界：Eq.10 的方差估计依赖 denoiser-output error 与 measurement noise 独立且近似白高斯；收敛论证也依赖该假设。GLM/expectation propagation 扩展不能证明任意 nonlinear renderer、z-buffer 或拓扑切换都可用。LPIPS/视觉逼真不等于后验校准、实例身份或隐藏几何真实。代码链接可核到 DDfire 项目，但本分片未运行。</p>
+<h2>9. 最脆弱前提与最危险错配</h2>
+<p>必要条件：测量噪声和算子可校准；局部线性化在测试范围内有效；measured/prior/unknown 来源分层；候选支持集覆盖真实形状；重复去噪、线性求解和协方差估计成本可接受。</p>
+<p>源问题多为已知线性或近线性成像退化，目标 3D amodal 包含 visibility switch、遮挡关系、身份对应和多拓扑；colored noise 的统计匹配不能替代这些结构证据。把生成的背面当作已测深度会导致先验自证。</p>
+<h2>10. 一周内最小复现</h2>
+<p>先复现小图box inpainting的no/white/colored对照，再固定visibility做2D隐藏外观试验，最后才检查局部线性SDF；全部记录NFE/求解器/延迟，不启动GPU。</p>
+<h2>11. 最强反例</h2>
+<p>两把椅子前表面和深度完全相同，只有一把背面有横撑。它们共享相同可见 measurement fit 与低协方差误差；DDfire 可能在视觉上生成合理背面，但 colored renoising 没有信息区分真实拓扑，正确输出应保留多解或等待新视角。</p>
+<h2>12. 非增量后续方向</h2>
+<p>【未运行假设；未确认新颖性】把measured/free-space/prior/unknown分别建模，拒绝把生成候选当观测更新协方差；在支持漏真时输出多解而不是更确信。</p>
+<h2>为什么能联系非模态补全：具体目标改造</h2>
+<p>源x对应隐藏外观或局部shape参数候选，y对应真实RGB-D，A对应经验证固定可见性测量算子，colored covariance对应拟合后估计误差；新候选的渲染不是新的y。</p>
+<p>因果链：当前 noisy estimate + y,A -&gt; 高斯先验下 data-fit estimate -&gt; 由测量残差估计 denoiser-output variance/covariance -&gt; 注入互补 colored Gaussian noise，使下一次 denoiser 输入更接近其训练先验 -&gt; 迭代降低重建误差。测量算子、噪声模型或协方差可行性错配时，注入噪声可能强化错误证据；对未知区域而言，renoising 只改变采样路径，不增加真实观测。</p>
+<p>目标输入为被遮挡椅子的 RGB-D、相机内外参、可见表面及有效 free-space rays。先把 measured pixels/depth 与 prior-generated hidden candidate 分开，在 2D hidden appearance 上用固定 visibility operator 做保守测试：测量拟合更新已观测像素，FIRE 式 colored renoising 只作用于与 denoiser 输入协方差匹配的采样状态。3D 初试限于固定、经验证的局部线性测量算子（例如小范围 SDF 参数）；z-buffer 切换、可见性开关和拓扑变化不能由单个全局 A 直接表示。新视角的真实深度只用于淘汰候选，不回写为测量。</p>
+<h2>三方向适用性</h2>
+<ul>
+<li>2d_amodal：有条件。可在固定像素 visibility operator 下研究隐藏外观的观测拟合与先验分离，但不能把生成纹理当真实背面证据。</li>
+<li>visible_3d：有限适用。适合已标定、局部线性、可见表面测量的逆问题；复杂 z-buffer/拓扑切换需另建模型。</li>
+<li>3d_amodal：仅作候选拟合/不确定性机制，不能直接证明从未观测部分被恢复；必须有候选覆盖、独立扫描或可区分新视角。</li>
+</ul>
+<h2>同预算最小判别实验</h2>
+<p>【未运行】固定同一 denoiser、数据、遮挡渲染、候选数、随机种子和 1000 次 evaluation，比较 source-style solver、visibility-aware local-linear adaptation、white renoising、no renoising 和 no adaptive-nu。按 measured/hidden 区域分别报告 residual、hidden scan error、候选覆盖率/多样性、visible degradation 与总延迟；另在 depth/extrinsic 扰动下重复。阳性：协方差错配与 hidden error 同时下降且 visible 不损；阴性：白化改善但几何不变或只更好看；无信号：真实拓扑不在候选或所有可达视角不可见。</p>
+<h2>推荐强度</h2>
+<p>有条件试验：优先固定像素测量或已验证局部线性参数，不直接套到任意3D visibility/topology。</p>
+<h2>术语：直觉、根因、作用、删掉与失败</h2>
+<p><strong>colored renoising</strong>：测量拟合把误差染成有方向后，补回互补噪声；根因：去噪器训练/推理噪声分布失配；作用：推理采样接口；删掉：去噪器接收colored error；最易失败：误差模型或协方差估计错</p>
+<p><strong>NFE</strong>：神经去噪器调用次数；根因：方法比较必须记计算账；作用：评估预算；删掉：多算可能被误写为机制收益；最易失败：同NFE但线性求解成本不同</p>
+<h2>三个深层ideas（均未运行）</h2>
+<h3>实际残差协方差是否解释 hidden error 的变化</h3>
+<p>类型：检验隐含前提</p>
+<p>步骤：在可见/隐藏区域记录 measurement-fit residual covariance；等 evaluation budget 比较 colored、white 和 no-renoise，并分层估计去噪器输出误差。</p>
+<p>假设：只有当实际 colored covariance 与隐藏误差变化同向时，协方差匹配才是机制而非采样偶然。</p>
+<p>最小实验：固定数据、denoiser、seed、线性求解器和 1000 evaluations；报告协方差距离、visible residual、hidden scan error 和 latency。</p>
+<p>阳性：colored covariance mismatch 与 hidden error 同时下降，且去掉 colored 分支退化。</p>
+<p>阴性：白化改善但隐藏几何不变，说明统计匹配不是形状证据。</p>
+<p>无信号：协方差估计噪声大或隐藏区域没有独立 GT，实验不可判别。</p>
+<p>贡献：把源方法的白噪声前提转成可测审计；风险是样本估计与渲染误差混杂。</p>
+<p>风险：协方差估计本身可能受到错误 visibility mask 影响。</p>
+<p>与原文关系：直接检验 FIRE 的 covariance-matching 假设，不宣称原论文已覆盖 3D amodal。</p>
+<h3>更强 measurement fit 是否会在错误标定下伤害隐藏结构</h3>
+<p>类型：反事实/失败诊断</p>
+<p>步骤：固定 shape prior，仅逐级扰动 depth noise 与 extrinsics；记录 visible residual 是否下降而 hidden scan error 是否上升。</p>
+<p>假设：likelihood misspecification 可能让模型更自信地拟合错误传感器，从而损害未知区。</p>
+<p>最小实验：同一场景、同一预算、0/小/中等标定扰动，比较 full fit、弱 fit、white/no-renoise；报告 residual、hidden error、候选熵和停止判定。</p>
+<p>阳性：visible residual 降而 hidden error 随扰动增大，定位传感器模型错配。</p>
+<p>阴性：在校准范围内两者都稳健，说明该误差不是首要瓶颈。</p>
+<p>无信号：扰动太小或太大导致所有方法失效，不能归因。</p>
+<p>贡献：揭示‘拟合更多=更真实’的反事实边界；风险是标定误差同时改变候选对应。</p>
+<p>风险：需要独立的传感器噪声模型和扫描真值。</p>
+<p>与原文关系：将其 measurement fitting 机制置于 amodal 传感器审计中。</p>
+<h3>局部线性化多候选拟合能否服务三维 amodal 验证</h3>
+<p>类型：amodal/三维连接</p>
+<p>步骤：保留 K 个 SDF/occupancy 候选；对每个候选使用局部线性 measurement operator 和 FIRE 更新；新视角真实深度只重加权/淘汰候选。</p>
+<p>假设：在可区分、可线性化的隐藏结构上，协方差匹配可改善候选排序，但不能修复支持集漏掉的拓扑。</p>
+<p>最小实验：匹配 denoiser、candidate count、evaluation count、linear-solver budget、scene split 和 seeds；对比 source solver、visibility-aware adaptation、white/no-renoise。</p>
+<p>阳性：hidden scan error 和 true-candidate retention 改善，visible residual 不升。</p>
+<p>阴性：只提升渲染/LPIPS，不提升扫描或拓扑。</p>
+<p>无信号：真实结构不在候选或新视角无法看到差异。</p>
+<p>贡献：把源机制用于可审计候选验证，而非凭空恢复；风险是局部线性化和候选渲染成本。</p>
+<p>风险：z-buffer 和拓扑变化可能使线性算子失效。</p>
+<p>与原文关系：是目标改造研究假设，非 DDfire 原文结论。</p>
+<h2>深层诊断卡</h2>
+<ul>
+<li>表面症状：更好看但隐藏几何错</li>
+<li>第一层根因：measurement fit误差与denoiser白噪声先验失配</li>
+<li>第二层根因：未知区多解和非线性可见性不靠协方差解决</li>
+<li>方法作用点：推理拟合/renoising交替</li>
+<li>隐含前提：正确A、近似白高斯误差、可行补偿</li>
+<li>失败触发器：错标定、z-buffer切换、候选漏真</li>
+<li>迁移必要条件：来源标签、局部线性验证、独立scan</li>
+<li>反证实验：同正面不同背部拓扑的椅子</li>
+<li>证据边界：成像逆问题结果，amodal未运行</li>
+</ul>
+<h2>去重来源</h2>
+<ul>
+<li>https://arxiv.org/abs/2501.17468</li>
+<li>https://arxiv.org/html/2501.17468v4</li>
+<li>https://github.com/matt-bendel/DDfire</li>
+</ul>
+<hr/>
+<h1>Recursive Equations For Imputation Of Missing Not At Random Data With Sparse Pattern Support</h1>
+<p>首发：2025-07-21；阅读版本：arXiv v1；正式发表日期：未独立核验。</p>
+<p>原文事实、我们的解释和未运行迁移假设分开；以下目标实验均未运行。</p>
+<h2>1. 问题和实际重要性</h2>
+<p>真实遮挡是结构相关缺失，不应默认 MAR 或均匀随机 mask。MISPR 的可迁移价值在于先检查缺失机制和支持 pattern，再决定哪些观测模式可以借信息；它不是几何生成器，必须停在部件属性分布或候选先验层。</p>
+<p>第一层根因是 MAR 插补会从不合适的 missingness pattern 借信息。第二层根因是缺失可能由隐藏值驱动，而且 2^K patterns 中很多没有数据支持；完整分布只能在图结构、positivity、no-self-censoring 等识别假设下恢复。</p>
+<h2>2. 相关工作为何不够</h2>
+<p>论文区分 MAR/MNAR、pattern-mixture factorization、PM-ID、PM-ID+ 与 Gibbs imputation。Introduction 对 acronym 展开有不一致；canonical 名称按 abstract/Algorithm 3 记录为 Multivariate Imputation via Supported Pattern Recursion，不把引言另一写法当唯一标准。</p>
+<h2>3. 反向重建作者思考路径</h2>
+<p>先指出MAR和强参数外推会掩盖无支持pattern，再用图模型给出完整分布的构造识别；由pattern-mixture递归把可借用条件分布明确化，以PM-ID+处理部分positivity violation，再用Gibbs落实多重插补。</p>
+<h2>4. 核心直觉</h2>
+<p>先问“这些缺失值在当前观测和假设下能不能确定分布”，再问怎样采样填补。没有出现过的观测组合不能靠平滑假装有证据；图上的条件独立允许特定借用，但隐藏值影响自身可见性时这种借用可能不成立。</p>
+<h2>5. 真实源输入走完整pipeline</h2>
+<p>完整变量X^(1)、可见指示R与always observed O定义观测模型；pattern-mixture分解后检查支持与条件独立，PM-ID/PM-ID+识别所需条件，MISPR做Gibbs多次插补。源输出是缺失属性分布，不是像素mask或mesh。</p>
+<h2>6. 公式、变量和优化行为</h2>
+<p>pattern-mixture把full law按R的模式拆开；递归等式的根基是给定图中可识别的条件独立与支持条件，不是几何平滑loss。Gibbs只是按已识别条件分布抽样，不能修复错误图；删支持检查仍可能输出数值，却会把外推假设伪装成数据。</p>
+<h2>7. 问题→对照→答案：实验读法</h2>
+<p>Section 6 使用 2–5 变量 100,000 samples、20 变量 500,000 samples 的 synthetic graphical missing-data processes；MICE 使用 m=7/maxit=100/seed123，MISPR 500 Gibbs burn-in，七次 imputations 聚合，评价是目标分布 L2/L-infinity 而非像素/mesh。Table 4 case 7b：MICE .2580/.1913/3h16m，MISPR PM-ID+ .0039/.0030/50m。7b+ 近似 MAR：MICE .0028/.0023/9h17m，MISPR .0026/.0021/11s。20-variable 有 476 supported patterns out of 2^20，MICE 因超时没有 head-to-head；MISPR 该组仍 28h38m。Python vs R 和 sampling settings 不同，不能把运行时间差归因于算法本身。</p>
+<h2>8. 论文真正留下什么</h2>
+<p>源证据是图模型假设下synthetic MNAR插补分布更准确；不等于现实遮挡可识别，更不等于连续隐藏表面已恢复。</p>
+<p>证据边界：PM-ID+ sound under its assumptions but not claimed complete；fail 不是不可识别的证明。no-self-censoring/Markov blanket 不会自动适用于遮挡，因为隐藏形状可直接决定自身 visibility。graph misspecification 会使额外借用失效；complete-case pattern support 是主算法前提，附录无 complete-case 仅给特殊独立性例子。</p>
+<h2>9. 最脆弱前提与最危险错配</h2>
+<p>必要条件：部件/属性离散化不丢失关键拓扑；missingness graph 可审查；目标 pattern 有支持或有明确识别假设；no-self-censoring/positivity 等条件成立；有独立 CAD/scan 评估和后续几何约束。</p>
+<p>源变量是统计表中的缺失属性；目标是像素、深度、部件图和连续几何。遮挡者、相机和目标形状共同决定 R，往往违反源 no-self-censoring；把部件级分布插值结果直接当完整 mesh 会把统计识别误写成几何真实。</p>
+<h2>10. 一周内最小复现</h2>
+<p>先小变量图复现PM-ID+/MICE，再做4部件CAD属性表与三种同缺失率遮挡；固定decoder，分别查属性校准、拓扑与扫描误差，不启动GPU。</p>
+<h2>11. 最强反例</h2>
+<p>一个突出的把手因朝向改变自身可见性。观察到无把手可能意味着无把手，也可能意味着把手朝后被挡；隐藏值影响 R，PM-ID+ 的无自我删失条件被破坏，支持数据不能唯一确定真实规律。正确系统应输出多候选并请求新视角。</p>
+<h2>12. 非增量后续方向</h2>
+<p>【未运行假设；未确认新颖性】当识别失败时以真实主动视角改变观测pattern，而不是增加插补自信；把“缺失能否被识别”转成视角选择目标。</p>
+<h2>为什么能联系非模态补全：具体目标改造</h2>
+<p>源X_j^(1)对应部件属性/离散拓扑，R_j对应属性是否被传感器真实观测，O对应相机与遮挡者信息；完整law对应候选部件分布，geometry decoder与真实scan不在原算法中。</p>
+<p>因果链：complete variables X^(1)+always observed O+missing indicators R -&gt; pattern-mixture factorization -&gt; identification test and pattern DAG -&gt; only supported/identified conditional factors are borrowed -&gt; Gibbs draws a distribution over missing attributes -&gt; uncertainty is retained until a later observation. If hidden attribute changes its own visibility, borrowing becomes self-censoring and confident imputation can be wrong. This chain does not directly decode pixels or meshes.</p>
+<p>输入为被遮挡椅子的部件级离散表：节点=座面、椅腿、横撑、把手；特征=可见部件属性、相机/遮挡信息、visibility indicator R；标签=独立 CAD/scan 的完整部件属性。先建立 missingness graph 并检查 support，再用 PM-ID+ 输出 hidden part-attribute distribution，最后送入固定 geometry decoder 生成候选 SDF/mesh。真实可见深度只约束 measured 部件；生成的 hidden 部件仍是 prior。若把手的隐藏属性直接决定它是否可见，就应 abstain 或增加独立视角，而不是强制 impute。</p>
+<h2>三方向适用性</h2>
+<ul>
+<li>2d_amodal：条件适用。可为部件边界/完整 mask 候选提供结构相关缺失分布，但不直接恢复隐藏纹理或像素。</li>
+<li>visible_3d：有限适用。可作为部件关系先验，不能替代相机标定、深度和几何重建。</li>
+<li>3d_amodal：仅作部件候选分布与可识别性审计；需要独立几何 decoder、CAD/scan 监督和多解输出。</li>
+</ul>
+<h2>同预算最小判别实验</h2>
+<p>【未运行】固定部件图、节点粒度、训练样本、随机种子和 geometry decoder；比较 MAR/MICE baseline、直接 PM-ID+、camera/occluder-aware graph adaptation、unrestricted borrowing 和删除 supported-pattern 分支。用随机、成簇图相关、geometry-dependent MNAR 三类遮挡保持相同总缺失率；报告部件属性 calibration、hidden topology/scan error、visible residual、候选覆盖率和成本。阳性：仅在满足识别条件的 MNAR 组改善；阴性：只让属性更平滑而扫描不改善；无信号：support 过稀或真实拓扑不在离散表示。</p>
+<h2>推荐强度</h2>
+<p>高优先缺失机制审计、有条件部件级试验；不能直接把统计表算法塞进连续像素/网格。</p>
+<h2>术语：直觉、根因、作用、删掉与失败</h2>
+<p><strong>MNAR</strong>：是否看见可能取决于没看见的值本身；根因：随机mask不能代表真实遮挡选择；作用：观测/缺失模型；删掉：错误借用造成偏差；最易失败：图把真实self-censoring删掉</p>
+<p><strong>pattern support</strong>：某种可见/缺失组合在数据里确实出现；根因：2^K组合迅速稀疏；作用：识别与借用条件；删掉：无数据的模式被外推为已知；最易失败：稀疏模式或不可靠离散化</p>
+<p><strong>identification</strong>：在所列假设下，观测规律能否唯一确定目标分布；根因：多种完整世界可给同样观测；作用：算法之前的可解性边界；删掉：可采样被误当真实可恢复；最易失败：假设不可检验或图错误</p>
+<h2>三个深层ideas（均未运行）</h2>
+<h3>同缺失率下，随机遮挡与几何相关遮挡是否产生不同错误</h3>
+<p>类型：检验隐含前提</p>
+<p>步骤：保持总缺失率不变，分别生成随机、邻接部件成簇、由几何/视角决定的三类 R；比较 MAR baseline、oracle graph 和 misspecified graph。</p>
+<p>假设：缺失率本身不足以描述遮挡难度；只有显式建模结构相关 missingness 才可能改善支持 pattern 下的属性分布。</p>
+<p>最小实验：同一 CAD 图、节点数、样本量、参数、估计器和预算，按部件属性 calibration、topology 和 hidden scan error 分层。</p>
+<p>阳性：PM-ID+ 只在有效 graph/MNAR 组改善，且可见面不退。</p>
+<p>阴性：所有组相同，说明 graph 条件没有提供额外信息或粒度不当。</p>
+<p>无信号：部件属性/支持 pattern 太稀，实验无法区分识别失败与表示失败。</p>
+<p>贡献：把结构缺失从总体缺失率中分离；风险是合成遮挡过于规则。</p>
+<p>风险：oracle graph 可能比真实部署获得更多先验。</p>
+<p>与原文关系：检验论文关于 pattern support 与 MNAR identification 的核心前提。</p>
+<h3>隐藏部件改变自身可见性时，支持模式借用是否自信出错</h3>
+<p>类型：反事实/失败诊断</p>
+<p>步骤：固定 observed attributes，逐级改变 hidden handle/brace 对 visibility 的因果作用；比较正确 graph、错误 graph、unrestricted borrowing 的置信度和后来新视角揭示错误率。</p>
+<p>假设：self-censoring 会让 unsupported borrowing 产生高置信错误；PM-ID+ fail 只能说明当前假设/支持不足，不能证明问题不可识别。</p>
+<p>最小实验：同一对象和观测，控制隐藏值对 R 的效应强度，匹配 candidate count、采样和推理预算；报告 calibration、错误早停和后续反证率。</p>
+<p>阳性：hidden-to-R 效应增强时，错误 graph 的置信度上升而新视角推翻率升高。</p>
+<p>阴性：在受控 self-censoring 下仍稳健，需检查是否有额外观测泄漏。</p>
+<p>无信号：没有可区分的后续观测或 support 图未改变。</p>
+<p>贡献：把识别假设变成可反驳的可见性干预；风险是隐藏值干预可能改变对象姿态/遮挡。</p>
+<p>风险：难以在真实数据中独立操纵 visibility mechanism。</p>
+<p>与原文关系：对应论文对 no-self-censoring 和 graph misspecification 的限制。</p>
+<h3>supported pattern recursion 作为三维 amodal 候选入口</h3>
+<p>类型：amodal/三维连接</p>
+<p>步骤：先从部件级 MISPR 分布生成 K 个属性/拓扑候选，再送固定 SDF/mesh decoder；新视角只更新 measured evidence 并淘汰候选。</p>
+<p>假设：可识别的 pattern recursion 能减少部件关系错误，但不能补回不在离散图或候选支持集中的真实拓扑。</p>
+<p>最小实验：固定对象类别、CAD/scan 划分、节点粒度、K、decoder 参数和推理预算；比较 source direct、camera-aware adaptation、unrestricted borrowing 和删除 supported-pattern 分支。</p>
+<p>阳性：候选属性 calibration、hidden topology/scan error 同时改善且 visible residual 不升。</p>
+<p>阴性：只提升结构连贯/先验自然度，扫描误差无变化。</p>
+<p>无信号：真实部件不在图表示或所有视角都不可识别。</p>
+<p>贡献：将统计缺失识别转为可审计的候选前端；风险是图标注和 support coverage 成本高。</p>
+<p>风险：离散部件图可能遗漏连续曲面和形变。</p>
+<p>与原文关系：目标改造研究假设，不是 MISPR 已完成 2D/3D amodal。</p>
+<h2>深层诊断卡</h2>
+<ul>
+<li>表面症状：补出的部件连贯但后来视角推翻</li>
+<li>第一层根因：把结构相关遮挡当MAR</li>
+<li>第二层根因：隐藏几何可决定自身可见性，完整law不可由当前假设识别</li>
+<li>方法作用点：pattern支持与图识别/Gibbs</li>
+<li>隐含前提：no-self-censoring、有效支持与正确图</li>
+<li>失败触发器：自我删失、稀疏pattern、粗离散化</li>
+<li>迁移必要条件：部件图、CAD/scan、来源标签、多候选</li>
+<li>反证实验：固定可见属性改变隐藏把手对visibility的作用</li>
+<li>证据边界：synthetic missing-data证据，不是连续amodal几何证据</li>
+</ul>
+<h2>去重来源</h2>
+<ul>
+<li>https://arxiv.org/abs/2507.16107</li>
+<li>https://arxiv.org/html/2507.16107v1</li>
+</ul>
+<hr/>
+<h1>MIRROR: Reflecting Hidden Symmetries from Offline Robot Interaction Data</h1>
+<p>首发：2026-10-12；阅读版本：arXiv v1；正式发表日期：未独立核验。</p>
+<p>原文事实、我们的解释和未运行迁移假设分开；以下目标实验均未运行。</p>
+<h2>1. 问题和实际重要性</h2>
+<p>目标缺口不是再生成一个更像椅子的背面，而是同一物体随姿态和视角变化时，完整形状候选、可见性和相机动作能否一起变换且互不矛盾。MIRROR研究像素观测与动作的耦合变换，提示不能把图像旋转等同于三维场景旋转；这一结构对应值得有条件试验。</p>
+<p>直接原因：给像素图像做增广却不相应改变动作、下一观测和奖励，会生成物理不一致的训练样本。更深根因：透视投影与遮挡使物理群作用在图像中变为依赖视点的非线性作用；离线数据分布匹配又允许平凡恒等或非物理的同分布变换。</p>
+<h2>2. 相关工作为何不够</h2>
+<p>原文§2和§5把手工等变表示与数据驱动对称发现分开；将SymGAN/LaLiGAN改到同一tuple框架和架构中比较，后者的适配版本只加identity约束。此次还与今日SCGL的cycle consistency区分：MIRROR约束群操作组合，SCGL约束节点局部坐标的边传输；二者均不能自行识别遮挡后实例身份。未作穷尽新颖性检索。</p>
+<h2>3. 反向重建作者思考路径</h2>
+<p>从“场景转了，命令也必须转”出发，把单张观测的分布对齐改为(o,a,o_next,r)联合tuple对齐；再发现GAN无法排除不满足群公理的编码解，添加identity/composition/inverse项；最后仍存在所有g都不变的平凡解，增加nontriviality项。每一步补的是上一层目标未排除的解，而不是增加新测量。</p>
+<h2>4. 核心直觉</h2>
+<p>先固定要寻找的群，再学习这个群在当前观测与动作坐标里如何表现。同一个群元素必须同时改变当前图、动作和下一图；变化后仍应像真实交互，并且“变两次”应等于“按组合变一次”。这种一致性约束压缩可能变换集合，但不保证找到唯一真实物理变换，更不测量隐藏表面。</p>
+<h2>5. 真实源输入走完整pipeline</h2>
+<p>源输入为离线一步交互tuple。先用perceptual autoencoder得到z和z_next，再用encode–linear group action–decode学习latent observation/action maps。相同g变换(z,a,z_next)，r保持不变；判别器比较原tuple与变换tuple，群约束和非平凡性项共同训练。学得映射用于frame-averaged behavior cloning，需把各frame下动作变回同一坐标后平均。</p>
+<h2>6. 公式、变量和优化行为</h2>
+<p>原文Eq.(1)是判别器对原tuple与变换tuple期望评分之差，由模块min/判别器max形成训练对抗目标；Eq.(2)三项分别度量恒等、复合、逆变换的平方误差；Eq.(3)加权组合它们和nontriviality。这里g是指定群元素而不是估计到的相机真值，latent角度也不必等于图像几何旋转角。删composition后，即使变换能撤销也未必满足两个变换的组合规则；删adversarial则可能群一致但脱离真实交互；仅剩identity允许什么都不变。目标迁移若没有动作/连续交互，不能凭空借用tuple损失。</p>
+<h2>7. 问题→对照→答案：实验读法</h2>
+<p>【原文§5；作者报告，非本地复现】四个Robosuite任务，各100,000训练和10,000评估tuples，3个训练seed；对称质量图汇总12个task-seed结果。适配基线共享tuple框架与架构，MIRROR平均compatibility error比LaLiGAN低61%；BC均值由80.48%到85.12%。这验证特定任务的变换质量与策略用途，不验证隐藏几何；实机另以heightmap/segmentation预处理训练部署，不能称为原RGB端到端零样本三维补全。</p>
+<h2>8. 论文真正留下什么</h2>
+<p>真正留下的是：已知对称群、特定离线数据和表示下，联合交互分布及显式组合约束可改善学习到的观测—动作作用。证据没有把“较小群公理误差”升级为真实物理可识别性，也没有证明某个补全候选的背面真实。</p>
+<p>证据边界：固定群与任务需相容；离线数据的行为策略/覆盖范围可能塑造被学到的对称性。对称质量不是形状真实性；POMDP单步tuple不能消除所有隐藏状态别名。物体不对称、固定背景、光照、关节或接触改变都可能破坏假定群作用。实机的传感表示变化和样本规模限制推广。</p>
+<h2>9. 最脆弱前提与最危险错配</h2>
+<p>必要条件：有可信对象身份和相机/物体运动；指定群确为当前任务的有效变换；对象坐标和相机坐标可分离；visible mask随投影重算而非简单旋转；离线数据覆盖相关动作/姿态且无真值泄漏。</p>
+<p>MIRROR学习任务对称性，不是把物体强行镜像；非对称把手/损坏椅腿不随类别先验变成对称。像素水平翻转通常不是固定透视相机下真实三维旋转。分布相同的tuple仍可能对应不同实例或隐藏状态。</p>
+<h2>10. 一周内最小复现</h2>
+<p>先用公开离线tuple子集复现composition消融和恒等塌缩检查；再用小规模合成椅子、固定encoder与decoder，只训练变换层，按真实对称/非对称各20个对象审计，不自动启动GPU。预算在人工启动前以样本数、K和解码次数锁定。</p>
+<h2>11. 最强反例</h2>
+<p>两把椅子正面完全一致，一把只在右后腿有断裂。对称性强制作用会把健全左后腿复制过去；其群误差可能很低而实例隐藏形状错。若背景也旋转，网络甚至可用背景变化满足tuple分布，却没有学到对象几何。</p>
+<h2>12. 非增量后续方向</h2>
+<p>【未运行假设；未确认新颖性】非增量方向：把“群作用存在”当可被新视角反驳的假设，允许对不同部件拒绝对称传播，并把被拒绝区域保留多解；重点是发现何处不应共享，而非继续堆更多等变层。</p>
+<h2>为什么能联系非模态补全：具体目标改造</h2>
+<p>源o对应目标RGB-D/可见mask，a对应相机或物体受控变换，o_next对应真实下一观测；源g对应我们指定的合法刚体姿态变换，z对应带几何和证据来源的latent；r没有天然形状对应物，若没有任务奖励应去掉而非虚构。未知背面是latent候选，不是被g搬运后自动成为观测的像素。</p>
+<p>因果链：部分RGB-D/可见mask及相机动作 -&gt; 带对象身份和来源标签的latent scene tuple -&gt; 真实相机/对象变换的配对监督+visible consistency+群组合约束 -&gt; 同一候选在视角变化下先正确变换再解释下一观测 -&gt; 降低坐标不一致造成的虚假补全差异 -&gt; 错身份、群不成立或可见性被错误搬运时，约束会把真实不对称压成伪对称。</p>
+<p>【未运行假设】输入：桌面挡住椅子后腿的RGB-D，已标定相机及下一帧小幅绕行。插在visible encoder之后、K候选shape decoder之前。先为同一椅子建立(z_t,a_cam,z_t+1)tuple；用已知相机变换监督局部几何与free-space传播，学习观测latent的耦合作用，候选decoder输出K个完整SDF及每点measured/prior/unknown标签。训练以完整CAD的shape loss仅监督训练隐藏面，以真实可见深度/重投影保护观测，以composition/inverse监督变换；未知区域不从另一候选复制为证据。推理先将各frame候选放到共同对象坐标，再用真实下一帧深度淘汰错误候选。新增成本为多frame编码、群元素采样和K次解码/渲染，必须同预算记录。</p>
+<h2>三方向适用性</h2>
+<ul>
+<li>2d_amodal：可对完整mask候选做相机一致性训练；不能用图像旋转等价替代投影/可见性，也不支持真实隐藏纹理主张。</li>
+<li>visible_3d：有条件适用，主要减少跨帧坐标/动作不一致，仍须标定和真实深度。</li>
+<li>3d_amodal：研究假设。约束候选随合法运动一致变化，不增加隐藏面的观测，必须保留非对称、多解与来源标签。</li>
+</ul>
+<h2>同预算最小判别实验</h2>
+<p>【未运行】同一CAD/scan划分、可见输入、K、backbone参数、训练步数和总解码/渲染预算；比较仅做源式tuple对齐、加入camera/visibility-aware目标改造、删除composition、删除动作耦合。设置真正对称、局部非对称、身份打乱三组；分别报visible depth、hidden scan/topology、cross-view identity consistency和候选覆盖。阳性要求在群有效组改善且非对称组不强制错误对称；阴性是只降群误差而隐藏扫描不变；无信号是动作覆盖不足/候选支持漏真形状。</p>
+<h2>推荐强度</h2>
+<p>有条件试验：适合有连续交互、对象身份和合法姿态群的数据；纯单图隐藏外观只作启发，不直接套用。</p>
+<h2>术语：直觉、根因、作用、删掉与失败</h2>
+<p><strong>equivariance</strong>：输入按合法变换改变，输出按对应规则改变，而不是不管视角都输出同一个数组。；根因：坐标/动作不一致；作用：表示与群组合训练约束；删掉：可同分布但变换组合不一致；最易失败：所选群不是任务真对称</p>
+<p><strong>transition-tuple matching</strong>：比较完整的一步经历而不只比较图片；根因：单观测分布无法保证动作后果匹配；作用：训练对抗目标；删掉：可得到像真图但命令方向错误的增广；最易失败：行为策略覆盖太窄或隐藏状态别名</p>
+<p><strong>nontriviality</strong>：防止所有变换都学成不动；根因：恒等映射满足群一致性但无用途；作用：训练正则；删掉：低群误差可能只是塌缩；最易失败：强行变化会偏离真实无效作用区域</p>
+<h2>三个深层ideas（均未运行）</h2>
+<h3>群一致性低是否意味着真实相机变换正确</h3>
+<p>类型：检验隐含前提</p>
+<p>步骤：固定群与网络，比较已知相机变换、相机变换被打乱、仅同分布tuple；对同一输入检查群误差与物理重投影。</p>
+<p>假设：数据分布与群公理可能容许非物理但自洽解。</p>
+<p>最小实验：固定参数、K、steps、seeds和渲染次数，按对称/非对称对象分层。</p>
+<p>阳性：低群误差但重投影错，直接识别不可识别性。</p>
+<p>阴性：群误差和重投影共同变好，支持当前数据中的可用作用。</p>
+<p>无信号：相机范围太窄，错误群也近似不变。</p>
+<p>贡献：可区分代数一致性与几何真实性。</p>
+<p>风险：标定误差混杂。</p>
+<p>与原文关系：检验原文群一致性到物理意义之间的边界。</p>
+<h3>错误身份的记忆能否被群约束放大</h3>
+<p>类型：反事实/失败诊断</p>
+<p>步骤：把相同类别不同椅子的下一帧随机替换；观察tuple匹配是否仍低，并以实例扫描检查。</p>
+<p>假设：群约束不承担数据关联，错对应可自强化。</p>
+<p>最小实验：同对象/错对象tuple各等量，固定其余预算；比较完整模型与去composition。</p>
+<p>阳性：错对应时隐藏误差升而群误差仍低，定位身份瓶颈。</p>
+<p>阴性：模型拒绝错tuple，检查是否靠背景或外观泄漏。</p>
+<p>无信号：两实例外观与几何完全相同，无法判别。</p>
+<p>贡献：给出不能靠一致性修复的错误类型。</p>
+<p>风险：需要精确身份标签。</p>
+<p>与原文关系：是源方法在video amodal中的反事实压力测试。</p>
+<h3>候选shape与相机动作耦合而非镜像背面</h3>
+<p>类型：amodal/三维连接</p>
+<p>步骤：保留K个SDF，合法相机动作使每个候选重投影；训练耦合latent，真实新深度淘汰候选。</p>
+<p>假设：耦合可减少坐标不一致，不应压掉未观测的不对称候选。</p>
+<p>最小实验：同K/decoder/数据/渲染成本比较源tuple、visibility-aware改造、去composition。</p>
+<p>阳性：cross-view和hidden scan共同改善且非对称候选保留。</p>
+<p>阴性：仅可见渲染变好而隐藏扫描不变。</p>
+<p>无信号：真形状不在K候选或新视角无法显露差异。</p>
+<p>贡献：把对称学习用于候选变换审计而非生成真实性。</p>
+<p>风险：成本K倍解码及动作覆盖要求。</p>
+<p>与原文关系：目标改造，非原文已证明的三维补全。</p>
+<h2>深层诊断卡</h2>
+<ul>
+<li>表面症状：跨视角候选形状变化或对称补全过头</li>
+<li>第一层根因：观测、动作、下一帧的坐标变换不耦合</li>
+<li>第二层根因：部分可观测下同分布变换不唯一，指定对称群可能不成立</li>
+<li>方法作用点：tuple分布匹配与群公理训练</li>
+<li>隐含前提：合法群、数据覆盖、对象身份稳定</li>
+<li>失败触发器：非对称部件、错身份、背景捷径</li>
+<li>迁移必要条件：真实姿态/可见性监督、证据来源分离、多候选</li>
+<li>反证实验：保持正面相同仅改变隐藏断腿，并检查群误差与隐藏扫描是否背离</li>
+<li>证据边界：原文支持robot policy用途，目标amodal实验未运行</li>
+</ul>
+<h2>去重来源</h2>
+<ul>
+<li>https://arxiv.org/abs/2610.17422</li>
+<li>https://arxiv.org/html/2610.17422v1</li>
+<li>https://pomdp-mirror.github.io/</li>
+</ul>
+<hr/>
+<h1>Learning the structure of Connection Graphs</h1>
+<p>首发：2025-10-13；阅读版本：arXiv v1；正式发表日期：未独立核验。</p>
+<p>原文事实、我们的解释和未运行迁移假设分开；以下目标实验均未运行。</p>
+<h2>1. 问题和实际重要性</h2>
+<p>amodal跨视角融合常把局部特征直接平均，却忽略每个局部坐标的方向不同；错误邻接还会把两根相邻杆件连成一根。SCGL可借鉴的是同时估计“谁相连”和“信息怎样换坐标再相连”，不是其合成高斯图模型已能生成真实隐藏部件。</p>
+<p>第一层：普通图平滑把不同局部坐标中的向量直接比较，误把坐标差异当信号不连续。第二层：边是否存在与边上的几何传输彼此依赖，拓扑正确但传输不一致仍不能拼成全局状态；反过来只追求光滑又会制造错误边。</p>
+<h2>2. 相关工作为何不够</h2>
+<p>原文§1对比普通structured graph learning、Vector Diffusion Maps与sheaf Laplacian学习；前者没有边上的正交传输，后者更一般却未针对CG非欧几何有效约束。今日MIRROR同为一致性，但作用对象是交互变换而非图上的局部坐标传输。此次只核验作者所述合成设置，不做算法优越性的外部复现。</p>
+<h2>3. 反向重建作者思考路径</h2>
+<p>先把每个节点提升为向量空间，边上同时放权重与正交矩阵；为避免任意边变换无法形成全局状态，限制cycle上的组合为identity；由此以节点基分解边变换，再把观测协方差的pseudo-likelihood、稀疏与谱约束写入同一目标，交替优化拓扑、基、特征向量与特征值。</p>
+<h2>4. 核心直觉</h2>
+<p>两块表面上的箭头方向不同，可能只是各自坐标系不同。先把箭头转到可比较的坐标，再判断这两块是否应相连；沿一圈回到起点时，坐标不应无故多转一次。该约束排除部分不一致拼接，但不能保证连到的是同一真实实例。</p>
+<h2>5. 真实源输入走完整pipeline</h2>
+<p>输入M次图信号，每次将V个节点的n维局部向量拼接；计算经验协方差S；建立连接Laplacian，使非对角块为负边权乘正交传输；用节点基分解及一致性限制可行空间，交替更新非负边权、节点基、谱向量与谱值，输出图和传输。原文输入是完整的观测信号集合，不是缺失深度图。</p>
+<h2>6. 公式、变量和优化行为</h2>
+<p>Eq.(1)定义connection Laplacian：普通标量边权之外还有正交O_ij，作用是先换坐标再比较。P1的-log gdet(L)+Tr(SL)来自奇异高斯图信号模型的pseudo-likelihood；gdet只乘非零特征值，不能随意用普通det代替。Eq.(2)/(4)用节点基将边传输分解，cycle consistency因此被编码进表示。P3再加稀疏与谱拟合；这是图参数拟合目标，不是预训练shape decoder的监督损失。删正交传输退化为同一坐标的图平滑；删稀疏可能增假边；过强一致性会排除真实非平坦或错误对应数据，而不是使真值出现。</p>
+<h2>7. 问题→对照→答案：实验读法</h2>
+<p>【原文§5；作者报告】实验为合成ER连接图、离散球面上的几何图，评价F1、边权MSE和total variation；不是遮挡物体数据，也未评mesh完整性。作者报告block迭代收敛到stationary point，详细证明省略；主要矩阵分解复杂度为O(V^3 n^3)。不从图线估读精确数值，不把stationary point称为全局最优。</p>
+<h2>8. 论文真正留下什么</h2>
+<p>受限consistent连接图及高斯信号模型中，拓扑和局部基可共同拟合。论文没有回答遮挡导致的缺节点、错实例边、非刚性部件或三维隐藏拓扑如何可识别；total variation低不是完整形状真实。</p>
+<p>证据边界：需要图信号与所选高斯/光滑模型匹配；cycle consistency不包含独立身份真值。完整数据协方差不能从未知节点直接得到，填零会把缺失当测量。节点坐标的全局gauge并不唯一；局部正交变换不表达平移、尺度、形变或透视。原文无完整遮挡恢复证据。</p>
+<h2>9. 最脆弱前提与最危险错配</h2>
+<p>必要条件：局部基和实例对应可靠；所用信号适合正交传输；有足够重叠/重复信号估计统计量；缺失数据显式标记不填零；candidate graph包含真实连接或断开模式；图与decoder预算可控。</p>
+<p>源是已给节点上的统计结构估计；目标常连隐藏节点是否存在都未知。物体有曲率/非刚性/关节时，强制flat consistency可能不合适；正交特征变换不是完整SE(3)相机运动，也不是任意表面几何。</p>
+<h2>10. 一周内最小复现</h2>
+<p>先用小型合成CG信号核对坐标旋转后恢复的边与权重，再以10–20 patch椅子图做CPU可行的来源/缺失审计；不训练大shape模型、不自动GPU。两类反例先于规模扩展。</p>
+<h2>11. 最强反例</h2>
+<p>遮挡前后两条共线可见短杆分别来自不同椅子。图平滑、cycle consistency和小total variation均可能偏好把它们接成一条完整腿；只有实例证据或新视角能否定该连接。另一个反例是闭合环上的真实非平凡传输，强行identity会抹掉几何结构。</p>
+<h2>12. 非增量后续方向</h2>
+<p>【未运行假设；未确认新颖性】非增量方向：把flat一致性从硬真理改成可检验模型选择，在“同实例可传输、非平坦关系、未知边”之间保留候选，并让真实新视角淘汰错误图；不以更多平滑层掩盖识别失败。</p>
+<h2>为什么能联系非模态补全：具体目标改造</h2>
+<p>源节点v对应目标可见表面patch/部件，n维信号对应局部法向/切向或几何latent，w_ij对应同实例结构关联权重，O_ij对应局部坐标传输；源M次信号对应多视图或训练对象重复观测。隐藏节点和拓扑在源输入中没有直接对应，必须额外建候选机制，不能把零特征当未观测节点。</p>
+<p>因果链：可见部件/多视图局部特征与置信对应 -&gt; 带局部坐标和候选边的connection graph -&gt; 可见重投影、匹配边监督及一致性/稀疏约束 -&gt; 先传输再聚合并保留多个图拓扑 -&gt; 减少错坐标造成的断裂或假连接 -&gt; 错身份、非正交形变、缺失模式偏差会使一致性把错误传播得更整齐。</p>
+<p>【未运行假设】输入：桌面遮挡椅腿中段，RGB-D只见四个短杆patch。插在实例分割/深度提升之后、完整SDF decoder之前。每patch估局部基、可靠可见法向和来源标签，构造不同连接/断开候选图；对有真实重叠或可验证几何支持的边学习权重与O_ij，再在各候选中传输聚合。训练以完整CAD骨架提供连接监督，可见重投影/深度保护已测patch，隐藏拓扑loss仅用于训练；decoder输出每候选SDF，推理不向未知节点填伪观测。成本由节点数、向量维度、图候选K和谱分解主导，先限制V&lt;=20的小图。</p>
+<h2>三方向适用性</h2>
+<ul>
+<li>2d_amodal：可给完整mask的部件连接候选提供先验；不直接估计隐藏纹理，需独立投影与实例归属。</li>
+<li>visible_3d：有条件适用，先换坐标再融合局部几何；不能替代实际深度或标定。</li>
+<li>3d_amodal：仅作拓扑候选与特征传输前端。完整缺节点、形状decoder、多解和独立扫描评估均需另建。</li>
+</ul>
+<h2>同预算最小判别实验</h2>
+<p>【未运行】固定patch encoder、V、n、图候选K、decoder参数、训练数据与矩阵分解次数；比较源SCGL直接拟合填充特征、visibility-aware多图改造、普通标量图、去cycle/传输/稀疏。构造同实例遮挡、跨实例共线、坐标扰动三组。报告边F1、hidden topology、hidden scan、visible residual与成本。阳性需正确连接和隐藏扫描同时改善；阴性为total variation降但跨实例假边增加；无信号是无足够对应或候选缺真拓扑。</p>
+<h2>推荐强度</h2>
+<p>有条件试验：优先小型部件图/多视图坐标聚合；对纯单图隐藏纹理仅供启发，对任意连续完整表面不可直接套用。</p>
+<h2>术语：直觉、根因、作用、删掉与失败</h2>
+<p><strong>connection graph</strong>：边不仅表示相连，还告诉向量换到邻居坐标时怎样旋转；根因：局部坐标不一致；作用：中间表示；删掉：普通平滑会混合不可比向量；最易失败：错误边或非正交关系</p>
+<p><strong>cycle consistency</strong>：沿闭环传输一圈应回到原坐标；根因：各对局部关系无法拼成一个全局状态；作用：表示约束与谱结构；删掉：局部匹配可全局冲突；最易失败：真实非平坦关系或错误身份</p>
+<p><strong>generalized determinant</strong>：只对非零谱相乘，处理Laplacian必有零模态；根因：普通det为零使高斯目标无意义；作用：拟合目标的谱项；删掉：目标退化；最易失败：未正确处理连通分量/零空间</p>
+<h2>三个深层ideas（均未运行）</h2>
+<h3>真实表面是否满足所施加的flat cycle一致性</h3>
+<p>类型：检验隐含前提</p>
+<p>步骤：固定拓扑和噪声，分别生成flat与非flat传输；逐步增强一致性并查真实关系误差。</p>
+<p>假设：一致性是模型假设，不是普遍几何真理。</p>
+<p>最小实验：同V/n/M、初值、分解预算比较SCGL与放松cycle。</p>
+<p>阳性：flat组改进而非flat组系统偏差上升，确认适用边界。</p>
+<p>阴性：两组均无差异，检查正则未起作用或数据未区分。</p>
+<p>无信号：可见信号不足以辨识传输。</p>
+<p>贡献：把核心假设变成模型诊断。</p>
+<p>风险：合成曲率与真实局部特征关系不完全等价。</p>
+<p>与原文关系：检验原文consistent CG前提。</p>
+<h3>局部一致的跨实例假连接能否骗过平滑目标</h3>
+<p>类型：反事实/失败诊断</p>
+<p>步骤：保持杆件位置和局部特征不变，仅替换实例身份；比较有/无身份边约束。</p>
+<p>假设：光滑和cycle一致不能承担实例关联。</p>
+<p>最小实验：同图候选和decoder预算，报假边率、hidden topology与total variation。</p>
+<p>阳性：total variation低但假边率高，暴露指标盲区。</p>
+<p>阴性：身份信息未加入也能区分，检查外观捷径。</p>
+<p>无信号：两种图在全部可见证据上严格等价，需新视角。</p>
+<p>贡献：揭示一致性自证而非真实连接。</p>
+<p>风险：反例构造需避免额外几何差异。</p>
+<p>与原文关系：将源图学习置于amodal最危险错配。</p>
+<h3>多连接图候选能否保存三维细杆的未知拓扑</h3>
+<p>类型：amodal/三维连接</p>
+<p>步骤：每个遮挡段保留连接/断开/分支候选，图内传输融合，再用新视角深度淘汰。</p>
+<p>假设：候选表示比强制单图更适合不可观测连接。</p>
+<p>最小实验：同K/V/n/decoder与总预算比较直接SCGL、来源分层改造、去传输。</p>
+<p>阳性：隐藏拓扑和扫描同时改善且visible不损。</p>
+<p>阴性：只提高连贯外观，真实拓扑不改善。</p>
+<p>无信号：真拓扑不在候选或视角不可辨。</p>
+<p>贡献：提供可反证的图前端而非完整恢复口号。</p>
+<p>风险：候选图数和谱分解成本。</p>
+<p>与原文关系：目标研究假设，原文未处理缺节点或shape decoder。</p>
+<h2>深层诊断卡</h2>
+<ul>
+<li>表面症状：杆件补全断裂或把不同实例连上</li>
+<li>第一层根因：邻接与局部坐标传输被分开或默认相同</li>
+<li>第二层根因：缺失拓扑和数据关联不可仅靠平滑/一致性辨识</li>
+<li>方法作用点：连接图参数及谱约束拟合</li>
+<li>隐含前提：consistent模型、信号统计和可靠对应</li>
+<li>失败触发器：跨实例共线、非正交形变、缺节点填零</li>
+<li>迁移必要条件：来源分层、候选图、局部基、独立拓扑监督</li>
+<li>反证实验：相同局部短杆观测，分别来自一根断遮杆和两实例杆</li>
+<li>证据边界：合成CG证据，不是amodal mesh证据</li>
+</ul>
+<h2>去重来源</h2>
+<ul>
+<li>https://arxiv.org/abs/2510.11245</li>
+<li>https://arxiv.org/html/2510.11245v1</li>
+</ul>
+<hr/>
+<h1>Active Next-Best-View Optimization for Risk-Averse Path Planning</h1>
+<p>首发：2025-10-07；阅读版本：arXiv v1；正式发表日期：未独立核验。</p>
+<p>原文事实、我们的解释和未运行迁移假设分开；以下目标实验均未运行。</p>
+<h2>1. 问题和实际重要性</h2>
+<p>目标缺口是补全系统何时应继续观察、该看哪里以及怎样避免为验证背面而碰撞。该论文把视角目标从全场地图美观改为即将经过区域的风险相关信息；可迁移的是任务聚焦与实测闭环，不是把3DGS covariance或Fisher分数当隐藏几何真值。</p>
+<p>第一层：全局探索会把观测预算花在与近期动作无关的可见区域，而仅按最短路走会穿过地图不确定区。第二层：渲染参数拟合程度、物理障碍不确定性和任务风险不是同一个量；感知与决策目标若分离，信息增加未必降低碰撞或隐藏结构歧义。</p>
+<h2>2. 相关工作为何不够</h2>
+<p>原文§II区分AG-SLAM的探索/位姿不确定性、Splat-Nav的预建地图规划、SAFER-Splat安全过滤与自身在线任务相关NBV。旧ATAP已在2026-12-08选过，仅作机制比较：ATAP功能抓取验证不等于全形状，今日方法关注路径安全而非功能部位。未宣称首次风险主动感知。</p>
+<h2>3. 反向重建作者思考路径</h2>
+<p>先把在线RGB-D建图写为Gaussian场，再用距离下尾AV@R找近期路径旁最危险的位置；仅围绕安全局部路径筛选相关splats；最后优化新视角以获得与这批区域有关的信息，执行后再建图和重规划。其关键取舍是主动放弃无关区域的全面重建，而不是同时保证全场完整。</p>
+<h2>4. 核心直觉</h2>
+<p>当机器人马上要从椅子旁边经过，先看清可能伸出的椅腿比扫描远处墙面更值钱。规划器把“危险且马上要用”的区域圈出来，再朝能减少该区域模型不确定性的方向看；新图像才提供证据，评分与风险地图只是决定去哪里看。</p>
+<h2>5. 真实源输入走完整pipeline</h2>
+<p>源输入为前向RGB-D、粗参考路径和在线3DGS。RGB+深度loss更新地图；对局部网格到splats的距离计算下尾AV@R，安全过滤后用A*生成局部路径；沿路mask选择相关/高风险splats，以proximity-weighted Fisher信息近似优化NBV，执行动作并采集新图像闭环。一般表述为SE(3)，实际trajectory-aware设置固定平移、仅优化yaw，不能称为自由六维绕物观察。</p>
+<h2>6. 公式、变量和优化行为</h2>
+<p>Eq.(1)是RGB-D地图拟合损失；Eq.(2)-(5)的AV@R作用在距离下尾，值越小表示更危险，不是通常“损失越大越危险”的口号。Eq.(15)-(16)为按邻近权重相加的Hessian/Fisher信息代理；Eq.(17)实际只对yaw优化，是推理规划而非训练loss。高信息分数表示在当前参数/似然近似下敏感，不保证观察到未建模的椅腿。去风险mask会把预算分散到不相关区；过窄mask会漏掉隐藏障碍。</p>
+<h2>7. 问题→对照→答案：实验读法</h2>
+<p>【原文§VI；作者报告】Habitat/Gibson计算实验，硬件i9-13900K与RTX A2000；Table I比较距轨迹半径R=1/2/3范围的重建，并非三种NBV算法头对头。例如Denmark的PSNR为16.71/16.53/16.23、Depth MAE为0.31/0.32/0.34，说明远离路径质量下降。路径图支持安全—长度取舍，但文中无完整隐藏物体扫描真值，也未给可核验的独立实机碰撞率保证；不推算未报告成功概率。</p>
+<h2>8. 论文真正留下什么</h2>
+<p>该工作支持任务局部的感知—规划耦合设计和计算可行性，而不是全场景完整恢复。越远区域质量下降是其有意分配预算的边界；这对全物体amodal任务既是启发也是风险，因为未关注背面可能仍是目标的一部分。</p>
+<p>证据边界：Gaussian空间尺度不等于经过校准的epistemic uncertainty；当前地图未表示的细杆可能没有splat进入Fisher目标。风险依赖传感、模型和距离假设。信息量低的早停只有在候选支持和可达视角足够时才合理，不能把模型确信误写成未知区已知。原文证明/近似未扩展为未知隐藏几何的安全保证。</p>
+<h2>9. 最脆弱前提与最危险错配</h2>
+<p>必要条件：可移动且标定可靠的传感器；候选覆盖真实隐藏形状；视角确能显露差异而非只看纹理；free-space仅由有效传感射线确定；风险/运动约束和预算可信；有完整扫描或后来显露的真值评估。</p>
+<p>导航目标只关心走得安全，完整3D amodal需整物体，包括不影响路径的背面。源yaw-only局部观察未必能到达目标背面；渲染Fisher可能偏好纹理梯度而非隐藏拓扑；用Gaussian半径当真实几何不确定性会误判。</p>
+<h2>10. 一周内最小复现</h2>
+<p>固定少量带完整CAD的桌椅场景，在离线渲染视角库中回放NBV，不上真实机器人；先做source-Fisher对候选可分性的相关性审计，再做相同帧数与路径预算的四组对照。任何硬件/GPU运行需另行人工启动。</p>
+<h2>11. 最强反例</h2>
+<p>所有K个候选都漏掉一根透明或细长横杆，当前地图没有对应splat。模型可给很低风险、很高信息饱和度并早停，但真实机器人仍可能碰撞；重新对已有splats取更多Fisher信息不能发现支持集外障碍。</p>
+<h2>12. 非增量后续方向</h2>
+<p>【未运行假设；未确认新颖性】非增量方向：让早停可被“支持集外新几何”检验推翻，主动加入不依赖现有splats的unknown-space探测预算；即使候选已一致也保留一次反证视角，不把后验塌缩当观测充分。</p>
+<h2>为什么能联系非模态补全：具体目标改造</h2>
+<p>源3DGS参数对应可见地图参数而非完整对象真值；源风险mask对应目标隐藏差异/动作接触区；源NBV T对应真实可达相机姿态；源Fisher信息需替换或补充候选深度/拓扑可分性。目标K个shape候选及来源标签在源框架中并非原有保证，需要明确新增。</p>
+<p>因果链：可见RGB-D+完整shape候选+行动目标 -&gt; 分离measured/free-space/prior/unknown地图与候选差异区域 -&gt; 观测拟合+预算/可达/碰撞约束 -&gt; 选择能区分任务相关隐藏候选的真实新视角 -&gt; 新深度淘汰错误候选并减少危险决策 -&gt; 候选漏真、Fisher只敏感颜色、不可达背面或错误free-space会让高分观察无助甚至危险。</p>
+<p>【未运行假设】输入：桌面下椅子只见前腿，K个完整SDF候选对后腿外伸不同；相机/机器人有有限绕行预算。插在shape候选生成之后、输出单一补全之前。渲染各候选的深度/可见性差异，将“会改变完整mask/隐藏拓扑或碰撞决策”的区域作为task mask；候选视角评分用预期可分深度差，乘真实可见概率并扣运动成本，保留源风险过滤。不用生成深度更新实测地图；执行后仅新RGB-D改变measured/free-space标签，按残差重加权候选。无新增shape训练损失，若学习评分仅可用训练集真实新视角监督。成本为K×view渲染、规划和实际运动，须与均匀/随机/源Fisher策略同预算。</p>
+<h2>三方向适用性</h2>
+<ul>
+<li>2d_amodal：可用真实新视角验证完整mask或隐藏边界候选，但不是从同一张图无中生有恢复；隐藏颜色仍需实际显露。</li>
+<li>visible_3d：直接相关于任务局部地图更新和观测选择，仍需正确标定、有效深度和运动条件。</li>
+<li>3d_amodal：有条件作为候选验证闭环；必须有覆盖真值的候选、可区分视角和完整扫描，不能用导航安全代替全形状真实。</li>
+</ul>
+<h2>同预算最小判别实验</h2>
+<p>【未运行】同一RGB-D起点、K、候选生成器、可达view集合、总移动距离、sensor frames和渲染次数，比较源Fisher-NBV、候选可分性+来源分层改造、去风险mask、随机/均匀视角。设置真形状在K内/不在K内、后腿可达/不可达两因素；报告true-candidate retention、hidden scan/topology、visible residual、实际碰撞/近失、帧数/时间。阳性是相同预算更多错误候选被真实观测淘汰且风险不升；阴性是信息分数升但扫描无改进；无信号是不可达或支持漏真，不能据此宣布补全已完成。</p>
+<h2>推荐强度</h2>
+<p>高优先离线诊断、有条件迁移：主动视角是真正可能增加证据的机制，但应先检验Fisher分数是否对应隐藏结构消歧，不能直接部署安全承诺。</p>
+<h2>术语：直觉、根因、作用、删掉与失败</h2>
+<p><strong>AV@R of distance</strong>：只看最小距离那一小部分最坏情况的平均，不被大多数安全距离冲淡；根因：平均风险掩盖尾部危险；作用：推理安全过滤；删掉：局部危险会被平均值掩盖；最易失败：距离分布/地图本身错</p>
+<p><strong>Fisher information proxy</strong>：预测新图像对当前参数有多敏感，近似衡量能学到多少；根因：无目标地扫全场浪费预算；作用：推理视角评分；删掉：选择可能不聚焦任务；最易失败：高纹理敏感不等于隐藏几何可见</p>
+<p><strong>task-focused mask</strong>：先圈近期决策真正依赖的区域；根因：全局重建目标与局部动作目标不匹配；作用：表示筛选及计算约束；删掉：预算分散；最易失败：过窄mask遗漏将伸入路径的未知结构</p>
+<h2>三个深层ideas（均未运行）</h2>
+<h3>Fisher信息是否真的对应隐藏形状消歧</h3>
+<p>类型：检验隐含前提</p>
+<p>步骤：对相同候选视角同时算源Fisher与真实新深度淘汰候选数，区分高纹理与几何差异区。</p>
+<p>假设：渲染参数信息可能偏好颜色而非隐藏几何。</p>
+<p>最小实验：同view库/K/帧数/渲染预算，报排名相关与hidden scan。</p>
+<p>阳性：高Fisher但低消歧，推翻直接迁移依据。</p>
+<p>阴性：分数与几何消歧一致，支持受限设置。</p>
+<p>无信号：所有view都不显露差异，不能评评分。</p>
+<p>贡献：把源代理目标与目标真实收益对齐审计。</p>
+<p>风险：真实视角库和几何真值成本。</p>
+<p>与原文关系：检验原文EIG用于amodal时的目标错配。</p>
+<h3>支持集外细杆会不会触发错误早停</h3>
+<p>类型：反事实/失败诊断</p>
+<p>步骤：保持可见图相同，加入所有候选漏掉的横杆；测风险、Fisher饱和与后来观测/近失。</p>
+<p>假设：低参数不确定性不等于未知空间安全。</p>
+<p>最小实验：同K/预算，对比源早停、固定反证视角、unknown-space探测。</p>
+<p>阳性：源早停漏杆而反证视角发现，定位支持集盲区。</p>
+<p>阴性：均能发现，检查源是否已有该杆splat证据。</p>
+<p>无信号：全部可达视角都看不到横杆。</p>
+<p>贡献：把模型确信与观测充分分开。</p>
+<p>风险：透明细杆深度失败会混入传感限制。</p>
+<p>与原文关系：对源模型与风险假设的强反例。</p>
+<h3>从任务局部NBV到三维amodal候选验证</h3>
+<p>类型：amodal/三维连接</p>
+<p>步骤：以候选隐藏深度差代替全场纹理信息，风险过滤真实可达view，执行后重加权K候选。</p>
+<p>假设：有限预算下应优先获得可推翻错误隐藏结构的观测。</p>
+<p>最小实验：source-Fisher、目标改造、去mask、随机四组同路径/帧数/K成本。</p>
+<p>阳性：真实候选保留和hidden topology改善且visible与风险不损。</p>
+<p>阴性：只减少候选数却淘汰真值或scan不改善。</p>
+<p>无信号：真值未入候选或差异不可达。</p>
+<p>贡献：形成可审计的主动补全闭环。</p>
+<p>风险：候选渲染与机器人运动成本。</p>
+<p>与原文关系：目标改造而非原文已验证完整形状恢复。</p>
+<h2>深层诊断卡</h2>
+<ul>
+<li>表面症状：NBV分数改善但隐藏椅腿仍错或安全早停</li>
+<li>第一层根因：感知目标未对准隐藏候选差异/近期动作</li>
+<li>第二层根因：当前模型支持集与真实世界不一致，参数信息不是新增几何</li>
+<li>方法作用点：风险mask、NBV评分、实测闭环</li>
+<li>隐含前提：地图可校准、可达视角、候选覆盖</li>
+<li>失败触发器：未表示细杆、透明体、不可达背面、颜色主导Fisher</li>
+<li>迁移必要条件：来源标签、unknown保留、独立真实深度、匹配运动预算</li>
+<li>反证实验：K候选全部漏同一横杆时检查早停与碰撞近失</li>
+<li>证据边界：仿真导航/局部重建证据，不是完整amodal或硬件安全保证</li>
+</ul>
+<h2>去重来源</h2>
+<ul>
+<li>https://arxiv.org/abs/2510.06481</li>
+<li>https://arxiv.org/html/2510.06481v1</li>
+</ul></body></html>

@@ -349,6 +349,26 @@
       "reading_month": "2026-12",
       "path": "docs/md/longform/2026-12/coda.md",
       "reader": "docs/md/longform/2026-12/coda-reader/paper.md"
+    },
+    {
+      "id": "arxiv:2612.12136",
+      "title": "AGT: Amodal 4D Reconstruction from Obstructed Driving Videos",
+      "slug": "agt",
+      "original_source": "https://arxiv.org/abs/2612.12136",
+      "first_public_date": "2026-12-07",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/agt.md",
+      "reader": "docs/md/longform/2026-12/agt-reader/paper.md",
+      "date": "2026-12-24",
+      "reader_revision": {
+        "date": "2026-12-25",
+        "html": "docs/html/longform/2026-12/agt-reader.html",
+        "source_map": "docs/md/longform/2026-12/agt-reader/source_map.json",
+        "mode": "expanded bilingual explanatory companion",
+        "new_experiments_run": false
+      }
     }
   ]
 }

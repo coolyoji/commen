@@ -1,3 +1,10 @@
+
+## 2026-12-24
+
+精读 **AGT: Amodal 4D Reconstruction from Obstructed Driving Videos**（首发 2026-12-07）：[研究长文](md/longform/2026-12/agt.md) · [图文双语精读](md/longform/2026-12/agt-reader/paper.md) · [交互网页](html/longform/2026-12/agt-reader.html)。PDF已导入 Zotero `每日精读论文/2026/12`，顶层条目、PDF子附件与storage实际文件核验完成，下载/storage SHA-256一致。论文直接关联遮挡视频下的可见三维重建和跨帧证据传播；所有帧未观测区域仍是生成先验，不是独立验证的实例真实表面。
+
+五篇泛读：DDfire（扩散逆问题）、MISPR（非随机缺失）、MIRROR（交互等变）、SCGL（连接图学习）、Risk-NBV（主动视角选择），共五类方法家族；均核最早公开于2025年或以后。迁移假设未运行，未启动GPU。[当日页面](md/2026-12-24.md) · [ARIS](../research/aris/2026-12-24.json) · [审计](../research/audit/2026-12-24.json)。
+
 ## 图文双语读本修订 · 2026-12-18
 
 [AmodalBox图文读本](html/longform/2026-12/amodalbox-reader.html) · [Markdown](md/longform/2026-12/amodalbox-reader/paper.md)：沿用既有2026-12-16阅读草稿，本次展开式(4)–(6)的像素投影、深度反投影，以及式(9)–(11)的锚点尺度估计和逐帧传播。新增两张明确标为假设的教学图、原式裁剪与失败演算；修复正文折叠、章节目录和PDF页码入口。独立英文释义与中文逐段对应，额外中文计算另列。只报告本篇修订，不代表新完成每日六篇、Zotero导入或作者系统复现。[本次核验记录](../research/audit/2026-12-18-reader-revision.json)。

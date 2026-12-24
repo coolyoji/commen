@@ -1,0 +1,419 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGT · 图文双语精读</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;color:#202826;background:#fff;font:17px/1.85 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+a{color:#126b68;text-underline-offset:3px}a:hover{color:#914e32}button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #d8e0dc}
+.topbar-inner{max-width:1450px;margin:auto;padding:10px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.topbar-links,.language-switch{display:flex;gap:14px;align-items:center}.topbar-links{font-size:14px}.language-switch{gap:0;border:1px solid #afbfba;border-radius:4px;overflow:hidden;flex-shrink:0}
+.language-switch button{padding:5px 12px;border:0;background:#fff;font-size:14px;color:#354541}.language-switch button[aria-pressed=true]{background:#145f5a;color:white}
+.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:34px;padding:25px 24px 70px}
+.contents{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;padding-right:10px}
+.contents a{display:block;color:#59645f;text-decoration:none;border-left:2px solid transparent;padding:6px 0 6px 10px;line-height:1.5}.contents a:hover{border-color:#126b68;background:#f0f6f3}
+main{min-width:0;max-width:1160px}h1{font-size:30px;line-height:1.4;margin:0 0 12px}h2{font-size:24px;line-height:1.5;margin:48px 0 18px;padding-top:18px;border-top:1px solid #cbd7d1}
+h3{font-size:20px;line-height:1.5;margin:32px 0 14px}p{margin:15px 0}li{margin:8px 0}
+.intro{color:#36574a;font-size:18px;line-height:1.7;border-bottom:1px solid #d9e3de;padding:12px 0 18px}
+.bilingual{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;border-block:1px solid #dce6df;margin:19px 0;padding:16px 0}
+.bilingual p{margin:0;font-size:16px;line-height:1.8;min-width:0}.bilingual .english{color:#4d6057;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.language-label{display:block;font:12px/1.5 system-ui,sans-serif;color:#64746a;margin-bottom:8px}.chinese-only .english{display:none}.chinese-only .bilingual{grid-template-columns:minmax(0,1fr)}
+figure{margin:26px 0 22px}figure img{display:block;max-width:100%;height:auto;margin:auto;cursor:zoom-in;border:1px solid #e0e7e3}figcaption{font-size:13px;color:#607069;line-height:1.6;padding-top:8px}
+.table-scroll{overflow-x:auto;max-width:100%;margin:20px 0;border-block:2px solid #638c7a}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}th,td{padding:9px 12px;border-bottom:1px solid #dce5df;text-align:left;vertical-align:top;min-width:110px}th{background:#edf5ef;color:#304c3d}tbody tr:nth-child(even){background:#f8faf8}
+.math{max-width:100%;overflow-x:auto;padding:8px 0}.inline-math{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}pre{max-width:100%;overflow:auto}blockquote{margin-left:0;padding-left:14px;border-left:3px solid #75958a}
+.source{font-size:13px;color:#64736c}.explanation{border-left:3px solid #ba7051;padding-left:14px}.caption-note{font-size:14px;color:#59645f}
+dialog{width:96vw;max-width:1500px;max-height:94vh;padding:54px 16px 16px;border:1px solid #b9c5bf;border-radius:4px;overflow:auto;background:white}dialog::backdrop{background:#15201cdd}
+dialog img{display:block;max-width:100%;width:auto;height:auto;margin:auto;cursor:zoom-in}dialog.native img{max-width:none;margin:0;cursor:zoom-out}
+dialog button{position:sticky;top:0;z-index:2;background:#fff;border:1px solid #91a296;border-radius:4px;width:40px;height:40px;font-size:23px}dialog .close{float:right}dialog .zoom-size{float:left}.image-caption{clear:both;font-size:14px;margin-top:16px}body.zoom-open{overflow:hidden}
+:focus-visible{outline:3px solid #d98c5a;outline-offset:3px}
+@media(max-width:900px){.layout{display:block;padding:20px 20px 55px}.contents{position:static;max-height:none;border-bottom:1px solid #d6e2da;padding:0 0 12px;margin-bottom:22px}.bilingual{grid-template-columns:minmax(0,1fr);gap:14px}.bilingual .english{border-top:1px dashed #cfdbd3;padding-top:13px}.contents nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}}
+@media(max-width:460px){body{font-size:16px}.topbar-inner{padding:9px 12px;gap:10px;align-items:flex-start}.topbar-links{gap:10px;font-size:12px;flex-wrap:wrap}.language-switch button{font-size:12px;padding:4px 8px}.layout{padding:17px 15px 48px}h1{font-size:25px}h2{font-size:22px}h3{font-size:19px}.bilingual p{font-size:16px}th,td{min-width:120px;padding:8px 10px}dialog{width:98vw}}
+@media print{.topbar,.contents,dialog{display:none}.layout{display:block;padding:0}.table-scroll{overflow:visible}figure,.bilingual{break-inside:avoid}}
+</style><script>MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><header class="topbar"><div class="topbar-inner"><div class="topbar-links"><a href="../../../index.html">文献归档</a><a href="../../../md/longform/2026-12/agt.md">研究长文</a><a href="https://arxiv.org/html/2612.12136v1">原论文</a></div><div class="language-switch" role="group" aria-label="阅读语言"><button data-mode="both" aria-pressed="true">中英对照</button><button data-mode="chinese" aria-pressed="false">中文</button></div></div></header><div class="layout"><aside class="contents" aria-label="读本目录"><strong>目录</strong><nav><a href="#section-section">先给结论：它和你的任务到底有什么关系</a><a href="#section-section-2">阅读目录</a><a href="#section-1">1. 任务、输入输出和用户任务关系</a><a href="#section-fig-1">Fig. 1：先看两条路径</a><a href="#section-section-3">逐段英文释义的阅读规则</a><a href="#section-2">2. 带数字的完整输入例子（教学数字，不是作者实验）</a><a href="#section-3-amodaldrive">3. AmodalDrive 数据引擎</a><a href="#section-eq-1">Eq. (1)：把移动世界和相机固定图层分开</a><a href="#section-section-4">数据量与实验分母</a><a href="#section-4-masked-attention-teacher-distillation">4. 几何阶段：masked attention 与 teacher distillation</a><a href="#section-eq-2-mask-key-value-query">Eq. (2)：mask只阻断 key/value，不阻断 query</a><a href="#section-eq-3-clean-input-teacher">Eq. (3)：clean-input teacher只在训练时提供几何目标</a><a href="#section-5-observed-appearance">5. 可观测性传播与 observed appearance</a><a href="#section-eq-4-observability-mask">Eq. (4)：observability不是二维mask</a><a href="#section-eq-5-s">Eq. (5)：外观损失只在 S 上计算</a><a href="#section-6-gaussian-scene">6. 生成补全与写回 Gaussian scene</a><a href="#section-eq-9">Eq. (9)：深度一致性阈值</a><a href="#section-eq-10">Eq. (10)：生成图只在一处直接拟合，其余帧要保持</a><a href="#section-section-5">公式索引</a><a href="#section-7">7. 实验：问题→对照→答案</a><a href="#section-table-1">Table 1 的可核对结论</a><a href="#section-8">8. 迁移到你的三条主线：能做什么、不能做什么</a><a href="#section-8-1-mask">8.1 二维完整mask/隐藏外观</a><a href="#section-8-2">8.2 可见三维重建</a><a href="#section-8-3-amodal">8.3 完整三维amodal</a><a href="#section-9">9. 深层诊断卡</a><a href="#section-10-idea">10. 三条未运行的后续 idea</a><a href="#section-idea-a-amodal">Idea A：把观测来源标签写进三维amodal训练</a><a href="#section-idea-b">Idea B：反事实检查“生成写回能否被新证据推翻”</a><a href="#section-idea-c-observability-propagation">Idea C：把observability propagation扩展到非刚性对象</a><a href="#section-11">11. 术语表</a><a href="#section-12">12. 证据说明</a></nav><div class="source-nav"><strong>涉及原文页码</strong><a href="#S001">p.1</a><a href="#S003">p.3</a><a href="#E001">p.4</a><a href="#E002">p.5</a><a href="#E003">p.6</a><a href="#E005">p.7</a><a href="#S007">p.9</a><a href="#E006">p.20</a><a href="#E007">p.21</a></div></aside><main><h1>AGT: Amodal 4D Reconstruction from Obstructed Driving Videos</h1>
+<p class="intro"><strong>原始出处：</strong> arXiv:2612.12136v1（首次公开 2026-12-07；正式会议/期刊日期未独立核验）<br/>
+<strong>作者：</strong> Bodong Bi, Nuo Chen, Hongyu Xu, Xiaoqiang Kong, Baoru Huang, Anh Nguyen, Yang Zhou, Zhiwen Fan<br/>
+<strong>版本：</strong> arXiv HTML/PDF v1；PDF 26 页；原文与本地 PDF SHA-256：<code>572406016db640edf7214993101f4e25e5bb16d8688063fbb1b6cd65f631a163</code><br/>
+<strong>许可与写法：</strong> 下文的英文段落是逐段语义对应的独立释义（independent paraphrase），不是整篇英文转载；中文教学解释另列。论文事实、证据解释和迁移假设严格分开。</p>
+<h2 id="section-section">先给结论：它和你的任务到底有什么关系</h2>
+<p>AGT最直接处理的是<strong>可见三维重建在视频遮挡下的失真</strong>：车载相机固定遮挡物（车盖、仪表台、挡风玻璃反光、水印）会被普通重建器误当成世界的一部分。它用跨帧几何把“这一帧被挡、但另一帧看见”的像素恢复为观测证据，再把“所有输入帧都没看见”的区域交给生成模型。因此，它对你的三条主线的关系不是同等强：</p>
+<ol>
+<li><strong>二维 amodal 补全：有条件联系。</strong> 可把 <code>observed/unobserved</code> 分层用于隐藏外观或完整 mask，但AGT输出的主要对象是场景几何、相机和Gaussian，不是实例级 mask 真值。</li>
+<li><strong>可见三维重建：直接联系。</strong> 这是论文的核心任务：遮挡不应污染深度、相机位姿和动态地图。</li>
+<li><strong>完整三维 amodal：研究假设。</strong> AGT只对所有帧未看见的区域做 diffusion completion；这些内容是先验生成，不是独立测量的真实背面。若你的目标是“真实实例完整形状”，必须额外保留候选多解、独立扫描或新视角验证。</li>
+</ol>
+<p>贯穿例子：四帧车载视频中，车盖挡住了前方道路和卡车底部。第1帧看不到卡车底部，第3帧车辆前进后底部露出。AGT应把第1帧被挡像素投影到第3帧，并标成“已观测”；如果四帧都没露出，则只标成“未观测”，最后的图像生成只能提出一个可用外观假设。</p>
+<h2 id="section-section-2">阅读目录</h2>
+<ul>
+<li><a href="#guide-start">任务、输入输出和用户任务关系</a></li>
+<li><a href="#lesson-pipeline">带数字的完整输入例子</a></li>
+<li><a href="#sec-dataset">AmodalDrive 数据引擎</a></li>
+<li><a href="#sec-geometry">几何阶段：masked attention 与 teacher distillation</a></li>
+<li><a href="#sec-observability">可观测性传播与 observed appearance</a></li>
+<li><a href="#sec-generation">生成补全与写回 Gaussian scene</a></li>
+<li><a href="#equation-index">公式索引</a></li>
+<li><a href="#sec-experiments">实验：问题→对照→答案</a></li>
+<li><a href="#sec-transfer">失败诊断、迁移边界与三类任务</a></li>
+<li><a href="#sec-ideas">三条未运行 idea 与深层诊断卡</a></li>
+</ul>
+<p><a id="guide-start"></a></p>
+<h2 id="section-1">1. 任务、输入输出和用户任务关系</h2>
+<p class="source"><a id="S001"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.1 S001</p>
+<div class="bilingual" data-source-anchor="S001" data-source-block="B001"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 论文的实际问题是：网络视频规模大、地域和罕见事件丰富，但车盖、仪表台、反光和水印附着在相机上；普通三维/四维重建假设每个像素都属于世界，于是会把遮挡物重建进场景。AGT试图在一次前向推理中恢复相机、深度、动态和Gaussian场景，并只对永远不可见的部分做生成补全。</p><p class="english"><span class="language-label">EN · 独立释义</span> The paper asks how to reconstruct a usable 4D driving scene from abundant but obstructed web videos. Camera-attached occluders violate the usual assumption that every pixel belongs to the world; AGT therefore separates recoverable scene evidence from regions that remain unobserved and must be generated.</p></div>
+
+<p><strong>中文教学解释：</strong>
+AGT的关键不是“用一个生成模型把洞补上”，而是先回答一个证据问题：被挡住的像素对应的三维点，是否曾经在另一帧真实出现？如果出现过，应该用几何复原它；如果从未出现，应该把它标为先验驱动区域，避免把生成结果伪装成观测。</p>
+<h3 id="section-fig-1">Fig. 1：先看两条路径</h3>
+<p><a id="F001"></a><a id="C001"></a></p>
+<p><figure><img alt="AGT teaser" loading="lazy" src="../../../md/longform/2026-12/agt-reader/assets/teaser.png"/><figcaption>AGT teaser</figcaption></figure></p>
+<p class="source"><strong>原文定位：</strong> p.1 Figure 1 · 图与图注已核原页</p>
+<div class="bilingual" data-source-anchor="C001" data-source-block="B002"><p class="chinese"><span class="language-label">中文 · 独立释义</span> AGT把有车盖、反光或水印的野外驾驶视频变成可供驾驶仿真的4D Gaussian场景。先用跨帧几何重建能观测的内容，再给所有输入帧都未看到的区域做生成补全。</p><p class="english"><span class="language-label">EN · 独立释义</span> AGT converts obstructed in-the-wild driving videos into 4D Gaussian scenes for driving simulation. It first reconstructs content supported by cross-frame geometry, then generatively fills regions unseen in every input frame.</p></div>
+
+<p><strong>读图：</strong> 左侧输入里车盖/反光占据固定图像位置；中间是“observed reconstruction”和“unobserved completion”的分工；右侧比较普通DGGT把遮挡当场景与AGT去除伪影的差异。图能支持“遮挡物不应写入场景”的可视化论点，但不能单凭清晰外观证明生成的背面是真实实例表面。</p>
+<h3 id="section-section-3">逐段英文释义的阅读规则</h3>
+<p>下面每个 <code>Source</code> 块都保留页码锚点。<code>中文</code>先讲清原文语义；<code>English paraphrase</code>只做对应释义；其后的<code>中文教学解释</code>才是为了让你跟上变量、监督、失效传播而加入的教学内容。</p>
+<p><a id="lesson-pipeline"></a></p>
+<h2 id="section-2">2. 带数字的完整输入例子（教学数字，不是作者实验）</h2>
+<p>假设四帧输入的分辨率为 518×294，车盖 mask 覆盖像素 <code>p=(260,220)</code>。第1帧网络预测深度 <code>z=12.0 m</code>，相机内参简化为 <code>fx=fy=500, cx=259, cy=147</code>。则像素先反投影到相机坐标：<code>X=(u-cx)z/fx=0.024 m</code>，<code>Y=(v-cy)z/fy=1.752 m</code>，<code>Z=12.0 m</code>。这个数值只是说明“像素→三维点”的操作，不是AGT报告的样本。</p>
+<p>把该点用第3帧的相机位姿投影得到 <code>p'=(248,218)</code>。若 <code>p'</code> 在第3帧 mask 外，且预测深度 <code>D_3(p')=11.98 m</code>，则相对深度差 <code>|12.0-11.98|/12.0=0.0017&lt;0.05</code>，点被认定为在第3帧真实可见。第1帧的红色“未知”像素因此改成黄色“跨帧已观测”像素。错误会怎样传递？深度或位姿错会让投影落到错误物体；错误mask会把真正遮挡误判为可见；二者都会让 appearance loss 监督到错误目标。</p>
+<p><strong>English paraphrase (not original wording):</strong> A teaching example lifts a masked pixel to 3D, reprojects it into another frame, and accepts it only when the reprojection is outside the occluder and its depth agrees within a relative threshold. The numbers are illustrative and are not reported measurements from the paper.</p>
+<p><strong>中文教学解释：</strong> 这一步把“遮挡”从二维矩形问题变成了“同一个三维点是否在别的时间出现”的问题。它新增的是跨帧证据，不是生成先验；如果四帧都看不到该点，算法不能从这一步获得任何真实表面信息。</p>
+<h2 id="section-3-amodaldrive">3. AmodalDrive 数据引擎</h2>
+<p class="source"><a id="sec-dataset"></a>
+<a id="S003"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.3 S003</p>
+<div class="bilingual" data-source-anchor="S003" data-source-block="B003"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 作者从互联网驾驶视频中分离相机附着的遮挡层，再把这些层合成到Waymo、nuScenes等有相机、深度和运动标注的干净驾驶片段上，形成像素对齐的遮挡/干净配对数据。</p><p class="english"><span class="language-label">EN · 独立释义</span> The dataset pipeline harvests camera-attached occluder layers from web dashcam videos and composites them onto clean, fully annotated driving clips. This creates pixel-aligned obstructed and clean counterparts together with geometry and motion supervision.</p></div>
+
+<p><strong>中文教学解释：</strong>
+这解决的是监督缺口，而不是直接解决不可观测性。作者先用多帧 photometric reconstruction 分解 <code>I_t ≈ (1-α)B_t(G)+αO</code>，其中 <code>G</code> 是场景Gaussian、<code>B_t(G)</code> 是第t帧渲染、<code>α,O</code> 在图像坐标中固定。再用概念分割器和视觉语言验证器把车盖/仪表台等实心区域的 opacity 修正为1，最后人工筛掉“场景内容被吸进遮挡层”的坏样本。</p>
+<p><a id="F002"></a><a id="C002"></a></p>
+<p><figure><img alt="AmodalDrive data curation" loading="lazy" src="../../../md/longform/2026-12/agt-reader/assets/data_wide.png"/><figcaption>AmodalDrive data curation</figcaption></figure></p>
+<p class="source"><strong>原文定位：</strong> p.3 Figure 2 · 图与图注已核原页</p>
+<div class="bilingual" data-source-anchor="C002" data-source-block="B004"><p class="chinese"><span class="language-label">中文 · 独立释义</span> AmodalDrive从互联网行车视频分离相机固定的遮挡层，修正不透明区域，再合成到有干净图像和几何标注的驾驶片段，形成遮挡/干净配对。</p><p class="english"><span class="language-label">EN · 独立释义</span> AmodalDrive extracts camera-attached occluder layers from web dashcam videos, refines opaque regions, and composites them onto annotated clean driving clips to create paired obstructed and clean data.</p></div>
+
+<p><strong>读图：</strong> 先看左侧 raw dashcam 与 layer pool，再看中间的 opaque/translucent 判定，最后看右侧 clean frame + layer 得到 composed frame。它支持“遮挡层可以与干净场景配对”的数据设计，但不能证明互联网遮挡层分解对所有夜间反光、动态雨滴或水印都无偏。</p>
+<h3 id="section-eq-1">Eq. (1)：把移动世界和相机固定图层分开</h3>
+<p class="source"><a id="E001"></a>
+<strong>原文定位：</strong> p.4 E001 · Eq. (1)</p>
+<p><div class="math">$$
+\min_{\mathcal G,\alpha,O}\sum_t\left\|I_t-\left[(1-\alpha)B_t(\mathcal G)+\alpha O\right]\right\|_1.
+$$</div></p>
+<div class="bilingual" data-source-anchor="E001" data-source-block="B005"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 对每一帧<span class="inline-math">$t$</span>，用移动的场景Gaussian渲染<span class="inline-math">$B_t(\mathcal G)$</span>和图像坐标中固定的遮挡层<span class="inline-math">$(\alpha,O)$</span>一起解释输入<span class="inline-math">$I_t$</span>，并最小化L1重建残差。<span class="inline-math">$\alpha$</span>是遮挡层不透明度，<span class="inline-math">$O$</span>是它的颜色。</p><p class="english"><span class="language-label">EN · 独立释义</span> Across frames, the method jointly fits a moving Gaussian scene and an image-coordinate-fixed occluder layer to the observed video using an L1 reconstruction objective. The layer has opacity <span class="inline-math">$\alpha$</span> and color <span class="inline-math">$O$</span>.</p></div>
+
+<p><strong>中文教学解释：</strong> 这是遮挡图层采集阶段的逐视频优化目标，不是AGT推理阶段的新训练损失。它要利用视差区分“随车辆运动的世界”与“固定在画面上的仪表台/反光”。如果相机基本不动，两者缺少可辨运动，场景内容可能被吸进<span class="inline-math">$O$</span>；论文因此删除静止相机来源、去重低质量层并人工检查。这个数据筛选是在补可辨识性，不是多加一个神经网络模块。</p>
+<div class="bilingual" data-source-anchor="E001" data-source-block="B006"><p class="chinese"><span class="language-label">手算混合像素（教学值）：</span> 假设某像素通道的观测<span class="inline-math">$I_t=0.25$</span>，场景渲染<span class="inline-math">$B_t=0.20$</span>，图层颜色<span class="inline-math">$O=0.30$</span>且<span class="inline-math">$\alpha=0.5$</span>，则合成值<span class="inline-math">$0.5\cdot0.20+0.5\cdot0.30=0.25$</span>，该帧残差为0。单帧虽拟合完美，却不能判断画面里到底有一层半透明反射还是两部分场景；跨帧固定性/运动差异才提供分解线索。</p><p class="english"><span class="language-label">EN · 独立释义</span> In an illustrative single-channel example, a scene value of 0.20 and layer value of 0.30 mixed with opacity 0.5 produce 0.25, exactly matching the observed pixel. A perfect single-frame fit does not identify which content belongs to the layer; temporal motion provides the separating evidence.</p></div>
+
+<h3 id="section-section-4">数据量与实验分母</h3>
+<p>作者报告从 4,121 个输入视频筛得 1,178 个遮挡层并放入图层池。论文的Waymo训练/验证/测试场景数另按场景划分报告；这里不把图层池规模误当作训练样本数。Waymo 训练使用 798 个场景；Waymo 测试的 150 个场景切成 1,303 个有效2秒片段。每个片段20帧、10 Hz，输入第1/6/11/16帧，中间12帧留作 novel-view evaluation。这些分母必须保留，否则“提升3 dB”无法知道是按帧、片段还是场景平均。</p>
+<h2 id="section-4-masked-attention-teacher-distillation">4. 几何阶段：masked attention 与 teacher distillation</h2>
+<p class="source"><a id="sec-geometry"></a>
+<a id="S004"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.4 S004</p>
+<div class="bilingual" data-source-anchor="S004" data-source-block="B007"><p class="chinese"><span class="language-label">中文 · 独立释义</span> AGT沿用前向4D重建器：每个像素由深度和相机提升到3D并成为一个Gaussian中心；动态头预测运动概率。遮挡输入会先经过masked attention和干净输入教师蒸馏，目标是恢复正确深度、相机和动态地图。</p><p class="english"><span class="language-label">EN · 独立释义</span> AGT starts from a feed-forward 4D reconstruction pipeline. Pixels are lifted with predicted depth and camera parameters into 3D Gaussian centers, while a dynamic head predicts motion. Geometry is trained first so that later appearance reconstruction does not build on corrupted depth or poses.</p></div>
+
+<h3 id="section-eq-2-mask-key-value-query">Eq. (2)：mask只阻断 key/value，不阻断 query</h3>
+<p class="source"><a id="E002"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.5 E002 · Eq. (2)</p>
+<p><div class="math">$$
+\operatorname{Attn}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt d}+\mathbf{1}b^\top\right)V.
+$$</div></p>
+<div class="bilingual" data-source-anchor="E002" data-source-block="B008"><p class="chinese"><span class="language-label">中文说明：</span> <span class="inline-math">$Q,K,V$</span> 是跨帧token，<span class="inline-math">$M$</span> 是遮挡patch集合。<span class="inline-math">$b_j=-\infty$</span> 让任何token不能读取遮挡token的内容，但遮挡token仍能作为query去读取可见token。删掉该项，车盖的颜色/纹理就会进入其他token，几何预测可能把车盖当路面；把query也删掉，则遮挡位置无法从跨帧可见信息得到深度。</p><p class="english"><span class="language-label">EN · 独立释义</span> The attention bias sets the key/value contribution of masked patches to negative infinity. Masked patches cannot contaminate other tokens, yet they may still query visible tokens from other frames and infer geometry for their locations.</p></div>
+
+<p><strong>中文教学解释：</strong> 这是一个有方向的“信息隔离”：不是把遮挡区域整块丢弃，而是禁止它向外传播伪证据，同时保留从外部可见区域向内推断的通道。</p>
+<div class="bilingual" data-source-anchor="E002" data-source-block="B009"><p class="chinese"><span class="language-label">用三个token手算Eq. (2)（示意数值）：</span> 令遮挡token、路面、卡车这三个key的缩放后logit都为0，因此未屏蔽时softmax权重各为<span class="inline-math">$1/3$</span>。假设它们的value依次为<code>[9,0]</code>、<code>[0,9]</code>、<code>[0,9]</code>：不屏蔽输出为<span class="inline-math">$\frac{1}{3}[9,0]+\frac{1}{3}[0,9]+\frac{1}{3}[0,9]=[3,6]$</span>。遮挡token被设为<span class="inline-math">$-\infty$</span>后，它的权重变成0，另外两项重新归一为<span class="inline-math">$1/2$</span>，输出变成<span class="inline-math">$\frac{1}{2}[0,9]+\frac{1}{2}[0,9]=[0,9]$</span>。所以被挡token的伪特征不再拉动表示；这只是对attention门控的教学计算，不是论文实测，也不证明路面和卡车token一定对应正确。</p><p class="english"><span class="language-label">EN · 独立释义</span> In an illustrative three-token calculation, all scaled logits are zero, so the unmasked attention weights are one third each. With the stated values, the output is <code>[3, 6]</code>. Setting the occluder key's bias to negative infinity removes its weight and renormalizes the road and truck weights to one half each, producing <code>[0, 9]</code>. This isolates the effect of the attention gate; it is not a paper-reported measurement and does not verify the cross-frame matches.</p></div>
+
+<p><strong>中文教学解释：</strong> 这个门控只改变信息可达性：它没有造出一条新射线，也没增加帧数。query保留意味着遮挡位置仍可从别处取证；若mask误把真实物体也盖住，它会隔绝有用证据。</p>
+<h3 id="section-eq-3-clean-input-teacher">Eq. (3)：clean-input teacher只在训练时提供几何目标</h3>
+<p class="source"><a id="E003"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.6 E003 · Eq. (3)</p>
+<p><div class="math">$$
+\mathcal L_{geo}=\|\log D-\log\hat D\|_1+\|\Pi-\hat\Pi\|_1.
+$$</div></p>
+<div class="bilingual" data-source-anchor="E003" data-source-block="B010"><p class="chinese"><span class="language-label">中文说明：</span> 式 (3) 是几何蒸馏损失：<span class="inline-math">$D,\Pi$</span> 是遮挡输入学生网络的深度和相机预测，<span class="inline-math">$\hat D,\hat\Pi$</span> 来自对应干净片段的冻结教师；对数深度项使误差按比例而非绝对米数比较。紧接着的原文另说明，动态头用AmodalDrive运动标签计算二元交叉熵，阶段总损失为 <span class="inline-math">$L_{geo}+L_{dyn}$</span>；这两项不是都印在式 (3) 中。教师和干净片段只在训练时提供监督，推理时没有它们。</p><p class="english"><span class="language-label">EN · 独立释义</span> Equation (3) contains the geometric distillation loss for depth and camera prediction. The following prose separately specifies a binary cross-entropy loss for the dynamic head and states that the stage objective is their sum. The frozen clean-input teacher is available during training, not inference.</p></div>
+
+<p><strong>中文教学解释：</strong> 这是第一阶段训练目标：干净片段经过冻结的DGGT teacher，产生深度和相机监督；学生接收带遮挡帧并预测同类输出。推理时没有teacher或clean frame。动态头的motion BCE另外用AmodalDrive运动标签监督。教师在新域或动态物体上若有偏差，学生可能照样学进来；它修的是训练监督接口，不是测出从未出现的表面。</p>
+<p><a id="F003"></a><a id="C003"></a></p>
+<p><figure><img alt="AGT architecture" loading="lazy" src="../../../md/longform/2026-12/agt-reader/assets/pipeline_v10.png"/><figcaption>AGT architecture</figcaption></figure></p>
+<p class="source"><strong>原文定位：</strong> p.5 Figure 3 · 架构图；流程图局部逐步带读</p>
+<div class="bilingual" data-source-anchor="C003" data-source-block="B011"><p class="chinese"><span class="language-label">中文 · 独立释义</span> AGT先用遮挡token屏蔽和clean-input teacher恢复几何，再按跨帧可观测性重建有证据的外观，最后对始终未观测区域生成补全并写回Gaussian场景。</p><p class="english"><span class="language-label">EN · 独立释义</span> AGT first recovers geometry using occluder-token masking and a clean-input teacher, then reconstructs appearance where cross-frame evidence exists, and finally generates and writes back completion only for regions never observed.</p></div>
+
+<div class="bilingual" data-source-anchor="C003" data-source-block="B012"><p class="chinese"><span class="language-label">逐区读图：</span> 左侧橙色输入帧和mask进入聚合器；紫色Masked Global Attention只禁止遮挡token作为key/value被读取，仍允许它作为query从别帧取证。下方clean frames送入冻结teacher，深度/相机预测作为训练目标。中间observability map把mask内像素分成“别帧看过”和“所有帧没看过”。右侧Observed Appearance用训练帧/留出帧的clean target只监督前者；Generative Completion才填后一类，并只调Gaussian颜色与opacity。图支持这个分阶段数据流，但图示本身不能证明各阶段在真实视频上都获得几何真值。</p><p class="english"><span class="language-label">EN · 独立释义</span> The input frames and occluder mask feed the aggregator. Masked global attention prevents occluder tokens from being read as keys or values while allowing them to query visible evidence in other frames. A frozen clean-input teacher provides geometry targets during training. The observability map separates occluded pixels that another frame has revealed from pixels never seen in any input. Appearance loss supervises the former; generative completion fills the latter and optimizes only Gaussian color and opacity. The diagram documents this staged design, not ground-truth recovery of every hidden surface.</p></div>
+
+<p><strong>中文教学解释：</strong> 按图中的数字顺序读比按模型模块名背更重要：第1步保证三维位置不过早写错；第2步判断某个被挡点有没有跨帧真证据；第3步只对确实见过的内容施加外观损失；第4步承认剩余区域没有观测，只能用生成先验提出候选。若第1步位姿错误，错误会沿投影进入第2步，进而在第3步把错像素当成监督；所以后续阶段并不会自动修复前面几何错配。</p>
+<h2 id="section-5-observed-appearance">5. 可观测性传播与 observed appearance</h2>
+<p class="source"><a id="sec-observability"></a>
+<a id="S005"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.6 S005</p>
+<div class="bilingual" data-source-anchor="S005" data-source-block="B013"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 被遮挡目标像素分为两类：另一帧真实看到的场景点，以及所有输入帧都没有看到的场景点。AGT只在前一类上训练外观重建，把后一类留给生成补全。</p><p class="english"><span class="language-label">EN · 独立释义</span> Occluded target pixels are split into points that another input frame truly observes and points that no input frame observes. Appearance reconstruction is supervised only on the first set; the second set is deferred to generative completion.</p></div>
+
+<p><a id="F004"></a><a id="C004"></a></p>
+<p><figure><img alt="Observability propagation across frames" loading="lazy" src="../../../md/longform/2026-12/agt-reader/assets/observability.png"/><figcaption>Observability propagation across frames</figcaption></figure></p>
+<p class="source"><strong>原文定位：</strong> p.6 Figure 4 · 可观测性传播示意</p>
+<div class="bilingual" data-source-anchor="C004" data-source-block="B014"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 上帧绿色点被直接看到；下一帧同一点被遮挡，但由于它曾在上帧出现，仍属于已观测区域。红色点在任何输入帧中都没有出现，因此留给生成补全。</p><p class="english"><span class="language-label">EN · 独立释义</span> The green point is visible in the upper frame. It is occluded in the next frame but remains observed because it appeared earlier. Red points unseen in every input frame are left for generative completion.</p></div>
+
+<p><strong>读图：</strong> 先看上帧绿点和相机射线，再沿虚线定位到下帧同一三维点。下帧中黄色不是当前帧可见，而是“另一个输入帧曾经看见”；红色才表示所有输入都缺观测。图解释的是监督资格，不是像素颜色传播或hidden geometry推断。</p>
+<h3 id="section-eq-4-observability-mask">Eq. (4)：observability不是二维mask</h3>
+<p class="source"><a id="E004"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.6 E004 · Eq. (4)</p>
+<p><div class="math">$$
+\mathcal{U}_{t}=\{p\in M\mid\text{no frame }t^{\prime}\neq t\text{ observes }p\},\qquad
+\mathcal{S}_{t}=\Omega\setminus\mathcal{U}_{t}.
+$$</div></p>
+<div class="bilingual" data-source-anchor="E004" data-source-block="B015"><p class="chinese"><span class="language-label">中文说明：</span> <span class="inline-math">$U_t$</span> 是所有帧都没观测的像素；<span class="inline-math">$S_t$</span> 是其余区域，包括本帧直接可见和跨帧可见区域。关键是“scene point”而不是“pixel location”：必须用深度和相机把像素抬到3D，再投影到其他帧，并通过遮挡mask和深度一致性检查。</p><p class="english"><span class="language-label">EN · 独立释义</span> The unobserved set contains pixels inside the occluder whose corresponding 3D point is not seen by any other input frame. The observed set is the complement in the image domain.</p></div>
+
+<p><strong>中文教学解释：</strong> 如果只用mask，那么所有车盖下的像素都被当成未知，会错过跨帧已经显露的道路；如果不做传播，则外观网络会在有真实证据的地方被迫“猜”。</p>
+<h3 id="section-eq-5-s">Eq. (5)：外观损失只在 S 上计算</h3>
+<p class="source"><a id="E005"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.7 E005 · Eq. (5)</p>
+<p><div class="math">$$
+\mathcal L_{pho}=\mathcal L_1^{\mathcal S}+\lambda\mathcal L_{LPIPS}^{\mathcal S}.
+$$</div></p>
+<div class="bilingual" data-source-anchor="E005" data-source-block="B016"><p class="chinese"><span class="language-label">中文说明：</span> 原式只定义在已观测区域 <span class="inline-math">$S$</span> 上的光度项：<span class="inline-math">$L_1$</span> 保留像素级颜色，<span class="inline-math">$L_{LPIPS}$</span> 约束感知相似。论文紧接着说明，这个阶段的总损失还额外加入 <span class="inline-math">$L_{sky}$</span>（天空由sky model承载）和 <span class="inline-math">$L_{life}$</span>（寿命正则）；它们不是式 (5) 里省略号或右侧的另一项。删除 <span class="inline-math">$S$</span> gate 后，clean target会强迫模型拟合没有观测的区域，生成误差可能污染可见内容。</p><p class="english"><span class="language-label">EN · 独立释义</span> Equation (5) defines the photometric term as L1 plus LPIPS over the observed set. The surrounding text separately states that the full stage objective also includes sky and Gaussian-lifespan terms. The observation mask prevents never-observed pixels from being treated as measured appearance.</p></div>
+
+<p><strong>中文教学解释：</strong> 这是论文最值得迁移的“证据分层”机制：监督范围本身就是归纳偏置。对你的完整三维amodal任务，可以把 <code>measured / free-space / prior-generated / unknown</code> 四类来源写进训练标签，而不是只用一个binary occlusion mask。</p>
+<h2 id="section-6-gaussian-scene">6. 生成补全与写回 Gaussian scene</h2>
+<p class="source"><a id="sec-generation"></a>
+<a id="S006"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.7 S006</p>
+<div class="bilingual" data-source-anchor="S006" data-source-block="B017"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 对于U区域，AGT在第一输入视角渲染空洞R1，用FLUX.1 Fill依据U1 mask完成图像，再仅优化Gaussian的颜色和opacity把补全写回场景。因为相机向前移动，后续帧仍未见的区域是第一帧未知区域的子集。</p><p class="english"><span class="language-label">EN · 独立释义</span> For the never-observed set, AGT renders a hole at the first input view, fills it with FLUX.1 Fill, and writes the result back by optimizing Gaussian colors and opacities. The authors exploit the forward motion of the camera so later never-observed regions are contained in the first-frame unknown area.</p></div>
+
+<h3 id="section-eq-9">Eq. (9)：深度一致性阈值</h3>
+<p class="source"><a id="E006"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.20 E006 · Eq. (9)</p>
+<p><div class="math">$$
+\frac{|z'-D_{t'}(p')|}{z'}&lt;0.05.
+$$</div></p>
+<div class="bilingual" data-source-anchor="E006" data-source-block="B018"><p class="chinese"><span class="language-label">中文说明：</span> <code>z'</code>是从源帧投影到目标帧的点深度，<code>D_{t'}(p')</code>是目标帧预测深度。0.05是相对误差阈值；无有效深度直接算未观测。阈值不是新的传感器信息，只是把几何预测转成可见性判定的程序规则。</p><p class="english"><span class="language-label">EN · 独立释义</span> A reprojected point is accepted as visible in another frame only when its relative depth disagreement is below 0.05; missing depth is treated as unobserved.</p></div>
+
+<p><strong>中文教学解释：</strong> 这一步很容易被误读成“模型知道真实背面”。实际上它只知道某个点是否和另一帧的深度表面一致。对复杂遮挡和薄结构，阈值会在对应误差与漏检之间折中。</p>
+<h3 id="section-eq-10">Eq. (10)：生成图只在一处直接拟合，其余帧要保持</h3>
+<p class="source"><a id="E007"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.21 E007 · Eq. (10)</p>
+<p><div class="math">$$
+\mathcal L_{opt}=\frac1T\left[\mathcal L_1(R'_1,\hat C_1)+0.2\mathcal L_{LPIPS}(R'_1,\hat C_1)+\sum_{t=2}^{T}\mathcal L_1^{\mathcal S_t}(R'_t,R_t)\right].
+$$</div></p>
+<div class="bilingual" data-source-anchor="E007" data-source-block="B019"><p class="chinese"><span class="language-label">中文说明：</span> 第一视角对齐扩散完成图 <span class="inline-math">$ \hat C_1 $</span>；后续帧在 <span class="inline-math">$S_t$</span> 上用 preservation term 保持原有可观测内容。作者在实现中固定几何，只优化颜色和opacity，再重新估计运动。这个约束避免“补一个洞”时把已正确重建的道路和车辆一起改坏。</p><p class="english"><span class="language-label">EN · 独立释义</span> The first view is matched to the diffusion-completed image, while later views are constrained to preserve their previously reconstructed observed content. Geometry is frozen during this write-back stage.</p></div>
+
+<p><strong>中文教学解释：</strong> 生成是“写入表示”的后处理，不是把扩散图当新的真实传感器。最危险的错配是：后续新视角出现真实证据时，系统没有机制自动推翻已经写入的先验。</p>
+<p><a id="equation-index"></a></p>
+<h2 id="section-section-5">公式索引</h2>
+<p>下表按读本顺序编号；“原式”一列保留论文中的式号，避免把本读本锚点和论文公式编号混为一谈。</p>
+<div aria-label="可横向滚动表格" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>原式</th>
+<th style="text-align: right;">页码</th>
+<th>类型</th>
+<th>变量与行为</th>
+<th>去掉/错用后的退化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eq. (1)</td>
+<td style="text-align: right;">4</td>
+<td>数据分解优化</td>
+<td><span class="inline-math">$I_t$</span>是输入帧，<span class="inline-math">$B_t(\mathcal G)$</span>是潜在场景渲染，固定图像坐标的<span class="inline-math">$\alpha,O$</span>表示相机附着层；联合降低重建残差</td>
+<td>低视差会把场景吸进遮挡层；不做质量筛选会造错监督</td>
+</tr>
+<tr>
+<td>Eq. (2)</td>
+<td style="text-align: right;">5</td>
+<td>推理中的注意力约束</td>
+<td><span class="inline-math">$Q,K,V$</span>跨帧token；mask只令遮挡key/value权重为零，query仍能读可见token</td>
+<td>不屏蔽会让伪纹理污染；把query也删掉会失去跨帧恢复入口</td>
+</tr>
+<tr>
+<td>Eq. (3)</td>
+<td style="text-align: right;">6</td>
+<td>第一阶段训练损失</td>
+<td>clean-input teacher预测<span class="inline-math">$\hat D,\hat\Pi$</span>，学生拟合深度/相机；动态头另用BCE</td>
+<td>无teacher时学生可能从遮挡图自拟合；teacher错会将错蒸馏进去</td>
+</tr>
+<tr>
+<td>Eq. (4)</td>
+<td style="text-align: right;">6</td>
+<td>可观测性定义</td>
+<td><span class="inline-math">$U_t$</span>是目标帧mask内、其他输入帧均未见的像素；<span class="inline-math">$S_t=\Omega\setminus U_t$</span></td>
+<td>只用二维mask会错丢别帧已见证据；错深度/位姿会错分层</td>
+</tr>
+<tr>
+<td>Eq. (5)</td>
+<td style="text-align: right;">7</td>
+<td>第二阶段光度损失</td>
+<td>原式仅在<span class="inline-math">$S$</span>上组合<span class="inline-math">$L_1$</span>与LPIPS；段落另说明阶段总损失还加<span class="inline-math">$L_{sky}$</span>和<span class="inline-math">$L_{life}$</span></td>
+<td>去掉<span class="inline-math">$S$</span>门控会把未观测像素当作测量；把相邻总损失误并入原式会造成来源不准</td>
+</tr>
+<tr>
+<td>Eq. (9)</td>
+<td style="text-align: right;">20</td>
+<td>推理时可见性判定阈值</td>
+<td>投影深度与目标帧深度的相对差小于0.05才接受同点可见</td>
+<td>阈值太宽会误配前景/背景，太严会漏掉真实对应</td>
+</tr>
+<tr>
+<td>Eq. (10)</td>
+<td style="text-align: right;">21</td>
+<td>每场景补全后的拟合目标</td>
+<td>第一视角拟合扩散图；其他视角仅在<span class="inline-math">$S_t$</span>上保持原render</td>
+<td>没有保持项会连已正确内容一起改；不能把拟合项当隐藏面真值监督</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bilingual" data-source-anchor="equation-index" data-source-block="B020"><p class="chinese"><span class="language-label">Eq. (9)再跟算一次（示意值）：</span> 投影到下一帧的点深度<span class="inline-math">$z'=12.00$</span> m，目标图该像素<span class="inline-math">$D_{t'}(p')=11.98$</span> m，则相对差<span class="inline-math">$0.02/12.00=0.00167$</span>，小于0.05。若目标像素在遮挡mask内或没有有效深度，即使数值接近也不满足可见条件。阈值只决定接受哪条几何证据，不会改善深度本身。</p><p class="english"><span class="language-label">EN · 独立释义</span> Equation (9) accepts a reprojected point only when the target-frame depth differs by less than five percent relative to the projected depth. In the illustrative example, a 12.00 m point compared with 11.98 m gives a relative difference of about 0.00167. The point must also land inside the image, outside the occluder mask, and have valid depth. This rule audits a correspondence; it does not create a new measurement.</p></div>
+
+<p><strong>中文教学解释：</strong> 这里的优化目标不是新增训练损失，而是每个场景补全后的 test-time fitting。第一项让首帧render贴合扩散候选图，第二项较轻地匹配感知特征；后续帧只在已观测区域保持之前的render。论文把Gaussian几何冻结，只更新颜色和opacity，所以这些迭代能调外观，却没有为隐藏面新增几何测量。</p>
+<h2 id="section-7">7. 实验：问题→对照→答案</h2>
+<p class="source"><a id="sec-experiments"></a>
+<a id="S007"></a>
+<strong>原文定位（独立伴读，非逐字译文）：</strong> p.9 S007</p>
+<div class="bilingual" data-source-anchor="S007" data-source-block="B021"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 作者在Waymo AmodalDrive测试集上用四帧输入、12帧留出帧进行novel-view synthesis，分别报告full frame、observed region S、unobserved region U和深度指标；真实BDD100K/MM-AU没有clean ground truth，只做定性比较。</p><p class="english"><span class="language-label">EN · 独立释义</span> The main evaluation uses four obstructed frames and twelve held-out frames on the Waymo split, reporting full-frame, observed-region, unobserved-region, and depth metrics. Real BDD100K and MM-AU clips have no clean ground truth and are evaluated qualitatively only.</p></div>
+
+<h3 id="section-table-1">Table 1 的可核对结论</h3>
+<div aria-label="可横向滚动表格" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">Full PSNR</th>
+<th style="text-align: right;">Observed PSNR</th>
+<th style="text-align: right;">Unobserved PSNR</th>
+<th style="text-align: right;">AbsRel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DGGT</td>
+<td style="text-align: right;">18.52</td>
+<td style="text-align: right;">20.05</td>
+<td style="text-align: right;">13.63</td>
+<td style="text-align: right;">0.177</td>
+</tr>
+<tr>
+<td>AGT w/o completion</td>
+<td style="text-align: right;">21.87</td>
+<td style="text-align: right;">22.65</td>
+<td style="text-align: right;">19.52</td>
+<td style="text-align: right;">0.122</td>
+</tr>
+<tr>
+<td>AGT</td>
+<td style="text-align: right;">22.46</td>
+<td style="text-align: right;">22.65</td>
+<td style="text-align: right;">22.90</td>
+<td style="text-align: right;">0.114</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读表：</strong> <code>AGT w/o completion → AGT</code>主要改变U区域（19.52→22.90 PSNR），而observed PSNR保持22.65，支持“生成补全只填洞、不应损伤已观测内容”的局部结论。它不能证明U区域的几何是真实例，因为U区域的评测仍以合成clean frame的图像相似度为主。</p>
+<p><strong>关键消融：observability传播到底贡献什么？</strong> 论文Table 9让其他配置相同，只换外观监督区域：full-frame监督在<span class="inline-math">$S/U$</span>区域PSNR为22.46/22.39；把分割mask直接当observability是22.63/21.36；跨帧传播的AGT为22.65/22.90。最清楚的差异在<span class="inline-math">$U$</span>：只用当前mask会把“别帧已经看到”的目标像素也留给生成/缺监督，跨帧传播后U区PSNR提高1.54 dB，而S区变化很小。它支持“划分监督区域很重要”的结论，不证明所有<span class="inline-math">$U$</span>区几何正确，因为这里仍用合成clean frames评测像素相似度。</p>
+<p><strong>预算与公平性边界：</strong> 四帧输入的基础几何网络用teacher监督训练；几何stage训练1,400步，appearance stage训练3,600步。部署补全还调用FLUX.1 Fill（50步采样；LoRA另训2,500步）并对每个场景做300步Adam，只优化Gaussian颜色/opacity。于是“前向重建器”不代表端到端零优化；与只跑一次前向的基线比较质量时，额外扩散和逐场景优化的时延/显存必须另算。作者给出的主要量化NVS指标不等于同墙钟预算的比较。</p>
+<p>作者还比较了 LaMa/FLUX.1 Fill 先逐帧inpaint再交给DGGT。该对照的问题是：如果只把遮挡图像先补平，是否足以恢复跨帧几何？论文报告AGT在大多数指标上仍优于两种 inpaint-then-reconstruct 管线，说明“几何先验、可观测性传播和生成写回”不能简单替换成逐帧图像修补。</p>
+<p><a id="F005"></a><a id="C005"></a></p>
+<p><figure><img alt="AGT qualitative comparison" loading="lazy" src="../../../md/longform/2026-12/agt-reader/assets/ours.png"/><figcaption>AGT qualitative comparison</figcaption></figure></p>
+<p class="source"><strong>原文定位：</strong> p.9 Figure 5 · 图与图注已核原页</p>
+<div class="bilingual" data-source-anchor="C005" data-source-block="B022"><p class="chinese"><span class="language-label">中文 · 独立释义</span> 上方是AmodalDrive合成片段，下方是没有clean ground truth的真实行车视频。与几种基线相比，AGT画面中的道路连续性更好。</p><p class="english"><span class="language-label">EN · 独立释义</span> The upper rows show synthetic AmodalDrive clips; the lower rows show real dashcam videos without clean ground truth. AGT produces visually more continuous roads than the displayed baselines.</p></div>
+
+<p><strong>读图：</strong> 先比较普通方法在车盖下方留下的颜色团或结构断裂，再看AGT的道路连续性。图支持视觉伪影差异，但没有独立深度扫描，不能证明隐藏三维形状逐点正确。</p>
+<h2 id="section-8">8. 迁移到你的三条主线：能做什么、不能做什么</h2>
+<p><a id="sec-transfer"></a></p>
+<h3 id="section-8-1-mask">8.1 二维完整mask/隐藏外观</h3>
+<p>可以迁移“observability propagation”的思想：输入多帧RGB和实例mask，先通过光流/深度/相机把同一实例点对齐；只在至少一帧真实看见的像素上训练外观和边界，所有帧都未见区域输出 <code>prior</code> 标记和多候选，而不是单一真值。监督可用真实无遮挡帧，额外记录 visible/hidden 分层指标。不能直接照搬Gaussian completion，因为Gaussian表示和车载前向运动假设不是二维mask的必要结构。</p>
+<h3 id="section-8-2">8.2 可见三维重建</h3>
+<p>这是最直接的复用方向：把遮挡token从key/value读路径中屏蔽，保留query跨帧取证；先蒸馏深度/相机，再传播可观测性，最后做appearance。必要条件是多帧身份对应、相机运动和可校准深度；最危险错配是把动态物体的短时遮挡误当静态世界。</p>
+<h3 id="section-8-3-amodal">8.3 完整三维amodal</h3>
+<p>只能作为<strong>证据分层框架</strong>，不能声称直接恢复真实背面。目标输入应变为“被遮挡RGB-D+相机+可见surface+free-space rays+对象身份候选”。输出至少四层：<code>measured surface</code>、<code>free-space constraint</code>、<code>cross-view observed</code>、<code>generated prior</code>。生成补全只能在第四层工作；独立扫描、后续新视角或多传感器才可把第四层升级为验证后的表面。</p>
+<p><strong>最强反例：</strong> 两辆车的前脸和所有输入帧都相同，一辆有贯穿式后保险杠，另一辆没有。AGT的观测传播和扩散模型都无法从同样的证据唯一判断后者。若系统给出单一完整网格，正确的标记应是“一个先验候选”，不是“真实恢复”。</p>
+<h2 id="section-9">9. 深层诊断卡</h2>
+<ul>
+<li><strong>表面症状：</strong> 遮挡视频重建出现车盖、反光、模糊洞或道路断裂。</li>
+<li><strong>第一层根因：</strong> 普通模型把相机附着遮挡token当成场景证据，且对所有clean target像素施加同样外观监督。</li>
+<li><strong>第二层根因：</strong> 真实可观测性是结构相关、跨视角的；二维mask不能区分“另一帧看到”与“所有帧都没看到”，未知区域又存在多解。</li>
+<li><strong>方法作用点：</strong> masked attention修复信息流；teacher distillation修复几何监督；observability propagation修复监督范围；diffusion completion填入先验假设。</li>
+<li><strong>隐含前提：</strong> 相机/深度足够准、对象身份可对应、前向运动保证U1覆盖后续U、训练合成遮挡接近真实遮挡。</li>
+<li><strong>失败触发器：</strong> 动态物体形变、薄结构、深度错配、mask漏标、后续新证据与已写入生成冲突。</li>
+<li><strong>迁移必要条件：</strong> 证据来源分层、跨帧对应审计、独立隐藏表面验证、可见与未知指标分开。</li>
+<li><strong>反证实验：</strong> 同一可见前表面、不同隐藏拓扑的对象对；在没有新视角时比较模型是否错误地给出过高置信度。</li>
+<li><strong>证据边界：</strong> 论文的定量结果证明合成驾驶视频上的NVS和深度指标改善；真实视频无GT，完整实例背面真实性和三维amodal唯一性未被证明。</li>
+</ul>
+<p><a id="sec-ideas"></a></p>
+<h2 id="section-10-idea">10. 三条未运行的后续 idea</h2>
+<h3 id="section-idea-a-amodal">Idea A：把观测来源标签写进三维amodal训练</h3>
+<p><strong>方法：</strong> 在Gaussian/occupancy token上显式附加 <code>measured / free-space / cross-view / prior / unknown</code> 来源标签；几何损失只作用于measured和可验证free-space，先验区域用多候选一致性而非单一L1。<br/>
+<strong>假设：</strong> 来源分层能减少生成先验反向污染可见表面。<br/>
+<strong>最小实验：</strong> 同一遮挡渲染、参数量和训练步数，对比原AGT式全场监督、二元mask监督和五类来源监督；报告visible depth、hidden scan error、候选覆盖率、置信度校准。<br/>
+<strong>阳性/阴性/无信号：</strong> visible不降且hidden scan改善为阳性；只提高PSNR不提高扫描为阴性；若候选支持集已漏真则无信号。<br/>
+<strong>状态：</strong> 未运行，不宣称已验证。</p>
+<h3 id="section-idea-b">Idea B：反事实检查“生成写回能否被新证据推翻”</h3>
+<p><strong>方法：</strong> 先用四帧生成隐藏区域，再加入第五帧真实显露表面；比较允许回滚、只加权、不回滚三种策略。<br/>
+<strong>假设：</strong> 如果生成先验被当成硬几何，新增证据会在visible/hidden交界处留下不可修复冲突。<br/>
+<strong>最小实验：</strong> 统一候选数、采样步数和优化预算，按冲突面积、显露表面误差、回滚次数评估。<br/>
+<strong>状态：</strong> 未运行；这是对系统约束的反事实诊断。</p>
+<h3 id="section-idea-c-observability-propagation">Idea C：把observability propagation扩展到非刚性对象</h3>
+<p><strong>方法：</strong> 由几何点对应改为对象坐标/scene flow对应；同一布料点在另一帧显露时才升级为observed，否则保持unknown。<br/>
+<strong>假设：</strong> 对应正确时可减少“所有遮挡都生成”的面积；对应错误时会把运动误差传播到隐藏结构。<br/>
+<strong>最小实验：</strong> 真实/模拟布料或行人多帧，固定帧数与算力，对比二维mask、刚性深度传播和scene-flow传播，分可见、跨帧可见、永未可见报告。<br/>
+<strong>状态：</strong> 未运行，不能把运动场预测当静态完整形状证据。</p>
+<h2 id="section-11">11. 术语表</h2>
+<div aria-label="可横向滚动表格" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>直觉</th>
+<th>在流程中的作用</th>
+<th>删除后的行为</th>
+<th>最易失败场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>amodal reconstruction</td>
+<td>看不全仍要描述完整对象/场景</td>
+<td>区分观测部分与补全部分</td>
+<td>普通模型把遮挡物写入场景</td>
+<td>未知区多解被当单解</td>
+</tr>
+<tr>
+<td>masked attention</td>
+<td>让伪证据不能向外传播</td>
+<td>几何阶段的信息隔离</td>
+<td>车盖纹理污染道路token</td>
+<td>mask错或动态遮挡</td>
+</tr>
+<tr>
+<td>observability propagation</td>
+<td>追踪三维点是否在别帧出现</td>
+<td>选择appearance监督区域</td>
+<td>只用二维mask，错把跨帧证据丢掉</td>
+<td>深度/位姿/身份错配</td>
+</tr>
+<tr>
+<td>teacher distillation</td>
+<td>用干净输入的预测当训练目标</td>
+<td>修复遮挡下几何监督</td>
+<td>学生直接从污染输入自拟合</td>
+<td>teacher跨域错误</td>
+</tr>
+<tr>
+<td>generative completion</td>
+<td>对没有观测的区域提出先验</td>
+<td>填补U区域并写回场景</td>
+<td>留下空洞</td>
+<td>生成幻觉、后续证据冲突</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-12">12. 证据说明</h2>
+<p>本读本的论文事实来自 arXiv v1 HTML/PDF、作者公开代码README和inference.py；作者代码和权重入口已核到，但本地没有运行模型，也没有启动GPU。图表中的论文数字保留原表分母与区域定义；教学数字明确标为示意。未运行的迁移与实验均是研究假设。</p></main></div><dialog id="image-dialog" aria-label="图表放大"><button class="zoom-size" aria-label="切换原始尺寸" title="原始尺寸 / 适合窗口" aria-pressed="false">⊕</button><button class="close" aria-label="关闭图表" title="关闭">×</button><img alt=""><p class="image-caption"></p></dialog><script>
+const modeButtons=[...document.querySelectorAll('[data-mode]')];
+modeButtons.forEach(button=>button.addEventListener('click',()=>{
+  const chinese=button.dataset.mode==='chinese';document.body.classList.toggle('chinese-only',chinese);
+  modeButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+}));
+const dialog=document.querySelector('#image-dialog'),large=dialog.querySelector('img'),caption=dialog.querySelector('.image-caption');
+document.querySelectorAll('figure img').forEach(image=>image.addEventListener('click',()=>{
+  large.src=image.currentSrc||image.src;large.alt=image.alt;caption.textContent=image.alt;dialog.showModal();document.body.classList.add('zoom-open');
+}));
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+dialog.querySelector('.zoom-size').addEventListener('click',event=>{
+  const native=dialog.classList.toggle('native');event.currentTarget.setAttribute('aria-pressed',String(native));
+});
+dialog.addEventListener('close',()=>{dialog.classList.remove('native');dialog.querySelector('.zoom-size').setAttribute('aria-pressed','false');document.body.classList.remove('zoom-open')});
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+</script></body></html>

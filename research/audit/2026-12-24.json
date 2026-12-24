@@ -74,7 +74,13 @@
   },
   "transfer_experiments_run": 0,
   "gpu_started": false,
-  "remote_push": "pending",
+  "remote_push": {
+    "status": "success",
+    "remote": "origin",
+    "branch": "main",
+    "commit": "078721e",
+    "completed_on": "2026-12-25"
+  },
   "completion_date": "2026-12-25",
   "quality_revision": {
     "policy": "docs/deep-reader-quality-policy.md",

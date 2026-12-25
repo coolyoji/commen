@@ -1,0 +1,559 @@
+{
+  "paper_title": "Where and How Far: Geometry-Aware Completion for Amodal Segmentation",
+  "arxiv": "2612.01731v1",
+  "source_format": "pdf-text",
+  "date": "2026-12-25",
+  "source_pdf_sha256": "c6ea0b00b64e7f04a6a56bcf5bb7d83cd378fc93df2d1522f9754b9a970c2c72",
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S002"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S003",
+        "S004",
+        "S006"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S007",
+        "S008",
+        "S009",
+        "S010"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S005",
+        "S011"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S012",
+        "S013",
+        "S014"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S015",
+        "S016",
+        "S017"
+      ],
+      "status": "read; independent companion coverage"
+    },
+    {
+      "page": 8,
+      "block_ids": [],
+      "status": "read; references not reproduced"
+    },
+    {
+      "page": 9,
+      "block_ids": [],
+      "status": "read; references not reproduced"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "source_location": "Abstract; §1 Introduction",
+      "chinese_text": "输入是一张RGB图和目标物体的可见mask；输出是包含可见与被遮挡区域的二维完整mask。作者把两个困难拆开：整体形状需要合理，且新增区域必须从正确的可见轮廓段接出去。外观生成得像一个物体，不保证分割边界就正确。",
+      "english_text": "The input is an RGB image and a visible mask of the target; the output is its full 2D mask, including occluded regions. The paper separates global shape plausibility from attaching the added region to the correct visible-contour segments. A plausible generated object image does not guarantee an accurate segmentation boundary.",
+      "teaching_note": "贯穿例子：一只猫挡住浅盘的中部，输入mask只含露出的盘沿和盘底。这是对Figure 3第三行任务的教学化描述，不是额外实验。我们要补的是盘在当前相机中的投影区域，不是猫后面盘面的真实纹理，更不是盘底三维厚度。同一椭圆轮廓可来自浅盘、深碗或不同姿态的物体。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S002",
+      "page": 2,
+      "source_location": "§1–2: motivation and related work",
+      "chinese_text": "直接监督完整mask的模型依赖完整标注；先生成完整物体图再取mask的方法能借助生成先验，但形状与颜色混在同一外观表示中。作者提出在生成过程中显式保存形状，再让最终分割回到可见边界附近的证据上。",
+      "english_text": "Directly supervised amodal models depend on full-mask annotations. Completion-first methods exploit generative priors but entangle shape with color in an appearance representation. The proposed approach makes shape explicit during generation and then anchors segmentation to evidence near the visible boundary.",
+      "teaching_note": "第一层为什么错：把生成图的非白色像素当物体，白色盘与白背景难分。第二层为什么：表示和输出规则把“属于物体”代理成“颜色不像背景”，任务目标错配；多采样并不会自动消除这个错配。另一类错误是物体外观完整但伸向了本应终止的边，属于局部遮挡关系没有进入输出路径。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S003",
+      "page": 3,
+      "source_location": "§3.1 Positive boundary; Figure 1 analysis",
+      "chinese_text": "positive boundary不是物体完整轮廓，也不是所有可见边缘；它是可见mask边界中邻接被遮挡目标区域的部分。训练时可由完整mask与可见mask得到；测试时完整mask未知，必须由模型预测，不能把真值边界送进系统。作者报告其平均只占可见轮廓的45%。",
+      "english_text": "The positive boundary is neither the full object contour nor every visible edge. It is the portion of the visible-mask boundary adjacent to the hidden target region. Full and visible masks provide this target during training; at test time it must be predicted rather than supplied as ground truth. It averages 45% of the visible contour in the reported analysis.",
+      "teaching_note": "浅盘例子里，盘沿贴猫的那一段提示“盘还在猫后延续”；盘外侧贴桌面的边则可能是真正终止。若把两者都向外延伸，会吞进桌面；若都当终止，会只留下可见碎片。两层根因是同一条2D边在外观上相似，但遮挡生成机制不同；RGB局部边缘不总能辨别前后关系。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S004",
+      "page": 3,
+      "source_location": "§3.1–3.2 boundary/extent measurements",
+      "chinese_text": "作者用距离容差2像素的Boundary F1比较线索：RGB为0.776，DA3标量深度为0.852，DA3特征为0.878。隐藏区域延伸距离的中位数11像素、90分位55像素，提示只在边界附近局部扩张仍不足以处理长距离缺失。",
+      "english_text": "With a 2-pixel tolerance, boundary F1 is 0.776 for RGB, 0.852 for scalar DA3 depth, and 0.878 for DA3 features. Hidden-region extent has a median of 11 pixels and a 90th percentile of 55 pixels, motivating more than a short-range boundary expansion.",
+      "teaching_note": "DA3在这里提供的是从RGB学出的几何线索，不是独立深度传感器。F1上升支持“该表示更适合预测边界”，并不说明单幅输入已经观测到隐藏盘面；11/55像素也只是所分析数据分布，不是任意分辨率上的物理长度。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S005",
+      "page": 5,
+      "source_location": "Figure 2, architecture crop",
+      "chinese_text": "架构左半边联合生成完整外观和形状；右半边从输入预测positive-boundary，再把生成提案、原图表示、可见mask和边界交给分割U-Net。图中火焰代表当前训练的模块，雪花代表冻结模块；不同时期的训练不能理解成所有模块一次端到端更新。",
+      "english_text": "The left branch jointly generates appearance and shape. The right branch predicts a positive-boundary map and passes it, the proposal, the observed-image representation, and the visible mask to a segmentation U-Net. Flames indicate trained modules and snowflakes frozen modules; the stages are not a single end-to-end joint update.",
+      "teaching_note": "图中原始演示图不是浅盘。沿同一箭头路径，把左上的输入图x和可见mask替换成贯穿例子的浅盘照片与可见碎片：①照片和可见mask提供条件；②左下训练目标里的完整物体/mask只在训练时有；③中间两个噪声头共同生成全局候选；④右上DA3特征经边界预测器得到“从哪里续”；⑤右下解码器决定最终像素归属。若可见mask把猫耳也划进盘，错误会同时进入生成条件与边界预测，最后解码器并不保证能纠正。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S006",
+      "page": 3,
+      "source_location": "§3.2; §4.3",
+      "chinese_text": "二值mask内部大块区域都等于1，池化后容易丢掉离轮廓还有多远；SDF用到边界的带符号距离表达形状，池化后仍可能保留连续变化。GEODE在32×32潜在网格上把4通道外观与1通道形状联合去噪，形状通道由完整mask的SDF经8倍平均池化和系数4缩放构造。",
+      "english_text": "A binary mask is constant over much of its interior and can lose distance-to-boundary information after pooling. An SDF encodes signed boundary distance and can retain variation. GEODE jointly denoises four appearance channels and one shape channel on a 32×32 latent grid; the shape target comes from an 8-fold average-pooled full-mask SDF scaled by four.",
+      "teaching_note": "这不是三维SDF：只有图像平面上的每个位置到2D轮廓的距离。示意两个8×8小块都完全在盘里，二值池化都给1；若它们离盘边远近不同，SDF平均值可不同。连续距离让局部噪声下的形状变化更可学习。但原文没有充分交代SDF符号、归一化与实现细节；不能据此承诺复现时某数值就代表多少毫米，或直接照搬为3D体素距离。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S007",
+      "page": 4,
+      "source_location": "§4.3 shape-conditioned appearance; Eq.(1)",
+      "chinese_text": "共享U-Net先给出特征，形状头预测形状噪声，并生成FiLM缩放与偏移来调制外观头。形状先参与计算、再引导外观，但两者仍处于同一联合扩散状态；“disentangled”指潜在通道与输出头分开，不是证明统计独立。",
+      "english_text": "A shared U-Net produces features. The shape branch predicts shape noise and FiLM scale/shift parameters that modulate the appearance branch. Shape is computed first but both remain in one joint diffusion state. Here, disentanglement means separate latent channels and heads, not proven statistical independence.",
+      "teaching_note": "浅盘形状候选若更接近实心椭圆，外观分支就沿这份结构画盘面；若形状错成环，调制也可能稳定地传播这个错。因果链是输入条件→共享特征/形状表示→形状噪声监督→调制外观去噪→更形状一致的提案→错误形状同样会影响RGB。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S008",
+      "page": 4,
+      "source_location": "§4.3 self-conditioning and inference",
+      "chinese_text": "训练时以0.5概率把单步估计的干净形状作为停止梯度的self-conditioning反馈给U-Net；推理联合采样外观和形状。形状结果是供后续解码器使用的提案，不直接作为最终mask。论文使用8步DDIM、3个样本再多数投票。",
+      "english_text": "During training, a detached one-step clean-shape estimate is fed back as self-conditioning with probability 0.5. Inference jointly samples appearance and shape. The shape proposal is not the final mask. The reported inference uses eight DDIM steps, three samples, and majority voting.",
+      "teaching_note": "停止梯度意味着不沿反馈估计再反传，并不使形状无误；连续步骤可维持一致的错。3次采样也不构成未知区多解的校准：若三次都受同一盘形先验支配，多数票只会更稳定地选中同一候选。8×3是去噪轨迹步数口径，不等于24张独立传感器图像。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S009",
+      "page": 4,
+      "source_location": "§4.4; §4.5 boundary training",
+      "chinese_text": "边界预测器用原图、可见mask和冻结DA3特征，在可见轮廓窄带中以class-balanced BCE与soft Dice学习。训练后冻结。最终分割时用的是预测边界而非真值边界，所以整条系统仍受边界误判限制。",
+      "english_text": "The boundary predictor uses the image, visible mask, and frozen DA3 features, trained with class-balanced BCE and soft Dice in a narrow band around the visible contour. It is then frozen. Segmentation uses its predicted boundary, not ground truth, so boundary errors remain a system limitation.",
+      "teaching_note": "为什么窄带有意义：问题是哪些可见边“继续向后”，而非对全图每个位置重新猜一个物体。为什么仍会失效：猫与盘颜色接近、细盘沿被mask漏掉、透明反光导致单目几何错，都会把错误续接点送入解码器。BCE的类别平衡缓解大量负像素压倒正像素，但不能让错误标注变真。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S010",
+      "page": 4,
+      "source_location": "§4.4 decoder rationale",
+      "chinese_text": "提案回答整体可能长什么样；原图外观保存生成未必忠实复制的可见证据；可见mask标记已知目标区域；positive-boundary标记应向隐藏区延伸的位置。解码器联合这些信息直接预测mask，而不是对生成RGB的白色背景做简单阈值分割。",
+      "english_text": "The proposal supplies global plausibility; the observed-image latent preserves evidence that generation may not reproduce faithfully; the visible mask identifies the known object region; and the positive boundary marks where it should extend. A learned decoder combines them rather than thresholding a generated white background.",
+      "teaching_note": "浅盘的白盘面即使接近白背景，解码器还可使用形状和原图证据，绕开颜色代理错误。但这不是硬约束系统：原文的输入拼接并没有数学保证可见mask一定被包含，也没有保证生成与几何线索冲突时总优先服从证据。应专门测量可见区域被误删、边界冲突、先验覆盖证据三类错误。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S011",
+      "page": 5,
+      "source_location": "§4.5; §5.1 setup",
+      "chinese_text": "完成模型先在837K合成遮挡/完整物体对上训练10个epoch；full GEODE另外用COCO-A训练边界和解码器，解码器训练25个epoch。COCO-A的5000图像按2500/1250/1250划分；BSDS-A测试200图、KINS 7517图。论文训练配置是2张A100、有效batch 128。",
+      "english_text": "Completion is trained on 837K synthetic occluded/full-object pairs for ten epochs. Full GEODE additionally trains the boundary predictor and decoder on COCO-A; decoder training lasts 25 epochs. COCO-A has 5000 images split 2500/1250/1250; BSDS-A tests on 200 images and KINS on 7517. The reported training uses two A100 GPUs and effective batch size 128.",
+      "teaching_note": "不要把合成预训练、COCO-A有标签适配和完全zero-shot混成一种预算。GEODE-Comp不做COCO-A适配，仍用生成RGB非白阈值取mask；full GEODE加了解码器与边界监督。因此full比Comp高，包含表示、监督和输出路径的共同变化，不是凭一个SDF就解释全部提升。本地未运行训练或推理，未启动GPU。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S012",
+      "page": 6,
+      "source_location": "§5.1 metrics; Table 1",
+      "chinese_text": "论文的amodal IoU把数据集交并集累计后相除；invisible IoU只在去掉可见区域后的mask上计算。可见区域大时完整mask分数可能掩盖隐藏区错误，因此两项应一起读，且不能自动把这里的mIoU解释成逐实例IoU算术平均。",
+      "english_text": "The reported amodal IoU aggregates intersections and unions across the dataset. Invisible IoU evaluates masks with the visible region removed. A large visible region can conceal hidden-region errors in the full-mask score, so both matter; the label mIoU here should not automatically be read as an arithmetic mean of per-instance IoUs.",
+      "teaching_note": "教学例：可见90像素、隐藏10像素；完全不补隐藏也可能得到90/100=0.9的整体IoU，却是0的隐藏区IoU。这个分母效应不是网络突然学会补全。与3D任务连接时也要分别报已观测与从未观测表面，不能只给全场景平均Chamfer。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S013",
+      "page": 6,
+      "source_location": "Table 1; §5.2",
+      "chinese_text": "问题一是显式形状能否帮助completion-first输出：GEODE-Comp与pix2gestalt更接近这个比较。问题二是有COCO-A监督的full模型能否进一步提高：COCO-A隐藏IoU达到73.40。跨数据集仍有边界：KINS中SDAmodal的amodal IoU为91.61，SAMBA的invisible IoU为50.71，都高于GEODE对应项，不能写成所有场景均最好。",
+      "english_text": "For completion-first output, GEODE-Comp versus pix2gestalt is the closer shape-representation comparison. The supervised full model reaches 73.40 invisible IoU on COCO-A. Generalization remains limited: on KINS, SDAmodal has 91.61 amodal IoU and SAMBA 50.71 invisible IoU, above the corresponding GEODE scores. It is not best on every dataset and metric.",
+      "teaching_note": "表格支持原文条件下的性能差异，不证明真实世界未知拓扑，也不把监督较多的full系统归因为单一新模块。代码尚未核实可运行，独立种子重复和端到端延迟也未在本地验证。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S014",
+      "page": 6,
+      "source_location": "Table 2; §5.3 ablation",
+      "chinese_text": "在SDF+decoder上再加边界，隐藏IoU从59.19升到73.40，即14.21个百分点；这不是相对提升14.21%。无completion的变体为85.92/67.03，仍明显有能力，说明局部输入并不弱。预测边界替代raw DA3特征的差值是amodal +0.40、invisible +2.91个百分点。",
+      "english_text": "Adding boundary guidance to SDF plus decoder raises invisible IoU from 59.19 to 73.40, or 14.21 percentage points, not 14.21 percent relative improvement. The no-completion variant scores 85.92/67.03, showing strong local inputs. Predicted boundary versus raw DA3 features gives +0.40 amodal and +2.91 invisible percentage points.",
+      "teaching_note": "能回答的是局部边界路径在这些训练条件下很有用；不能回答“DA3一定理解真实三维遮挡”或“全局生成不可替代”。无completion同时去掉了生成外观与生成形状这份提案，不是只删掉FiLM。若要更强机制结论，还要匹配特征维度、参数量、边界监督和训练预算，并报告重复方差。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S015",
+      "page": 7,
+      "source_location": "Figure 3 third-row crop",
+      "chinese_text": "从左到右看输入、可见mask、pix2gestalt外观及mask、GEODE外观及mask、GT完整mask。盘沿可见，但中部被猫遮住；基线的mask像一个环，作者方法更接近实心盘的投影。图同时展示外观与mask，避免把好看的RGB误当正确边界。",
+      "english_text": "Read left to right: input, visible mask, pix2gestalt appearance and mask, GEODE appearance and mask, then the full-mask ground truth. The rim is visible while the cat hides the center. The baseline mask resembles a ring, while the proposed result is closer to the filled projection. Appearance and mask are both shown, so visual plausibility is not mistaken for boundary accuracy.",
+      "teaching_note": "黑白mask中白是目标、黑是背景；RGB图的白色背景不能照此直接解释。先对比两列外观，再对比相邻mask，最后对GT；这说明该例中颜色取mask存在危险，不是证明所有白物体都会失败。图没有独立扫描，也没有显示猫后盘的真实厚度。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S016",
+      "page": 7,
+      "source_location": "Figure 4 third-row crop",
+      "chinese_text": "这行比较输入、可见mask、SDAmodal、SAMBA、GEODE和GT，该行目标的完整投影横向延伸；这里不据小图判定物体类别。半透明叠加表示预测的完整区域，不是深度误差或置信度热图。不同方法的扩张范围明显不同，适合观察“从哪里续接”与“续多远”是否同时合理。",
+      "english_text": "This row compares input, visible mask, SDAmodal, SAMBA, GEODE, and ground truth. The target's full projection extends horizontally; its object class is not inferred from this small crop. Transparent overlays show predicted full regions, not depth error or confidence. The different extents help inspect whether attachment and continuation length are both plausible.",
+      "teaching_note": "这仍是作者选择的定性样例，不是失败率统计。最强反例应另构造：两件物体可见部分与遮挡边界完全一致，却有不同隐藏长度或内孔。局部锚点再准确也无法区分这两个真解，生成只能选择先验；图里的GT不能变成测试时可用信息。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S017",
+      "page": 7,
+      "source_location": "Conclusion/limitations; following plans are our hypotheses",
+      "chinese_text": "作者结论是全局形状提案与局部positive-boundary互补；作者也指出特定数据集监督会削弱跨域迁移，并把视频扩展列为未来工作。本文没有完成三维重建或三维amodal验证。下面的三项方案是我们的未运行迁移计划，不是作者结果。",
+      "english_text": "The paper concludes that global shape proposals and local positive-boundary guidance are complementary. It acknowledges dataset-specific supervision can reduce transfer and leaves video extension for future work. It does not validate 3D reconstruction or 3D amodal completion. The next three plans are our unrun transfer hypotheses, not reported results.",
+      "teaching_note": "",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 3,
+      "original_number": "§3.1 definition",
+      "latex": "\\begin{aligned}b^+&=\\partial m_v\\cap\\operatorname{Dilate}(m_o,4),\\\\m_o&=m_a\\setminus m_v.\\end{aligned}",
+      "source_location": "p.3 §3.1 definition",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**变量与性质：** $m_v$是可见mask，$m_a$是完整mask，$m_o$是隐藏区域；$\\partial$取边界，4是论文使用的膨胀参数。这个式子是训练标签的构造，不是推理时可使用的观测，也不是loss。\n\n**就近手算（示意，非作者数据）：** 假设可见轮廓100个像素，其中40个落在隐藏mask膨胀带内，则这40个标positive，另60个不标positive。删去交集，100个边缘全被视作续接点；这改变的是学习目标，不会凭空增加被挡住的观测。边界标注偏一两个像素也可能改变标签，不能把这一带当精确三维接触线。"
+    },
+    {
+      "id": "E002",
+      "page": 4,
+      "original_number": "§4.3 target and diffusion definitions",
+      "latex": "\\begin{aligned}z_0&=[z_0^x;z_0^s],\\\\z_0^s&=\\gamma\\mathcal P(\\operatorname{SDF}(m_a)),\\\\z_t&=\\sqrt{\\bar\\alpha_t}z_0+\\sqrt{1-\\bar\\alpha_t}\\,\\epsilon,\\\\\\gamma&=4.\\end{aligned}",
+      "source_location": "p.4 §4.3 target and diffusion definitions",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**这是训练噪声构造。** $\\mathcal P$为平均池化，$z_0^x$是完整物体外观的VAE潜变量；$\\epsilon$是高斯噪声，$\\bar\\alpha_t$是累计保留信号比例。推理没有完整mask输入，而是从噪声反向采样。\n\n**手算（仅一个潜在坐标的示意）：** 取$z_0=2$、$\\bar\\alpha_t=0.64$、$\\epsilon=1$，得到$z_t=0.8\\times2+0.6\\times1=2.2$。若删掉噪声项，只剩1.6，就不再训练“从带噪状态恢复”的同一任务。2与2.2不是像素长度；形状缩放4也不是把物体放大4倍。"
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "original_number": "Eq.(1)",
+      "latex": "\\begin{aligned}h_s&=H_s(h_t),\\\\\\hat\\epsilon_s&=W_s(h_s),\\\\(a_f,b_f)&=W_f(h_s),\\\\\\hat\\epsilon_r&=H_r\\big((1+a_f)\\odot h_t+b_f\\big).\\end{aligned}",
+      "source_location": "p.4 Eq.(1)",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**变量/行为：** $h_t$是共享特征，$H_s,W_s$是形状支路，$W_f$给出逐特征的缩放残差与偏移，$H_r$输出外观噪声。它不是给mask乘一个固定权重。\n\n**就近手算（教学标量）：** $h_t=2,a_f=0.5,b_f=-1$，调制后$(1+0.5)\\times2-1=2$；若$h_t=4$则结果5。设$a_f=b_f=0$时恢复原共享特征，删除了这条形状→外观的信息路径，但未删除独立形状头。两种删法的实验不能混为一谈。"
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "original_number": "Eq.(2)",
+      "latex": "\\begin{aligned}\\hat b^+&=P_+(x,m_v,g)\\in[0,1]^{H\\times W},\\\\g&=\\Phi_{\\mathrm{geo}}(x).\\end{aligned}",
+      "source_location": "p.4 Eq.(2)",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**性质：** $\\Phi_{\\mathrm{geo}}$是冻结DA3编码器；$P_+$是以边界标签监督的预测器。这是推理映射定义；其监督仍来自训练完整mask。概率0.8表示模型输出，不等于已核实80%的隐藏形状正确。"
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "original_number": "Eq.(3) and mask threshold",
+      "latex": "\\begin{aligned}u_0=[&U(\\hat z_0^x);U(\\hat z_0^s);\\\\&U(z_v^x);m_v;\\hat b^+],\\\\p_a={}&D_{\\mathrm{seg}}(u_0),\\\\\\hat m_a={}&\\mathbb I[\\sigma(p_a)>0.5].\\end{aligned}",
+      "source_location": "p.4 Eq.(3) and mask threshold",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**逐项数通道：** 提案外观4 + 提案形状1 + 原图外观4 + 可见mask1 + 预测边界1 = 11。$U$是双线性上采样对齐分辨率；$p_a$是logit，$\\sigma$后再以0.5取mask。上采样不会补回新的细节观测。\n\n**手算（输出层示意）：** 某像素logit为0.4，$\\sigma(0.4)\\approx0.599>0.5$，输出1；logit为−0.4则约0.401，输出0。这里不是将“距离大于0”直接当最终mask。把形状通道删掉后依然可输出mask，但决策少了一份显式轮廓提案。"
+    },
+    {
+      "id": "E006",
+      "page": 5,
+      "original_number": "Eq.(4)",
+      "latex": "\\begin{aligned}\\mathcal L_{\\mathrm{comp}}={}&\\mathcal L_{\\mathrm{rgb}}+\\lambda_s\\mathcal L_{\\mathrm{shape}}\\\\&+\\lambda_a\\bar\\alpha_t\\mathcal L_{\\mathrm{aux}},\\\\\\lambda_s={}&1,\\quad\\lambda_a=0.5,\\\\\\mathcal L_{\\mathrm{aux}}={}&\\mathcal L_{\\mathrm{Dice}}(\\hat m_s,m_a)\\\\&+0.5\\mathcal L_{\\mathrm{BCE}}(\\hat m_s,m_a).\\end{aligned}",
+      "source_location": "p.5 Eq.(4)",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**来源与作用：** RGB与shape项是噪声预测MSE；辅助项从预测干净形状映射到图像空间并与完整mask比较，约束形状含义。$\\bar\\alpha_t$在高噪声时减小不可靠形状估计的影响。SDF符号/归一化与sigmoid的实现细节不足，不补造。\n\n**手算（损失示意）：** 设RGB项0.2、shape项0.3、aux项0.4。$\\bar\\alpha_t=0.8$时总损失$0.2+0.3+0.5\\times0.8\\times0.4=0.66$；高噪声取0.1则0.52。删去噪声权重、直接给0.5系数，总值恒为0.70，高噪声不可靠辅助监督也一样强。这里只比较目标权重，不是实际训练结果。"
+    },
+    {
+      "id": "E007",
+      "page": 5,
+      "original_number": "Eq.(5)",
+      "latex": "\\begin{aligned}\\mathcal L_{\\mathrm{seg}}={}&\\mathcal L_{\\mathrm{BCE}}^w(p_a,m_a)\\\\&+\\lambda_d\\mathcal L_{\\mathrm{Dice}}(\\sigma(p_a),m_a),\\\\\\lambda_d={}&1.\\end{aligned}",
+      "source_location": "p.5 Eq.(5)",
+      "confidence": "high",
+      "verification": "checked against rendered PDF",
+      "explanation": "**训练而非推理拟合：** 分割阶段冻结completion与边界模块，仅更新分割解码器。$w$表示加权BCE，不能从未写出的实现推定每个权值。Dice约束整体重叠，BCE处理逐像素分类；移除Dice并非移除整个形状支路。推理不拿测试完整mask反复优化这个loss。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 5,
+      "file": "assets/architecture.png",
+      "crop_pdf_points": [
+        52,
+        52,
+        560,
+        256
+      ],
+      "caption_block": "S005",
+      "source": "Figure 2 architecture only",
+      "use": "limited figure excerpt for close methodological criticism, not full-article republication"
+    },
+    {
+      "id": "F002",
+      "page": 7,
+      "file": "assets/plate-comparison.png",
+      "crop_pdf_points": [
+        57,
+        162,
+        555,
+        210
+      ],
+      "caption_block": "S015",
+      "source": "Figure 3 third row only",
+      "use": "limited figure excerpt for close methodological criticism, not full-article republication"
+    },
+    {
+      "id": "F003",
+      "page": 7,
+      "file": "assets/thin-object-comparison.png",
+      "crop_pdf_points": [
+        57,
+        389.5,
+        554,
+        450.5
+      ],
+      "caption_block": "S016",
+      "source": "Figure 4 third row only",
+      "use": "limited figure excerpt for close methodological criticism, not full-article republication"
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "输入是一张RGB图和目标物体的可见mask；输出是包含可见与被遮挡区域的二维完整mask。作者把两个困难拆开：整体形状需要合理，且新增区域必须从正确的可见轮廓段接出去。外观生成得像一个物体，不保证分割边界就正确。",
+      "english_text": "The input is an RGB image and a visible mask of the target; the output is its full 2D mask, including occluded regions. The paper separates global shape plausibility from attaching the added region to the correct visible-contour segments. A plausible generated object image does not guarantee an accurate segmentation boundary.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "S002",
+      "page": 2,
+      "chinese_text": "直接监督完整mask的模型依赖完整标注；先生成完整物体图再取mask的方法能借助生成先验，但形状与颜色混在同一外观表示中。作者提出在生成过程中显式保存形状，再让最终分割回到可见边界附近的证据上。",
+      "english_text": "Directly supervised amodal models depend on full-mask annotations. Completion-first methods exploit generative priors but entangle shape with color in an appearance representation. The proposed approach makes shape explicit during generation and then anchors segmentation to evidence near the visible boundary.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "S003",
+      "page": 3,
+      "chinese_text": "positive boundary不是物体完整轮廓，也不是所有可见边缘；它是可见mask边界中邻接被遮挡目标区域的部分。训练时可由完整mask与可见mask得到；测试时完整mask未知，必须由模型预测，不能把真值边界送进系统。作者报告其平均只占可见轮廓的45%。",
+      "english_text": "The positive boundary is neither the full object contour nor every visible edge. It is the portion of the visible-mask boundary adjacent to the hidden target region. Full and visible masks provide this target during training; at test time it must be predicted rather than supplied as ground truth. It averages 45% of the visible contour in the reported analysis.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "S004",
+      "page": 3,
+      "chinese_text": "作者用距离容差2像素的Boundary F1比较线索：RGB为0.776，DA3标量深度为0.852，DA3特征为0.878。隐藏区域延伸距离的中位数11像素、90分位55像素，提示只在边界附近局部扩张仍不足以处理长距离缺失。",
+      "english_text": "With a 2-pixel tolerance, boundary F1 is 0.776 for RGB, 0.852 for scalar DA3 depth, and 0.878 for DA3 features. Hidden-region extent has a median of 11 pixels and a 90th percentile of 55 pixels, motivating more than a short-range boundary expansion.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "S005",
+      "page": 5,
+      "chinese_text": "架构左半边联合生成完整外观和形状；右半边从输入预测positive-boundary，再把生成提案、原图表示、可见mask和边界交给分割U-Net。图中火焰代表当前训练的模块，雪花代表冻结模块；不同时期的训练不能理解成所有模块一次端到端更新。",
+      "english_text": "The left branch jointly generates appearance and shape. The right branch predicts a positive-boundary map and passes it, the proposal, the observed-image representation, and the visible mask to a segmentation U-Net. Flames indicate trained modules and snowflakes frozen modules; the stages are not a single end-to-end joint update.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "S006",
+      "page": 3,
+      "chinese_text": "二值mask内部大块区域都等于1，池化后容易丢掉离轮廓还有多远；SDF用到边界的带符号距离表达形状，池化后仍可能保留连续变化。GEODE在32×32潜在网格上把4通道外观与1通道形状联合去噪，形状通道由完整mask的SDF经8倍平均池化和系数4缩放构造。",
+      "english_text": "A binary mask is constant over much of its interior and can lose distance-to-boundary information after pooling. An SDF encodes signed boundary distance and can retain variation. GEODE jointly denoises four appearance channels and one shape channel on a 32×32 latent grid; the shape target comes from an 8-fold average-pooled full-mask SDF scaled by four.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S007",
+      "page": 4,
+      "chinese_text": "共享U-Net先给出特征，形状头预测形状噪声，并生成FiLM缩放与偏移来调制外观头。形状先参与计算、再引导外观，但两者仍处于同一联合扩散状态；“disentangled”指潜在通道与输出头分开，不是证明统计独立。",
+      "english_text": "A shared U-Net produces features. The shape branch predicts shape noise and FiLM scale/shift parameters that modulate the appearance branch. Shape is computed first but both remain in one joint diffusion state. Here, disentanglement means separate latent channels and heads, not proven statistical independence.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "S008",
+      "page": 4,
+      "chinese_text": "训练时以0.5概率把单步估计的干净形状作为停止梯度的self-conditioning反馈给U-Net；推理联合采样外观和形状。形状结果是供后续解码器使用的提案，不直接作为最终mask。论文使用8步DDIM、3个样本再多数投票。",
+      "english_text": "During training, a detached one-step clean-shape estimate is fed back as self-conditioning with probability 0.5. Inference jointly samples appearance and shape. The shape proposal is not the final mask. The reported inference uses eight DDIM steps, three samples, and majority voting.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "S009",
+      "page": 4,
+      "chinese_text": "边界预测器用原图、可见mask和冻结DA3特征，在可见轮廓窄带中以class-balanced BCE与soft Dice学习。训练后冻结。最终分割时用的是预测边界而非真值边界，所以整条系统仍受边界误判限制。",
+      "english_text": "The boundary predictor uses the image, visible mask, and frozen DA3 features, trained with class-balanced BCE and soft Dice in a narrow band around the visible contour. It is then frozen. Segmentation uses its predicted boundary, not ground truth, so boundary errors remain a system limitation.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "S010",
+      "page": 4,
+      "chinese_text": "提案回答整体可能长什么样；原图外观保存生成未必忠实复制的可见证据；可见mask标记已知目标区域；positive-boundary标记应向隐藏区延伸的位置。解码器联合这些信息直接预测mask，而不是对生成RGB的白色背景做简单阈值分割。",
+      "english_text": "The proposal supplies global plausibility; the observed-image latent preserves evidence that generation may not reproduce faithfully; the visible mask identifies the known object region; and the positive boundary marks where it should extend. A learned decoder combines them rather than thresholding a generated white background.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "S011",
+      "page": 5,
+      "chinese_text": "完成模型先在837K合成遮挡/完整物体对上训练10个epoch；full GEODE另外用COCO-A训练边界和解码器，解码器训练25个epoch。COCO-A的5000图像按2500/1250/1250划分；BSDS-A测试200图、KINS 7517图。论文训练配置是2张A100、有效batch 128。",
+      "english_text": "Completion is trained on 837K synthetic occluded/full-object pairs for ten epochs. Full GEODE additionally trains the boundary predictor and decoder on COCO-A; decoder training lasts 25 epochs. COCO-A has 5000 images split 2500/1250/1250; BSDS-A tests on 200 images and KINS on 7517. The reported training uses two A100 GPUs and effective batch size 128.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "S012",
+      "page": 6,
+      "chinese_text": "论文的amodal IoU把数据集交并集累计后相除；invisible IoU只在去掉可见区域后的mask上计算。可见区域大时完整mask分数可能掩盖隐藏区错误，因此两项应一起读，且不能自动把这里的mIoU解释成逐实例IoU算术平均。",
+      "english_text": "The reported amodal IoU aggregates intersections and unions across the dataset. Invisible IoU evaluates masks with the visible region removed. A large visible region can conceal hidden-region errors in the full-mask score, so both matter; the label mIoU here should not automatically be read as an arithmetic mean of per-instance IoUs.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S013",
+      "page": 6,
+      "chinese_text": "问题一是显式形状能否帮助completion-first输出：GEODE-Comp与pix2gestalt更接近这个比较。问题二是有COCO-A监督的full模型能否进一步提高：COCO-A隐藏IoU达到73.40。跨数据集仍有边界：KINS中SDAmodal的amodal IoU为91.61，SAMBA的invisible IoU为50.71，都高于GEODE对应项，不能写成所有场景均最好。",
+      "english_text": "For completion-first output, GEODE-Comp versus pix2gestalt is the closer shape-representation comparison. The supervised full model reaches 73.40 invisible IoU on COCO-A. Generalization remains limited: on KINS, SDAmodal has 91.61 amodal IoU and SAMBA 50.71 invisible IoU, above the corresponding GEODE scores. It is not best on every dataset and metric.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B014",
+      "source_anchor": "S014",
+      "page": 6,
+      "chinese_text": "在SDF+decoder上再加边界，隐藏IoU从59.19升到73.40，即14.21个百分点；这不是相对提升14.21%。无completion的变体为85.92/67.03，仍明显有能力，说明局部输入并不弱。预测边界替代raw DA3特征的差值是amodal +0.40、invisible +2.91个百分点。",
+      "english_text": "Adding boundary guidance to SDF plus decoder raises invisible IoU from 59.19 to 73.40, or 14.21 percentage points, not 14.21 percent relative improvement. The no-completion variant scores 85.92/67.03, showing strong local inputs. Predicted boundary versus raw DA3 features gives +0.40 amodal and +2.91 invisible percentage points.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B015",
+      "source_anchor": "S015",
+      "page": 7,
+      "chinese_text": "从左到右看输入、可见mask、pix2gestalt外观及mask、GEODE外观及mask、GT完整mask。盘沿可见，但中部被猫遮住；基线的mask像一个环，作者方法更接近实心盘的投影。图同时展示外观与mask，避免把好看的RGB误当正确边界。",
+      "english_text": "Read left to right: input, visible mask, pix2gestalt appearance and mask, GEODE appearance and mask, then the full-mask ground truth. The rim is visible while the cat hides the center. The baseline mask resembles a ring, while the proposed result is closer to the filled projection. Appearance and mask are both shown, so visual plausibility is not mistaken for boundary accuracy.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B016",
+      "source_anchor": "S016",
+      "page": 7,
+      "chinese_text": "这行比较输入、可见mask、SDAmodal、SAMBA、GEODE和GT，该行目标的完整投影横向延伸；这里不据小图判定物体类别。半透明叠加表示预测的完整区域，不是深度误差或置信度热图。不同方法的扩张范围明显不同，适合观察“从哪里续接”与“续多远”是否同时合理。",
+      "english_text": "This row compares input, visible mask, SDAmodal, SAMBA, GEODE, and ground truth. The target's full projection extends horizontally; its object class is not inferred from this small crop. Transparent overlays show predicted full regions, not depth error or confidence. The different extents help inspect whether attachment and continuation length are both plausible.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B017",
+      "source_anchor": "S017",
+      "page": 7,
+      "chinese_text": "作者结论是全局形状提案与局部positive-boundary互补；作者也指出特定数据集监督会削弱跨域迁移，并把视频扩展列为未来工作。本文没有完成三维重建或三维amodal验证。下面的三项方案是我们的未运行迁移计划，不是作者结果。",
+      "english_text": "The paper concludes that global shape proposals and local positive-boundary guidance are complementary. It acknowledges dataset-specific supervision can reduce transfer and leaves video extension for future work. It does not validate 3D reconstruction or 3D amodal completion. The next three plans are our unrun transfer hypotheses, not reported results.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 6,
+      "source": "Table 1 selected three rows and six metric columns"
+    },
+    {
+      "id": "T002",
+      "page": 6,
+      "source": "Table 2 selected mechanism ablations"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "amodal mask"
+    },
+    {
+      "term": "positive boundary"
+    },
+    {
+      "term": "2D SDF"
+    },
+    {
+      "term": "FiLM"
+    },
+    {
+      "term": "self-conditioning"
+    },
+    {
+      "term": "DDIM"
+    },
+    {
+      "term": "BCE"
+    },
+    {
+      "term": "Dice"
+    },
+    {
+      "term": "identifiability"
+    }
+  ],
+  "rights": {
+    "mode": "independent commentary with limited attributed visual excerpts",
+    "full_text_translation": false,
+    "original_source_units_preserved": false,
+    "source_text_reproduced": false,
+    "license": "arXiv nonexclusive; no full republication permission verified"
+  },
+  "omissions": [
+    "full related-work text",
+    "full references pp8-9",
+    "full figures 1,3,4",
+    "supplement unavailable",
+    "code not verified runnable"
+  ]
+}

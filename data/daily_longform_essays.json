@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "essays": [
     {
-      "slug": "agt",
-      "title": "AGT: Amodal 4D Reconstruction from Obstructed Driving Videos",
-      "path": "docs/md/longform/2026-12/agt.md",
-      "reader": "docs/md/longform/2026-12/agt-reader/paper.md",
-      "html": "docs/html/longform/2026-12/agt-reader.html"
+      "slug": "geode",
+      "title": "Where and How Far: Geometry-Aware Completion for Amodal Segmentation",
+      "path": "docs/md/longform/2026-12/geode.md",
+      "reader": "docs/md/longform/2026-12/geode-reader/paper.md",
+      "html": "docs/html/longform/2026-12/geode-reader.html"
     }
   ]
 }

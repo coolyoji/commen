@@ -1,3 +1,7 @@
+## 2026-12-25
+
+精读 **GEODE**（首发2026-12-01）：[图文双语网页](html/longform/2026-12/geode-reader.html) · [研究长文](md/longform/2026-12/geode.md) · [每日分析](md/2026-12-25.md)。Zotero月份集合与PDF哈希已核。泛读PINNverse、VIN-NBV、CaPTURe、MMG、部分观测图稳健性；全部首发2025+；三维改造/idea均未运行。
+
 
 ## 2026-12-24
 

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-25",
+  "status": "content complete; static, math and browser validation passed; publication pending",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "passed earliest public dates",
+  "zotero": {
+    "status": "verified",
+    "item_key": "G9XNYL5N",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "L4RD4REL",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\L4RD4REL\\Chen 等 - 2026 - Where and How Far Geometry-Aware Completion for Amodal Segmentation.pdf",
+    "download_sha256": "c6ea0b00b64e7f04a6a56bcf5bb7d83cd378fc93df2d1522f9754b9a970c2c72",
+    "storage_sha256": "c6ea0b00b64e7f04a6a56bcf5bb7d83cd378fc93df2d1522f9754b9a970c2c72",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-25/zotero-backup/zotero.sqlite",
+    "backup_sha256": "dda1b49dd9a31c6bfeb2de0f85a995266abf60bfe412c9fc117921e59097ff6f",
+    "verification": ".work-2026-12-25/zotero-verified.json",
+    "import_method": "supported localhost Connector; no direct database writes"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/geode-reader/paper.md",
+    "html": "docs/html/longform/2026-12/geode-reader.html",
+    "source_map": "docs/md/longform/2026-12/geode-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/geode-reader.html",
+      "bilingual_pairs": 17,
+      "images": 3,
+      "tables": 6,
+      "equations": 7,
+      "page_links": 7
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "source_limits": [
+    "supplement unavailable",
+    "runnable deep code unverified",
+    "SDF implementation details incomplete",
+    "3D transfer unrun"
+  ],
+  "revision_scope": "Only new Dec25 GEODE reader/longform; no historical article rewrite",
+  "visual_acceptance": {
+    "status": "passed actual Edge/Playwright tests and screenshot inspection",
+    "viewport_widths": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "bilingual_pairs": 17,
+    "chinese_first": true,
+    "mobile_collapsible_toc": "tested open and navigation",
+    "mathjax_nodes_per_viewport": 37,
+    "math_render_errors": 0,
+    "clipped_display_equations": 0,
+    "whole_page_overflow": false,
+    "broken_images": 0,
+    "duplicate_ids": 0,
+    "missing_anchors": 0,
+    "browser_script_errors": 0,
+    "controls": [
+      "Chinese-only and bilingual switch",
+      "TOC navigation",
+      "image zoom",
+      "native-size image",
+      "Escape close",
+      "close button"
+    ],
+    "daily_page_mobile_width": 390,
+    "daily_page_overflow": false,
+    "result_file": ".work-2026-12-25/browser-checks.json",
+    "inspected_screenshots": [
+      ".work-2026-12-25/geode-top-390.png",
+      ".work-2026-12-25/geode-architecture-1440.png",
+      ".work-2026-12-25/geode-equation-390.png",
+      ".work-2026-12-25/geode-decoder-390.png",
+      ".work-2026-12-25/geode-loss-390.png",
+      ".work-2026-12-25/geode-experiment-390.png",
+      ".work-2026-12-25/geode-plate-1440.png"
+    ],
+    "limitations": "Screenshots and raw reports are retained in the ignored local work directory; this audit preserves the measured acceptance summary. No claim of exhaustive device or assistive-technology testing."
+  },
+  "remote_push": "pending",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "static_acceptance": {
+    "status": "passed",
+    "paper_counts": "1 deep + 5 browse",
+    "earliest_release_gate": "all six first public dates >=2025-01-01",
+    "exact_source_pair_mapping": "all 17 Chinese/English blocks match the published companion and HTML",
+    "equations": 7,
+    "figure_caption_mapping": "F001 to S005; F002 to S015; F003 to S016",
+    "checked_local_links": 32,
+    "datasets_parse_and_dates": "passed",
+    "monthly_and_feed_duplicates": "none for this publication",
+    "download_storage_and_backup_hashes": "passed",
+    "strict_math_checker": "No math validation findings. Ready: yes",
+    "result_file": ".work-2026-12-25/static-checks.json"
+  },
+  "quality_corrections": [
+    "Logical line breaks preserve equation meaning and remove mobile formula clipping.",
+    "Two qualitative image rows tightly recropped to exclude adjacent examples.",
+    "Figure 4 object class not inferred from the crop.",
+    "Architecture's original demonstration distinguished from the substituted teaching input.",
+    "Mobile contents collapsed initially so the paper title and task relationship appear in the first viewport.",
+    "Chinese-first independent English paraphrases; teaching analysis separate; no full-translation claim.",
+    "Original research longform preserved as a separate substantial artifact; no historical rewrite."
+  ]
+}

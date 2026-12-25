@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "status": "content complete; static, math and browser validation passed; publication pending",
+  "status": "content complete; static, math and browser validation passed; content commit pushed",
   "deep_count": 1,
   "browse_count": 5,
   "year_gate": "passed earliest public dates",
@@ -88,7 +88,16 @@
     ],
     "limitations": "Screenshots and raw reports are retained in the ignored local work directory; this audit preserves the measured acceptance summary. No claim of exhaustive device or assistive-technology testing."
   },
-  "remote_push": "pending",
+  "remote_push": {
+    "status": "content commit pushed successfully",
+    "content_commit": "1ff14146ae8e8821950f1e89b4a652333e610245",
+    "branch": "main",
+    "command": "git push origin main",
+    "exit_code": 0,
+    "observed_result": "67e33b5..1ff1414 main -> main",
+    "preflight": "An earlier ls-remote request failed to connect to github.com:443 after 21063 ms. The subsequent actual push succeeded; this was a transient connectivity failure, not a failed publication.",
+    "audit_scope": "This audit records the already-pushed content commit. The audit update is a following commit, so no self-referential commit hash is claimed."
+  },
   "remote": "https://github.com/coolyoji/commen.git",
   "static_acceptance": {
     "status": "passed",

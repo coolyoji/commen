@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "essays": [
     {
-      "slug": "geode",
-      "title": "Where and How Far: Geometry-Aware Completion for Amodal Segmentation",
-      "path": "docs/md/longform/2026-12/geode.md",
-      "reader": "docs/md/longform/2026-12/geode-reader/paper.md",
-      "html": "docs/html/longform/2026-12/geode-reader.html"
+      "slug": "simuscene",
+      "title": "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image",
+      "path": "docs/md/longform/2026-12/simuscene.md",
+      "reader": "docs/md/longform/2026-12/simuscene-reader/paper.md",
+      "html": "docs/html/longform/2026-12/simuscene-reader.html"
     }
   ]
 }

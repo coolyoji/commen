@@ -1,0 +1,752 @@
+{
+  "paper_title": "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image",
+  "arxiv": "2606.03994v2",
+  "source_format": "pdf-text",
+  "date": "2026-12-26",
+  "source_pdf_sha256": "f3f4661078e25c5ecbd78762a55b233e081fac2333d2990fa48550ad4168b8bf",
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S002"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S003"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S004",
+        "S005",
+        "S006"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S007"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S009",
+        "S010",
+        "S011"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S013",
+        "S014"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "S015",
+        "S017"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 9,
+      "block_ids": [
+        "S018"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 10,
+      "block_ids": [
+        "S021"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 11,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 12,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 13,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 14,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 15,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 16,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 17,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 18,
+      "block_ids": [
+        "S008"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 19,
+      "block_ids": [
+        "S012"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 20,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 21,
+      "block_ids": [
+        "S016"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 22,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 23,
+      "block_ids": [
+        "S019"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 24,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 25,
+      "block_ids": [
+        "S020"
+      ],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 26,
+      "block_ids": [],
+      "status": "text extracted; key content independently paraphrased; not full translation",
+      "visually_checked": false
+    }
+  ],
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "source_location": "Abstract; Figure 1",
+      "chinese_text": "单图模型可以给每件物体生成一个看起来完整的网格，但把这些网格摆到一起后，物体可能悬空、穿进桌面，或在仿真中互相弹开。SimuScene的目标不是只让输入视角好看，而是输出可单独操作、重力和接触关系合理的物体集合。",
+      "english_text": "A single-image model can generate apparently complete object meshes, yet their assembled scene may contain hovering, penetration, or explosive contacts. SimuScene targets separately manipulable objects with plausible gravity and contact relations, rather than only a convincing input-view rendering.",
+      "teaching_note": "贯穿教学例：显示器下半部被书堆遮住，照片只显示屏幕与部分支架。初始网格把底座补短，于是它在视觉对齐的位置上悬空。下文沿用这个假设场景说明变量变化；不是作者新增实验，也不据Figure 2猜测该显示器的真实背面。输入实际只有RGB；mask、深度、形状、支撑标签都由其他模型推断，可靠性不同。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S002",
+      "page": 2,
+      "source_location": "§1 Introduction",
+      "chinese_text": "只改位置的布局后处理无法修好形状本身：底座太短时，把整个显示器下移虽能接触桌面，却让屏幕偏离图像。作者因此将仿真位移反馈到形状更新，既允许小幅拉伸，也允许重采完整形状。",
+      "english_text": "Layout-only correction cannot repair geometry itself. Lowering a monitor with a short base may create contact while moving its screen away from the image. The paper feeds simulated displacement into geometry updates, using either a small stretch or full shape resampling.",
+      "teaching_note": "两层根因：第一层是独立物体的尺度/姿态/支撑几何不一致；第二层是单图投影本来不唯一，生成先验与物理关系没有进入同一推理闭环。这里修的是后一条推理路径，但信息缺失仍然存在。正确底座、错误桌面高度、错误姿态，都可能产生相似下落距离。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S003",
+      "page": 3,
+      "source_location": "§2 Related Work",
+      "chinese_text": "作者将方法放在三条路径的交汇处：多物体单图重建、物理约束场景组合、生成模型偏好优化。区别在于把场景中的支撑/穿透诊断用于遮挡物体形状重采，而不只修布局或优化孤立物体的稳定性。",
+      "english_text": "The method connects single-image multi-object reconstruction, physics-aware composition, and preference optimization. Its distinguishing role is to use support and penetration diagnostics inside a scene to drive occluded-object resampling, rather than only adjusting layout or optimizing isolated-object stability.",
+      "teaching_note": "这是作者相对其所引工作的贡献定位，不是我们已穷尽2026全部工作的创新证明。今天泛读Vysics与主动触觉还会帮助区分：真实交互轨迹提供新观测，SimuScene对静态照片的内部仿真不提供同等级证据。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S004",
+      "page": 4,
+      "source_location": "Figure 2; §3.1–3.2",
+      "chinese_text": "总图左侧先从图像分开基础支撑与可移动物体；中间对齐单个物体，再按顺序进行物理诊断；右侧根据位移拉伸或重采形状；底部展示逐件放置后的最终组合。完成的物体会成为后续物体的固定碰撞体。",
+      "english_text": "The left of the diagram separates support structures from movable objects. The center aligns and diagnoses one object at a time; the right stretches or resamples its shape according to displacement. The bottom shows sequential composition, with completed objects becoming fixed colliders for later ones.",
+      "teaching_note": "读图顺序：先看左上RGB→深度/相机，再看左下去杂物的支撑图；沿顶部灰色循环条走中间紫色姿态、青色仿真、黄色重采区。红框/线用来强调crop与包围盒，不是误差色条。底部的i=0到i=N是处理顺序，不是多张真实观测。图证明程序连接关系，不证明生成底座就是实例真底座。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S005",
+      "page": 4,
+      "source_location": "§3.1 Decomposed Scene Initialization",
+      "chinese_text": "图像编辑器移除非基础物体，SAM3D重建桌子、架子等固定支撑。其余物体用标签模型/VLM与SAM3得到实例mask，MoGe估计深度和相机内参，再由SAM3D生成规范网格及尺度、位置、旋转。VLM还区分自由、单点悬挂、沿线悬挂三类姿态自由度。",
+      "english_text": "An image editor removes non-base objects, and SAM3D reconstructs fixed supports such as tables and shelves. Instance labels and masks come from labeling models/VLMs and SAM3; MoGe estimates depth and intrinsics; SAM3D generates each canonical mesh and its scale, translation, and rotation. A VLM also distinguishes free, point-anchored, and line-anchored pose constraints.",
+      "teaching_note": "输入证据→表示：RGB像素→可见mask/预测深度/网格候选/支撑标签。此阶段没有本文新增的场景训练loss；调用的是预训练模型与生成编辑先验。去杂物图揭露的是编辑器想象的桌面，非遮挡后拍到的真实照片。若桌子被补高，后续物理会要求物体错误变短或上移。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S006",
+      "page": 4,
+      "source_location": "§3.2 Pose Refinement Before Simulation",
+      "chinese_text": "先用mask内反投影点云对齐网格尺度与平移，再用FoundationPose细化姿态。原因是点云对齐不可靠决定旋转，而小姿态误差进入接触求解后也可能导致大位移。完成对齐的场景称为pre-simulation scene。",
+      "english_text": "Scale and translation are first aligned to the back-projected points inside each mask, followed by FoundationPose pose refinement. Point-cloud alignment alone does not reliably recover rotation, and small pose errors can produce large contact displacements. The aligned configuration is the pre-simulation scene.",
+      "teaching_note": "显示器例：可见屏幕点云约束屏幕的位置/尺寸，不能直接约束被书挡住的底座。对齐→姿态细化→更可靠的诊断起点；去掉它，仿真下落可能主要由姿态错而非形状错造成。Table 8替换姿态模块后大幅退化，正说明“大位移=形状错”需要此前提，而非物理定理。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S007",
+      "page": 5,
+      "source_location": "§3.3 Diagnostic Simulation",
+      "chinese_text": "物体按包围盒底部高度从低到高处理；先消除与地面、墙面及已放物体的穿透，再施加重力。诊断时只有当前物体动态，之前的物体固定。自由物体一旦首次接触就冻结；点/线悬挂物则按对应旋转自由度运动到稳定。",
+      "english_text": "Objects are processed bottom-first. Penetrations against the floor, walls, and already placed objects are resolved before gravity is applied. Only the current object is dynamic during diagnosis. A free object is frozen at first contact, while anchored objects settle under their rotational constraints.",
+      "teaching_note": "所有物体一起释放时，错误网格互撞会形成多源混合残差，无法知道是哪件物体的底座错。顺序冻结降低这种混淆；首次接触避免物体滚走后偏离图像太远。但代价是早放的桌子若错了，后来的正确杯子会被迫迁就，顺序不是无偏估计。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S008",
+      "page": 18,
+      "source_location": "Appendix A.3 penetration protocol",
+      "chinese_text": "穿透处理优先地面/墙面，再处理先前物体；按接触法线和深度移动当前物体，并留7毫米余量。超过200次仍有问题或累计移动超过0.3米的物体跳过后续重力诊断和形状修正，并保留到最终场景。仿真时间步为1/480秒，摩擦等参数固定。",
+      "english_text": "Penetration resolution prioritizes floor/wall contacts over earlier objects, translating the active object along contact-derived directions with a 7 mm margin. Objects still problematic after 200 iterations or more than 0.3 m cumulative translation skip gravity diagnosis and shape correction and remain in the final scene. The timestep is 1/480 s with fixed contact parameters.",
+      "teaching_note": "输入网格→凸分解碰撞体→接触法线/穿透深度约束→推开再下落→诊断位移；失效触发器是碰撞近似、错误支撑、薄结构与摩擦不匹配。跳过不代表成功修复，更不能在汇报中只统计被修好的物体。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S009",
+      "page": 6,
+      "source_location": "§3.4 Gravity-axis Stretch; Appendix A.4",
+      "chinese_text": "位移幅度低于0.15时，作者把误差视作累积小偏差，沿最接近重力的OBB轴拉伸形状，并保持反重力一侧的OBB面不动。拉伸后重新规范化网格，把规范化因子吸收到尺度，避免破坏SAM3D的坐标约定。",
+      "english_text": "Below a displacement ratio of 0.15, the method treats the discrepancy as a small accumulated error and stretches along the OBB axis closest to gravity while fixing the opposite face. It renormalizes the mesh afterward and absorbs the normalization into scale to preserve SAM3D conventions.",
+      "teaching_note": "这不是完整力学反演。保持顶部不动的直觉是保住图像对齐较好的可见上部，让底部接近支撑；但会同时拉长轴向细节，若真实错误在旋转或桌高，拉伸会改错对象。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S010",
+      "page": 6,
+      "source_location": "§3.4 Amodal Shape Resampling; Figure 5 p.9",
+      "chinese_text": "较大位移触发重采。作者先得到拉伸后的期望OBB，再把其底部投影加入可见mask，构造辅助crop mask，让输入裁剪覆盖预期隐藏范围。原文明确该辅助mask不是真实amodal mask。SAM3D输出新形状、尺度与旋转，位置则设到期望OBB中心。",
+      "english_text": "A large displacement triggers resampling. A desired stretched OBB is projected to augment the visible mask near its lower extent, producing an auxiliary crop that covers expected hidden extent. The paper explicitly states that this is not a true amodal mask. The new mesh, scale, and rotation are retained, but translation is set to the desired OBB center.",
+      "teaching_note": "按Figure 5从左到右看输入、原SAM3D、加crop但未适配模型、加crop且微调后的模型；每种结果还有aligned与side两视图。比较侧视才更易看出短底座/截断形状；不能只看输入相机的轮廓。crop只是扩大模型考虑的区域，没有拍到书堆后面。若直接把crop当完整mask标签，会把桌面和空域误当物体。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S011",
+      "page": 6,
+      "source_location": "Eq.(10) and subsequent translation update",
+      "chinese_text": "重采依赖原RGB、可见mask、辅助裁剪图和预测深度。新网格的规范几何变了，因此不能机械沿用旧尺度/旋转；但用期望OBB中心指定平移，仍把早期诊断的空间假设传了下去。",
+      "english_text": "Resampling uses the RGB image, visible mask, auxiliary crop, and predicted depth. Because canonical geometry changes, the old scale and rotation cannot simply be reused. Setting translation from the desired OBB center nevertheless propagates the earlier diagnostic spatial assumption.",
+      "teaching_note": "证据→表示→约束→行为：可见RGB/mask与内部物理范围→扩展crop条件→离线训练的完整形状先验→生成不同网格→更合理支撑。失效：OBB中心错、先验不含真实底座、物体斜放/柔软，或正确形状因错误桌高被重采掉。没有逐场景的新训练loss，也不是自动优化到真实背面。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S012",
+      "page": 19,
+      "source_location": "Appendix A.4; Figure 9",
+      "chinese_text": "训练对不是遮挡物体的真实背面扫描。遮挡完成对来自合成双物体图像，再由图像编辑器移除遮挡并补完整；两种图分别经SAM3D得到拒绝/偏好潜变量。另用完整物体及删去部分mask构造保真对，以减轻原能力退化。VLM用原图与六个渲染视图筛选偏好形状。",
+      "english_text": "Training pairs are not real hidden-surface scans. Occlusion-completion pairs use synthetic two-object images and image editing to remove the occluder; SAM3D latents from the occluded and completed inputs serve as rejected and preferred examples. Clean-object/mask-drop pairs preserve original behavior. A VLM filters preferred shapes using the input and six rendered views.",
+      "teaching_note": "Figure 9先看左上被书挡住的键盘与modal mask，左下是编辑后键盘及完整mask；红/蓝潜变量仅标示拒绝/偏好分支，不是误差大小。右上绿色SAM3D+LoRA可训练，右下灰色reference冻结。根因风险是编辑先验与VLM审美自强化：偏好“完整得合理”不等于这把键盘原本的隐藏布局。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S013",
+      "page": 7,
+      "source_location": "§4.1 Implementation; p.8 continuation; Appendix A.4",
+      "chinese_text": "训练使用13,926对：6,866遮挡完成对与7,060保真对，权重1.0/0.1；beta为500，SFT系数300。只训形状分支的LoRA，rank64、alpha128，覆盖24个块的120个线性层，5,000步，单张RTX PRO 6000 Blackwell。适配器离线训一次，测试保持固定。",
+      "english_text": "Training uses 13,926 pairs: 6,866 occlusion-completion and 7,060 preservation pairs, weighted 1.0/0.1, with beta 500 and SFT coefficient 300. Only shape-branch LoRA is trained: rank 64, alpha 128, 120 linear layers across 24 blocks, for 5,000 steps on one RTX PRO 6000 Blackwell. The adapter is trained once offline and fixed at test time.",
+      "teaching_note": "没有逐场景梯度微调，不等于整个系统零成本；还有多次形状生成、姿态对齐与外部API。若要复现实验，需确认合成对、筛选、基础权重及模型版本，而不仅把公式抄进代码。本文本地只读文献，没有跑这些训练。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S014",
+      "page": 7,
+      "source_location": "§3.5; Appendix A.5 p.20",
+      "chinese_text": "最终组装使用修正后的物体，再做一轮顺序消穿透，随后让所有自由物体以完整6DoF共同稳定；悬挂物保持对应锚点自由度。诊断的首次接触冻结不用于这一最终稳定步骤。附录还说明过大最终位移会回退到稳定前姿态。",
+      "english_text": "Final composition assembles corrected objects, resolves remaining penetrations sequentially, and then jointly settles free objects with full 6DoF while preserving anchor constraints. First-contact freezing is diagnostic, not the final settling rule. The appendix also describes reverting objects with excessive final displacement.",
+      "teaching_note": "诊断是控制变量以获得可解释残差，交付是检查整场景组合后是否仍成立；两个协议目的不同。把“首次接触不再动”当“全局稳定”，会把程序冻结当物理成功。真正的评价还要再按论文统一5秒MuJoCo协议计算。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S015",
+      "page": 8,
+      "source_location": "§4.1 Datasets; Appendix B.1/B.3 pp.21–22",
+      "chinese_text": "数据包括94个真实GraspClutter6D场景、从24段ADT序列筛出的40帧静态场景（平均约26物体），以及50张合成GenWild图像。ADT要求静止、无手、足够物体和可靠GT，并非随机开放世界抽样。所有方法在5秒重力仿真后评价。",
+      "english_text": "Evaluation uses 94 real GraspClutter6D scenes, 40 static ADT frames selected from 24 sequences with about 26 objects per scene, and 50 synthetic GenWild images. ADT filtering requires static objects, no hands, enough objects, and available ground truth; it is not random open-world sampling. All methods are evaluated after five seconds of gravity simulation.",
+      "teaching_note": "样本单位需分清：40帧不是40个独立家庭，708物体也不是708个独立场景。真实静态场景的选择排除了移动物/手的困难，迁到UAV、视频或机器人交互时必须重验动态与身份对应。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S016",
+      "page": 21,
+      "source_location": "Appendix B.1 Metrics",
+      "chinese_text": "ABO给每个GT取预测中的最佳IoU，分母保留GT数；它不是身份一一匹配。fh排除穿透预测，fo还排除悬挂预测，缺少有效预测记零，最后平均两类分数。ADT的3D IoU/ABO比较共同相机坐标中的AABB，不是完整网格或隐藏表面精度。穿透阈值2毫米；稳定率分母为全部进入仿真的预测物体。",
+      "english_text": "ABO takes each GT object’s best predicted IoU while retaining the GT-count denominator; it is not identity matching. The fh variant excludes penetrating predictions, and fo also excludes hanging ones; missing valid predictions score zero. ADT 3D IoU/ABO compares AABBs in a common camera frame, not full meshes or hidden surfaces. Penetration uses a 2 mm threshold, and stability uses all simulated predictions as its denominator.",
+      "teaching_note": "相同包围盒的实心盒与空心框可以得到相同AABB分数；稳定率也可以偏爱宽底座。故场景可用性、输入视图一致性与隐藏形状真值至少需要三种评价。不能把表头“3D”自动翻译成恢复了真实背面。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S017",
+      "page": 8,
+      "source_location": "Figure 4; Table 2; Table 7 p.23",
+      "chinese_text": "渐进消融问的是加一个阶段后，最终布局与稳定性怎样一起变化。GenWild完整路径的ABO fh/fo为0.507，对比SAM3D的0.218；但中间消穿透一步的ABO从0.409略降0.403，Dmean也暂时变差。真实数据同样有权衡，GraspClutter6D加形状修正后Dmean从0.234升至0.250。",
+      "english_text": "Progressive ablation asks how each added stage changes final alignment and stability together. GenWild ABO fh/fo rises from 0.218 for SAM3D to 0.507 for the full pipeline. However, penetration resolution temporarily lowers ABO from 0.409 to 0.403 and worsens displacement. Real-data trade-offs also occur: shape correction raises GraspClutter6D Dmean from 0.234 to 0.250.",
+      "teaching_note": "读Figure 4：先固定同一行输入，依次比较SAM3D、Align、Pen+Grv、Full，红箭头只标重采位置。渲染是仿真后状态，不能直接拿物体位置差当重建前误差。渐进实验并非所有模块的完整因子设计，+Re同时含分支形状校正，不能将全部收益只归给DPO。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S018",
+      "page": 9,
+      "source_location": "Table 3–4; Appendix B.2/C.2",
+      "chinese_text": "Table 3只在触发重采的实例上由VLM比较完整形状的合理性：作者方法Elo1083.4、平均成对胜率71.9%。左右顺序都查询，平局计入双方；这里未核出独立实例总数，不把71.9%称为真实隐藏形状恢复率。Table 6另用708个ADT物体，刚性ICP对齐GT后计算按GT直径归一化的ADD-S。",
+      "english_text": "Table 3 uses a VLM to judge plausible completion only on resampling-triggered instances: Elo 1083.4 and mean pairwise win rate 71.9%. Both presentation orders are queried and ties count for both sides. The independent instance count was not established here, so this is not a true hidden-shape recovery rate. Table 6 separately evaluates 708 ADT objects with rigid-ICP-aligned, GT-diameter-normalized ADD-S.",
+      "teaching_note": "ICP消除了部分姿态差，便于看形状，但不代表最终场景位置也准；ADD-S最近点允许对称匹配，也可能弱化局部薄结构错误。VLM偏好与独立扫描不是可互换证据。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S019",
+      "page": 23,
+      "source_location": "Table 6; Table 8; Table 9 p.24",
+      "chinese_text": "分层结果支持在该ADT子集上小位移用拉伸、大位移用重采的成本判断。上游依赖仍然强：GenWild用GoTrack替代FoundationPose时ABO fh/fo从0.507降到0.260；去掉支撑图去杂物降到0.444。旋转扰动下形状修正只能部分恢复，仍落后无扰动完整系统。",
+      "english_text": "The stratified results support the stretch/resample cost decision on this ADT subset. Upstream dependence remains strong: replacing FoundationPose with GoTrack reduces GenWild ABO fh/fo from 0.507 to 0.260, and removing support-image decluttering reduces it to 0.444. Shape correction only partially recovers from rotation perturbations and remains below the unperturbed full system.",
+      "teaching_note": "最脆弱前提正是“姿态已足够正确，所以大残差多半是形状”。对反例的优先测试应是先固定真形状、扰动桌高/姿态，看看是否被错误重采；比只换更强生成骨干更能检验作者诊断逻辑。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S020",
+      "page": 25,
+      "source_location": "Table 11; §4.4 Applications p.10",
+      "chinese_text": "GenWild整场景平均347.7±45秒，对比预处理加SAM3D的163.5±27.3秒，约2.13倍；GPU阶段使用RTX PRO 6000 Blackwell，去杂物与姿态标签包含外部API延迟。重采平均52.4秒/场景。论文还展示角色控制和机械臂操作作为可交互场景应用。",
+      "english_text": "GenWild takes 347.7±45 s per scene versus 163.5±27.3 s for preprocessing plus SAM3D, about 2.13×. GPU stages use an RTX PRO 6000 Blackwell; decluttering and pose-label stages include external API latency. Resampling averages 52.4 s per scene. Character control and robot-arm examples demonstrate uses of the interactive scenes.",
+      "teaching_note": "应用展示回答场景是否能被下游系统使用，不自动回答现实机械臂成功率、sim-to-real差距或实例背面精度。本文未核到按统一真实机器人试验分母报告的成功率，故不补造。作者的约5.8分钟也不是本机耗时承诺。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S021",
+      "page": 10,
+      "source_location": "§5 Conclusion and limitations",
+      "chinese_text": "作者承认上游感知误差传播、刚体假设和顺序组合限制。先放置物体不会因后面物体的新矛盾而联合修订；尺度仍依赖单目深度。稳定性并不能消除完全不可见区域的形状歧义。",
+      "english_text": "The paper acknowledges propagated perception errors, rigid-body assumptions, and sequential-composition limitations. Earlier objects are not jointly revised when later objects reveal conflicts, and scale remains tied to monocular depth. Stability does not remove ambiguity in entirely unobserved geometry.",
+      "teaching_note": "最强反例：两个显示器具有相同可见屏幕、支撑高度与底座凸包，但背部一个有凹腔/把手、另一个没有。它们能同样稳定、同样投影、同样AABB，内部仿真无法唯一选真。把更宽更稳定的常见底座生成出来，只能称可用假设，不是这台显示器真实恢复。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 3,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "\\mathcal S=\\{\\mathcal M_i,s_i,\\mathbf t_i,\\mathbf R_i\\}_{i=1}^{N}",
+      "confidence": "high",
+      "verification": "HTML MathML/alttext cross-checked with rendered PDF",
+      "explanation": "这是**输出表示定义**，不是训练loss。$\\mathcal M_i$是规范坐标下网格，$s_i>0$是各向同性尺度，$\\mathbf R_i$是旋转，$\\mathbf t_i$是平移，$N$是物体数。世界点由旋转、缩放、平移得到。规范网格最长AABB边归一到1，不表示现实1米；深度/尺度估计错，会使接触位置一起错。把单个网格当世界坐标会重复缩放或错位。"
+    },
+    {
+      "id": "E002",
+      "page": 5,
+      "original_number": "Eq.(8)",
+      "equation_number": "Eq.(8)",
+      "latex": "\\rho_i=\\frac{\\left|\\hat{\\mathbf g}^{\\top}\\left(\\Delta\\mathbf t_i^{\\mathrm{pen}}+\\Delta\\mathbf t_i^{\\mathrm{grv}}\\right)\\right|}{\\ell_i^{\\mathrm{pre}}}",
+      "confidence": "high",
+      "verification": "HTML MathML/alttext cross-checked with rendered PDF",
+      "explanation": "**推理时的诊断定义，不是学习loss。** $\\hat{\\mathbf g}$是单位重力方向；两个$\\Delta\\mathbf t$分别是消穿透与重力阶段平移；$\\ell_i^{\\mathrm{pre}}$是最贴近重力方向的OBB边长。取投影是只看重力轴，绝对值是只按幅度决定分支，除边长是避免同样5厘米对大柜与小杯被同等对待。\n\n**教学手算，非作者实验：** 假设显示器重力方向边长0.40米，消穿透沿重力−0.01米，下落+0.05米，合计0.04米，则$\\rho_i=0.04/0.40=0.10$，走拉伸；若下落+0.09米，则$\\rho_i=0.08/0.40=0.20$，走重采，阈值为0.15。若两阶段分别+0.05和−0.05米，净值为零，不能据此称每阶段都无误差。丢掉归一化会偏向重采大物体；只看该标量则会漏掉横向/旋转及隐藏内孔错误。边长趋零时该比率病态，不能把阈值当普适保证。"
+    },
+    {
+      "id": "E003",
+      "page": 6,
+      "original_number": "Eq.(9), Eq.(21), Eq.(25)",
+      "equation_number": "Eq.(9), Eq.(21), Eq.(25)",
+      "latex": "\\begin{aligned}\\eta_i&=\\frac{\\hat{\\mathbf g}^{\\top}(\\Delta\\mathbf t_i^{\\mathrm{pen}}+\\Delta\\mathbf t_i^{\\mathrm{grv}})}{\\ell_i^{\\mathrm{pre}}},\\\\\\lambda_i&=1+\\eta_i,\\\\\\mathbf t_i^{\\mathrm{str}}&=\\mathbf t_i^{\\mathrm{pre}}+\\frac12\\eta_i\\ell_i^{\\mathrm{pre}}\\hat{\\mathbf u}_i^{\\mathrm{grv}}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "HTML MathML/alttext cross-checked with rendered PDF",
+      "explanation": "**同一更新的三个原式，按逻辑分行；Eq.(21)在p.18，Eq.(25)在p.19。** $\\eta_i$保留符号，$\\lambda_i$是拉伸倍率，$\\hat{\\mathbf u}_i^{\\mathrm{grv}}$取与重力同向的OBB轴。顶点更新原Eq.(23)只缩放该轴分量，正交分量保持；不是整体等比例缩放。\n\n**延续手算：** 上例$\\eta_i=0.10$，倍率1.10，边长0.40→0.44米，中心沿该轴移动0.02米。用轴坐标原顶面−0.20、底面+0.20，缩放后±0.22再整体+0.02，顶面仍−0.20，底面变+0.24。若只放大而不改中心，顶面也会移动−0.02，破坏可见对齐。$\\eta_i=0$则不改形；负值对应收缩，不能把所有位移都解释成“需要补长”。规范化只是坐标重参数化，不是物体再次物理放大。"
+    },
+    {
+      "id": "E004",
+      "page": 6,
+      "original_number": "Eq.(11)–(12)",
+      "equation_number": "Eq.(11)–(12)",
+      "latex": "\\begin{aligned}&\\mathcal L_{\\mathrm{FM-DPO}}(\\theta)\\\\&\\quad=\\mathbb E_i\\!\\bigg[w_i\\Big(-\\log\\sigma\\Big(\\\\&\\qquad-\\frac{\\beta}{2}(d_{\\theta,i}-d_{\\mathrm{ref},i})\\Big)\\Big)\\bigg],\\\\&\\mathcal L_{\\mathrm{total}}(\\theta)\\\\&\\quad=\\mathcal L_{\\mathrm{FM-DPO}}(\\theta)\\\\&\\qquad+\\lambda_{\\mathrm{SFT}}\\mathcal L_{\\mathrm{SFT}}(\\theta).\\end{aligned}",
+      "confidence": "high",
+      "verification": "HTML MathML/alttext cross-checked with rendered PDF",
+      "explanation": "**离线训练loss，绝不是推理时物体下落的势能。** $d_{\\theta,i}$是当前模型对偏好样本与拒绝样本的flow-matching loss之差，$d_{\\mathrm{ref},i}$是冻结参考的同类差；两者使用配对条件、时间与噪声。$w_i$区分配对种类，$\\beta$控制偏好强度，$\\sigma$是sigmoid。SFT直接减小偏好样本的flow-matching loss，防止只靠相对排序而不拟好偏好样本。\n\n**教学手算：** 取作者$\\beta=500$，示意$d_\\theta-d_\\mathrm{ref}=-0.004$，sigmoid输入是1，$-\\log\\sigma(1)\\approx0.313$；差为0时约0.693，说明相对参考更偏好完整样本使该项下降。若$w_i=0.1$，该项贡献约0.0313。潜变量loss差无米单位，不能读成底座误差4毫米。去掉reference改变的是相对改进基准；去SFT并不等于完全无偏好训练，去LoRA适配也不等于去crop。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 4,
+      "file": "assets/pipeline.png",
+      "crop_pdf_points": [
+        107,
+        67,
+        503,
+        256
+      ],
+      "source": "Figure 2 pipeline and subpanel labels",
+      "caption_block": "S004",
+      "license": "CC BY 4.0",
+      "modifications": "cropped and rasterized at 3x; explanation independently written"
+    },
+    {
+      "id": "F002",
+      "page": 9,
+      "file": "assets/resampling.png",
+      "crop_pdf_points": [
+        107,
+        69,
+        340,
+        170
+      ],
+      "source": "Figure 5 full comparison including rightmost side views",
+      "caption_block": "S010",
+      "license": "CC BY 4.0",
+      "modifications": "cropped and rasterized at 3x; explanation independently written"
+    },
+    {
+      "id": "F003",
+      "page": 19,
+      "file": "assets/preference-training.png",
+      "crop_pdf_points": [
+        107,
+        67,
+        505,
+        255
+      ],
+      "source": "Figure 9 pipeline including full loss label",
+      "caption_block": "S012",
+      "license": "CC BY 4.0",
+      "modifications": "cropped and rasterized at 3x; explanation independently written"
+    },
+    {
+      "id": "F004",
+      "page": 8,
+      "file": "assets/progressive.png",
+      "crop_pdf_points": [
+        107,
+        67,
+        365,
+        185
+      ],
+      "source": "Figure 4 images and full column labels",
+      "caption_block": "S017",
+      "license": "CC BY 4.0",
+      "modifications": "cropped and rasterized at 3x; explanation independently written"
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "单图模型可以给每件物体生成一个看起来完整的网格，但把这些网格摆到一起后，物体可能悬空、穿进桌面，或在仿真中互相弹开。SimuScene的目标不是只让输入视角好看，而是输出可单独操作、重力和接触关系合理的物体集合。",
+      "english_text": "A single-image model can generate apparently complete object meshes, yet their assembled scene may contain hovering, penetration, or explosive contacts. SimuScene targets separately manipulable objects with plausible gravity and contact relations, rather than only a convincing input-view rendering.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "S002",
+      "page": 2,
+      "chinese_text": "只改位置的布局后处理无法修好形状本身：底座太短时，把整个显示器下移虽能接触桌面，却让屏幕偏离图像。作者因此将仿真位移反馈到形状更新，既允许小幅拉伸，也允许重采完整形状。",
+      "english_text": "Layout-only correction cannot repair geometry itself. Lowering a monitor with a short base may create contact while moving its screen away from the image. The paper feeds simulated displacement into geometry updates, using either a small stretch or full shape resampling.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "S003",
+      "page": 3,
+      "chinese_text": "作者将方法放在三条路径的交汇处：多物体单图重建、物理约束场景组合、生成模型偏好优化。区别在于把场景中的支撑/穿透诊断用于遮挡物体形状重采，而不只修布局或优化孤立物体的稳定性。",
+      "english_text": "The method connects single-image multi-object reconstruction, physics-aware composition, and preference optimization. Its distinguishing role is to use support and penetration diagnostics inside a scene to drive occluded-object resampling, rather than only adjusting layout or optimizing isolated-object stability.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "S004",
+      "page": 4,
+      "chinese_text": "总图左侧先从图像分开基础支撑与可移动物体；中间对齐单个物体，再按顺序进行物理诊断；右侧根据位移拉伸或重采形状；底部展示逐件放置后的最终组合。完成的物体会成为后续物体的固定碰撞体。",
+      "english_text": "The left of the diagram separates support structures from movable objects. The center aligns and diagnoses one object at a time; the right stretches or resamples its shape according to displacement. The bottom shows sequential composition, with completed objects becoming fixed colliders for later ones.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "S005",
+      "page": 4,
+      "chinese_text": "图像编辑器移除非基础物体，SAM3D重建桌子、架子等固定支撑。其余物体用标签模型/VLM与SAM3得到实例mask，MoGe估计深度和相机内参，再由SAM3D生成规范网格及尺度、位置、旋转。VLM还区分自由、单点悬挂、沿线悬挂三类姿态自由度。",
+      "english_text": "An image editor removes non-base objects, and SAM3D reconstructs fixed supports such as tables and shelves. Instance labels and masks come from labeling models/VLMs and SAM3; MoGe estimates depth and intrinsics; SAM3D generates each canonical mesh and its scale, translation, and rotation. A VLM also distinguishes free, point-anchored, and line-anchored pose constraints.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "S006",
+      "page": 4,
+      "chinese_text": "先用mask内反投影点云对齐网格尺度与平移，再用FoundationPose细化姿态。原因是点云对齐不可靠决定旋转，而小姿态误差进入接触求解后也可能导致大位移。完成对齐的场景称为pre-simulation scene。",
+      "english_text": "Scale and translation are first aligned to the back-projected points inside each mask, followed by FoundationPose pose refinement. Point-cloud alignment alone does not reliably recover rotation, and small pose errors can produce large contact displacements. The aligned configuration is the pre-simulation scene.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S007",
+      "page": 5,
+      "chinese_text": "物体按包围盒底部高度从低到高处理；先消除与地面、墙面及已放物体的穿透，再施加重力。诊断时只有当前物体动态，之前的物体固定。自由物体一旦首次接触就冻结；点/线悬挂物则按对应旋转自由度运动到稳定。",
+      "english_text": "Objects are processed bottom-first. Penetrations against the floor, walls, and already placed objects are resolved before gravity is applied. Only the current object is dynamic during diagnosis. A free object is frozen at first contact, while anchored objects settle under their rotational constraints.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "S008",
+      "page": 18,
+      "chinese_text": "穿透处理优先地面/墙面，再处理先前物体；按接触法线和深度移动当前物体，并留7毫米余量。超过200次仍有问题或累计移动超过0.3米的物体跳过后续重力诊断和形状修正，并保留到最终场景。仿真时间步为1/480秒，摩擦等参数固定。",
+      "english_text": "Penetration resolution prioritizes floor/wall contacts over earlier objects, translating the active object along contact-derived directions with a 7 mm margin. Objects still problematic after 200 iterations or more than 0.3 m cumulative translation skip gravity diagnosis and shape correction and remain in the final scene. The timestep is 1/480 s with fixed contact parameters.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "S009",
+      "page": 6,
+      "chinese_text": "位移幅度低于0.15时，作者把误差视作累积小偏差，沿最接近重力的OBB轴拉伸形状，并保持反重力一侧的OBB面不动。拉伸后重新规范化网格，把规范化因子吸收到尺度，避免破坏SAM3D的坐标约定。",
+      "english_text": "Below a displacement ratio of 0.15, the method treats the discrepancy as a small accumulated error and stretches along the OBB axis closest to gravity while fixing the opposite face. It renormalizes the mesh afterward and absorbs the normalization into scale to preserve SAM3D conventions.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "S010",
+      "page": 6,
+      "chinese_text": "较大位移触发重采。作者先得到拉伸后的期望OBB，再把其底部投影加入可见mask，构造辅助crop mask，让输入裁剪覆盖预期隐藏范围。原文明确该辅助mask不是真实amodal mask。SAM3D输出新形状、尺度与旋转，位置则设到期望OBB中心。",
+      "english_text": "A large displacement triggers resampling. A desired stretched OBB is projected to augment the visible mask near its lower extent, producing an auxiliary crop that covers expected hidden extent. The paper explicitly states that this is not a true amodal mask. The new mesh, scale, and rotation are retained, but translation is set to the desired OBB center.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "S011",
+      "page": 6,
+      "chinese_text": "重采依赖原RGB、可见mask、辅助裁剪图和预测深度。新网格的规范几何变了，因此不能机械沿用旧尺度/旋转；但用期望OBB中心指定平移，仍把早期诊断的空间假设传了下去。",
+      "english_text": "Resampling uses the RGB image, visible mask, auxiliary crop, and predicted depth. Because canonical geometry changes, the old scale and rotation cannot simply be reused. Setting translation from the desired OBB center nevertheless propagates the earlier diagnostic spatial assumption.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "S012",
+      "page": 19,
+      "chinese_text": "训练对不是遮挡物体的真实背面扫描。遮挡完成对来自合成双物体图像，再由图像编辑器移除遮挡并补完整；两种图分别经SAM3D得到拒绝/偏好潜变量。另用完整物体及删去部分mask构造保真对，以减轻原能力退化。VLM用原图与六个渲染视图筛选偏好形状。",
+      "english_text": "Training pairs are not real hidden-surface scans. Occlusion-completion pairs use synthetic two-object images and image editing to remove the occluder; SAM3D latents from the occluded and completed inputs serve as rejected and preferred examples. Clean-object/mask-drop pairs preserve original behavior. A VLM filters preferred shapes using the input and six rendered views.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S013",
+      "page": 7,
+      "chinese_text": "训练使用13,926对：6,866遮挡完成对与7,060保真对，权重1.0/0.1；beta为500，SFT系数300。只训形状分支的LoRA，rank64、alpha128，覆盖24个块的120个线性层，5,000步，单张RTX PRO 6000 Blackwell。适配器离线训一次，测试保持固定。",
+      "english_text": "Training uses 13,926 pairs: 6,866 occlusion-completion and 7,060 preservation pairs, weighted 1.0/0.1, with beta 500 and SFT coefficient 300. Only shape-branch LoRA is trained: rank 64, alpha 128, 120 linear layers across 24 blocks, for 5,000 steps on one RTX PRO 6000 Blackwell. The adapter is trained once offline and fixed at test time.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B014",
+      "source_anchor": "S014",
+      "page": 7,
+      "chinese_text": "最终组装使用修正后的物体，再做一轮顺序消穿透，随后让所有自由物体以完整6DoF共同稳定；悬挂物保持对应锚点自由度。诊断的首次接触冻结不用于这一最终稳定步骤。附录还说明过大最终位移会回退到稳定前姿态。",
+      "english_text": "Final composition assembles corrected objects, resolves remaining penetrations sequentially, and then jointly settles free objects with full 6DoF while preserving anchor constraints. First-contact freezing is diagnostic, not the final settling rule. The appendix also describes reverting objects with excessive final displacement.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B015",
+      "source_anchor": "S015",
+      "page": 8,
+      "chinese_text": "数据包括94个真实GraspClutter6D场景、从24段ADT序列筛出的40帧静态场景（平均约26物体），以及50张合成GenWild图像。ADT要求静止、无手、足够物体和可靠GT，并非随机开放世界抽样。所有方法在5秒重力仿真后评价。",
+      "english_text": "Evaluation uses 94 real GraspClutter6D scenes, 40 static ADT frames selected from 24 sequences with about 26 objects per scene, and 50 synthetic GenWild images. ADT filtering requires static objects, no hands, enough objects, and available ground truth; it is not random open-world sampling. All methods are evaluated after five seconds of gravity simulation.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B016",
+      "source_anchor": "S016",
+      "page": 21,
+      "chinese_text": "ABO给每个GT取预测中的最佳IoU，分母保留GT数；它不是身份一一匹配。fh排除穿透预测，fo还排除悬挂预测，缺少有效预测记零，最后平均两类分数。ADT的3D IoU/ABO比较共同相机坐标中的AABB，不是完整网格或隐藏表面精度。穿透阈值2毫米；稳定率分母为全部进入仿真的预测物体。",
+      "english_text": "ABO takes each GT object’s best predicted IoU while retaining the GT-count denominator; it is not identity matching. The fh variant excludes penetrating predictions, and fo also excludes hanging ones; missing valid predictions score zero. ADT 3D IoU/ABO compares AABBs in a common camera frame, not full meshes or hidden surfaces. Penetration uses a 2 mm threshold, and stability uses all simulated predictions as its denominator.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B017",
+      "source_anchor": "S017",
+      "page": 8,
+      "chinese_text": "渐进消融问的是加一个阶段后，最终布局与稳定性怎样一起变化。GenWild完整路径的ABO fh/fo为0.507，对比SAM3D的0.218；但中间消穿透一步的ABO从0.409略降0.403，Dmean也暂时变差。真实数据同样有权衡，GraspClutter6D加形状修正后Dmean从0.234升至0.250。",
+      "english_text": "Progressive ablation asks how each added stage changes final alignment and stability together. GenWild ABO fh/fo rises from 0.218 for SAM3D to 0.507 for the full pipeline. However, penetration resolution temporarily lowers ABO from 0.409 to 0.403 and worsens displacement. Real-data trade-offs also occur: shape correction raises GraspClutter6D Dmean from 0.234 to 0.250.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B018",
+      "source_anchor": "S018",
+      "page": 9,
+      "chinese_text": "Table 3只在触发重采的实例上由VLM比较完整形状的合理性：作者方法Elo1083.4、平均成对胜率71.9%。左右顺序都查询，平局计入双方；这里未核出独立实例总数，不把71.9%称为真实隐藏形状恢复率。Table 6另用708个ADT物体，刚性ICP对齐GT后计算按GT直径归一化的ADD-S。",
+      "english_text": "Table 3 uses a VLM to judge plausible completion only on resampling-triggered instances: Elo 1083.4 and mean pairwise win rate 71.9%. Both presentation orders are queried and ties count for both sides. The independent instance count was not established here, so this is not a true hidden-shape recovery rate. Table 6 separately evaluates 708 ADT objects with rigid-ICP-aligned, GT-diameter-normalized ADD-S.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B019",
+      "source_anchor": "S019",
+      "page": 23,
+      "chinese_text": "分层结果支持在该ADT子集上小位移用拉伸、大位移用重采的成本判断。上游依赖仍然强：GenWild用GoTrack替代FoundationPose时ABO fh/fo从0.507降到0.260；去掉支撑图去杂物降到0.444。旋转扰动下形状修正只能部分恢复，仍落后无扰动完整系统。",
+      "english_text": "The stratified results support the stretch/resample cost decision on this ADT subset. Upstream dependence remains strong: replacing FoundationPose with GoTrack reduces GenWild ABO fh/fo from 0.507 to 0.260, and removing support-image decluttering reduces it to 0.444. Shape correction only partially recovers from rotation perturbations and remains below the unperturbed full system.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B020",
+      "source_anchor": "S020",
+      "page": 25,
+      "chinese_text": "GenWild整场景平均347.7±45秒，对比预处理加SAM3D的163.5±27.3秒，约2.13倍；GPU阶段使用RTX PRO 6000 Blackwell，去杂物与姿态标签包含外部API延迟。重采平均52.4秒/场景。论文还展示角色控制和机械臂操作作为可交互场景应用。",
+      "english_text": "GenWild takes 347.7±45 s per scene versus 163.5±27.3 s for preprocessing plus SAM3D, about 2.13×. GPU stages use an RTX PRO 6000 Blackwell; decluttering and pose-label stages include external API latency. Resampling averages 52.4 s per scene. Character control and robot-arm examples demonstrate uses of the interactive scenes.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B021",
+      "source_anchor": "S021",
+      "page": 10,
+      "chinese_text": "作者承认上游感知误差传播、刚体假设和顺序组合限制。先放置物体不会因后面物体的新矛盾而联合修订；尺度仍依赖单目深度。稳定性并不能消除完全不可见区域的形状歧义。",
+      "english_text": "The paper acknowledges propagated perception errors, rigid-body assumptions, and sequential-composition limitations. Earlier objects are not jointly revised when later objects reveal conflicts, and scale remains tied to monocular depth. Stability does not remove ambiguity in entirely unobserved geometry.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 8,
+      "source": "Table 2 selected columns"
+    },
+    {
+      "id": "T002",
+      "page": 23,
+      "source": "Table 6"
+    },
+    {
+      "id": "T003",
+      "page": 9,
+      "source": "Table 4 selected values"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "OBB"
+    },
+    {
+      "term": "AABB"
+    },
+    {
+      "term": "diagnostic simulation"
+    },
+    {
+      "term": "first contact"
+    },
+    {
+      "term": "pose-DoF"
+    },
+    {
+      "term": "auxiliary crop mask"
+    },
+    {
+      "term": "FM-DPO"
+    },
+    {
+      "term": "SFT"
+    },
+    {
+      "term": "LoRA"
+    },
+    {
+      "term": "V-HACD"
+    },
+    {
+      "term": "identifiability"
+    }
+  ],
+  "rights": {
+    "license": "paper CC BY 4.0",
+    "mode": "independent bilingual companion with attributed figure crops",
+    "full_text_translation": false,
+    "code_license": "README CC BY-NC 4.0; dependencies separate"
+  },
+  "omissions": [
+    "full references not reproduced",
+    "not every appendix figure reproduced",
+    "no independent count established for VLM completion comparisons",
+    "formal venue publication month unverified",
+    "code not installed or executed"
+  ]
+}

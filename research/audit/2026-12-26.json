@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-26",
+  "status": "accepted locally; git publication pending",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "passed earliest public dates",
+  "zotero": {
+    "status": "verified",
+    "item_key": "WV6MQ8WA",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "274RTN8N",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\274RTN8N\\Lee 等 - 2026 - SimuScene Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image.pdf",
+    "download_sha256": "f3f4661078e25c5ecbd78762a55b233e081fac2333d2990fa48550ad4168b8bf",
+    "storage_sha256": "f3f4661078e25c5ecbd78762a55b233e081fac2333d2990fa48550ad4168b8bf",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-26/zotero-backup/zotero.sqlite",
+    "backup_sha256": "af21918dfcee4e8901bc8e952598e497e4b775659f37784aa4db8f11075a139e",
+    "verification": ".work-2026-12-26/zotero-verified.json",
+    "import_method": "supported localhost Connector; read-only API verification; no database writes"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/simuscene-reader/paper.md",
+    "html": "docs/html/longform/2026-12/simuscene-reader.html",
+    "source_map": "docs/md/longform/2026-12/simuscene-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/simuscene-reader.html",
+      "bilingual_pairs": 21,
+      "images": 4,
+      "tables": 4,
+      "equations": 4,
+      "page_links": 15
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "dedup": [
+    {
+      "arxiv": "2606.03994",
+      "prior_selection_matches": [],
+      "zotero_top_level_matches": [
+        "WV6MQ8WA"
+      ],
+      "note": "精读本次已导入，所以Zotero应有1项；泛读不导入。只核精确ID/题名，非语义穷尽去重"
+    },
+    {
+      "arxiv": "2510.10968",
+      "prior_selection_matches": [],
+      "zotero_top_level_matches": [],
+      "note": "精读本次已导入，所以Zotero应有1项；泛读不导入。只核精确ID/题名，非语义穷尽去重"
+    },
+    {
+      "arxiv": "2511.13533",
+      "prior_selection_matches": [],
+      "zotero_top_level_matches": [],
+      "note": "精读本次已导入，所以Zotero应有1项；泛读不导入。只核精确ID/题名，非语义穷尽去重"
+    },
+    {
+      "arxiv": "2510.13595",
+      "prior_selection_matches": [],
+      "zotero_top_level_matches": [],
+      "note": "精读本次已导入，所以Zotero应有1项；泛读不导入。只核精确ID/题名，非语义穷尽去重"
+    },
+    {
+      "arxiv": "2504.18719",
+      "prior_selection_matches": [],
+      "zotero_top_level_matches": [],
+      "note": "精读本次已导入，所以Zotero应有1项；泛读不导入。只核精确ID/题名，非语义穷尽去重"
+    },
+    {
+      "arxiv": "2602.10045",
+      "prior_selection_matches": [],
+      "zotero_top_level_matches": [],
+      "note": "精读本次已导入，所以Zotero应有1项；泛读不导入。只核精确ID/题名，非语义穷尽去重"
+    }
+  ],
+  "source_limits": [
+    "并非26页每图都视觉验收",
+    "VLM比较独立样本量未核",
+    "正式出版月份部分未核",
+    "代码未运行",
+    "目标迁移未运行",
+    "源公式符号疑点在泛读保留"
+  ],
+  "code_link_check": {
+    "pdf_url": "https://github.com/snuvclab/SimuScene2026",
+    "pdf_url_status": 404,
+    "current_url": "https://github.com/snuvclab/SimuScene",
+    "current_url_status": 200,
+    "date": "2026-12-26"
+  },
+  "revision_scope": "Only new Dec26 SimuScene reader and independent longform; no historical reader rewrite",
+  "visual_acceptance": {
+    "status": "passed",
+    "engine": "Playwright Chromium using installed Microsoft Edge",
+    "viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "bilingual_alignment": "Chinese left on desktop and above English on mobile",
+    "loaded_figures_per_viewport": 4,
+    "rendered_math_elements_per_viewport": 28,
+    "math_errors": 0,
+    "clipped_display_equations": 0,
+    "document_horizontal_overflow": false,
+    "duplicate_ids": 0,
+    "missing_anchor_targets": 0,
+    "page_script_errors": 0,
+    "interactions_passed": [
+      "Chinese-only and bilingual toggle",
+      "mobile contents disclosure and contents link navigation",
+      "image dialog opening, native-size zoom, Escape and close button",
+      "wide tables scroll locally without expanding document"
+    ],
+    "daily_page_mobile_width": 390,
+    "daily_page_overflow": false,
+    "daily_page_math_errors": 0,
+    "screenshots_visually_inspected": [
+      ".work-2026-12-26/simuscene-top-1440.png",
+      ".work-2026-12-26/simuscene-pipeline-1440.png",
+      ".work-2026-12-26/simuscene-resampling-390.png",
+      ".work-2026-12-26/simuscene-zoom-390.png",
+      ".work-2026-12-26/simuscene-preference-390.png",
+      ".work-2026-12-26/simuscene-ratio-390.png",
+      ".work-2026-12-26/simuscene-stretch-390.png",
+      ".work-2026-12-26/simuscene-training-390.png",
+      ".work-2026-12-26/simuscene-progressive-390.png",
+      ".work-2026-12-26/simuscene-experiment-1440.png",
+      ".work-2026-12-26/simuscene-experiment-390.png",
+      ".work-2026-12-26/simuscene-table-right-390.png"
+    ],
+    "report": ".work-2026-12-26/browser-checks.json",
+    "limits": [
+      "Automated layout checks are not a full human comprehension study",
+      "MathJax loads from a remote CDN; full math rendering currently requires network access",
+      "Local screenshots and raw source caches remain in the ignored work directory"
+    ]
+  },
+  "remote_push": "pending",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "static_acceptance": {
+    "status": "passed",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "earliest_release_gate": "2025+; earliest public release, not venue year",
+    "exact_bilingual_pairs": 21,
+    "equation_blocks": 4,
+    "source_figures": 4,
+    "local_links_checked": 36,
+    "source_table_anchors": 3,
+    "html_tables_including_glossary": 4,
+    "pdf_and_backup_hashes": "verified",
+    "strict_math_validation": "No math validation findings. Ready: yes",
+    "decoded_json_control_characters": "recursively checked keys and string values",
+    "commands": [
+      "python -X utf8 research/readers/validate_dec26.py",
+      "validate_reader_math.py paper.md --source-map source_map.json --strict",
+      "git diff --check"
+    ],
+    "report": ".work-2026-12-26/static-checks.json"
+  },
+  "quality_corrections": [
+    "Chinese-first aligned independent English paraphrases; additional Chinese teaching analysis separated from source facts",
+    "One monitor-occluded-by-books example follows inputs, scene variables, pose errors, diagnostic displacements, stretch/resample and final settling",
+    "Four nearby figure crops retain complete labels; selected source tables retyped with metric direction, denominator and evaluation limitations",
+    "FM-DPO expression was initially clipped at mobile widths; original terms were split across logical lines and retested at 360/390/1024/1440 pixels",
+    "Hand calculations distinguish teaching examples from author data and offline training losses from inference-time diagnostic definitions",
+    "Three task-specific transfer pipelines, matched-budget falsification experiments, three ideas and diagnostic cards retained without claiming experiments were run",
+    "Independent Chinese research longform retained; no historical reader claimed rewritten"
+  ],
+  "publication": {
+    "branch": "main",
+    "base_commit": "0101cb4dfc31ddafcf7d7909d90e43637bab6421",
+    "preflight_remote_check": "failed: Recv failure: Connection was reset; actual push still to be attempted",
+    "scope": "Only Dec26 publication, data/index updates and Dec26 preparation/validation scripts; pre-existing unrelated changes excluded"
+  }
+}

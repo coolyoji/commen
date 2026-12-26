@@ -383,6 +383,20 @@
       "path": "docs/md/longform/2026-12/geode.md",
       "reader": "docs/md/longform/2026-12/geode-reader/paper.md",
       "html": "docs/html/longform/2026-12/geode-reader.html"
+    },
+    {
+      "date": "2026-12-26",
+      "id": "arxiv:2606.03994",
+      "title": "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image",
+      "slug": "simuscene",
+      "original_source": "https://arxiv.org/abs/2606.03994",
+      "first_public_date": "2026-06-02",
+      "publication_year": 2026,
+      "publication_month": "2026-06",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/simuscene.md",
+      "reader": "docs/md/longform/2026-12/simuscene-reader/paper.md",
+      "html": "docs/html/longform/2026-12/simuscene-reader.html"
     }
   ]
 }

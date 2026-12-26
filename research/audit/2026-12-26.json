@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "status": "accepted locally; git publication pending",
+  "status": "completed locally; remote unreachable; local commits retained",
   "deep_count": 1,
   "browse_count": 5,
   "year_gate": "passed earliest public dates",
@@ -144,7 +144,27 @@
       "Local screenshots and raw source caches remain in the ignored work directory"
     ]
   },
-  "remote_push": "pending",
+  "remote_push": {
+    "status": "failed; remote unreachable",
+    "date": "2026-12-26",
+    "branch": "main",
+    "content_commit": "845593bf61f5e5f9a987fcbdf684c10e5794111d",
+    "local_commit_retained": true,
+    "remote_head_verified": false,
+    "attempts": [
+      {
+        "transport": "default HTTPS",
+        "exit_code": 1,
+        "error": "fatal: unable to access 'https://github.com/coolyoji/commen.git/': Recv failure: Connection was reset"
+      },
+      {
+        "transport": "HTTPS with HTTP/1.1 retry; no persistent network configuration changes",
+        "exit_code": 1,
+        "error": "fatal: unable to access 'https://github.com/coolyoji/commen.git/': Failed to connect to github.com:443 after 21078 ms: Could not connect to server"
+      }
+    ],
+    "next_action": "Retry the retained local commits when GitHub is reachable; do not claim remote publication or replace the local work"
+  },
   "remote": "https://github.com/coolyoji/commen.git",
   "static_acceptance": {
     "status": "passed",
@@ -180,6 +200,8 @@
   "publication": {
     "branch": "main",
     "base_commit": "0101cb4dfc31ddafcf7d7909d90e43637bab6421",
+    "content_commit": "845593bf61f5e5f9a987fcbdf684c10e5794111d",
+    "audit_followup": "This audit records the actual failed pushes in a separate retained local commit",
     "preflight_remote_check": "failed: Recv failure: Connection was reset; actual push still to be attempted",
     "scope": "Only Dec26 publication, data/index updates and Dec26 preparation/validation scripts; pre-existing unrelated changes excluded"
   }

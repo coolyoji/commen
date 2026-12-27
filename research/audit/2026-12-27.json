@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "status": "content and local acceptance passed; publication tracked separately",
+  "status": "completed; content accepted and pushed to GitHub",
   "deep_count": 1,
   "browse_count": 5,
   "year_gate": "2025+ verified release year; EbC exact earlier 2025 public date unresolved",
@@ -258,13 +258,19 @@
     "evidence_storage": "Local .work directory is intentionally not published; hashes and results are recorded here."
   },
   "remote_push": {
-    "status": "pending content commit",
+    "status": "success",
+    "content_commit": "3d285b3e8432cd6fe839419bd9b1eb8fa1f215a1",
+    "confirmed_at_utc": "2026-12-27T15:15:35Z",
+    "branch": "main",
+    "push_result": "0101cb4..3d285b3 main -> main; exit code 0",
+    "scope": "Dec 27 content and the two previously unpushed Dec 26 commits; unrelated uncommitted historical files excluded.",
+    "audit_publication": "This follow-up audit revision records the successful content push; its own commit hash is not self-referentially embedded.",
     "preflight": {
       "ls_remote": "success",
       "fetch": "success",
       "remote_branch": "main",
       "remote_head": "0101cb4dfc31ddafcf7d7909d90e43637bab6421",
-      "note": "Earlier connection timeouts were transient; push has not yet been attempted at this audit revision."
+      "note": "Earlier connection timeouts were transient; the subsequent content push succeeded."
     }
   },
   "remote": "https://github.com/coolyoji/commen.git",

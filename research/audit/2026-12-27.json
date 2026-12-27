@@ -265,6 +265,14 @@
     "push_result": "0101cb4..3d285b3 main -> main; exit code 0",
     "scope": "Dec 27 content and the two previously unpushed Dec 26 commits; unrelated uncommitted historical files excluded.",
     "audit_publication": "This follow-up audit revision records the successful content push; its own commit hash is not self-referentially embedded.",
+    "follow_up_push_attempts": [
+      {
+        "commit": "8516750",
+        "exit_code": 1,
+        "result": "Failed to connect to github.com:443 after 21092 ms: Could not connect to server",
+        "disposition": "Audit commit retained locally. Content commit 3d285b3 was already pushed successfully. A bounded retry follows; check the remote branch for final synchronization."
+      }
+    ],
     "preflight": {
       "ls_remote": "success",
       "fetch": "success",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "status": "completed; content accepted and pushed to GitHub",
+  "status": "completed locally; content pushed to GitHub; audit follow-up retained locally after connection failures",
   "deep_count": 1,
   "browse_count": 5,
   "year_gate": "2025+ verified release year; EbC exact earlier 2025 public date unresolved",
@@ -265,12 +265,19 @@
     "push_result": "0101cb4..3d285b3 main -> main; exit code 0",
     "scope": "Dec 27 content and the two previously unpushed Dec 26 commits; unrelated uncommitted historical files excluded.",
     "audit_publication": "This follow-up audit revision records the successful content push; its own commit hash is not self-referentially embedded.",
+    "audit_sync": "pending; two follow-up pushes failed to connect; all audit commits retained locally; no further retries in this run",
     "follow_up_push_attempts": [
       {
         "commit": "8516750",
         "exit_code": 1,
         "result": "Failed to connect to github.com:443 after 21092 ms: Could not connect to server",
         "disposition": "Audit commit retained locally. Content commit 3d285b3 was already pushed successfully. A bounded retry follows; check the remote branch for final synchronization."
+      },
+      {
+        "commit": "16ee17f",
+        "exit_code": 1,
+        "result": "Failed to connect to github.com:443 after 21100 ms: Could not connect to server",
+        "disposition": "Content remains published at 3d285b3. All later audit commits are local and must be synchronized on a later reachable run."
       }
     ],
     "preflight": {

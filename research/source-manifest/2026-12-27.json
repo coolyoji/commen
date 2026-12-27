@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-27",
+  "sources": [
+    "https://arxiv.org/abs/2512.05079",
+    "https://arxiv.org/html/2512.05079v2",
+    "https://contactgen3d.github.io/",
+    "https://github.com/minghanz/ContactGen3D",
+    "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/scripts/run_feature_guidance.sh",
+    "https://arxiv.org/abs/2510.21706",
+    "https://arxiv.org/html/2510.21706v1",
+    "https://github.com/dynamical-inference/ebc",
+    "https://api.github.com/repos/dynamical-inference/ebc",
+    "https://openreview.net/forum?id=kvI0QTVRQD",
+    "https://arxiv.org/abs/2607.03111",
+    "https://arxiv.org/html/2607.03111v2",
+    "https://api.crossref.org/works/10.1109/TMC.2026.3742778",
+    "https://arxiv.org/abs/2507.19754",
+    "https://arxiv.org/html/2507.19754v1",
+    "https://seung-hun-lee.github.io/projects/LOMM/",
+    "https://github.com/Seung-Hun-Lee/LOMM",
+    "https://raw.githubusercontent.com/Seung-Hun-Lee/LOMM/main/lomm/lomm_tracker.py",
+    "https://arxiv.org/abs/2607.28698",
+    "https://arxiv.org/html/2607.28698v3",
+    "https://arxiv.org/abs/2612.33982",
+    "https://arxiv.org/html/2612.33982v1",
+    "https://export.arxiv.org/api/query?id_list=2612.33982",
+    "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/README.md",
+    "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/SETUP.md",
+    "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/LICENSE",
+    "https://arxiv.org/pdf/2512.05079v2"
+  ],
+  "cached_artifacts": [
+    {
+      "path": ".work-2026-12-27/contactgen-abs.html",
+      "bytes": 41429,
+      "sha256": "5ba5b0a78a61ce7ee53d1f6ddc89cd5f49aafee3485e5159ce70e45d4aa24730",
+      "source": "https://arxiv.org/abs/2512.05079"
+    },
+    {
+      "path": ".work-2026-12-27/contactgen.html",
+      "bytes": 215631,
+      "sha256": "89b8faadd158f0f473d7ce218bb0f7ad52b4228906530fe16d623baf5aa2678c",
+      "source": "https://arxiv.org/html/2512.05079v2"
+    },
+    {
+      "path": ".work-2026-12-27/project.html",
+      "bytes": 10148,
+      "sha256": "eaf086e288254c53f8e9ab719495bff0cb4712957892ab273041b2831e241a01",
+      "source": "https://contactgen3d.github.io/"
+    },
+    {
+      "path": ".work-2026-12-27/code-readme.md",
+      "bytes": 3475,
+      "sha256": "6a97ded0538958af5defe65b66f6cd204c785a99bb7a0c8a5a977e875222f558",
+      "source": "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/README.md"
+    },
+    {
+      "path": ".work-2026-12-27/code-setup.md",
+      "bytes": 1314,
+      "sha256": "3d7a185a977e710a10de087338391e38fa1cf5b223819d457624667983527769",
+      "source": "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/SETUP.md"
+    },
+    {
+      "path": ".work-2026-12-27/code-feature-demo.sh",
+      "bytes": 1037,
+      "sha256": "301ebdfd387295228384dd23dce96cc3bbccc7febe938eb16fd14ddb04fe8c64",
+      "source": "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/scripts/run_feature_guidance.sh"
+    },
+    {
+      "path": ".work-2026-12-27/code-license.txt",
+      "bytes": 5207,
+      "sha256": "e82f30f5567b49298d20501ec7eabcc92343334cc15c189c8c1d73075b471cec",
+      "source": "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/LICENSE"
+    },
+    {
+      "path": ".work-2026-12-27/download-cache/ContactGen3D-2512.05079v2.pdf",
+      "bytes": 1683046,
+      "sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+      "source": "https://arxiv.org/pdf/2512.05079v2"
+    },
+    {
+      "path": ".work-2026-12-27/2510.21706-abs.html",
+      "bytes": 42427,
+      "sha256": "fd958d35f8b5cdc240e84e9b4ba3f5eb5bc46bdeb098f9d62c7575d111b9bae7",
+      "source": "https://arxiv.org/abs/2510.21706"
+    },
+    {
+      "path": ".work-2026-12-27/2510.21706-html.html",
+      "bytes": 749980,
+      "sha256": "8ab3603c573d02c26eed7f7abd1ec2c071629b3daab966fd07eefc6fc2a8496d",
+      "source": "https://arxiv.org/html/2510.21706v1"
+    },
+    {
+      "path": ".work-2026-12-27/2607.03111-abs.html",
+      "bytes": 43778,
+      "sha256": "bfefe4141960735ef83bd1c80e4e7f532a6e754a6996d2dffde7e078804cecdc",
+      "source": "https://arxiv.org/abs/2607.03111"
+    },
+    {
+      "path": ".work-2026-12-27/2607.03111-html.html",
+      "bytes": 356521,
+      "sha256": "8c713cae80878986440ced08951e2f292774cbcf8a1cfa10b4dac504338ae215",
+      "source": "https://arxiv.org/html/2607.03111v2"
+    },
+    {
+      "path": ".work-2026-12-27/lomm-abs.html",
+      "bytes": 41840,
+      "sha256": "5b3246bcc0259a25c01a15671a78cff017ecc8ec35a399f42e414a05b9e59f75",
+      "source": "https://arxiv.org/abs/2507.19754"
+    },
+    {
+      "path": ".work-2026-12-27/lomm-html.html",
+      "bytes": 298382,
+      "sha256": "3f50d1181d17d421dbe875fe2d252f90f0cb730063aa54ae98e8be912253cac8",
+      "source": "https://arxiv.org/html/2507.19754v1"
+    },
+    {
+      "path": ".work-2026-12-27/fmmd-abs.html",
+      "bytes": 42013,
+      "sha256": "ee6e43f024e9cfe564dcf56dc73fcb2d438d38e4f14c38d14b45357a194f58ea",
+      "source": "https://arxiv.org/abs/2607.28698"
+    },
+    {
+      "path": ".work-2026-12-27/fmmd-html.html",
+      "bytes": 1365539,
+      "sha256": "37f151eb1107bd744b7ab5721b212f5a2eb70c37bb117743aaf8989e3df593e5",
+      "source": "https://arxiv.org/html/2607.28698v3"
+    },
+    {
+      "path": ".work-2026-12-27/refocus-abs.html",
+      "bytes": 41699,
+      "sha256": "2956b2d3519519e13fbceb69851f69dd64e944c9beac62108776b791c30df9a8",
+      "source": "https://arxiv.org/abs/2612.33982"
+    },
+    {
+      "path": ".work-2026-12-27/refocus.html",
+      "bytes": 1128489,
+      "sha256": "efc004958f0126fd0ab55c6ffd1a21bd406c616e548e6ea66c985398ca13ae56",
+      "source": "https://arxiv.org/html/2612.33982v1"
+    },
+    {
+      "path": ".work-2026-12-27/refocus-api.xml",
+      "bytes": 2965,
+      "sha256": "0c97a1da6ac8dcff347a650e1a102560d11c394589e0482c4b432b06e4b704a7",
+      "source": "https://export.arxiv.org/api/query?id_list=2612.33982"
+    }
+  ],
+  "browse_pdf_downloads": 0,
+  "retrieval": "primary HTTP and local material; web tool returned no results",
+  "cache_note": "缓存留本机，不发布全文或第三方代码镜像；发布出处、摘要性分析与文件哈希。",
+  "sources_without_retained_raw_response": [
+    {
+      "source": "https://github.com/minghanz/ContactGen3D",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://github.com/dynamical-inference/ebc",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://api.github.com/repos/dynamical-inference/ebc",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://openreview.net/forum?id=kvI0QTVRQD",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://api.crossref.org/works/10.1109/TMC.2026.3742778",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://seung-hun-lee.github.io/projects/LOMM/",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://github.com/Seung-Hun-Lee/LOMM",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://raw.githubusercontent.com/Seung-Hun-Lee/LOMM/main/lomm/lomm_tracker.py",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; source list does not imply a cached or freshly re-fetched response."
+    }
+  ],
+  "checked_at_utc": "2026-12-27T15:12:21.759526+00:00"
+}

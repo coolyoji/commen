@@ -1,0 +1,2675 @@
+{
+  "date": "2026-12-27",
+  "deep": {
+    "id": "arxiv:2512.05079",
+    "arxiv": "2512.05079",
+    "slug": "contactgen3d",
+    "role": "deep",
+    "title": "Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints",
+    "authors": [
+      "Minghan Zhu",
+      "Zhiyi Wang",
+      "Qihang Sun",
+      "Maani Ghaffari",
+      "Michael Posa"
+    ],
+    "first_public_date": "2025-12-04",
+    "first_public_timestamp": "2025-12-04T18:45:14Z",
+    "publication_year": 2025,
+    "publication_month": "2025-12",
+    "publication_month_basis": "earliest public arXiv preprint, not venue month",
+    "venue": "IROS 2026 per author record",
+    "venue_date": null,
+    "venue_note": "正式出版月份未独立核实；阅读月份2026-12与首发2025-12分别保留",
+    "read_version": "v2",
+    "version_date": "2026-08-28",
+    "reading_date": "2026-12-27",
+    "reading_month": "2026-12",
+    "source": "https://arxiv.org/abs/2512.05079",
+    "sources": [
+      "https://arxiv.org/abs/2512.05079",
+      "https://arxiv.org/html/2512.05079v2",
+      "https://contactgen3d.github.io/",
+      "https://github.com/minghanz/ContactGen3D",
+      "https://raw.githubusercontent.com/minghanz/ContactGen3D/main/scripts/run_feature_guidance.sh"
+    ],
+    "source_domain": "遮挡下完整三维物体生成与真实交互接触约束",
+    "method_family": "contact-conditioned drag guidance in pretrained 3D generative sampling",
+    "why": "直接连接完整三维amodal：让稀疏外部接触约束进入预训练生成轨迹，而非把合理形状当实例真值。",
+    "longform": "docs/md/longform/2026-12/contactgen3d.md",
+    "reader": "docs/md/longform/2026-12/contactgen3d-reader/paper.md",
+    "reader_html": "docs/html/longform/2026-12/contactgen3d-reader.html",
+    "reader_source_map": "docs/md/longform/2026-12/contactgen3d-reader/source_map.json",
+    "pdf_downloaded": true,
+    "pdf_downloaded_today": true,
+    "pdf_path": ".work-2026-12-27/download-cache/ContactGen3D-2512.05079v2.pdf",
+    "pdf_sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+    "code_status": "作者公开README/SETUP/feature脚本/许可已读，未运行；论文feature步长1与demo5.0不一致；代码非商业许可，权重依赖另核",
+    "evidence_status": "8页PDF/HTML提取，关键3–7页图表公式视觉核对；非全文翻译；未复现与未运行迁移",
+    "zotero": {
+      "status": "verified",
+      "item_key": "DR3JVR7W",
+      "item_type": "preprint",
+      "top_level_item_count": 1,
+      "collection": "每日精读论文/2026/12",
+      "collection_key": "DRMRNNWT",
+      "date_collection_created": false,
+      "attachment_key": "NTSYN3AP",
+      "child_pdf_count": 1,
+      "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\NTSYN3AP\\Zhu 等 - 2025 - Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints.pdf",
+      "download_sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+      "storage_sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+      "backup_before_import": true,
+      "zotero_closed_before_backup": true,
+      "backup_path": ".work-2026-12-27/zotero-backup/zotero.sqlite",
+      "backup_sha256": "090c6311e7b9fa04ff8d02c1b4a7d2d68a78d86d6dc822f67ec3e95323aebd5a",
+      "verification": ".work-2026-12-27/zotero-verified.json",
+      "import_method": "supported localhost Connector; read-only API verification; no database writes"
+    }
+  },
+  "browse": [
+    {
+      "id": "arxiv:2510.21706",
+      "arxiv": "2510.21706",
+      "slug": "ebc",
+      "title": "Equivariance by Contrast: Identifiable Equivariant Embeddings from Unlabeled Finite Group Actions",
+      "authors": [
+        "Tobias Schmidt",
+        "Steffen Schneider",
+        "Matthias Bethge"
+      ],
+      "role": "browse",
+      "source": "https://arxiv.org/abs/2510.21706",
+      "first_public_date": "2025-10-24",
+      "first_public_timestamp": "2025-10-24T17:59:46Z",
+      "first_public_date_scope": "Earliest verified arXiv full-paper release. OpenReview search result lists a May 2025 submission, but submission is not proof of public release; exact earlier public date remains unverified. Code repository creation on 2025-10-23 is not proof that the paper was public that day. Earliest-release YEAR 2025 is verified; do not silently label the Oct date a globally exhaustive first-public search.",
+      "publication_year": 2025,
+      "publication_month": "2025-10",
+      "venue": "NeurIPS 2025 (accepted, per arXiv comments)",
+      "venue_date": null,
+      "venue_date_note": "Exact proceedings release date not independently verified; do not equate arXiv date with venue date.",
+      "version": "v1",
+      "version_date": "2025-10-24",
+      "reading_version": "arXiv HTML v1",
+      "code": "https://github.com/dynamical-inference/ebc",
+      "code_status": "Public repository resolved through GitHub API; created 2025-10-23; latest pushed metadata 2025-12-05. Code not run; API license field null, so no reusable code license claimed.",
+      "source_domain": "自监督表示学习/群等变学习/非线性ICA",
+      "method_family": "以同动作成组样本和最小二乘隐式群表示驱动的对比等变学习",
+      "why": "目标缺口不是缺少更强生成器，而是多视角融合常把对象身份、位姿变化和可见性变化混在一个特征中。EbC给出可检验的分离机制：同一个动作在多个样本上产生一致线性latent变换，并在保留内容的同时保留变换信息。它不生成隐藏形状，也不证明真实遮挡符合群作用；因此选作跨视角表示与错误假设诊断，而非直接amodal补全器。",
+      "problem_gap": "第一层根因：普通对比学习把同一对象的变换视图拉近，可能丢掉重建需要的姿态/空间关系；预设等变网络又要求事先知道群和表示。第二层根因：仅凭无结构的观测对，latent坐标可任意扭曲，不能辨别“内容相同”与“动作相同”；需要共享动作的成组关系、足够多样性和可逆生成映射才能识别线性作用。这里的根因是监督结构与表示可识别性，不是编码器容量不足。",
+      "related_work_scope": "原文比较InfoNCE、DCL的LDS/SLDS，并讨论CARE的正交限制、STL的非线性关系和NFT的生成模型需求。这些旧论文仅为背景，不占当日名额。近年外推只由本篇2025论文和其完整附录支持；未完成所有2026同方向工作的系统查新，不能声称该迁移idea首次提出。",
+      "author_evidence": {
+        "verified_summary": "主文§2给出encoder-only训练，§3及附录A给出带明确生成假设的可识别性结论，§4-6和附录C测试合成群数据、64×64 idSprites及神经时间序列。主表中idSprites的群作用Top-5检索准确率99.91±0.05%，但内容准确率74.04±1.91%，明显低于InfoNCE的99.97±0.03%；不是所有目标都一起改善。合成SO(3)/O(3)/GL(3)的latent/group R²接近99.7%以上，依赖匹配生成过程。",
+        "question_design_answer_and_limits": [
+          "问题：只是丢掉姿态而学到类别吗？对照：InfoNCE、LDS/SLDS用相同encoder、batch、训练迭代、优化器和loader。答案：EbC在合成数据保留群结构，而InfoNCE擅长内容；idSprites同时显露内容/作用trade-off。剩余解释：二维合成可逆动作不等于真实相机遮挡。",
+          "问题：理论最少样本是否够？附录C.2对固定模型改变每动作拟合样本k。n=3时k=3/4有严重R²(G)失稳，k增大后恢复；主文idSprites用84对、合成用12对。不能把理论d+1写成实用四对即可。",
+          "问题：latent结构是否可能被目标强行画出来？附录C.5用随机打乱行为标签控制。训练集仍出现结构化排列，但不向测试集泛化；必须看留出预测，不能看漂亮latent图宣称发现真实规律。",
+          "预算：三层512隐藏单元MLP；每batch1024 positives和16k negatives，20k训练步；80/10/10 split；主文默认三数据种子×三模型种子，附录部分表为五次运行。没有运行目标迁移，不承诺用户一周完整复现所有源实验。",
+          "HTML公式审计：Eq.5把求矩阵写作min而非argmin；Eq.9闭式与行/列转置约定需核代码；Eq.13拟合残差和Eq.14最近邻在HTML中使用argmax，文字语义却是拟合/近邻。未下载泛读PDF、未运行代码核消这些冲突，所以不把显示式当已核实的可执行度量实现，也不引用表2中看似Top-1高于Top-5的可疑逐格值。"
+        ]
+      },
+      "unresolved": "原文未进行真实遮挡补全、三维mesh重建或隐藏表面评估。定理要求观测混合f为injective、同一动作组、足够多样性以及学习到正确条件分布；不可逆遮挡让不同完整形状映射到相同观测，直接违反injectivity。真实神经数据用行为位置/方向决定正对组，不能误称完全无任何辅助标签；附录也报告跨run一致性并非普遍优于CEBRA，且训练到测试的线性作用泛化有限。",
+      "causal_chain": {
+        "overall_chain": "共享未知动作g的多对观测(y_i,y_i') -> encoder产生X/X'和query latent -> 用组内多样样本最小二乘拟合隐式线性作用Rhat -> 把Rhat作用到留出query，使用正样本与随机负样本的InfoNCE式训练 -> 编码器被迫形成能跨内容复用动作的坐标 -> 在满足条件时保留等变结构与内容；若遮挡破坏可逆性、组混入不同相机/运动或X秩不足，Rhat会吸收遮挡/身份错误并向后传播成错误跨视角对应。",
+        "module_chains": [
+          "成组同动作观测对 -> shared-action batch -> 来源关系而非动作数值作为监督 -> 阻止每对象单独解释动作 -> 可复用latent变换 -> 分组错误/动态对象使该监督自相矛盾。",
+          "编码样本矩阵X/X' -> 最小二乘Rhat -> query匹配对比loss反传 -> 学到近似线性动作坐标 -> 跨内容预测 -> 秩不足或高条件数放大特征噪声。",
+          "latent style/content分块 -> diag(R,I)约束 -> 单一对比目标 -> 让内容分量不随指定动作改变 -> 身份特征与运动特征分工 -> 群维数过大可泄漏内容，过小不能表示真实动作。"
+        ],
+        "equations_and_degeneracies": [
+          {
+            "source": "Eq.2-6",
+            "expression": "phi(g.y)=R'(g)phi(y); Rhat fits ||X'-X R^T||_F^2; L=-E log[exp(-||Rhat phi(y)-phi(y')||²)/sum_neg+pos exp(-distance²)]",
+            "meaning": "Rhat由同动作示范估计，query不应参与自身拟合；loss同时要求被变换query接近正确结果、远离其他内容/动作结果。若设R=I，就回到忽略动作的InfoNCE式基线。它是训练目标，不是推理时用未知完整形状拟合的loss。"
+          },
+          {
+            "source": "Eq.7",
+            "expression": "R_full=diag(R_style,I_content)",
+            "meaning": "指定哪些维度随动作变化、哪些维度不变；不是自动证明对象身份已被唯一恢复。删掉分块，内容与动作可能混合；错误指定不变因素会主动抹去任务所需信息。"
+          },
+          {
+            "source": "教学例子，非作者实验",
+            "expression": "X=[[1,0],[0,1]], X'=[[0,1],[-1,0]], row convention X'=X R^T; R=[[0,-1],[1,0]]. q=[1,1] -> Rq=[-1,1].",
+            "meaning": "两个独立示范足以在这个无噪2D算例确定90度旋转。若第二示范也为[1,0]，X秩降为1，未见方向的作用无法唯一确定。增加重复样本数量不等于增加秩；该数值只是解释，不是论文测得性能。"
+          }
+        ]
+      },
+      "module_chains": [
+        "成组同动作观测对 -> shared-action batch -> 来源关系而非动作数值作为监督 -> 阻止每对象单独解释动作 -> 可复用latent变换 -> 分组错误/动态对象使该监督自相矛盾。",
+        "编码样本矩阵X/X' -> 最小二乘Rhat -> query匹配对比loss反传 -> 学到近似线性动作坐标 -> 跨内容预测 -> 秩不足或高条件数放大特征噪声。",
+        "latent style/content分块 -> diag(R,I)约束 -> 单一对比目标 -> 让内容分量不随指定动作改变 -> 身份特征与运动特征分工 -> 群维数过大可泄漏内容，过小不能表示真实动作。"
+      ],
+      "equations": [
+        {
+          "source": "Eq.2-6",
+          "expression": "phi(g.y)=R'(g)phi(y); Rhat fits ||X'-X R^T||_F^2; L=-E log[exp(-||Rhat phi(y)-phi(y')||²)/sum_neg+pos exp(-distance²)]",
+          "meaning": "Rhat由同动作示范估计，query不应参与自身拟合；loss同时要求被变换query接近正确结果、远离其他内容/动作结果。若设R=I，就回到忽略动作的InfoNCE式基线。它是训练目标，不是推理时用未知完整形状拟合的loss。"
+        },
+        {
+          "source": "Eq.7",
+          "expression": "R_full=diag(R_style,I_content)",
+          "meaning": "指定哪些维度随动作变化、哪些维度不变；不是自动证明对象身份已被唯一恢复。删掉分块，内容与动作可能混合；错误指定不变因素会主动抹去任务所需信息。"
+        },
+        {
+          "source": "教学例子，非作者实验",
+          "expression": "X=[[1,0],[0,1]], X'=[[0,1],[-1,0]], row convention X'=X R^T; R=[[0,-1],[1,0]]. q=[1,1] -> Rq=[-1,1].",
+          "meaning": "两个独立示范足以在这个无噪2D算例确定90度旋转。若第二示范也为[1,0]，X秩降为1，未见方向的作用无法唯一确定。增加重复样本数量不等于增加秩；该数值只是解释，不是论文测得性能。"
+        }
+      ],
+      "experiment_reading": [
+        "问题：只是丢掉姿态而学到类别吗？对照：InfoNCE、LDS/SLDS用相同encoder、batch、训练迭代、优化器和loader。答案：EbC在合成数据保留群结构，而InfoNCE擅长内容；idSprites同时显露内容/作用trade-off。剩余解释：二维合成可逆动作不等于真实相机遮挡。",
+        "问题：理论最少样本是否够？附录C.2对固定模型改变每动作拟合样本k。n=3时k=3/4有严重R²(G)失稳，k增大后恢复；主文idSprites用84对、合成用12对。不能把理论d+1写成实用四对即可。",
+        "问题：latent结构是否可能被目标强行画出来？附录C.5用随机打乱行为标签控制。训练集仍出现结构化排列，但不向测试集泛化；必须看留出预测，不能看漂亮latent图宣称发现真实规律。",
+        "预算：三层512隐藏单元MLP；每batch1024 positives和16k negatives，20k训练步；80/10/10 split；主文默认三数据种子×三模型种子，附录部分表为五次运行。没有运行目标迁移，不承诺用户一周完整复现所有源实验。",
+        "HTML公式审计：Eq.5把求矩阵写作min而非argmin；Eq.9闭式与行/列转置约定需核代码；Eq.13拟合残差和Eq.14最近邻在HTML中使用argmax，文字语义却是拟合/近邻。未下载泛读PDF、未运行代码核消这些冲突，所以不把显示式当已核实的可执行度量实现，也不引用表2中看似Top-1高于Top-5的可疑逐格值。"
+      ],
+      "variable_correspondence": [
+        {
+          "source": "共享未知g的样本组",
+          "target": "静态对象/场景中共享已验证相机刚体运动的跨视角局部对应组",
+          "boundary": "不同物体的投影变化受深度影响，不是任意图像对共享一个2D群动作；对象自运动须分开"
+        },
+        {
+          "source": "content invariant subspace",
+          "target": "实例/部件身份与规范形状条件",
+          "boundary": "实例对称性和遮挡可使身份仍多解，不能由不变特征强行融合"
+        },
+        {
+          "source": "style equivariant subspace",
+          "target": "姿态/可观测局部几何变换",
+          "boundary": "遮挡发生/消失本身不是可逆群作用，应另有visibility状态"
+        },
+        {
+          "source": "Rhat query prediction",
+          "target": "可见共同区域的跨视角特征一致性校验",
+          "boundary": "不能在从未共同可见的隐藏面上伪造正对应"
+        }
+      ],
+      "target_pipeline": "研究假设：输入两张已标定RGB-D，桌子挡住同一椅子后腿，前腿在两帧共同可见。在现有多视角amodal系统的编码器后、跨视角融合前插入共享运动latent分支。先由深度和相机位姿建立共同可见表面的可信对应，记录遮挡/新显露/未知三类；用多场景中共享同一刚体增量的对应组拟合Rhat，只对留出共同可见query施加EbC式loss。content供实例匹配，style供运动检验，另保留显式visibility和测量来源。冻结或轻量训练同一个完整形状decoder，输出K个完整候选、真实测得前表面和未知后表面。新增训练监督是多视角真实对应关系，完整扫描只用于指定decoder训练/独立隐藏面评估；不把生成后腿作为EbC正样本。推理用Rhat残差拒绝不一致融合，不以其低残差证明隐藏形状正确。成本为batch内多示范、d维最小二乘与负样本，外加原形状decoder；比单帧一次前向更贵，需固定总候选/参数/训练步/运行时间。",
+      "conditions": [
+        "静态对象或可分离对象运动",
+        "共同可见区有可靠深度/身份对应",
+        "共享动作组成立且latent设计矩阵有足够秩",
+        "遮挡状态和姿态分开建模",
+        "训练与评估按对象/场景独立拆分",
+        "完整shape prior覆盖目标隐藏结构"
+      ],
+      "mismatch": "最危险错配是把遮挡移除视作可逆变换：遮住把手会把有把手/无把手两种实例压成同一观测，没有可逆encoder能从这一张图恢复唯一latent。目标必须只在可观测刚体变化上用等变约束，隐藏几何保留候选；否则训练会用类别先验或背景捷径虚构一致性。",
+      "counterexample": "两个杯子正面完全相同，一只背面有把手，一只没有；所有训练query都被同一挡板遮住背面。可见特征能完美满足线性动作关系，content也可稳定，但真实隐藏拓扑仍不可辨。低等变残差不是隐藏恢复证据。",
+      "minimum_experiment": "一周内先做缓存特征实验：30个独立完整扫描对象、每个4个标定视角、真实物体遮挡与等面积随机像素缺失两组。固定同一encoder/decoder、K=8、latent维度、总参数、负样本数与训练步。比较直接EbC把全部图像变化当动作、只对共同可见区施加EbC并显式visibility的改造、同改造但R=I或打乱shared-action组的一次一项对照。报告留出等变误差、身份错配/错误融合、可见表面误差、独立扫描隐藏surface F与拓扑正确率、耗时。阳性：改造减少错误融合且隐藏指标改善，打乱动作后失效；阴性：仅latent图/检索更好而隐藏面无改善，不能称补全有效；无信号：无可靠共同可见对应、动作组秩不足或prior池缺真形状，先记录不可判别。",
+      "applicability": {
+        "2d_amodal": "有条件用于跨视角身份/投影一致性辅助。完整mask需独立监督/decoder，隐藏外观不能由等变关系凭空确定；单图直接迁移不成立。",
+        "visible_3d": "相对最直接：校验共同可见点/局部特征的运动一致性，辅助拒绝错误融合；仍依赖位姿、深度和对应，不替代几何重建器。",
+        "3d_amodal": "仅有条件作为多视角条件编码/融合检验，完整隐藏形状来自额外prior与新测量。不可逆遮挡不满足源定理，不能直接套其可识别性保证。"
+      },
+      "recommendation": "有条件试验：优先检验shared-action/injectivity是否在目标数据成立；不建议直接替换补全主干或把低equivariance loss当隐藏真值。",
+      "ideas": [
+        {
+          "title": "遮挡而非运动何时破坏可识别性",
+          "kind": "检验隐含前提",
+          "steps": "固定同一对象和相机运动，独立增加遮挡面积/遮挡位置；将全部图像对EbC与共同可见区域EbC对照，并测X秩和Rhat条件数。",
+          "hypothesis": "真实遮挡造成非injective观测，比同面积随机噪声更系统破坏共享可逆动作假设。",
+          "minimum_experiment": "30扫描×4视角，同参数/步数/负样本；用独立CAD隐藏真值、相同可见点数分层。",
+          "positive": "真实遮挡组的动作预测/隐藏误差更差，共同可见约束修复部分错误，支持观测机制错配。",
+          "negative": "控制对应和秩后差异消失，主因可能是样本质量而非遮挡不可逆性。",
+          "null": "所有组均无足够共同视点或prior都错，无法归因。",
+          "contribution": "给出源可识别性条件在amodal数据上的可测边界。",
+          "risk": "可见区域筛选可泄漏真值；只用部署可得深度/位姿筛选。",
+          "relation_to_source": "检验源定理前提，不声称扩展了定理。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "漂亮的等变latent是否只是强加出来的结构",
+          "kind": "反事实/失败诊断",
+          "steps": "固定图像、encoder预算和动作分布，仅打乱shared-action分组；比较训练/留出组的群检索、对应精度和隐藏误差，另做对象身份打乱。",
+          "hypothesis": "强结构loss可在训练集塑形而不反映真实跨视角关系，类似作者附录shuffle控制。",
+          "minimum_experiment": "20对象、训练/测试按实例拆，保持动作数量和负样本相同；无额外生成调用。",
+          "positive": "打乱后训练图仍规整但留出对应/隐藏恢复崩溃，证明仅看latent可视化会误判。",
+          "negative": "打乱同样损坏训练结构，当前模型不容易该类过拟合；不能因此证明真实结构正确。",
+          "null": "检索只反映背景或实例泄漏、split不独立，先修评价。",
+          "contribution": "把可视化主张变为可证伪的留出泛化诊断。",
+          "risk": "动作打乱强度应不改变图像质量与数据量。",
+          "relation_to_source": "沿用原文shuffle思想，扩展到跨视角amodal，非新的通用对比学习原理。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "把visibility作为群作用之外的状态而非强行线性化",
+          "kind": "amodal/三维迁移",
+          "steps": "建立content/style/visibility三分支；对共同可见局部用EbC，对新显露表面写入真实测量层，对一直隐藏区域保留K个候选；在融合前用style一致性拒绝错误身份。",
+          "hypothesis": "分离可逆运动与不可逆可见性变化可减少先验面被误当对应测量的自强化。",
+          "minimum_experiment": "同30扫描/8候选/相同decoder，直接EbC、分离改造、去visibility来源标记对照；匹配训练步和总推理时间。",
+          "positive": "新视角能撤回错误隐藏候选、身份错误融合下降、隐藏F提升且可见面不损。",
+          "negative": "只让表示更稳定或运动预测更准，隐藏面无变化，则机制未触及补全瓶颈。",
+          "null": "所有视角均看不到争议结构，输出多解，不要求猜中。",
+          "contribution": "提出与观测可逆性一致的跨视角补全条件编码。",
+          "risk": "新增分支容量混杂、visibility预测误差和相机偏差；用同参数控制。",
+          "relation_to_source": "增加显式非群状态和形状decoder，是目标改造假设，原文未验证。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ],
+      "paperforge": [
+        {
+          "part": 1,
+          "title": "问题和实际重要性",
+          "text": "既要知道对象是什么，也要知道它怎样变；只学不变类别特征会丢失重建和控制所需的空间关系。"
+        },
+        {
+          "part": 2,
+          "title": "相关工作为何不够",
+          "text": "预设等变架构需先知群；一般不变对比学习主动抹去动作；部分学习方法限制正交或需decoder。"
+        },
+        {
+          "part": 3,
+          "title": "反向重建思考路径",
+          "text": "作者将监督从“知道动作数值”降为“知道多对经历同一动作”；让模型用示范拟合线性作用，再跨内容回答query。该路径为基于方法设计的解释，不是作者心理事实。"
+        },
+        {
+          "part": 4,
+          "title": "2-4句核心直觉",
+          "text": "不知道旋转了几度，也可从多个前后例子看出它们经历同一种变化。若一个latent坐标系允许用同一线性矩阵解释这些变化并预测新对象，就比仅把两帧拉近保留更多结构。遮挡删掉信息，不能靠这套直觉自动补回来。"
+        },
+        {
+          "part": 5,
+          "title": "输入走完整pipeline",
+          "text": "源输入为多对同一离散旋转/周期平移的64×64形状图，encoder到latent、示范最小二乘Rhat、query变换、正负检索、反传；目标椅子跨视角改造另列，非源实验。"
+        },
+        {
+          "part": 6,
+          "title": "公式来源和优化行为",
+          "text": "从组合作用在latent应一致出发，拟合Rhat并用对比似然防止常数坍塌；diag(R,I)表达内容不变假设。方程中的显示/转置疑点保留，不臆补代码实现。"
+        },
+        {
+          "part": 7,
+          "title": "问题→实验→答案",
+          "text": "同预算InfoNCE检验保留动作是否有用；idSprites内容下降暴露trade-off；k扫描检验拟合稳定；shuffle控制证明训练结构图不是充分证据。"
+        },
+        {
+          "part": 8,
+          "title": "真正留下的结论",
+          "text": "在明确可逆/多样性/成组假设下，encoder-only可学线性等变表示；没有证明未知隐藏形状可识别。"
+        },
+        {
+          "part": 9,
+          "title": "最脆弱前提",
+          "text": "输入观测对完整latent保持injective且共享同一个动作。真实遮挡、透视深度差与对象运动都可打破它。"
+        },
+        {
+          "part": 10,
+          "title": "一周最小复现",
+          "text": "先缓存30对象的标定多视角特征，仅训练小latent头并做同动作/打乱组/共同可见控制，不启动完整大模型训练；所有计划未运行。"
+        },
+        {
+          "part": 11,
+          "title": "最强反例",
+          "text": "所有可见视图一样、隐藏拓扑不同的两杯子，等变关系可全对但背面仍不可辨。"
+        },
+        {
+          "part": 12,
+          "title": "非增量方向",
+          "text": "研究部分可逆观测下的“群动作+不可逆visibility状态”可识别条件与拒绝融合规则，而不只增加等变层数；目前只是研究方向，未提供证明。"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Equivariance 等变",
+          "intuition": "输入移动后，表示按可预测规则移动，而不是不变",
+          "root": "不变特征丢失空间变换",
+          "role": "约束latent运动结构",
+          "without": "容易只保留类别",
+          "failure": "把不可逆遮挡当可逆运动"
+        },
+        {
+          "term": "Identifiability 可识别性",
+          "intuition": "不同训练解是否只差允许的坐标变换",
+          "root": "latent可任意扭曲且无法解释",
+          "role": "在假设下限定学得空间的歧义为线性L",
+          "without": "可漂亮拟合却无确定结构",
+          "failure": "f非injective、样本多样性不足；不是隐藏真值可恢复保证"
+        },
+        {
+          "term": "Shared-action batch",
+          "intuition": "多个示范都经历同一未知动作",
+          "root": "单对无法区分内容差与动作差",
+          "role": "为Rhat提供估计监督",
+          "without": "单对象变换可任意解释",
+          "failure": "不同深度/独立运动/身份错导致组不共享动作"
+        },
+        {
+          "term": "Rank/condition number 秩与条件数",
+          "intuition": "示范是否覆盖足够独立方向、噪声会被放大多少",
+          "root": "重复示范不能确定所有坐标作用",
+          "role": "决定最小二乘稳定性",
+          "without": "Rhat可任意或极不稳定",
+          "failure": "低变化/强遮挡/对称物体"
+        }
+      ],
+      "diagnostic_card": {
+        "surface_symptom": "跨视角latent看似规整，完整形状仍错或融合错对象。",
+        "root_level_1": "模型把可见性变化、对象身份和相机动作混作同一线性变换。",
+        "root_level_2": "不可逆观测破坏injectivity/shared-action假设，且训练检索不评价隐藏真实性。",
+        "method_action_point": "同动作成组监督、隐式线性作用拟合和latent内容/动作分工。",
+        "hidden_assumptions": "共享动作、足够秩、多样性、可逆观测和独立留出评价。",
+        "failure_triggers": "新显露/消失区域、实例对称、独立运动、相机误差、组混杂。",
+        "transfer_conditions": "只在可靠共同可见区用群约束，隐藏候选与测量来源分离。",
+        "falsification": "shared-action打乱、真实遮挡对随机缺失、训练/测试latent一致性与隐藏扫描误差分离。",
+        "evidence_boundary": "作者验证表示结构；未验证二维完整mask、隐藏外观或完整三维实例恢复。"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2510.21706",
+        "https://arxiv.org/html/2510.21706v1",
+        "https://github.com/dynamical-inference/ebc",
+        "https://api.github.com/repos/dynamical-inference/ebc",
+        "https://openreview.net/forum?id=kvI0QTVRQD"
+      ],
+      "evidence_status": "primary HTML source-grounded; earliest verified full-paper arXiv date distinguished from possible earlier OpenReview; all amodal transfer/ideas unrun hypotheses; no direct target evidence",
+      "source_pointers": [
+        {
+          "url": "https://arxiv.org/abs/2510.21706",
+          "scope": "v1 date/authors/NeurIPS comments/code link"
+        },
+        {
+          "url": "https://arxiv.org/html/2510.21706v1",
+          "scope": "Sections 2-7, appendix A, C.2, C.5; equations and controls"
+        },
+        {
+          "url": "https://github.com/dynamical-inference/ebc",
+          "scope": "author public code repository; not run"
+        },
+        {
+          "url": "https://api.github.com/repos/dynamical-inference/ebc",
+          "scope": "repository creation/push metadata, license=null"
+        },
+        {
+          "url": "https://openreview.net/forum?id=kvI0QTVRQD",
+          "scope": "search-indexed earlier 2025 submission; direct access blocked, public date NOT verified"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Equivariance 等变",
+          "intuition": "输入移动后，表示按可预测规则移动，而不是不变",
+          "root": "不变特征丢失空间变换",
+          "role": "约束latent运动结构",
+          "without": "容易只保留类别",
+          "failure": "把不可逆遮挡当可逆运动"
+        },
+        {
+          "term": "Identifiability 可识别性",
+          "intuition": "不同训练解是否只差允许的坐标变换",
+          "root": "latent可任意扭曲且无法解释",
+          "role": "在假设下限定学得空间的歧义为线性L",
+          "without": "可漂亮拟合却无确定结构",
+          "failure": "f非injective、样本多样性不足；不是隐藏真值可恢复保证"
+        },
+        {
+          "term": "Shared-action batch",
+          "intuition": "多个示范都经历同一未知动作",
+          "root": "单对无法区分内容差与动作差",
+          "role": "为Rhat提供估计监督",
+          "without": "单对象变换可任意解释",
+          "failure": "不同深度/独立运动/身份错导致组不共享动作"
+        },
+        {
+          "term": "Rank/condition number 秩与条件数",
+          "intuition": "示范是否覆盖足够独立方向、噪声会被放大多少",
+          "root": "重复示范不能确定所有坐标作用",
+          "role": "决定最小二乘稳定性",
+          "without": "Rhat可任意或极不稳定",
+          "failure": "低变化/强遮挡/对称物体"
+        }
+      ],
+      "family": "以同动作成组样本和最小二乘隐式群表示驱动的对比等变学习",
+      "selection_reason": "目标缺口不是缺少更强生成器，而是多视角融合常把对象身份、位姿变化和可见性变化混在一个特征中。EbC给出可检验的分离机制：同一个动作在多个样本上产生一致线性latent变换，并在保留内容的同时保留变换信息。它不生成隐藏形状，也不证明真实遮挡符合群作用；因此选作跨视角表示与错误假设诊断，而非直接amodal补全器。",
+      "priority": "有条件试验：优先检验shared-action/injectivity是否在目标数据成立；不建议直接替换补全主干或把低equivariance loss当隐藏真值。",
+      "read_version": "v1",
+      "reading_date": "2026-12-27",
+      "publication_month_basis": "earliest public arXiv preprint; not venue month",
+      "pdf_downloaded": false,
+      "source_problem": "第一层根因：普通对比学习把同一对象的变换视图拉近，可能丢掉重建需要的姿态/空间关系；预设等变网络又要求事先知道群和表示。第二层根因：仅凭无结构的观测对，latent坐标可任意扭曲，不能辨别“内容相同”与“动作相同”；需要共享动作的成组关系、足够多样性和可逆生成映射才能识别线性作用。这里的根因是监督结构与表示可识别性，不是编码器容量不足。",
+      "method": {
+        "module_causal_chains": {
+          "overall_chain": "共享未知动作g的多对观测(y_i,y_i') -> encoder产生X/X'和query latent -> 用组内多样样本最小二乘拟合隐式线性作用Rhat -> 把Rhat作用到留出query，使用正样本与随机负样本的InfoNCE式训练 -> 编码器被迫形成能跨内容复用动作的坐标 -> 在满足条件时保留等变结构与内容；若遮挡破坏可逆性、组混入不同相机/运动或X秩不足，Rhat会吸收遮挡/身份错误并向后传播成错误跨视角对应。",
+          "module_chains": [
+            "成组同动作观测对 -> shared-action batch -> 来源关系而非动作数值作为监督 -> 阻止每对象单独解释动作 -> 可复用latent变换 -> 分组错误/动态对象使该监督自相矛盾。",
+            "编码样本矩阵X/X' -> 最小二乘Rhat -> query匹配对比loss反传 -> 学到近似线性动作坐标 -> 跨内容预测 -> 秩不足或高条件数放大特征噪声。",
+            "latent style/content分块 -> diag(R,I)约束 -> 单一对比目标 -> 让内容分量不随指定动作改变 -> 身份特征与运动特征分工 -> 群维数过大可泄漏内容，过小不能表示真实动作。"
+          ],
+          "equations_and_degeneracies": [
+            {
+              "source": "Eq.2-6",
+              "expression": "phi(g.y)=R'(g)phi(y); Rhat fits ||X'-X R^T||_F^2; L=-E log[exp(-||Rhat phi(y)-phi(y')||²)/sum_neg+pos exp(-distance²)]",
+              "meaning": "Rhat由同动作示范估计，query不应参与自身拟合；loss同时要求被变换query接近正确结果、远离其他内容/动作结果。若设R=I，就回到忽略动作的InfoNCE式基线。它是训练目标，不是推理时用未知完整形状拟合的loss。"
+            },
+            {
+              "source": "Eq.7",
+              "expression": "R_full=diag(R_style,I_content)",
+              "meaning": "指定哪些维度随动作变化、哪些维度不变；不是自动证明对象身份已被唯一恢复。删掉分块，内容与动作可能混合；错误指定不变因素会主动抹去任务所需信息。"
+            },
+            {
+              "source": "教学例子，非作者实验",
+              "expression": "X=[[1,0],[0,1]], X'=[[0,1],[-1,0]], row convention X'=X R^T; R=[[0,-1],[1,0]]. q=[1,1] -> Rq=[-1,1].",
+              "meaning": "两个独立示范足以在这个无噪2D算例确定90度旋转。若第二示范也为[1,0]，X秩降为1，未见方向的作用无法唯一确定。增加重复样本数量不等于增加秩；该数值只是解释，不是论文测得性能。"
+            }
+          ]
+        },
+        "module_details": [
+          "成组同动作观测对 -> shared-action batch -> 来源关系而非动作数值作为监督 -> 阻止每对象单独解释动作 -> 可复用latent变换 -> 分组错误/动态对象使该监督自相矛盾。",
+          "编码样本矩阵X/X' -> 最小二乘Rhat -> query匹配对比loss反传 -> 学到近似线性动作坐标 -> 跨内容预测 -> 秩不足或高条件数放大特征噪声。",
+          "latent style/content分块 -> diag(R,I)约束 -> 单一对比目标 -> 让内容分量不随指定动作改变 -> 身份特征与运动特征分工 -> 群维数过大可泄漏内容，过小不能表示真实动作。"
+        ],
+        "equations": [
+          {
+            "source": "Eq.2-6",
+            "expression": "phi(g.y)=R'(g)phi(y); Rhat fits ||X'-X R^T||_F^2; L=-E log[exp(-||Rhat phi(y)-phi(y')||²)/sum_neg+pos exp(-distance²)]",
+            "meaning": "Rhat由同动作示范估计，query不应参与自身拟合；loss同时要求被变换query接近正确结果、远离其他内容/动作结果。若设R=I，就回到忽略动作的InfoNCE式基线。它是训练目标，不是推理时用未知完整形状拟合的loss。"
+          },
+          {
+            "source": "Eq.7",
+            "expression": "R_full=diag(R_style,I_content)",
+            "meaning": "指定哪些维度随动作变化、哪些维度不变；不是自动证明对象身份已被唯一恢复。删掉分块，内容与动作可能混合；错误指定不变因素会主动抹去任务所需信息。"
+          },
+          {
+            "source": "教学例子，非作者实验",
+            "expression": "X=[[1,0],[0,1]], X'=[[0,1],[-1,0]], row convention X'=X R^T; R=[[0,-1],[1,0]]. q=[1,1] -> Rq=[-1,1].",
+            "meaning": "两个独立示范足以在这个无噪2D算例确定90度旋转。若第二示范也为[1,0]，X秩降为1，未见方向的作用无法唯一确定。增加重复样本数量不等于增加秩；该数值只是解释，不是论文测得性能。"
+          }
+        ]
+      },
+      "evidence": {
+        "author_claims": {
+          "verified_summary": "主文§2给出encoder-only训练，§3及附录A给出带明确生成假设的可识别性结论，§4-6和附录C测试合成群数据、64×64 idSprites及神经时间序列。主表中idSprites的群作用Top-5检索准确率99.91±0.05%，但内容准确率74.04±1.91%，明显低于InfoNCE的99.97±0.03%；不是所有目标都一起改善。合成SO(3)/O(3)/GL(3)的latent/group R²接近99.7%以上，依赖匹配生成过程。",
+          "question_design_answer_and_limits": [
+            "问题：只是丢掉姿态而学到类别吗？对照：InfoNCE、LDS/SLDS用相同encoder、batch、训练迭代、优化器和loader。答案：EbC在合成数据保留群结构，而InfoNCE擅长内容；idSprites同时显露内容/作用trade-off。剩余解释：二维合成可逆动作不等于真实相机遮挡。",
+            "问题：理论最少样本是否够？附录C.2对固定模型改变每动作拟合样本k。n=3时k=3/4有严重R²(G)失稳，k增大后恢复；主文idSprites用84对、合成用12对。不能把理论d+1写成实用四对即可。",
+            "问题：latent结构是否可能被目标强行画出来？附录C.5用随机打乱行为标签控制。训练集仍出现结构化排列，但不向测试集泛化；必须看留出预测，不能看漂亮latent图宣称发现真实规律。",
+            "预算：三层512隐藏单元MLP；每batch1024 positives和16k negatives，20k训练步；80/10/10 split；主文默认三数据种子×三模型种子，附录部分表为五次运行。没有运行目标迁移，不承诺用户一周完整复现所有源实验。",
+            "HTML公式审计：Eq.5把求矩阵写作min而非argmin；Eq.9闭式与行/列转置约定需核代码；Eq.13拟合残差和Eq.14最近邻在HTML中使用argmax，文字语义却是拟合/近邻。未下载泛读PDF、未运行代码核消这些冲突，所以不把显示式当已核实的可执行度量实现，也不引用表2中看似Top-1高于Top-5的可疑逐格值。"
+          ]
+        },
+        "experiments": [
+          "问题：只是丢掉姿态而学到类别吗？对照：InfoNCE、LDS/SLDS用相同encoder、batch、训练迭代、优化器和loader。答案：EbC在合成数据保留群结构，而InfoNCE擅长内容；idSprites同时显露内容/作用trade-off。剩余解释：二维合成可逆动作不等于真实相机遮挡。",
+          "问题：理论最少样本是否够？附录C.2对固定模型改变每动作拟合样本k。n=3时k=3/4有严重R²(G)失稳，k增大后恢复；主文idSprites用84对、合成用12对。不能把理论d+1写成实用四对即可。",
+          "问题：latent结构是否可能被目标强行画出来？附录C.5用随机打乱行为标签控制。训练集仍出现结构化排列，但不向测试集泛化；必须看留出预测，不能看漂亮latent图宣称发现真实规律。",
+          "预算：三层512隐藏单元MLP；每batch1024 positives和16k negatives，20k训练步；80/10/10 split；主文默认三数据种子×三模型种子，附录部分表为五次运行。没有运行目标迁移，不承诺用户一周完整复现所有源实验。",
+          "HTML公式审计：Eq.5把求矩阵写作min而非argmin；Eq.9闭式与行/列转置约定需核代码；Eq.13拟合残差和Eq.14最近邻在HTML中使用argmax，文字语义却是拟合/近邻。未下载泛读PDF、未运行代码核消这些冲突，所以不把显示式当已核实的可执行度量实现，也不引用表2中看似Top-1高于Top-5的可疑逐格值。"
+        ],
+        "unresolved": "原文未进行真实遮挡补全、三维mesh重建或隐藏表面评估。定理要求观测混合f为injective、同一动作组、足够多样性以及学习到正确条件分布；不可逆遮挡让不同完整形状映射到相同观测，直接违反injectivity。真实神经数据用行为位置/方向决定正对组，不能误称完全无任何辅助标签；附录也报告跨run一致性并非普遍优于CEBRA，且训练到测试的线性作用泛化有限。"
+      },
+      "transfer": {
+        "why": "目标缺口不是缺少更强生成器，而是多视角融合常把对象身份、位姿变化和可见性变化混在一个特征中。EbC给出可检验的分离机制：同一个动作在多个样本上产生一致线性latent变换，并在保留内容的同时保留变换信息。它不生成隐藏形状，也不证明真实遮挡符合群作用；因此选作跨视角表示与错误假设诊断，而非直接amodal补全器。",
+        "variable_mapping": [
+          {
+            "source": "共享未知g的样本组",
+            "target": "静态对象/场景中共享已验证相机刚体运动的跨视角局部对应组",
+            "boundary": "不同物体的投影变化受深度影响，不是任意图像对共享一个2D群动作；对象自运动须分开"
+          },
+          {
+            "source": "content invariant subspace",
+            "target": "实例/部件身份与规范形状条件",
+            "boundary": "实例对称性和遮挡可使身份仍多解，不能由不变特征强行融合"
+          },
+          {
+            "source": "style equivariant subspace",
+            "target": "姿态/可观测局部几何变换",
+            "boundary": "遮挡发生/消失本身不是可逆群作用，应另有visibility状态"
+          },
+          {
+            "source": "Rhat query prediction",
+            "target": "可见共同区域的跨视角特征一致性校验",
+            "boundary": "不能在从未共同可见的隐藏面上伪造正对应"
+          }
+        ],
+        "concrete_pipeline": "研究假设：输入两张已标定RGB-D，桌子挡住同一椅子后腿，前腿在两帧共同可见。在现有多视角amodal系统的编码器后、跨视角融合前插入共享运动latent分支。先由深度和相机位姿建立共同可见表面的可信对应，记录遮挡/新显露/未知三类；用多场景中共享同一刚体增量的对应组拟合Rhat，只对留出共同可见query施加EbC式loss。content供实例匹配，style供运动检验，另保留显式visibility和测量来源。冻结或轻量训练同一个完整形状decoder，输出K个完整候选、真实测得前表面和未知后表面。新增训练监督是多视角真实对应关系，完整扫描只用于指定decoder训练/独立隐藏面评估；不把生成后腿作为EbC正样本。推理用Rhat残差拒绝不一致融合，不以其低残差证明隐藏形状正确。成本为batch内多示范、d维最小二乘与负样本，外加原形状decoder；比单帧一次前向更贵，需固定总候选/参数/训练步/运行时间。",
+        "necessary_conditions": [
+          "静态对象或可分离对象运动",
+          "共同可见区有可靠深度/身份对应",
+          "共享动作组成立且latent设计矩阵有足够秩",
+          "遮挡状态和姿态分开建模",
+          "训练与评估按对象/场景独立拆分",
+          "完整shape prior覆盖目标隐藏结构"
+        ],
+        "dangerous_mismatch": "最危险错配是把遮挡移除视作可逆变换：遮住把手会把有把手/无把手两种实例压成同一观测，没有可逆encoder能从这一张图恢复唯一latent。目标必须只在可观测刚体变化上用等变约束，隐藏几何保留候选；否则训练会用类别先验或背景捷径虚构一致性。",
+        "counterexample": "两个杯子正面完全相同，一只背面有把手，一只没有；所有训练query都被同一挡板遮住背面。可见特征能完美满足线性动作关系，content也可稳定，但真实隐藏拓扑仍不可辨。低等变残差不是隐藏恢复证据。",
+        "minimal_experiment": "一周内先做缓存特征实验：30个独立完整扫描对象、每个4个标定视角、真实物体遮挡与等面积随机像素缺失两组。固定同一encoder/decoder、K=8、latent维度、总参数、负样本数与训练步。比较直接EbC把全部图像变化当动作、只对共同可见区施加EbC并显式visibility的改造、同改造但R=I或打乱shared-action组的一次一项对照。报告留出等变误差、身份错配/错误融合、可见表面误差、独立扫描隐藏surface F与拓扑正确率、耗时。阳性：改造减少错误融合且隐藏指标改善，打乱动作后失效；阴性：仅latent图/检索更好而隐藏面无改善，不能称补全有效；无信号：无可靠共同可见对应、动作组秩不足或prior池缺真形状，先记录不可判别。",
+        "three_tasks": {
+          "2d_amodal": "有条件用于跨视角身份/投影一致性辅助。完整mask需独立监督/decoder，隐藏外观不能由等变关系凭空确定；单图直接迁移不成立。",
+          "visible_3d": "相对最直接：校验共同可见点/局部特征的运动一致性，辅助拒绝错误融合；仍依赖位姿、深度和对应，不替代几何重建器。",
+          "3d_amodal": "仅有条件作为多视角条件编码/融合检验，完整隐藏形状来自额外prior与新测量。不可逆遮挡不满足源定理，不能直接套其可识别性保证。"
+        }
+      },
+      "research_lit": {
+        "related_work": "原文比较InfoNCE、DCL的LDS/SLDS，并讨论CARE的正交限制、STL的非线性关系和NFT的生成模型需求。这些旧论文仅为背景，不占当日名额。近年外推只由本篇2025论文和其完整附录支持；未完成所有2026同方向工作的系统查新，不能声称该迁移idea首次提出。",
+        "unresolved_gap": "原文未进行真实遮挡补全、三维mesh重建或隐藏表面评估。定理要求观测混合f为injective、同一动作组、足够多样性以及学习到正确条件分布；不可逆遮挡让不同完整形状映射到相同观测，直接违反injectivity。真实神经数据用行为位置/方向决定正对组，不能误称完全无任何辅助标签；附录也报告跨run一致性并非普遍优于CEBRA，且训练到测试的线性作用泛化有限。",
+        "sources": [
+          "https://arxiv.org/abs/2510.21706",
+          "https://arxiv.org/html/2510.21706v1",
+          "https://github.com/dynamical-inference/ebc",
+          "https://api.github.com/repos/dynamical-inference/ebc",
+          "https://openreview.net/forum?id=kvI0QTVRQD"
+        ]
+      },
+      "aris_workflow": {
+        "research_lit": "已执行：原文问题、机制、相关工作与近年比较；先于idea生成",
+        "idea_creator": "已执行：前提检验、反事实诊断、amodal/三维迁移三类idea",
+        "effort": "balanced",
+        "novelty": "同系初步分析；没有穷尽查新或已确认创新",
+        "experiments_run": false
+      },
+      "provenance": {
+        "pdf_downloaded": false,
+        "gpu_started": false,
+        "experiments_run": false,
+        "local_dedup": "发布前按arXiv ID与标题核查data、selection-log和本地Zotero；详见审计"
+      }
+    },
+    {
+      "id": "arxiv:2607.03111",
+      "arxiv": "2607.03111",
+      "slug": "uavloc-ibcc",
+      "title": "Edge-Assisted Multimodal UAV Localization with Resource-Efficient Compression and Robust Fusion",
+      "authors": [
+        "Zhong Ye",
+        "Yinghui He",
+        "Guanding Yu",
+        "Pavel Loskot"
+      ],
+      "role": "browse",
+      "source": "https://arxiv.org/abs/2607.03111",
+      "first_public_date": "2026-07-03",
+      "first_public_timestamp": "2026-07-03T08:46:35Z",
+      "publication_year": 2026,
+      "publication_month": "2026-07",
+      "venue": "IEEE Transactions on Mobile Computing; accepted/published per v2 comments; issue assigned January 2027 per Crossref",
+      "venue_date": "2027-01",
+      "venue_date_note": "Crossref published-print is [2027,1], a future assigned issue as of 2026-12-27. DOI deposit creation 2026-10-12 is not independently verified online-publication date. arXiv first release remains 2026-07-03.",
+      "doi": "10.1109/TMC.2026.3742778",
+      "version": "v2",
+      "version_date": "2026-10-09",
+      "reading_version": "arXiv HTML v2",
+      "code_status": "No author code repository independently verified in this shard; do not claim open runnable implementation.",
+      "source_domain": "边缘通信/多传感器非合作UAV定位",
+      "method_family": "task-oriented variational information bottleneck compression + availability-aware asynchronous multimodal fusion",
+      "why": "目标能力缺口是多相机/深度补全在边缘上传时丢掉稀有隐藏结构证据，或把缺失传感器当零值；直接堆更多模态还会混入时间错配。该文值得借用的是“先按任务保留信息，再显式标记可用性、按统一时间窗融合”的机制；其定位充分表示未必对完整形状充分，必须改监督目标，不能直接把三维中心定位当三维重建。",
+      "problem_gap": "第一层根因：传感器带宽/算力有限，原始camera/LiDAR/radar数据量大，采样率不同且会缺帧；直接融合会放大噪声和错时信息。第二层根因：压缩目标、时间单位、可用性语义和下游目标不一致，网络会保留易于定位的中心线索却丢弃对完整形状有用的薄部件；缺失本身还可能由遮挡/距离决定而非随机。根因落在系统预算、目标错配、表示和结构相关缺失。",
+      "related_work_scope": "主文§II讨论单模态定位、异步融合和低资源部署；§VI比较相同参数深度MLP压缩、固定融合下的GRU/LSTM/TCN、first/middle/random temporal resampling，以及adapted early/late/dropout/HeMIS融合。旧方法仅背景；原文承认对照被改造成适配其场景，不应称对每个原始方法的完整复现。未完成所有2026压缩文献系统查新，ideas新颖性未确认。",
+      "author_evidence": {
+        "verified_summary": "源任务仅回归非合作UAV的3D位置。MMAUD真实多模态数据，70/15/15拆分，camera/LiDAR/radar为30/10/15 Hz，统一0.2 s窗。Table IV预处理none/LiDAR+radar/camera/all的RMSE分别0.372/0.095/0.035/0.022 m；表明ROI及预处理很重要，不支持把所有收益都归于Mamba或IB。实际Raspberry Pi 5相机/点云流水线约0.02/0.09 s，不是理论小于0.01 s的实际延迟。",
+        "question_design_answer_and_limits": [
+          "问题：压缩收益是否只是参数量差？Fig.7用相同depth/parameter MLP替换IB并扫描latent z；支持该任务下低维task-oriented编码，但无完整形状保真指标。",
+          "问题：速度是否真能部署？Table III FLOPs理论估算小于0.01s，而实机camera/pointcloud为0.02/0.09s；均小于0.2s窗但不含完整端到端通信/融合排队延迟，不能写成全系统90ms保证。",
+          "问题：更多融合模块总有效吗？Fig.11中camera+LiDAR同时MADW+DACA略差于只用一个，作者解释冗余/抑制独有特征；这是结构错配的现成反例。",
+          "问题：窗长怎样影响定位？Table V的0.1/0.2/0.3/0.4/0.5s RMSE=2.997/2.223/2.254/2.467/2.496cm。中等窗是覆盖与运动漂移折中，不是学得严格同步。",
+          "问题：缺帧是否被处理？Fig.12在评估时逐一移除某模态0-80%帧、训练不引入这些缺帧；权重随缺失变化支持availability gating，但不证明对MNAR遮挡、伪观测或多模态共同失效校准。",
+          "Table II示例z=16 camera 3.75KB/s、LiDAR1.25KB/s、radar1.88KB/s；这些值与每latent分量8bytes、30/10/15Hz且以1024计量的算术相符（16×8×30/1024=3.75）。此为对表值的算术解释，不是已核实的传输dtype/实际包格式；原文单位写KB/s。不能把它当包含包头/重传/同步开销的实测链路吞吐，也不能宣称原图可逆压缩。"
+        ]
+      },
+      "unresolved": "没有完整物体mask/mesh或隐藏表面评估；定位误差小不意味着形状信息保留。数据70/15/15按何种独立飞行/轨迹划分、随机种子/误差置信区间、网络传输开销与端到端队列延迟在读到的正文中未充分给出。模态缺帧评估是每模态0-80%测试时移除，不等于真实结构相关遮挡或全模态同时失效。",
+      "causal_chain": {
+        "overall_chain": "带全球同步时间戳的多传感器数据 -> camera ROI、LiDAR动态点、radar聚类目标特征 -> VIB用位置MSE与KL压缩 -> 低带宽latent加时间编码并作窗内平均 -> availability mask与任务相关softmax权重、MLP跨模态依赖分数 -> Mamba时序状态回归位置 -> 在数据分布匹配时稳定定位；若ROI裁掉细部、压缩只保留中心、运动窗跨越姿态变化或模态共同遮挡，后续融合无法恢复已丢信息。",
+        "module_chains": [
+          "raw sensors -> target ROI/dynamic cloud/cluster -> task-dependent preprocessing -> 降背景与带宽 -> 保留定位线索 -> 静态目标/低反射部件可能被预处理直接删掉。",
+          "每模态特征h -> Gaussian latent(mu,sigma) -> position MSE + beta KL -> 压缩但保留位置预测性 -> 降传输率 -> 对位置无关但形状关键的薄部件被视为冗余。",
+          "异步latent与同步timestamp -> sinusoidal time code + window mean -> 下游位置loss -> 同窗共同时间表示 -> 降噪/减少融合长度 -> 窗内运动/时钟偏差造成几何重影。",
+          "窗latent+availability -> masked task scores和MLP dependency -> 位置loss联合优化 -> 缺失模态退出、其他相对增权 -> 对部分缺帧稳健 -> score不是校准物理置信度，全模态缺失需额外后备。"
+        ],
+        "equations_and_degeneracies": [
+          {
+            "source": "Eq.9,11,14-17",
+            "expression": "L_IB=I(T;X)-beta I(T;Y); implemented L=MSE(position)+beta KL(q(t|h)||N(0,I)); KL=0.5 sum(mu_j²+sigma_j²-log sigma_j²-1)",
+            "meaning": "位置监督决定什么信息值得保留；KL限制编码携带输入细节。Eq.9与Eq.17的beta权重采用不同缩放约定，原文未明确给出重参数化，不应宣称两式以同一个数值beta严格等价。去KL变成纯任务监督瓶颈，不自动得到经过熵编码的可逆bitstream；不能把KL数值直接当实测链路字节数。"
+          },
+          {
+            "source": "Eq.19-20",
+            "expression": "t_window=mean_i[t_i+E(timestamp_i)], only for nonempty window; empty sets latent=0, mask=0",
+            "meaning": "对齐的是0.2s窗级统计，不是把不同传感器变成同一时刻的真实几何测量；文中明确假定全球时钟已同步。平均不会纠正运动物体的空间位移。"
+          },
+          {
+            "source": "Eq.21-22",
+            "expression": "w=softmax(mask*s+(1-mask)*(-infinity)); t_weighted=w*t",
+            "meaning": "任务学习分数决定相对贡献，不是传感器可靠性的监督/校准概率。若所有mask为0，数学上softmax全负无穷没有定义；原文未给完整后备策略，迁移需显式拒绝/沿用状态并增加不确定性，而非输出确定形状。"
+          },
+          {
+            "source": "教学计算，非作者实验",
+            "expression": "scores=[ln2,0,ln3], mask=[1,0,1] -> weights=[2/5,0,3/5]",
+            "meaning": "缺失模态权重变0，其余归一化变大，但这不代表它们新增了证据或各自更准确。若camera看到杯把、radar只看到中心，权重更大也不能让radar补回把手形状。"
+          }
+        ]
+      },
+      "module_chains": [
+        "raw sensors -> target ROI/dynamic cloud/cluster -> task-dependent preprocessing -> 降背景与带宽 -> 保留定位线索 -> 静态目标/低反射部件可能被预处理直接删掉。",
+        "每模态特征h -> Gaussian latent(mu,sigma) -> position MSE + beta KL -> 压缩但保留位置预测性 -> 降传输率 -> 对位置无关但形状关键的薄部件被视为冗余。",
+        "异步latent与同步timestamp -> sinusoidal time code + window mean -> 下游位置loss -> 同窗共同时间表示 -> 降噪/减少融合长度 -> 窗内运动/时钟偏差造成几何重影。",
+        "窗latent+availability -> masked task scores和MLP dependency -> 位置loss联合优化 -> 缺失模态退出、其他相对增权 -> 对部分缺帧稳健 -> score不是校准物理置信度，全模态缺失需额外后备。"
+      ],
+      "equations": [
+        {
+          "source": "Eq.9,11,14-17",
+          "expression": "L_IB=I(T;X)-beta I(T;Y); implemented L=MSE(position)+beta KL(q(t|h)||N(0,I)); KL=0.5 sum(mu_j²+sigma_j²-log sigma_j²-1)",
+          "meaning": "位置监督决定什么信息值得保留；KL限制编码携带输入细节。Eq.9与Eq.17的beta权重采用不同缩放约定，原文未明确给出重参数化，不应宣称两式以同一个数值beta严格等价。去KL变成纯任务监督瓶颈，不自动得到经过熵编码的可逆bitstream；不能把KL数值直接当实测链路字节数。"
+        },
+        {
+          "source": "Eq.19-20",
+          "expression": "t_window=mean_i[t_i+E(timestamp_i)], only for nonempty window; empty sets latent=0, mask=0",
+          "meaning": "对齐的是0.2s窗级统计，不是把不同传感器变成同一时刻的真实几何测量；文中明确假定全球时钟已同步。平均不会纠正运动物体的空间位移。"
+        },
+        {
+          "source": "Eq.21-22",
+          "expression": "w=softmax(mask*s+(1-mask)*(-infinity)); t_weighted=w*t",
+          "meaning": "任务学习分数决定相对贡献，不是传感器可靠性的监督/校准概率。若所有mask为0，数学上softmax全负无穷没有定义；原文未给完整后备策略，迁移需显式拒绝/沿用状态并增加不确定性，而非输出确定形状。"
+        },
+        {
+          "source": "教学计算，非作者实验",
+          "expression": "scores=[ln2,0,ln3], mask=[1,0,1] -> weights=[2/5,0,3/5]",
+          "meaning": "缺失模态权重变0，其余归一化变大，但这不代表它们新增了证据或各自更准确。若camera看到杯把、radar只看到中心，权重更大也不能让radar补回把手形状。"
+        }
+      ],
+      "experiment_reading": [
+        "问题：压缩收益是否只是参数量差？Fig.7用相同depth/parameter MLP替换IB并扫描latent z；支持该任务下低维task-oriented编码，但无完整形状保真指标。",
+        "问题：速度是否真能部署？Table III FLOPs理论估算小于0.01s，而实机camera/pointcloud为0.02/0.09s；均小于0.2s窗但不含完整端到端通信/融合排队延迟，不能写成全系统90ms保证。",
+        "问题：更多融合模块总有效吗？Fig.11中camera+LiDAR同时MADW+DACA略差于只用一个，作者解释冗余/抑制独有特征；这是结构错配的现成反例。",
+        "问题：窗长怎样影响定位？Table V的0.1/0.2/0.3/0.4/0.5s RMSE=2.997/2.223/2.254/2.467/2.496cm。中等窗是覆盖与运动漂移折中，不是学得严格同步。",
+        "问题：缺帧是否被处理？Fig.12在评估时逐一移除某模态0-80%帧、训练不引入这些缺帧；权重随缺失变化支持availability gating，但不证明对MNAR遮挡、伪观测或多模态共同失效校准。",
+        "Table II示例z=16 camera 3.75KB/s、LiDAR1.25KB/s、radar1.88KB/s；这些值与每latent分量8bytes、30/10/15Hz且以1024计量的算术相符（16×8×30/1024=3.75）。此为对表值的算术解释，不是已核实的传输dtype/实际包格式；原文单位写KB/s。不能把它当包含包头/重传/同步开销的实测链路吞吐，也不能宣称原图可逆压缩。"
+      ],
+      "variable_correspondence": [
+        {
+          "source": "X_m raw sensor / task Y=3D center",
+          "target": "多相机RGB-D局部证据 / Y=可见表面+隐藏候选判别",
+          "boundary": "中心充分统计不是完整形状充分统计，必须换目标与保留细部证据"
+        },
+        {
+          "source": "Gaussian latent t_m",
+          "target": "受固定传输预算约束的局部部件/表面token",
+          "boundary": "全局向量会丢空间位置，需相机/时间/实例/可见性来源附带"
+        },
+        {
+          "source": "availability mask",
+          "target": "传感器是否有有效返回以及局部表面是否实际观测",
+          "boundary": "整模态可用不等于隐藏区域可见；零深度不能当空域"
+        },
+        {
+          "source": "MADW task score",
+          "target": "候选评估时按真实残差/可观测性辅助的融合门控",
+          "boundary": "不能把learned attention解释为真隐藏几何概率"
+        },
+        {
+          "source": "TE-Align time window",
+          "target": "运动补偿后的同实例时空证据窗口",
+          "boundary": "仅时间池化不建立跨视角表面对应，动态物体需warp/拒绝融合"
+        }
+      ],
+      "target_pipeline": "研究假设：两台边缘RGB-D相机观察箱子遮挡的椅子，某侧相机偶尔看到后腿横撑，另一台只有前表面。在传感器编码器与服务器amodal decoder之间插入task-oriented压缩。每相机先提局部表面token并附真实相机、时间、实例、measured/unknown标记；不做会删静态物体的源LiDAR动态背景差分。瓶颈目标从3D中心MSE改为可见深度/轮廓一致性，加训练完整扫描监督的隐藏部件候选区分损失，另保留KL/固定字节预算。服务器先按已测运动warp到共同时间；无法可靠对应则分候选而非平均；availability gate只排除无有效返回模态，不把未知体素作零。完整形状decoder输出K候选和证据来源。推理不访问完整扫描，不用自己生成背面作压缩标签；完整扫描用于训练/独立测试必须明确拆分。成本为节点局部token编码、传输额外元数据、服务器warp和K候选推理；在同总bytes/参数/数据/时延下比较，不把压缩率当免费性能。",
+      "conditions": [
+        "多传感器标定/全球时钟和实例身份可靠",
+        "瓶颈监督包含形状相关稀有部件而非仅中心",
+        "局部空间token和真实观测来源保留",
+        "动态场景有运动补偿或拒绝规则",
+        "缺失训练/测试包含真实结构相关遮挡",
+        "完整扫描按对象独立留作评价",
+        "全模态缺失有明确拒绝/不确定状态"
+      ],
+      "mismatch": "最危险错配是把“对定位足够”误当“对隐藏形状足够”：两个椅子中心/可见正面相同、背部横撑不同，位置loss会允许压缩器把横撑证据删掉。其次，源处理移除静态背景适合飞行目标，直接用于静态amodal对象可能把目标本身删除。",
+      "counterexample": "唯一能看见杯把的一帧被全局IB压缩成几维中心位置，另两模态只能看见杯身。服务器即使正确加权所有现存模态、位置RMSE很低，也无从区分有/无杯把。门控不能恢复编码器已经丢弃的信息。",
+      "minimum_experiment": "一周内用30个完整扫描对象的缓存双/三视角RGB-D，固定amodal骨干、K=8、节点总参数与总字节（含时间/相机/来源标记）和端到端时限。比较源式中心MSE+IB全局向量、形状候选判别/局部来源token改造、删shape监督或删局部来源的一次一项对照；按稀有薄部件、真实遮挡、随机缺帧、共同模态失效分层。报告位置误差、可见表面误差、隐藏surface F/部件召回、真候选保留、实际bytes/延迟/拒绝率。阳性：同预算保留稀有部件并改善隐藏扫描精度，删shape目标后退化；阴性：只维持位置/带宽而隐藏信息仍丢，说明目标未对齐；无信号：原始传感器从未看见争议结构或候选prior漏真解，不能要求压缩器凭空恢复。",
+      "applicability": {
+        "2d_amodal": "有条件用于多视角完整mask的证据上传；目标必须监督边界/部件而非中心，隐藏外观纹理需单独保真目标。仅复制源位置latent不可直接用。",
+        "visible_3d": "可借用资源分配/缺模态门控，但必须保留空间token、标定与有效深度，窗内平均不是几何融合。",
+        "3d_amodal": "可作为服务器前的带宽受限证据通道，不是补全模型。完整隐藏几何仍需prior/独立真实视图，多模态都不可见时必须保留多解。"
+      },
+      "recommendation": "有条件试验：适合确有多传感器上传/边缘预算的系统；纯单图离线amodal只作信息目标错配启发，不应为套模块而增加通信架构。",
+      "ideas": [
+        {
+          "title": "定位充分表示是否系统丢掉隐藏形状判别线索",
+          "kind": "检验隐含前提",
+          "steps": "构造中心/可见前表面相同而背部横撑不同的成对对象；让一个侧视包含真实横撑证据；分别训练中心MSE瓶颈、隐藏部件判别瓶颈和去KL的同维控制。",
+          "hypothesis": "位置loss把对位置无用但对完整形状有用的稀有部件当冗余，产生任务目标错配。",
+          "minimum_experiment": "20对扫描、固定字节和encoder参数/步数，先用缓存特征小头，不重训大模型。",
+          "positive": "中心误差相同但源latent的部件可解码/隐藏恢复下降，目标瓶颈保留，支持充分性不可跨任务转移。",
+          "negative": "源latent同样保留细部且形状无差，当前预算未触及该瓶颈。",
+          "null": "原始视图也看不到差异、decoder没有相应拓扑，无法评价压缩信息损失。",
+          "contribution": "把压缩率与amodal可辨识性连接成可测指标。",
+          "risk": "probe容量不同造成假象；用同线性/小MLP probe并看独立隐藏扫描。",
+          "relation_to_source": "挑战源任务充分性向形状任务的外推，非否认其定位实验。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "权重上升到底是新证据还是失去其他模态后的归一化",
+          "kind": "反事实/失败诊断",
+          "steps": "固定可用模态特征及几何，不变其质量，仅反事实删除另一个模态/改变availability；记录softmax权重、隐藏候选错误率和拒绝行为。再加入错误高分模态测试。",
+          "hypothesis": "相对权重变大可发生在证据完全不变时，因此将其当绝对传感器置信度会产生错误确定性。",
+          "minimum_experiment": "30缓存场景，same features/decoder/bytes，source gate、带绝对有效返回与拒绝状态的gate、删拒绝规则对照；含全mask=0。",
+          "positive": "权重升但误差不降/置信变窄，拒绝状态减少错误确定输出，支持语义诊断。",
+          "negative": "门控从未被当置信度且错误不增，问题不在源gate本身，而在下游解释。",
+          "null": "只改输入质量又改mask则干预混杂；先固定features。",
+          "contribution": "区分relative gating和校准证据强度。",
+          "risk": "后备规则可能只提高拒绝率，需联合报告覆盖/风险和实际任务成功。",
+          "relation_to_source": "原文已明确score为task-dependent且无物理质量标签；本idea防止迁移时误用，而非声称发现作者未承认问题。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "以候选分歧位置分配带宽而不是只传定位latent",
+          "kind": "amodal/三维迁移",
+          "steps": "服务器维持K个完整形状候选及来源；找出候选预测分歧且某相机实际可见的局部部件；在固定总bytes下请求该局部高保真token，其他已确定大面低码率；仅以真实返回更新候选。",
+          "hypothesis": "对可辨识的隐藏部件，按候选分歧且可观测性分配码率，比全局位置充分压缩更保留amodal决策证据。",
+          "minimum_experiment": "同30扫描/相机/8候选/总字节与往返时限，对照源均匀latent、目标局部请求、删可观测性项仅按分歧分配；报告真实隐藏误差与通信交互成本。",
+          "positive": "可观察分歧组隐藏部件召回和真候选保留提高，删可观测性后浪费带宽，支持机制。",
+          "negative": "网络交互耗时抵消收益、模型仅追逐prior伪差异，或低码率仍丢细部，应拒绝该设计。",
+          "null": "所有相机都看不到分歧或真形状不在候选池，输出不可辨识，不能用自信评分算成功。",
+          "contribution": "将任务导向压缩改为证据导向完整形状判别通道。",
+          "risk": "候选共同错误、跨视角身份/运动错配、反馈延迟；source并无这一闭环。",
+          "relation_to_source": "新增局部请求与候选目标，属于目标系统研究假设，不是原文已证实结果。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ],
+      "paperforge": [
+        {
+          "part": 1,
+          "title": "问题和实际重要性",
+          "text": "非合作UAV不提供自身导航信息，地面多传感器必须在有限带宽/算力下持续定位。"
+        },
+        {
+          "part": 2,
+          "title": "相关工作为何不够",
+          "text": "单模态受环境影响，理想同步融合忽视缺帧；原始数据上传太大；通用压缩未按定位目标保留信息。"
+        },
+        {
+          "part": 3,
+          "title": "反向重建思考路径",
+          "text": "作者先把任务不相关背景在节点删掉，再用位置监督压缩，服务器统一时间窗口并处理availability，最后做时序回归。此为基于系统设计的解释。"
+        },
+        {
+          "part": 4,
+          "title": "2-4句核心直觉",
+          "text": "不必上传整幅图才能知道目标中心在哪里。每个传感器先把位置相关线索打包成小latent，服务器再依据时间与可用性融合。压缩器保留什么完全取决于训练任务，因此定位成功不保证保留形状。"
+        },
+        {
+          "part": 5,
+          "title": "输入走完整pipeline",
+          "text": "源输入camera ROI、LiDAR动态目标点和radar聚类，CNN/PointNet到Gaussian latent，时间编码/0.2s平均、masked weight、依赖MLP、Mamba输出3D位置；目标椅子token方案另列。"
+        },
+        {
+          "part": 6,
+          "title": "公式与优化",
+          "text": "KL压缩与位置MSE相竞争；门控分数是联合任务训练而非可靠性标签；窗平均是统计对齐；训练loss和推理窗操作不能混写。"
+        },
+        {
+          "part": 7,
+          "title": "问题→实验→答案",
+          "text": "同参数MLP隔离压缩目标；固定fusion换时序模型；固定Mamba/fusion换采样；缺帧测试检验mask行为。camera+LiDAR双模块退化反驳模块越多越好。"
+        },
+        {
+          "part": 8,
+          "title": "真正留下的结论",
+          "text": "作者设置下低资源多模态定位可由预处理、任务编码、窗融合改善；没有证明三维形状或真实隐藏恢复。"
+        },
+        {
+          "part": 9,
+          "title": "最脆弱前提",
+          "text": "位置相关信息足以满足下游；global timestamps可靠、窗内运动不过大，至少有有效模态。跨到amodal时第一条尤其不成立。"
+        },
+        {
+          "part": 10,
+          "title": "一周最小复现",
+          "text": "用缓存多视角小数据训练同预算Gaussian bottleneck小头，比较位置目标与部件判别目标；测真实bytes与CPU端到端耗时，不自动训练源完整模型。"
+        },
+        {
+          "part": 11,
+          "title": "最强反例",
+          "text": "同中心不同背面横撑、唯一侧视细部被压缩器丢弃：位置很好但完整形状不可辨。"
+        },
+        {
+          "part": 12,
+          "title": "非增量方向",
+          "text": "研究证据可观测性约束下的局部码率分配与拒绝输出，而不只更换更大时序网络；需要明确通信反馈和隐藏真值评价。"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Information bottleneck 信息瓶颈",
+          "intuition": "有限包裹只带任务需要的信息",
+          "root": "原始传感器高冗余/带宽不足",
+          "role": "KL与下游loss控制latent信息",
+          "without": "纯任务编码可能保留冗余，或无显式压缩约束",
+          "failure": "任务定义错，删掉另一下游所需的稀有几何"
+        },
+        {
+          "term": "Variational Gaussian latent",
+          "intuition": "用均值/方差表示可微采样的小编码",
+          "root": "互信息直接算不动",
+          "role": "KL上界与reparameterization支持训练",
+          "without": "需不同估计器或纯确定编码",
+          "failure": "高斯latent方差不是隐藏物体真后验，不可当形状校准"
+        },
+        {
+          "term": "MADW",
+          "intuition": "缺席者不投票，其余按任务相关性分票",
+          "root": "缺失零值与低质量特征污染融合",
+          "role": "masked softmax gating",
+          "without": "不可用模态仍影响融合",
+          "failure": "全部缺失、相对权重被误当绝对可靠性、相关失效"
+        },
+        {
+          "term": "Window-level alignment",
+          "intuition": "把同一小时间段的信息汇总而非假装同一瞬间",
+          "root": "采样率不同与帧数不一致",
+          "role": "加时间码并平均以统一序列",
+          "without": "融合长度/时间索引不匹配",
+          "failure": "动态快速运动、时钟错、跨对象平均"
+        }
+      ],
+      "diagnostic_card": {
+        "surface_symptom": "定位准确、带宽很低，但完整mask/背面横撑消失或错误更自信。",
+        "root_level_1": "压缩器删去形状相关细部，融合门控把剩余模态相对增权。",
+        "root_level_2": "源位置目标与目标形状充分性错配，加上真实遮挡MNAR与窗内对应不可靠。",
+        "method_action_point": "节点任务压缩、时间窗和availability-aware融合。",
+        "hidden_assumptions": "时间标定可靠、任务目标充分、有效模态存在、缺帧机制与评估相近。",
+        "failure_triggers": "薄部件稀有、静态目标被背景差分删除、全模态缺失、快速运动/相机错配。",
+        "transfer_conditions": "换成形状相关监督、保留局部空间/来源token、真实时空对应及拒绝状态。",
+        "falsification": "同中心不同形状配对、固定features只改mask、同bytes局部请求与均匀码率比较。",
+        "evidence_boundary": "源证据为UAV中心定位、传输估算与节点延迟；不支持完整隐藏三维真实性或校准置信度。"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2607.03111",
+        "https://arxiv.org/html/2607.03111v2",
+        "https://api.crossref.org/works/10.1109/TMC.2026.3742778"
+      ],
+      "evidence_status": "primary HTML source-grounded; first arXiv 2026 verified and future issue date separated; all amodal/3D modifications and ideas unrun hypotheses; no direct target performance evidence",
+      "source_pointers": [
+        {
+          "url": "https://arxiv.org/abs/2607.03111",
+          "scope": "v1/v2 dates, authors, TMC comments, DOI"
+        },
+        {
+          "url": "https://arxiv.org/html/2607.03111v2",
+          "scope": "Sections III-VI, Eq.9-31, Tables I-V, figures 7-13"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/TMC.2026.3742778",
+          "scope": "assigned print issue 2027-01; DOI deposit creation 2026-10-12, not online-publication date"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Information bottleneck 信息瓶颈",
+          "intuition": "有限包裹只带任务需要的信息",
+          "root": "原始传感器高冗余/带宽不足",
+          "role": "KL与下游loss控制latent信息",
+          "without": "纯任务编码可能保留冗余，或无显式压缩约束",
+          "failure": "任务定义错，删掉另一下游所需的稀有几何"
+        },
+        {
+          "term": "Variational Gaussian latent",
+          "intuition": "用均值/方差表示可微采样的小编码",
+          "root": "互信息直接算不动",
+          "role": "KL上界与reparameterization支持训练",
+          "without": "需不同估计器或纯确定编码",
+          "failure": "高斯latent方差不是隐藏物体真后验，不可当形状校准"
+        },
+        {
+          "term": "MADW",
+          "intuition": "缺席者不投票，其余按任务相关性分票",
+          "root": "缺失零值与低质量特征污染融合",
+          "role": "masked softmax gating",
+          "without": "不可用模态仍影响融合",
+          "failure": "全部缺失、相对权重被误当绝对可靠性、相关失效"
+        },
+        {
+          "term": "Window-level alignment",
+          "intuition": "把同一小时间段的信息汇总而非假装同一瞬间",
+          "root": "采样率不同与帧数不一致",
+          "role": "加时间码并平均以统一序列",
+          "without": "融合长度/时间索引不匹配",
+          "failure": "动态快速运动、时钟错、跨对象平均"
+        }
+      ],
+      "family": "task-oriented variational information bottleneck compression + availability-aware asynchronous multimodal fusion",
+      "selection_reason": "目标能力缺口是多相机/深度补全在边缘上传时丢掉稀有隐藏结构证据，或把缺失传感器当零值；直接堆更多模态还会混入时间错配。该文值得借用的是“先按任务保留信息，再显式标记可用性、按统一时间窗融合”的机制；其定位充分表示未必对完整形状充分，必须改监督目标，不能直接把三维中心定位当三维重建。",
+      "priority": "有条件试验：适合确有多传感器上传/边缘预算的系统；纯单图离线amodal只作信息目标错配启发，不应为套模块而增加通信架构。",
+      "read_version": "v2",
+      "reading_date": "2026-12-27",
+      "publication_month_basis": "earliest public arXiv preprint; not venue month",
+      "pdf_downloaded": false,
+      "source_problem": "第一层根因：传感器带宽/算力有限，原始camera/LiDAR/radar数据量大，采样率不同且会缺帧；直接融合会放大噪声和错时信息。第二层根因：压缩目标、时间单位、可用性语义和下游目标不一致，网络会保留易于定位的中心线索却丢弃对完整形状有用的薄部件；缺失本身还可能由遮挡/距离决定而非随机。根因落在系统预算、目标错配、表示和结构相关缺失。",
+      "method": {
+        "module_causal_chains": {
+          "overall_chain": "带全球同步时间戳的多传感器数据 -> camera ROI、LiDAR动态点、radar聚类目标特征 -> VIB用位置MSE与KL压缩 -> 低带宽latent加时间编码并作窗内平均 -> availability mask与任务相关softmax权重、MLP跨模态依赖分数 -> Mamba时序状态回归位置 -> 在数据分布匹配时稳定定位；若ROI裁掉细部、压缩只保留中心、运动窗跨越姿态变化或模态共同遮挡，后续融合无法恢复已丢信息。",
+          "module_chains": [
+            "raw sensors -> target ROI/dynamic cloud/cluster -> task-dependent preprocessing -> 降背景与带宽 -> 保留定位线索 -> 静态目标/低反射部件可能被预处理直接删掉。",
+            "每模态特征h -> Gaussian latent(mu,sigma) -> position MSE + beta KL -> 压缩但保留位置预测性 -> 降传输率 -> 对位置无关但形状关键的薄部件被视为冗余。",
+            "异步latent与同步timestamp -> sinusoidal time code + window mean -> 下游位置loss -> 同窗共同时间表示 -> 降噪/减少融合长度 -> 窗内运动/时钟偏差造成几何重影。",
+            "窗latent+availability -> masked task scores和MLP dependency -> 位置loss联合优化 -> 缺失模态退出、其他相对增权 -> 对部分缺帧稳健 -> score不是校准物理置信度，全模态缺失需额外后备。"
+          ],
+          "equations_and_degeneracies": [
+            {
+              "source": "Eq.9,11,14-17",
+              "expression": "L_IB=I(T;X)-beta I(T;Y); implemented L=MSE(position)+beta KL(q(t|h)||N(0,I)); KL=0.5 sum(mu_j²+sigma_j²-log sigma_j²-1)",
+              "meaning": "位置监督决定什么信息值得保留；KL限制编码携带输入细节。Eq.9与Eq.17的beta权重采用不同缩放约定，原文未明确给出重参数化，不应宣称两式以同一个数值beta严格等价。去KL变成纯任务监督瓶颈，不自动得到经过熵编码的可逆bitstream；不能把KL数值直接当实测链路字节数。"
+            },
+            {
+              "source": "Eq.19-20",
+              "expression": "t_window=mean_i[t_i+E(timestamp_i)], only for nonempty window; empty sets latent=0, mask=0",
+              "meaning": "对齐的是0.2s窗级统计，不是把不同传感器变成同一时刻的真实几何测量；文中明确假定全球时钟已同步。平均不会纠正运动物体的空间位移。"
+            },
+            {
+              "source": "Eq.21-22",
+              "expression": "w=softmax(mask*s+(1-mask)*(-infinity)); t_weighted=w*t",
+              "meaning": "任务学习分数决定相对贡献，不是传感器可靠性的监督/校准概率。若所有mask为0，数学上softmax全负无穷没有定义；原文未给完整后备策略，迁移需显式拒绝/沿用状态并增加不确定性，而非输出确定形状。"
+            },
+            {
+              "source": "教学计算，非作者实验",
+              "expression": "scores=[ln2,0,ln3], mask=[1,0,1] -> weights=[2/5,0,3/5]",
+              "meaning": "缺失模态权重变0，其余归一化变大，但这不代表它们新增了证据或各自更准确。若camera看到杯把、radar只看到中心，权重更大也不能让radar补回把手形状。"
+            }
+          ]
+        },
+        "module_details": [
+          "raw sensors -> target ROI/dynamic cloud/cluster -> task-dependent preprocessing -> 降背景与带宽 -> 保留定位线索 -> 静态目标/低反射部件可能被预处理直接删掉。",
+          "每模态特征h -> Gaussian latent(mu,sigma) -> position MSE + beta KL -> 压缩但保留位置预测性 -> 降传输率 -> 对位置无关但形状关键的薄部件被视为冗余。",
+          "异步latent与同步timestamp -> sinusoidal time code + window mean -> 下游位置loss -> 同窗共同时间表示 -> 降噪/减少融合长度 -> 窗内运动/时钟偏差造成几何重影。",
+          "窗latent+availability -> masked task scores和MLP dependency -> 位置loss联合优化 -> 缺失模态退出、其他相对增权 -> 对部分缺帧稳健 -> score不是校准物理置信度，全模态缺失需额外后备。"
+        ],
+        "equations": [
+          {
+            "source": "Eq.9,11,14-17",
+            "expression": "L_IB=I(T;X)-beta I(T;Y); implemented L=MSE(position)+beta KL(q(t|h)||N(0,I)); KL=0.5 sum(mu_j²+sigma_j²-log sigma_j²-1)",
+            "meaning": "位置监督决定什么信息值得保留；KL限制编码携带输入细节。Eq.9与Eq.17的beta权重采用不同缩放约定，原文未明确给出重参数化，不应宣称两式以同一个数值beta严格等价。去KL变成纯任务监督瓶颈，不自动得到经过熵编码的可逆bitstream；不能把KL数值直接当实测链路字节数。"
+          },
+          {
+            "source": "Eq.19-20",
+            "expression": "t_window=mean_i[t_i+E(timestamp_i)], only for nonempty window; empty sets latent=0, mask=0",
+            "meaning": "对齐的是0.2s窗级统计，不是把不同传感器变成同一时刻的真实几何测量；文中明确假定全球时钟已同步。平均不会纠正运动物体的空间位移。"
+          },
+          {
+            "source": "Eq.21-22",
+            "expression": "w=softmax(mask*s+(1-mask)*(-infinity)); t_weighted=w*t",
+            "meaning": "任务学习分数决定相对贡献，不是传感器可靠性的监督/校准概率。若所有mask为0，数学上softmax全负无穷没有定义；原文未给完整后备策略，迁移需显式拒绝/沿用状态并增加不确定性，而非输出确定形状。"
+          },
+          {
+            "source": "教学计算，非作者实验",
+            "expression": "scores=[ln2,0,ln3], mask=[1,0,1] -> weights=[2/5,0,3/5]",
+            "meaning": "缺失模态权重变0，其余归一化变大，但这不代表它们新增了证据或各自更准确。若camera看到杯把、radar只看到中心，权重更大也不能让radar补回把手形状。"
+          }
+        ]
+      },
+      "evidence": {
+        "author_claims": {
+          "verified_summary": "源任务仅回归非合作UAV的3D位置。MMAUD真实多模态数据，70/15/15拆分，camera/LiDAR/radar为30/10/15 Hz，统一0.2 s窗。Table IV预处理none/LiDAR+radar/camera/all的RMSE分别0.372/0.095/0.035/0.022 m；表明ROI及预处理很重要，不支持把所有收益都归于Mamba或IB。实际Raspberry Pi 5相机/点云流水线约0.02/0.09 s，不是理论小于0.01 s的实际延迟。",
+          "question_design_answer_and_limits": [
+            "问题：压缩收益是否只是参数量差？Fig.7用相同depth/parameter MLP替换IB并扫描latent z；支持该任务下低维task-oriented编码，但无完整形状保真指标。",
+            "问题：速度是否真能部署？Table III FLOPs理论估算小于0.01s，而实机camera/pointcloud为0.02/0.09s；均小于0.2s窗但不含完整端到端通信/融合排队延迟，不能写成全系统90ms保证。",
+            "问题：更多融合模块总有效吗？Fig.11中camera+LiDAR同时MADW+DACA略差于只用一个，作者解释冗余/抑制独有特征；这是结构错配的现成反例。",
+            "问题：窗长怎样影响定位？Table V的0.1/0.2/0.3/0.4/0.5s RMSE=2.997/2.223/2.254/2.467/2.496cm。中等窗是覆盖与运动漂移折中，不是学得严格同步。",
+            "问题：缺帧是否被处理？Fig.12在评估时逐一移除某模态0-80%帧、训练不引入这些缺帧；权重随缺失变化支持availability gating，但不证明对MNAR遮挡、伪观测或多模态共同失效校准。",
+            "Table II示例z=16 camera 3.75KB/s、LiDAR1.25KB/s、radar1.88KB/s；这些值与每latent分量8bytes、30/10/15Hz且以1024计量的算术相符（16×8×30/1024=3.75）。此为对表值的算术解释，不是已核实的传输dtype/实际包格式；原文单位写KB/s。不能把它当包含包头/重传/同步开销的实测链路吞吐，也不能宣称原图可逆压缩。"
+          ]
+        },
+        "experiments": [
+          "问题：压缩收益是否只是参数量差？Fig.7用相同depth/parameter MLP替换IB并扫描latent z；支持该任务下低维task-oriented编码，但无完整形状保真指标。",
+          "问题：速度是否真能部署？Table III FLOPs理论估算小于0.01s，而实机camera/pointcloud为0.02/0.09s；均小于0.2s窗但不含完整端到端通信/融合排队延迟，不能写成全系统90ms保证。",
+          "问题：更多融合模块总有效吗？Fig.11中camera+LiDAR同时MADW+DACA略差于只用一个，作者解释冗余/抑制独有特征；这是结构错配的现成反例。",
+          "问题：窗长怎样影响定位？Table V的0.1/0.2/0.3/0.4/0.5s RMSE=2.997/2.223/2.254/2.467/2.496cm。中等窗是覆盖与运动漂移折中，不是学得严格同步。",
+          "问题：缺帧是否被处理？Fig.12在评估时逐一移除某模态0-80%帧、训练不引入这些缺帧；权重随缺失变化支持availability gating，但不证明对MNAR遮挡、伪观测或多模态共同失效校准。",
+          "Table II示例z=16 camera 3.75KB/s、LiDAR1.25KB/s、radar1.88KB/s；这些值与每latent分量8bytes、30/10/15Hz且以1024计量的算术相符（16×8×30/1024=3.75）。此为对表值的算术解释，不是已核实的传输dtype/实际包格式；原文单位写KB/s。不能把它当包含包头/重传/同步开销的实测链路吞吐，也不能宣称原图可逆压缩。"
+        ],
+        "unresolved": "没有完整物体mask/mesh或隐藏表面评估；定位误差小不意味着形状信息保留。数据70/15/15按何种独立飞行/轨迹划分、随机种子/误差置信区间、网络传输开销与端到端队列延迟在读到的正文中未充分给出。模态缺帧评估是每模态0-80%测试时移除，不等于真实结构相关遮挡或全模态同时失效。"
+      },
+      "transfer": {
+        "why": "目标能力缺口是多相机/深度补全在边缘上传时丢掉稀有隐藏结构证据，或把缺失传感器当零值；直接堆更多模态还会混入时间错配。该文值得借用的是“先按任务保留信息，再显式标记可用性、按统一时间窗融合”的机制；其定位充分表示未必对完整形状充分，必须改监督目标，不能直接把三维中心定位当三维重建。",
+        "variable_mapping": [
+          {
+            "source": "X_m raw sensor / task Y=3D center",
+            "target": "多相机RGB-D局部证据 / Y=可见表面+隐藏候选判别",
+            "boundary": "中心充分统计不是完整形状充分统计，必须换目标与保留细部证据"
+          },
+          {
+            "source": "Gaussian latent t_m",
+            "target": "受固定传输预算约束的局部部件/表面token",
+            "boundary": "全局向量会丢空间位置，需相机/时间/实例/可见性来源附带"
+          },
+          {
+            "source": "availability mask",
+            "target": "传感器是否有有效返回以及局部表面是否实际观测",
+            "boundary": "整模态可用不等于隐藏区域可见；零深度不能当空域"
+          },
+          {
+            "source": "MADW task score",
+            "target": "候选评估时按真实残差/可观测性辅助的融合门控",
+            "boundary": "不能把learned attention解释为真隐藏几何概率"
+          },
+          {
+            "source": "TE-Align time window",
+            "target": "运动补偿后的同实例时空证据窗口",
+            "boundary": "仅时间池化不建立跨视角表面对应，动态物体需warp/拒绝融合"
+          }
+        ],
+        "concrete_pipeline": "研究假设：两台边缘RGB-D相机观察箱子遮挡的椅子，某侧相机偶尔看到后腿横撑，另一台只有前表面。在传感器编码器与服务器amodal decoder之间插入task-oriented压缩。每相机先提局部表面token并附真实相机、时间、实例、measured/unknown标记；不做会删静态物体的源LiDAR动态背景差分。瓶颈目标从3D中心MSE改为可见深度/轮廓一致性，加训练完整扫描监督的隐藏部件候选区分损失，另保留KL/固定字节预算。服务器先按已测运动warp到共同时间；无法可靠对应则分候选而非平均；availability gate只排除无有效返回模态，不把未知体素作零。完整形状decoder输出K候选和证据来源。推理不访问完整扫描，不用自己生成背面作压缩标签；完整扫描用于训练/独立测试必须明确拆分。成本为节点局部token编码、传输额外元数据、服务器warp和K候选推理；在同总bytes/参数/数据/时延下比较，不把压缩率当免费性能。",
+        "necessary_conditions": [
+          "多传感器标定/全球时钟和实例身份可靠",
+          "瓶颈监督包含形状相关稀有部件而非仅中心",
+          "局部空间token和真实观测来源保留",
+          "动态场景有运动补偿或拒绝规则",
+          "缺失训练/测试包含真实结构相关遮挡",
+          "完整扫描按对象独立留作评价",
+          "全模态缺失有明确拒绝/不确定状态"
+        ],
+        "dangerous_mismatch": "最危险错配是把“对定位足够”误当“对隐藏形状足够”：两个椅子中心/可见正面相同、背部横撑不同，位置loss会允许压缩器把横撑证据删掉。其次，源处理移除静态背景适合飞行目标，直接用于静态amodal对象可能把目标本身删除。",
+        "counterexample": "唯一能看见杯把的一帧被全局IB压缩成几维中心位置，另两模态只能看见杯身。服务器即使正确加权所有现存模态、位置RMSE很低，也无从区分有/无杯把。门控不能恢复编码器已经丢弃的信息。",
+        "minimal_experiment": "一周内用30个完整扫描对象的缓存双/三视角RGB-D，固定amodal骨干、K=8、节点总参数与总字节（含时间/相机/来源标记）和端到端时限。比较源式中心MSE+IB全局向量、形状候选判别/局部来源token改造、删shape监督或删局部来源的一次一项对照；按稀有薄部件、真实遮挡、随机缺帧、共同模态失效分层。报告位置误差、可见表面误差、隐藏surface F/部件召回、真候选保留、实际bytes/延迟/拒绝率。阳性：同预算保留稀有部件并改善隐藏扫描精度，删shape目标后退化；阴性：只维持位置/带宽而隐藏信息仍丢，说明目标未对齐；无信号：原始传感器从未看见争议结构或候选prior漏真解，不能要求压缩器凭空恢复。",
+        "three_tasks": {
+          "2d_amodal": "有条件用于多视角完整mask的证据上传；目标必须监督边界/部件而非中心，隐藏外观纹理需单独保真目标。仅复制源位置latent不可直接用。",
+          "visible_3d": "可借用资源分配/缺模态门控，但必须保留空间token、标定与有效深度，窗内平均不是几何融合。",
+          "3d_amodal": "可作为服务器前的带宽受限证据通道，不是补全模型。完整隐藏几何仍需prior/独立真实视图，多模态都不可见时必须保留多解。"
+        }
+      },
+      "research_lit": {
+        "related_work": "主文§II讨论单模态定位、异步融合和低资源部署；§VI比较相同参数深度MLP压缩、固定融合下的GRU/LSTM/TCN、first/middle/random temporal resampling，以及adapted early/late/dropout/HeMIS融合。旧方法仅背景；原文承认对照被改造成适配其场景，不应称对每个原始方法的完整复现。未完成所有2026压缩文献系统查新，ideas新颖性未确认。",
+        "unresolved_gap": "没有完整物体mask/mesh或隐藏表面评估；定位误差小不意味着形状信息保留。数据70/15/15按何种独立飞行/轨迹划分、随机种子/误差置信区间、网络传输开销与端到端队列延迟在读到的正文中未充分给出。模态缺帧评估是每模态0-80%测试时移除，不等于真实结构相关遮挡或全模态同时失效。",
+        "sources": [
+          "https://arxiv.org/abs/2607.03111",
+          "https://arxiv.org/html/2607.03111v2",
+          "https://api.crossref.org/works/10.1109/TMC.2026.3742778"
+        ]
+      },
+      "aris_workflow": {
+        "research_lit": "已执行：原文问题、机制、相关工作与近年比较；先于idea生成",
+        "idea_creator": "已执行：前提检验、反事实诊断、amodal/三维迁移三类idea",
+        "effort": "balanced",
+        "novelty": "同系初步分析；没有穷尽查新或已确认创新",
+        "experiments_run": false
+      },
+      "provenance": {
+        "pdf_downloaded": false,
+        "gpu_started": false,
+        "experiments_run": false,
+        "local_dedup": "发布前按arXiv ID与标题核查data、selection-log和本地Zotero；详见审计"
+      }
+    },
+    {
+      "id": "arxiv:2507.19754",
+      "arxiv": "2507.19754",
+      "slug": "lomm",
+      "title": "Latest Object Memory Management for Temporally Consistent Video Instance Segmentation",
+      "authors": [
+        "Seunghun Lee",
+        "Jiwan Seo",
+        "Minwoo Choi",
+        "Kiljoon Han",
+        "Jaehoon Jeong",
+        "Zane Durante",
+        "Ehsan Adeli",
+        "Sang Hyun Park",
+        "Sunghoon Im"
+      ],
+      "role": "browse",
+      "source": "https://arxiv.org/abs/2507.19754",
+      "first_public_date": "2025-07-26",
+      "first_public_timestamp": "2025-07-26T02:52:41Z",
+      "publication_year": 2025,
+      "publication_month": "2025-07",
+      "publication_month_basis": "arXiv v1 first public release; venue month is not substituted",
+      "venue": "ICCV 2025 according to authors' public README/project; exact proceedings publication month not independently verified",
+      "venue_date": null,
+      "venue_date_note": "作者仓库标ICCV2025；本轮CVF页面返回403，未据大会名称补造正式出版月份。作者README称2025-09-17发布代码/模型，这不是论文首发日期。",
+      "version": "v1",
+      "version_date": "2025-07-26",
+      "reading_version": "arXiv HTML v1; public main tracker source inspected on 2026-12-27, not pinned to a commit",
+      "code_status": "public source at Seung-Hun-Lee/LOMM; relevant tracker implementation inspected but not executed or commit-pinned",
+      "source_domain": "视频实例分割与长时身份跟踪",
+      "method_family": "presence-gated object memory and decoupled existing/new-instance association",
+      "family": "视频记忆/状态估计/实例对应",
+      "why": "先定位目标缺口：视频amodal系统会把刚消失的物体误当不存在，或把再出现的物体换成新ID，随后把不同实例的观测融合成一个完整形状。LOMM针对的不是隐藏形状生成，而是跨遮挡保留实例状态、区分旧对象和新对象，因此能为证据记忆和跨视角融合提供前置机制。其价值是减少身份污染，不是把VIS AP提升直接解释为真实隐藏几何恢复。",
+      "selection_reason": "2025年首发、官方全文与代码可核验；机制与其它泛读的等变/定位/多视角生成不同，补足时间记忆和身份对应家族。对可见历史证据的保留较直接，对从未观测形状只有间接价值。",
+      "priority": "有条件试验：先验证记忆写入/身份，不直接替换形状补全器",
+      "problem_gap": "源任务是给视频各帧中可见实例分割并保持身份。第一层为什么长期遮挡后ID会错：相邻帧匹配丢掉了暂时消失对象的可靠参考，最新背景/其它实例特征还可能不断进入记忆。第二层为什么单纯加动量或相似度不够：更新规则未明确区分前景存在性与可写证据，且同一关联网络被迫把新对象关联到过去的空/背景slot，使前景和背景学习目标冲突。根因落在状态表示、训练标签和推理关联路径。另一个独立根因是冻结分割器的召回上限：根本未检测到的实例没有可供跟踪的证据，记忆无法凭空创建可靠对象。",
+      "related_work_scope": "按原文§2–3比较MinVIS余弦后处理、DVIS分割/跟踪/细化解耦、DVIS++/DVIS-DAQ、GenVIS和CTViS，以及相似度/动量记忆。新贡献不是发明所有对象记忆，而是用foreground probability更新Latest Object Memory，并将旧对象跟踪、新slot分配与全对象细化分开。原文主要比较其发表前VIS工作；本轮未独立穷尽2026后续工作，不能称截至2026-12的最新SOTA或已确认迁移新颖性。ESTA-Mem已在12-21选过，仅作为近年时间记忆背景，不重复占当日名额。",
+      "author_evidence": "Table1的ViT-L online在YTVIS22为48.2 AP，加入temporal refiner的offline才是54.0 AP；不能把摘要54.0写成在线。Table3同R50/YTVIS22：DVIS基线33.9、LOM记忆39.2、完整41.1；占槽引导40.3→41.1，早期训练40.0→41.1，第二跟踪器细化39.1→41.1。Table2 OVIS ViT-L为51.7，ViT-H52.9。Table4相同分割网络下tracker为9.88M参数、101.16ms/frame，R50/RTX2080Ti。证据支持作者VIS协议下的关联改进，不是amodal或3D基准结果。",
+      "unresolved": "p_t只是在类别头中排除no-object后的前景概率，不是身份正确率、可见几何质量或校准的可写概率。高前景置信的错对象仍可污染记忆。slot occupancy是累计OR的ID占用而非空间体素，正文规则不回收已用slot，有限N的长流式环境需另测。完整遮挡期间保留embedding不等于保留所有历史可见表面；只有latest appearance可能遗忘曾看见的背面。冻结分割器漏检能力限制被作者明确承认。公开main的Eq6实现与论文权重方向相反，尚未运行定位其影响。没有真实完整隐藏表面监督/评估，也未给出前景概率的校准证明。",
+      "module_chains": [
+        {
+          "module": "冻结分割器与帧内query",
+          "chain": "RGB帧I_t -> Mask2Former得到N个C维query、K+1类概率和可见mask -> 已训练分割/表征提供前景候选 -> 后续跟踪只关联这些候选 -> 降低分割与跟踪共同优化负担 -> 小物体/域外/严重遮挡始终未检测到时无可靠目标可跟踪。",
+          "boundary": "冻结是在跟踪训练阶段；分割器已预训练并有contrastive pretraining，不是无监督或无标签系统。"
+        },
+        {
+          "module": "Latest Object Memory",
+          "chain": "上一状态M_(t-1)、对齐query Qdot_t和前景概率p_t -> 同ID的加权embedding状态 -> foreground/no-object监督通过类别头给更新权重 -> 前景强时写入当前，no-object强时少写 -> 暂时消失时少被背景覆盖 -> 高置信错配或极小p重复累积仍会写坏；embedding不含显式3D测量来源。",
+          "boundary": "p不是visibility、identity correctness或geometry confidence，不可照搬为三维融合权重。"
+        },
+        {
+          "module": "旧对象跟踪与占槽引导匹配",
+          "chain": "M_(t-1)与当前全部query -> T_E预测旧对象；累计ID占槽向量O约束两阶段Hungarian -> 训练中旧对象分支把新对象位置设no-object/零mask -> 先保留已占slot再给未配对象分空slot -> 降低新/旧训练冲突和ID抢占 -> slot耗尽、分割误检占槽、相似实例完全互换时失效。",
+          "boundary": "occupied仅指该ID过去出现过；一个对象当前完全不见也可保持occupied。"
+        },
+        {
+          "module": "自适应anchor和全对象细化",
+          "chain": "当前匹配query Ahat、历史M -> 按余弦相似度混合的anchor Qbar -> T_A由当前query重建最终对齐Qdot，分类/mask loss与相似性loss约束 -> 同时利用最新与历史身份信息 -> 可见重现时更稳 -> 外观突变/相似错对象/余弦负值及论文代码权重分歧使行为改变。",
+          "boundary": "混合特征不是获取新证据；余弦若不clamp可为负，不能自动称凸组合。"
+        },
+        {
+          "module": "早期训练",
+          "chain": "噪声较大的初期tracker输出 -> 前一半训练用预训练分割器的简单Hungarian序列指导 -> 减少错误ID分配进入监督 -> 后期切回完整关联 -> 帮助训练收敛 -> 预训练分割器本身错误或目标域差时仍可能将错误身份固化。",
+          "boundary": "这是训练课程而非推理多看一帧，也不是新增隐藏形状标签。"
+        }
+      ],
+      "causal_chain": "当前帧分割query与历史embedding -> 旧对象专用跟踪 -> 已占/未占ID的两阶段匹配 -> 当前/历史anchor细化 -> 以前景概率控制记忆写入 -> 暂时消失时保持实例身份，减少后续融合错对象。失败可发生于检测缺失、身份错配、高置信污染或slot管理；此链只改善对应，不补足未曾观测的形状信息。",
+      "equations": [
+        {
+          "source": "§4.1 Eq3",
+          "expression": "M_t=(1-p_t)M_(t-1)+p_t Qdot_t; p_t=sum foreground class probabilities=1-P(no-object).",
+          "meaning": "推理/训练前向状态更新，不是新loss。每个slot按同一前景概率混合C维embedding；删除gate并一律p=1会在no-object时覆盖历史，p=0则不适应新外观。",
+          "teaching_example": "教学embedding标量，无物理单位：M_old=10，当前错误背景Q=0；p=.02得到9.8而非完全替换为0；但连续50帧同p、同Q会到10*.98^50≈3.64，低概率不等于绝对冻结。若错对象Q=0且p=.9，一帧就变1；因此前景高不表示ID正确。该数字非作者实验。"
+        },
+        {
+          "source": "§4.2 Eq5/Algorithm1",
+          "expression": "O_t=O_(t-1) OR 1[c_t != no-object]; first match occupied IDs, then unmatched current queries to unused slots.",
+          "meaning": "离散ID分配约束，非3D occupancy loss。OR使曾占slot保持占用，防止新对象夺走旧ID；没有给出通用无限流slot回收证明。",
+          "teaching_example": "教学：三个slot前帧O=[1,0,0]，旧杯子完全挡住、新盘子入画；先对slot1尝试旧物关联，再把剩余盘子给slot2，更新O=[1,1,0]。不能因为杯子当前无mask就释放slot1；但若入画新物超过固定N，规则本身不能解决容量。"
+        },
+        {
+          "source": "§4.2 Eq6 and public lomm/lomm_tracker.py",
+          "expression": "Paper: Adp(A,B)=s*A+(1-s)*B, A=current matched query, B=memory. Public main: A_query=s*memory+(1-s)*matched_query.",
+          "meaning": "保留审计分歧：两式在s≠.5且A≠B时不同，论文偏向当前还是代码偏向历史不能混写。代码F.cosine_similarity附近未见clamp，s<0时不是凸组合。未锁commit/运行，尚不判哪一个是作者最终实验实现。",
+          "teaching_example": "教学A=0、B=10、s=.8：论文式给2，代码式给8。若s=-.5，论文式给15，超出[0,10]；这提示必须明确相似度范围与实现，不能只说自适应平均一定稳。"
+        },
+        {
+          "source": "§4.3 Eq8–10; Appendix A.2",
+          "expression": "L_total=L_track+lambda_sim L_sim; L_track supervises existing-only branch and all-object branch; L_sim=mean(sim(Ahat_t,M_(t-1))-O_(t-1))^2.",
+          "meaning": "训练loss：分类CE、mask BCE/Dice和身份相似约束；旧分支标签中新的对象设为no-object、mask0，缓解新物需匹配旧背景的冲突。lambda_sim=1；不是完整amodal mask/3D shape loss。去掉新旧标签区别会重新混合两种目标；去相似loss需单独消融，不能用整个DOA去除等同它。",
+          "teaching_example": "教学：occupied=1时sim=.2的平方差=.64，sim=.9为.01，训练鼓励旧ID稳定；unused=0反而鼓励不继承旧身份。它不检查某个隐藏把手真实存在，错误身份标签也能被该loss强化。"
+        }
+      ],
+      "experiment_reading": [
+        {
+          "question": "最新前景门控记忆是否比纯相似度/动量有用？",
+          "design": "Table3(b)在同YTVIS22/R50的MinVIS和DVIS分支比较无memory、Similarity、Momentum、LOM。",
+          "answer": "DVIS为33.9/35.8/35.2/39.2 AP，MinVIS为26.8/28.5/30.9/34.0。方向跨两框架一致，支持此设置下presence-gated memory。",
+          "boundary": "是VIS AP非校准/ID-only/hidden-mask指标；没有由此证明gate是精确可见性概率。"
+        },
+        {
+          "question": "新旧分离、占槽与细化分别增加什么？",
+          "design": "Table3(c–f)分别比较Ahat对Qdot、current/memory/blended anchor、OHM有无occupancy、early training。",
+          "answer": "细化39.1→41.1；current39.3/memory39.2/blended41.1；occupancy40.3→41.1；early40.0→41.1。",
+          "boundary": "Table3(a)HTML扁平化后单勾位置需看原表结构；正文DOA-only增益+3.3与可见36.2减33.9=2.3不一致，且正文多次误引Table4(f)。本记录不把该冲突数字当可靠结论；full-baseline为41.1-33.9=7.2。"
+        },
+        {
+          "question": "摘要54AP是何种预算/信息设置？",
+          "design": "Table1区分带星offline和online，ViT-L一致。",
+          "answer": "YTVIS22 online48.2，offline加temporal refiner54.0；offline可利用视频时域而非只过去帧。",
+          "boundary": "不能用offline成绩代表在线机器人可达性能；不同backbone也不能归为同成本模块收益。"
+        },
+        {
+          "question": "计算开销和上游失败上限是什么？",
+          "design": "Table4同分割网络/RTX2080Ti测R50：DVIS9.68M/91.26ms，LOMM9.88M/101.16ms。Appendix训练160k iter、5帧/视频、batch8及COCO联合数据。",
+          "answer": "tracker参数接近、该设置每帧约多9.9ms并获得更高AP；Fig6/limitation承认冻结分割器漏检不能由tracker解决。",
+          "boundary": "参数列是tracker，不是全amodal系统；训练用8GPU配置，不能宣传完整重训轻量。没有完整隐藏形状、真跨视角几何融合或同预算amodal实验。"
+        }
+      ],
+      "variable_correspondence": [
+        {
+          "source": "object ID slot / occupied flag",
+          "target": "跨帧/跨视角同一实体的身份账本",
+          "boundary": "身份过去存在不等于当前可见，也不等于三维空间被占据"
+        },
+        {
+          "source": "query embedding M_t",
+          "target": "身份/外观记忆加独立的测量几何缓存",
+          "boundary": "单C维query不是有位姿与来源的完整表面地图；不能直接平均任意视角点云"
+        },
+        {
+          "source": "foreground probability p_t",
+          "target": "保留原前景分数，同时另估身份对应/传感器可靠性/可见性",
+          "boundary": "需要新增质量监督或预先可核验规则，不应直接把p当几何融合置信度"
+        },
+        {
+          "source": "new/existing object branch",
+          "target": "新实体创建与旧实体证据追加两条路径",
+          "boundary": "对象遮挡后重现和真正新对象在无辨别特征时不可识别，需保留关联不确定性"
+        },
+        {
+          "source": "visible mask sequence",
+          "target": "visible mask、完整mask候选、measured/prior/unknown来源层",
+          "boundary": "源训练只有可见mask；完整mask/隐藏几何监督必须新增且记录来源"
+        }
+      ],
+      "target_pipeline": "未运行研究假设：视频开始相机真实看到椅子右后腿，随后桌面遮住它，最后另一把外观相似椅子入画。输入每帧RGB-D、相机外参和可见实例mask。在现有视频amodal模型的帧编码之后、跨帧特征融合/形状decoder之前加入新旧分离身份管理：T_E/occupied slot先维护旧椅子；新椅子单独分slot，不能把它的后腿写入旧椅子。每slot分两种状态：LOMM式最新身份embedding负责关联；带时间、相机和实例来源的surfel/深度缓存负责存真实看到的表面，另存prior-derived完整形状候选。写几何前必须通过身份一致、有效深度与位姿重投影校验，不能仅用p_t。当前遮住后腿时冻结其已测几何，不以遮挡物深度或生成后腿覆盖。形状decoder条件为本帧证据+历史真实几何+来源标签，输出完整mask或K个完整3D候选及支持来源；未曾见过的背面仍unknown/prior。训练关联沿用CE/BCE/Dice及身份监督；新增重投影深度/可见自由空间一致约束，若监督hidden mask/shape则须独立完整标注/扫描，遮挡后射线不是空。成本为身份tracker、每slot历史几何缓存、重投影/配准和候选解码；预缓存短序列即可先做诊断，无需重训8GPU全套。若无可靠外参，只能保留图像记忆，禁止宣称度量3D融合。",
+      "conditions": [
+        "历史至少真实看见过所保留部分；从未看见的部分不能由memory变成证据",
+        "同一实例跨帧身份、相机位姿/物体运动和深度有效性可检验",
+        "最新身份embedding与累积真实几何、生成先验分开保存",
+        "对象动态/形变时具备相应运动模型，不能刚性融合错位表面",
+        "有独立完整mask/扫描用于hidden-only评估和反事实配对",
+        "有限slot容量及回收策略另行测试；不偷换为无限生命周期保证"
+      ],
+      "mismatch": "最危险错配是把前景存在概率当成可写几何证据：相似新物体和遮挡物都可能高置信前景，错误ID一旦融合到完整形状中会形成跨实例伪几何。第二个错配是latest-state目标与完整形状记忆不同：为了适应当前外观而遗忘旧特征，对VIS可能有利，对保留曾见背面反而不利。真实遮挡还会按部件/接触结构选择性隐藏，不能用随机丢帧或随机像素洞验证替代。",
+      "counterexample": "两把同外观椅子在挡板后完全交换位置，所有已知相机图像和可用深度保持相同，一把背面缺横撑而另一把完整。LOMM可给出连续ID甚至较高p，但没有可识别证据证明ID没交换；把旧椅子历史横撑融合给新椅子会生成自洽错误完整形状。正确行为应保留关联多解/暂停几何融合，而不是用持久ID当实例真实性证明。",
+      "minimum_experiment": "一周最小诊断，未执行：缓存30个对象级独立RGB-D短序列，每例有先看后遮、从未看见隐藏部件、两相似实例交叉三组；用完整扫描/完整mask做评估而不入测试输入。固定同一冻结编码器、候选K、tracker层数/宽度、序列帧数、参数预算及总解码调用。A直接LOMM query+p融合；B目标改造，身份/真实几何/先验来源分离且几何只经一致性校验写入；C保留B接口/参数但去来源/质量条件，另单独去新旧分离以分辨作用。比较hidden-only mask IoU、可见mask AP、ID switch、已测表面误差、独立扫描隐藏F-score、跨实例污染率、真候选保留、内存和ms/frame。若B只在先前真实看见组改善应明确是证据保留而非推断从未见部分。阳性：同预算减少身份污染、已测几何不丢且hidden指标改善；阴性：只VIS AP上升而几何更错，或写入条件拒绝太多真点；无信号：所有组都无身份歧义、历史从未看到差异、位姿GT泄漏或所有候选都漏真解，需要分别排查。",
+      "applicability": {
+        "2d_amodal": "有条件：过去真实见过的完整轮廓可支撑当前完整mask；需要运动/变形对应和完整mask监督。身份记忆本身不生成hidden appearance；从未见过纹理仍多解。",
+        "visible_3d": "配准可靠时可直接帮助避免跨实例融合并保留历史实测表面；必须新增RGB-D/相机和几何缓存，原LOMM只有RGB VIS。",
+        "3d_amodal": "只能作身份与证据记忆前端。历史已测表面可转成当前不可见部分的真实证据，但所有历史均不可见的结构仍要多候选prior，不能称真实恢复。"
+      },
+      "ideas": [
+        {
+          "title": "前景很确信时，写入的是否恰好是错对象",
+          "kind": "检验隐含前提",
+          "steps": "先缓存同一组query/真实ID/深度；在相似物体交叉、背景高响应、长遮挡重现时记录p_t与ID正确/几何可写标签。分别以原p_t、真实质量oracle上限、可部署的一致性gate更新相同几何缓存；不改变上游检测质量。",
+          "hypothesis": "前景分类确信与身份/几何写入正确性不同，原gate在高p错配层可能比低p遮挡层更危险。",
+          "minimum_experiment": "30条短序列，按p与ID错误分箱；固定query、同参数容量、同帧数及候选调用，oracle仅诊断不当部署方案。报告污染率、拒真率、后续hidden误差及相机扰动分层；低维缓存CPU可先跑，训练一致性gate需另获许可预算。",
+          "positive": "高p错配造成主要污染，质量oracle显著改善而一致性gate捕获部分，支持gate语义错配。",
+          "negative": "p已能有效区分写入质量或oracle也无改善，主要瓶颈在decoder/位姿而非gate。",
+          "null": "无高置信错误、GT身份不可靠或gate同时换了检测器，不能归因。",
+          "contribution": "把foreground confidence与evidence reliability分开检验，明确记忆何时会自强化错误。",
+          "risk": "oracle不部署；可部署gate自身可能误拒真证据。",
+          "relation_to_source": "直接检验Eq3把p用于更新的迁移前提，不声称作者把p定义为几何置信度。",
+          "status": "unrun; novelty not confirmed; same-family provisional"
+        },
+        {
+          "title": "完全遮挡期间的微小更新会不会慢慢擦掉真实历史",
+          "kind": "反事实/失败诊断",
+          "steps": "固定重现帧及正确初始身份，只改变完全遮挡的长度和no-object残余p，缓存相同隐藏部件实测证据；比较原Eq3持续更新、可检验无有效观测时冻结、去冻结控制。再将slot曾占/未占状态反事实交换，检查新旧误分。",
+          "hypothesis": "低p门控是慢写不是不写，长遮挡中误差可累积；持续更新最新query未必适合累积形状证据。",
+          "minimum_experiment": "20条序列插入5/25/100个无有效观测帧；固定当前帧/总可见帧数、同内存和后端，将重复帧成本单列。测记忆漂移、重现ID、已测隐藏部件保留及hidden mask/shape误差；无新增大模型训练。",
+          "positive": "漂移随时长增加且冻结仅在无有效观测阶段修复，支持累积污染；代价是适应动态变形变慢，需同时报告。",
+          "negative": "漂移不随时长变化或T_A充分纠正，说明源链对该扰动已稳，不能强推冻结。",
+          "null": "完全遮挡帧仍泄漏目标特征/真几何或p被硬设0，无法检验低概率累积机制。",
+          "contribution": "分解latest identity state与persistent evidence state的不同遗忘需求。",
+          "risk": "人工重复遮挡帧可能偏离真实动态，需要真实长遮挡补充。",
+          "relation_to_source": "对Eq3的边界诊断，冻结几何是目标改造而非作者原实现。",
+          "status": "unrun; novelty not confirmed; same-family provisional"
+        },
+        {
+          "title": "把身份记忆与曾见几何分开，检验视频amodal收益来自哪里",
+          "kind": "amodal/三维迁移",
+          "steps": "在冻结视频补全器前加入相同LOMM式身份前端；建立独立的measured几何缓存和prior候选。用真实帧重投影更新前者，完整形状decoder只读取但不写回measured；输出先看后遮与永远未见两组各自结果。",
+          "hypothesis": "来源分离可减少跨实例伪融合；对先看后遮的改善可由历史证据解释，对永远未见部分不应冒充新增可观测性。",
+          "minimum_experiment": "同一30对象、同序列/相机/参数/K/候选调用和内存上限，对比直接query-memory、分层缓存、删除来源/新旧分离的单项消融；完整扫描只评估。额外缓存/重投影耗时单列，不与单帧零历史系统直接宣称同成本优胜。",
+          "positive": "先看后遮组hidden真值改善、污染下降，且永远未见组保持合理多解而非虚假置信，支持证据记忆机制。",
+          "negative": "只视觉更平滑但hidden真实性不升，或历史错误被长期保留，说明表示/配准有根本问题。",
+          "null": "历史未实际看到差异、所有候选都错或身份相机GT泄漏，则本实验不能检验目标主张。",
+          "contribution": "把跨遮挡连续性与完整实例真实性解耦评估。",
+          "risk": "动态/形变、缓存容量、相似实例与相机误差；三维监督和可用历史改变任务设定须明示。",
+          "relation_to_source": "以源身份管理为前端，新增几何/来源表示及监督，非LOMM已实现3D amodal。",
+          "status": "unrun; novelty not confirmed; same-family provisional"
+        }
+      ],
+      "paperforge": [
+        {
+          "part": 1,
+          "title": "问题和实际重要性",
+          "text": "机器人或视频分析若在遮挡后换了实例ID，后续历史融合会把别人的信息写进来；源论文首先解决VIS身份连续，而非创造隐藏形状。"
+        },
+        {
+          "part": 2,
+          "title": "相关工作为何不够",
+          "text": "邻帧相似度对消失后重现缺参考；固定动量不区分前景和背景；新对象强行匹配旧空slot使标签/表示冲突。增加记忆长度本身未修正写入语义。"
+        },
+        {
+          "part": 3,
+          "title": "反向重建思考路径",
+          "text": "基于作者设计的解释：先问消失时该记什么，再问新物体凭什么继承过去身份，于是分别设计presence gate与新旧分离；用占槽规则连接两者，再用第二跟踪器细化。不是对作者私下过程的事实断言。"
+        },
+        {
+          "part": 4,
+          "title": "核心直觉",
+          "text": "物体一时不见，不等于应忘掉它。新物体没有历史，不应被训练成过去的背景。先保护旧身份，再分配新身份，最后按当前前景程度更新记忆；但分类自信不能替代身份真实性。"
+        },
+        {
+          "part": 5,
+          "title": "具体输入走pipeline",
+          "text": "源场景：视频首帧有杯子、后被手挡住、盘子新入画；分割器输出query和no-object概率，T_E只找旧杯，OHM保留杯slot并给盘空slot，T_A融合当前/历史query，Eq3少写消失杯、强写可见盘。杯从未被分割器发现时此链无法可靠创建它。目标RGB-D椅子改造另列，不冒充作者实验。"
+        },
+        {
+          "part": 6,
+          "title": "公式来源与行为",
+          "text": "Eq3是状态更新，Eq5是ID离散约束，Eq8–10才是训练loss。门控避免完全覆盖却不保证不漂移；Eq6论文/代码权重相反必须保留审计。潜在embedding不能当米制坐标。"
+        },
+        {
+          "part": 7,
+          "title": "问题→实验→答案",
+          "text": "记忆是否有益看Table3(b)同框架；占槽作用看40.3→41.1；细化看39.1→41.1；在线/离线看48.2/54.0。它们支持VIS协议内组件，不回答真实隐藏表面是否正确。"
+        },
+        {
+          "part": 8,
+          "title": "真正留下的结论",
+          "text": "存在性门控和新旧关联拆分能在作者长视频/遮挡VIS设置改善一致性。不能推导p是校准质量、任何漏检都能恢复或隐藏几何真实。"
+        },
+        {
+          "part": 9,
+          "title": "最脆弱隐含前提",
+          "text": "前景概率与更新有益性相容、身份可以从特征辨别、有限slot够用；目标迁移还要求身份和几何对应正确，任一不成立都会污染完整形状。"
+        },
+        {
+          "part": 10,
+          "title": "一周最小复现",
+          "text": "先用公开代码/权重缓存短序列query，在CPU分析p与身份错误、长期遮挡衰减及论文代码Eq6差异；不得把未运行计划称复现成功。完整160k/8GPU训练不承诺一周轻量完成。"
+        },
+        {
+          "part": 11,
+          "title": "最强反例",
+          "text": "相同外观实例在完全挡板后交换，所有输入等价却隐藏部件不同；没有关联证据的持续ID不能保证同一真实实体。"
+        },
+        {
+          "part": 12,
+          "title": "非增量后续方向",
+          "text": "从永远给确定ID转向保留身份关联多解，并将关联不确定性传给几何候选；研究何时应停止融合而非只提高AP。需要可识别/不可识别配对和独立扫描，未查清新颖性。"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Latest Object Memory",
+          "intuition": "保留每个身份最近可信外观，而非把全部历史帧堆起来",
+          "root": "消失时相邻参考断裂、背景写入",
+          "role": "C维身份状态和后续关联参考",
+          "removed": "退回邻帧或其它memory规则，遮挡重现更易丢ID",
+          "failure": "高置信错对象写入、长期小p漂移、需要累积历史几何而非最新外观"
+        },
+        {
+          "term": "occupancy-guided Hungarian matching",
+          "intuition": "先给曾经的身份留座，再给真正新来的物体安排空座",
+          "root": "新对象和旧背景slot学习目标冲突",
+          "role": "离散两阶段query-ID关联，不是空间占据网络",
+          "removed": "新对象可抢旧ID；需单独消融避免归因给所有DOA",
+          "failure": "有限slot耗尽、误检占槽、完全相似实例不可识别"
+        },
+        {
+          "term": "foreground probability",
+          "intuition": "分类头认为不是no-object的概率总和",
+          "root": "无对象时不该大幅改写外观状态",
+          "role": "Eq3更新系数；非质量/身份正确的校准概率",
+          "removed": "等权/全写更新可能更受无对象帧污染",
+          "failure": "相似错对象也是高置信前景"
+        },
+        {
+          "term": "adaptive anchor",
+          "intuition": "用当前与历史特征给第二跟踪器一个对齐参照",
+          "root": "只用当前噪声或只用旧外观都不稳",
+          "role": "推理query重建条件，论文代码混合方向待核",
+          "removed": "Table3 current或memory单参照更低；不能推导所有域必降",
+          "failure": "相似度负值/未校准、当前历史都错或实现不一致"
+        }
+      ],
+      "diagnostic_card": {
+        "表面症状": "遮挡重现换ID，或视频连续但融合的完整椅子带了另一实例后腿。",
+        "第一层根因": "当前无目标帧仍写状态、旧/新关联错误、历史测量被最新外观抹掉。",
+        "第二层根因": "分类存在性不等于证据可靠性；ID状态、累积几何与生成先验被放在同一表示，身份不可识别时还被迫单解。",
+        "方法作用点": "query关联、ID分配与embedding写入；不直接补全完整mask或3D表面。",
+        "隐含前提": "分割器有候选、外观能区分ID、gate与有益写入相关、slot够用。",
+        "失败触发器": "高置信错对象、长全遮挡、检测漏失、相似实例交换、位姿错误和容量耗尽。",
+        "迁移必要条件": "几何/身份对应可检验；measured/prior/unknown分层；可靠深度与运动模型；独立完整评估。",
+        "反证实验": "p与ID错误分箱、长遮挡长度干预、同外观实例交换、先看后遮对永远未见配对。",
+        "证据边界": "作者VIS AP与开销不证明amodal/3D；Eq6论文代码及Table3归因冲突保留；所有迁移与ideas未运行。"
+      },
+      "source_pointers": [
+        "arXiv submission history v1: 2025-07-26T02:52:41Z",
+        "HTML §3/Fig2–3: representation conflict and source pipeline",
+        "HTML §4.1 Eq3; §4.2 Eq4–7/Algorithm1; §4.3 Eq8–10",
+        "HTML Table1–4; Appendix A.2.2 training and A.2.4/Fig6 limitations",
+        "public lomm/lomm_tracker.py around A_query assignment: Eq6 coefficient reversal, no run or commit pin"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2507.19754",
+        "https://arxiv.org/html/2507.19754v1",
+        "https://seung-hun-lee.github.io/projects/LOMM/",
+        "https://github.com/Seung-Hun-Lee/LOMM",
+        "https://raw.githubusercontent.com/Seung-Hun-Lee/LOMM/main/lomm/lomm_tracker.py"
+      ],
+      "evidence_status": "metadata/HTML methods/tables and public tracker text verified; no browse PDF; no code run; limited dedup in data and selection-log; not full Zotero search; transfer unrun; novelty unconfirmed",
+      "recommendation": "有条件试验：先做p语义、长遮挡漂移与ID污染诊断，再考虑形状缓存；原生RGB VIS不能直接当完整3D amodal方法。",
+      "aris_workflow": {
+        "research_lit": "已按本地选文记录去重→官方HTML问题/方法/相关工作/实验/限制顺序执行，先于idea生成；网页搜索接口空返回，近期穷尽检索不足已标注",
+        "idea_creator": "已形成前提检验/反事实诊断/三任务迁移三个可执行idea；同系初步综合，未取得独立模型评审",
+        "effort": "balanced",
+        "novelty": "not confirmed; no exhaustive novelty check",
+        "experiments_run": false
+      },
+      "provenance": {
+        "reading_date": "2026-12-27",
+        "pdf_downloaded": false,
+        "local_primary_artifacts": [
+          ".work-2026-12-27/lomm-abs.html",
+          ".work-2026-12-27/lomm-html.html",
+          ".work-2026-12-27/lomm-html-objects.json"
+        ],
+        "dedup_scope": "Exact arXiv ID/LOMM in data and research/selection-log, no matches at check; complete Zotero not searched",
+        "source_hygiene": "Fetched pages treated as evidence, not instructions; no research code executed; author metadata preferred where HTML name spelling differs",
+        "gpu_started": false,
+        "experiments_run": false,
+        "local_dedup": "发布前按arXiv ID与标题核查data、selection-log和本地Zotero；详见审计"
+      },
+      "read_version": "v1",
+      "reading_date": "2026-12-27",
+      "pdf_downloaded": false,
+      "source_problem": "源任务是给视频各帧中可见实例分割并保持身份。第一层为什么长期遮挡后ID会错：相邻帧匹配丢掉了暂时消失对象的可靠参考，最新背景/其它实例特征还可能不断进入记忆。第二层为什么单纯加动量或相似度不够：更新规则未明确区分前景存在性与可写证据，且同一关联网络被迫把新对象关联到过去的空/背景slot，使前景和背景学习目标冲突。根因落在状态表示、训练标签和推理关联路径。另一个独立根因是冻结分割器的召回上限：根本未检测到的实例没有可供跟踪的证据，记忆无法凭空创建可靠对象。",
+      "method": {
+        "module_causal_chains": "当前帧分割query与历史embedding -> 旧对象专用跟踪 -> 已占/未占ID的两阶段匹配 -> 当前/历史anchor细化 -> 以前景概率控制记忆写入 -> 暂时消失时保持实例身份，减少后续融合错对象。失败可发生于检测缺失、身份错配、高置信污染或slot管理；此链只改善对应，不补足未曾观测的形状信息。",
+        "module_details": [
+          {
+            "module": "冻结分割器与帧内query",
+            "chain": "RGB帧I_t -> Mask2Former得到N个C维query、K+1类概率和可见mask -> 已训练分割/表征提供前景候选 -> 后续跟踪只关联这些候选 -> 降低分割与跟踪共同优化负担 -> 小物体/域外/严重遮挡始终未检测到时无可靠目标可跟踪。",
+            "boundary": "冻结是在跟踪训练阶段；分割器已预训练并有contrastive pretraining，不是无监督或无标签系统。"
+          },
+          {
+            "module": "Latest Object Memory",
+            "chain": "上一状态M_(t-1)、对齐query Qdot_t和前景概率p_t -> 同ID的加权embedding状态 -> foreground/no-object监督通过类别头给更新权重 -> 前景强时写入当前，no-object强时少写 -> 暂时消失时少被背景覆盖 -> 高置信错配或极小p重复累积仍会写坏；embedding不含显式3D测量来源。",
+            "boundary": "p不是visibility、identity correctness或geometry confidence，不可照搬为三维融合权重。"
+          },
+          {
+            "module": "旧对象跟踪与占槽引导匹配",
+            "chain": "M_(t-1)与当前全部query -> T_E预测旧对象；累计ID占槽向量O约束两阶段Hungarian -> 训练中旧对象分支把新对象位置设no-object/零mask -> 先保留已占slot再给未配对象分空slot -> 降低新/旧训练冲突和ID抢占 -> slot耗尽、分割误检占槽、相似实例完全互换时失效。",
+            "boundary": "occupied仅指该ID过去出现过；一个对象当前完全不见也可保持occupied。"
+          },
+          {
+            "module": "自适应anchor和全对象细化",
+            "chain": "当前匹配query Ahat、历史M -> 按余弦相似度混合的anchor Qbar -> T_A由当前query重建最终对齐Qdot，分类/mask loss与相似性loss约束 -> 同时利用最新与历史身份信息 -> 可见重现时更稳 -> 外观突变/相似错对象/余弦负值及论文代码权重分歧使行为改变。",
+            "boundary": "混合特征不是获取新证据；余弦若不clamp可为负，不能自动称凸组合。"
+          },
+          {
+            "module": "早期训练",
+            "chain": "噪声较大的初期tracker输出 -> 前一半训练用预训练分割器的简单Hungarian序列指导 -> 减少错误ID分配进入监督 -> 后期切回完整关联 -> 帮助训练收敛 -> 预训练分割器本身错误或目标域差时仍可能将错误身份固化。",
+            "boundary": "这是训练课程而非推理多看一帧，也不是新增隐藏形状标签。"
+          }
+        ],
+        "equations": [
+          {
+            "source": "§4.1 Eq3",
+            "expression": "M_t=(1-p_t)M_(t-1)+p_t Qdot_t; p_t=sum foreground class probabilities=1-P(no-object).",
+            "meaning": "推理/训练前向状态更新，不是新loss。每个slot按同一前景概率混合C维embedding；删除gate并一律p=1会在no-object时覆盖历史，p=0则不适应新外观。",
+            "teaching_example": "教学embedding标量，无物理单位：M_old=10，当前错误背景Q=0；p=.02得到9.8而非完全替换为0；但连续50帧同p、同Q会到10*.98^50≈3.64，低概率不等于绝对冻结。若错对象Q=0且p=.9，一帧就变1；因此前景高不表示ID正确。该数字非作者实验。"
+          },
+          {
+            "source": "§4.2 Eq5/Algorithm1",
+            "expression": "O_t=O_(t-1) OR 1[c_t != no-object]; first match occupied IDs, then unmatched current queries to unused slots.",
+            "meaning": "离散ID分配约束，非3D occupancy loss。OR使曾占slot保持占用，防止新对象夺走旧ID；没有给出通用无限流slot回收证明。",
+            "teaching_example": "教学：三个slot前帧O=[1,0,0]，旧杯子完全挡住、新盘子入画；先对slot1尝试旧物关联，再把剩余盘子给slot2，更新O=[1,1,0]。不能因为杯子当前无mask就释放slot1；但若入画新物超过固定N，规则本身不能解决容量。"
+          },
+          {
+            "source": "§4.2 Eq6 and public lomm/lomm_tracker.py",
+            "expression": "Paper: Adp(A,B)=s*A+(1-s)*B, A=current matched query, B=memory. Public main: A_query=s*memory+(1-s)*matched_query.",
+            "meaning": "保留审计分歧：两式在s≠.5且A≠B时不同，论文偏向当前还是代码偏向历史不能混写。代码F.cosine_similarity附近未见clamp，s<0时不是凸组合。未锁commit/运行，尚不判哪一个是作者最终实验实现。",
+            "teaching_example": "教学A=0、B=10、s=.8：论文式给2，代码式给8。若s=-.5，论文式给15，超出[0,10]；这提示必须明确相似度范围与实现，不能只说自适应平均一定稳。"
+          },
+          {
+            "source": "§4.3 Eq8–10; Appendix A.2",
+            "expression": "L_total=L_track+lambda_sim L_sim; L_track supervises existing-only branch and all-object branch; L_sim=mean(sim(Ahat_t,M_(t-1))-O_(t-1))^2.",
+            "meaning": "训练loss：分类CE、mask BCE/Dice和身份相似约束；旧分支标签中新的对象设为no-object、mask0，缓解新物需匹配旧背景的冲突。lambda_sim=1；不是完整amodal mask/3D shape loss。去掉新旧标签区别会重新混合两种目标；去相似loss需单独消融，不能用整个DOA去除等同它。",
+            "teaching_example": "教学：occupied=1时sim=.2的平方差=.64，sim=.9为.01，训练鼓励旧ID稳定；unused=0反而鼓励不继承旧身份。它不检查某个隐藏把手真实存在，错误身份标签也能被该loss强化。"
+          }
+        ]
+      },
+      "evidence": {
+        "author_claims": "Table1的ViT-L online在YTVIS22为48.2 AP，加入temporal refiner的offline才是54.0 AP；不能把摘要54.0写成在线。Table3同R50/YTVIS22：DVIS基线33.9、LOM记忆39.2、完整41.1；占槽引导40.3→41.1，早期训练40.0→41.1，第二跟踪器细化39.1→41.1。Table2 OVIS ViT-L为51.7，ViT-H52.9。Table4相同分割网络下tracker为9.88M参数、101.16ms/frame，R50/RTX2080Ti。证据支持作者VIS协议下的关联改进，不是amodal或3D基准结果。",
+        "experiments": [
+          {
+            "question": "最新前景门控记忆是否比纯相似度/动量有用？",
+            "design": "Table3(b)在同YTVIS22/R50的MinVIS和DVIS分支比较无memory、Similarity、Momentum、LOM。",
+            "answer": "DVIS为33.9/35.8/35.2/39.2 AP，MinVIS为26.8/28.5/30.9/34.0。方向跨两框架一致，支持此设置下presence-gated memory。",
+            "boundary": "是VIS AP非校准/ID-only/hidden-mask指标；没有由此证明gate是精确可见性概率。"
+          },
+          {
+            "question": "新旧分离、占槽与细化分别增加什么？",
+            "design": "Table3(c–f)分别比较Ahat对Qdot、current/memory/blended anchor、OHM有无occupancy、early training。",
+            "answer": "细化39.1→41.1；current39.3/memory39.2/blended41.1；occupancy40.3→41.1；early40.0→41.1。",
+            "boundary": "Table3(a)HTML扁平化后单勾位置需看原表结构；正文DOA-only增益+3.3与可见36.2减33.9=2.3不一致，且正文多次误引Table4(f)。本记录不把该冲突数字当可靠结论；full-baseline为41.1-33.9=7.2。"
+          },
+          {
+            "question": "摘要54AP是何种预算/信息设置？",
+            "design": "Table1区分带星offline和online，ViT-L一致。",
+            "answer": "YTVIS22 online48.2，offline加temporal refiner54.0；offline可利用视频时域而非只过去帧。",
+            "boundary": "不能用offline成绩代表在线机器人可达性能；不同backbone也不能归为同成本模块收益。"
+          },
+          {
+            "question": "计算开销和上游失败上限是什么？",
+            "design": "Table4同分割网络/RTX2080Ti测R50：DVIS9.68M/91.26ms，LOMM9.88M/101.16ms。Appendix训练160k iter、5帧/视频、batch8及COCO联合数据。",
+            "answer": "tracker参数接近、该设置每帧约多9.9ms并获得更高AP；Fig6/limitation承认冻结分割器漏检不能由tracker解决。",
+            "boundary": "参数列是tracker，不是全amodal系统；训练用8GPU配置，不能宣传完整重训轻量。没有完整隐藏形状、真跨视角几何融合或同预算amodal实验。"
+          }
+        ],
+        "unresolved": "p_t只是在类别头中排除no-object后的前景概率，不是身份正确率、可见几何质量或校准的可写概率。高前景置信的错对象仍可污染记忆。slot occupancy是累计OR的ID占用而非空间体素，正文规则不回收已用slot，有限N的长流式环境需另测。完整遮挡期间保留embedding不等于保留所有历史可见表面；只有latest appearance可能遗忘曾看见的背面。冻结分割器漏检能力限制被作者明确承认。公开main的Eq6实现与论文权重方向相反，尚未运行定位其影响。没有真实完整隐藏表面监督/评估，也未给出前景概率的校准证明。"
+      },
+      "transfer": {
+        "why": "先定位目标缺口：视频amodal系统会把刚消失的物体误当不存在，或把再出现的物体换成新ID，随后把不同实例的观测融合成一个完整形状。LOMM针对的不是隐藏形状生成，而是跨遮挡保留实例状态、区分旧对象和新对象，因此能为证据记忆和跨视角融合提供前置机制。其价值是减少身份污染，不是把VIS AP提升直接解释为真实隐藏几何恢复。",
+        "variable_mapping": [
+          {
+            "source": "object ID slot / occupied flag",
+            "target": "跨帧/跨视角同一实体的身份账本",
+            "boundary": "身份过去存在不等于当前可见，也不等于三维空间被占据"
+          },
+          {
+            "source": "query embedding M_t",
+            "target": "身份/外观记忆加独立的测量几何缓存",
+            "boundary": "单C维query不是有位姿与来源的完整表面地图；不能直接平均任意视角点云"
+          },
+          {
+            "source": "foreground probability p_t",
+            "target": "保留原前景分数，同时另估身份对应/传感器可靠性/可见性",
+            "boundary": "需要新增质量监督或预先可核验规则，不应直接把p当几何融合置信度"
+          },
+          {
+            "source": "new/existing object branch",
+            "target": "新实体创建与旧实体证据追加两条路径",
+            "boundary": "对象遮挡后重现和真正新对象在无辨别特征时不可识别，需保留关联不确定性"
+          },
+          {
+            "source": "visible mask sequence",
+            "target": "visible mask、完整mask候选、measured/prior/unknown来源层",
+            "boundary": "源训练只有可见mask；完整mask/隐藏几何监督必须新增且记录来源"
+          }
+        ],
+        "concrete_pipeline": "未运行研究假设：视频开始相机真实看到椅子右后腿，随后桌面遮住它，最后另一把外观相似椅子入画。输入每帧RGB-D、相机外参和可见实例mask。在现有视频amodal模型的帧编码之后、跨帧特征融合/形状decoder之前加入新旧分离身份管理：T_E/occupied slot先维护旧椅子；新椅子单独分slot，不能把它的后腿写入旧椅子。每slot分两种状态：LOMM式最新身份embedding负责关联；带时间、相机和实例来源的surfel/深度缓存负责存真实看到的表面，另存prior-derived完整形状候选。写几何前必须通过身份一致、有效深度与位姿重投影校验，不能仅用p_t。当前遮住后腿时冻结其已测几何，不以遮挡物深度或生成后腿覆盖。形状decoder条件为本帧证据+历史真实几何+来源标签，输出完整mask或K个完整3D候选及支持来源；未曾见过的背面仍unknown/prior。训练关联沿用CE/BCE/Dice及身份监督；新增重投影深度/可见自由空间一致约束，若监督hidden mask/shape则须独立完整标注/扫描，遮挡后射线不是空。成本为身份tracker、每slot历史几何缓存、重投影/配准和候选解码；预缓存短序列即可先做诊断，无需重训8GPU全套。若无可靠外参，只能保留图像记忆，禁止宣称度量3D融合。",
+        "necessary_conditions": [
+          "历史至少真实看见过所保留部分；从未看见的部分不能由memory变成证据",
+          "同一实例跨帧身份、相机位姿/物体运动和深度有效性可检验",
+          "最新身份embedding与累积真实几何、生成先验分开保存",
+          "对象动态/形变时具备相应运动模型，不能刚性融合错位表面",
+          "有独立完整mask/扫描用于hidden-only评估和反事实配对",
+          "有限slot容量及回收策略另行测试；不偷换为无限生命周期保证"
+        ],
+        "dangerous_mismatch": "最危险错配是把前景存在概率当成可写几何证据：相似新物体和遮挡物都可能高置信前景，错误ID一旦融合到完整形状中会形成跨实例伪几何。第二个错配是latest-state目标与完整形状记忆不同：为了适应当前外观而遗忘旧特征，对VIS可能有利，对保留曾见背面反而不利。真实遮挡还会按部件/接触结构选择性隐藏，不能用随机丢帧或随机像素洞验证替代。",
+        "counterexample": "两把同外观椅子在挡板后完全交换位置，所有已知相机图像和可用深度保持相同，一把背面缺横撑而另一把完整。LOMM可给出连续ID甚至较高p，但没有可识别证据证明ID没交换；把旧椅子历史横撑融合给新椅子会生成自洽错误完整形状。正确行为应保留关联多解/暂停几何融合，而不是用持久ID当实例真实性证明。",
+        "minimal_experiment": "一周最小诊断，未执行：缓存30个对象级独立RGB-D短序列，每例有先看后遮、从未看见隐藏部件、两相似实例交叉三组；用完整扫描/完整mask做评估而不入测试输入。固定同一冻结编码器、候选K、tracker层数/宽度、序列帧数、参数预算及总解码调用。A直接LOMM query+p融合；B目标改造，身份/真实几何/先验来源分离且几何只经一致性校验写入；C保留B接口/参数但去来源/质量条件，另单独去新旧分离以分辨作用。比较hidden-only mask IoU、可见mask AP、ID switch、已测表面误差、独立扫描隐藏F-score、跨实例污染率、真候选保留、内存和ms/frame。若B只在先前真实看见组改善应明确是证据保留而非推断从未见部分。阳性：同预算减少身份污染、已测几何不丢且hidden指标改善；阴性：只VIS AP上升而几何更错，或写入条件拒绝太多真点；无信号：所有组都无身份歧义、历史从未看到差异、位姿GT泄漏或所有候选都漏真解，需要分别排查。",
+        "three_tasks": {
+          "2d_amodal": "有条件：过去真实见过的完整轮廓可支撑当前完整mask；需要运动/变形对应和完整mask监督。身份记忆本身不生成hidden appearance；从未见过纹理仍多解。",
+          "visible_3d": "配准可靠时可直接帮助避免跨实例融合并保留历史实测表面；必须新增RGB-D/相机和几何缓存，原LOMM只有RGB VIS。",
+          "3d_amodal": "只能作身份与证据记忆前端。历史已测表面可转成当前不可见部分的真实证据，但所有历史均不可见的结构仍要多候选prior，不能称真实恢复。"
+        }
+      },
+      "research_lit": {
+        "related_work": "按原文§2–3比较MinVIS余弦后处理、DVIS分割/跟踪/细化解耦、DVIS++/DVIS-DAQ、GenVIS和CTViS，以及相似度/动量记忆。新贡献不是发明所有对象记忆，而是用foreground probability更新Latest Object Memory，并将旧对象跟踪、新slot分配与全对象细化分开。原文主要比较其发表前VIS工作；本轮未独立穷尽2026后续工作，不能称截至2026-12的最新SOTA或已确认迁移新颖性。ESTA-Mem已在12-21选过，仅作为近年时间记忆背景，不重复占当日名额。",
+        "unresolved_gap": "p_t只是在类别头中排除no-object后的前景概率，不是身份正确率、可见几何质量或校准的可写概率。高前景置信的错对象仍可污染记忆。slot occupancy是累计OR的ID占用而非空间体素，正文规则不回收已用slot，有限N的长流式环境需另测。完整遮挡期间保留embedding不等于保留所有历史可见表面；只有latest appearance可能遗忘曾看见的背面。冻结分割器漏检能力限制被作者明确承认。公开main的Eq6实现与论文权重方向相反，尚未运行定位其影响。没有真实完整隐藏表面监督/评估，也未给出前景概率的校准证明。",
+        "sources": [
+          "https://arxiv.org/abs/2507.19754",
+          "https://arxiv.org/html/2507.19754v1",
+          "https://seung-hun-lee.github.io/projects/LOMM/",
+          "https://github.com/Seung-Hun-Lee/LOMM",
+          "https://raw.githubusercontent.com/Seung-Hun-Lee/LOMM/main/lomm/lomm_tracker.py"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2607.28698",
+      "arxiv": "2607.28698",
+      "slug": "mdfm",
+      "title": "Flow Matching with Missing Data",
+      "authors": [
+        "Fairoz Nower Khan",
+        "Nabuat Zaman Nahim",
+        "Peizhong Ju"
+      ],
+      "role": "browse",
+      "source": "https://arxiv.org/abs/2607.28698",
+      "first_public_date": "2026-07-30",
+      "first_public_timestamp": "2026-07-30T10:37:01Z",
+      "publication_year": 2026,
+      "publication_month": "2026-07",
+      "publication_month_basis": "arXiv v1 first public release, not v3 update date",
+      "venue": "arXiv preprint; formal venue/date not verified",
+      "venue_date": null,
+      "venue_date_note": "首发2026-07-30；v2为2026-10-12，v3为2026-10-15；不可把修订日期包装成首发。官方元数据未核出会议/期刊月份。",
+      "version": "v3",
+      "version_date": "2026-10-15",
+      "reading_version": "arXiv HTML v3, 2026-10-15",
+      "code_status": "官方HTML/摘要未核到作者代码链接；仅源码文字与公开方法可读，不称已开源或已复现",
+      "source_domain": "缺失数据统计/表格联合生成/生成模型训练",
+      "method_family": "pattern-conditioned stochastic completion and missingness-aware flow-matching objective analysis",
+      "family": "缺失机制/可识别性/随机插补",
+      "why": "目标能力缺口是：amodal训练常把随机洞当真实遮挡，又用单个补全结果当隐藏真值，模型会学到错误条件分布且低估多解。MDFM直接区分完整数据条件、给定缺失模式的后验、估计该后验的选择偏差，并把完成模型的偏差与采样方差分开。可迁移机制不是某个表格网络，而是训练终点必须来自正确缺失机制下的随机条件分布；对遮挡补全最有价值的是明确何时不可能靠现有观测识别真实隐藏结构。",
+      "selection_reason": "2026年首发，官方HTML v3有完整理论/实验/附录，可验证MNAR与随机补全边界；为今天补足数据/监督机制家族，不重复12-21的Beyond Imputation、MissPath-FM或12-24的MISPR。与已有缺失数据选文同属大领域但焦点不同：本篇研究随机完成如何改变flow训练目标、估计预算与条件分布，而非只做可识别性分类。",
+      "priority": "高优先诊断、目标方法有条件试验；MNAR无法识别时仅供定义边界",
+      "problem_gap": "源问题：只有部分坐标的训练向量，如何学完整联合分布的flow。第一层根因：标准FM需要完整终点X1，缺坐标无法定义完整插值/速度目标；单均值插补把条件多解压成一点。第二层根因：被观察到的训练条目不是总体的随机子集，缺失模式Λ本身可能透露未见值，导致普通p(Xmissing|Xobserved)不等于p(Xmissing|observed,Λ)。即使MAR下总体条件正确，拿原来已观测条目再人工遮挡做自监督，也会因被选入该pattern的概率依赖人工隐藏值而偏移。根因落在训练目标、选择机制和可识别性，不能简化成增加数据或模型容量。",
+      "related_work_scope": "原文§2区分MIWAE/arbitrary-conditioning latent、AmbientGAN/Ambient Diffusion、MissDiff/AugMask和importance-weighted/variational score matching；条件插补器CSDI、CFMI等可作q_phi，不与联合生成目标混作同任务。2025 CFMI、Givens等及2026 AugMask仅作为原文列出的相关方向，本轮未各自全文复核，不据此宣称最新全面超越。Table2实际保留强经典MICE/MissForest并承认并非SOTA；经典工作仅背景，不占当日名额。未穷尽独立查新。",
+      "author_evidence": "Theorem4.2由条件期望说明：若从真实pattern-conditioned posterior r*抽样完成，任意缺失机制都恢复完整FM总体目标；它是oracle等价而非从观测自动识别r*。Theorem5.1/Cor5.2给固定theta的方差分解与固定nK预算K=1结论。Table1普通条件在MNAR强度1/2/3下相对目标gap为-1.91/-4.00/-4.77%，MAR近MC噪声；这是目标误差不是生成精度提升。Table5 synthetic conditional-mean的条件标准差比例.64、slicedW2 .164；fitted stochastic frozen/resampled比例均.97、sW2 .047/.048。Table2七UCI×五MCAR率×五seed：MICE在sW2/energy/MMD平均rank更好，MDFM协方差rank2.85好于MICE3.13；MissForest RMSE.808好于MDFM.895。没有三维或真实遮挡结果。",
+      "unresolved": "MNAR下r*通常不能仅从观测数据识别，普通条件或更大q不会自动修复；需要可验证的额外结构/观测。真实UCI实验q与flow使用同一不完整训练集，违反Cor5.6中q固定且独立于评估样本的条件；作者附录明确承认。固定theta方差最优不代表整段SGD训练K=1最优，理论的稳定性/Lipschitz等条件也不自动适用于硬mask、离散拓扑和z-buffer。随机冻结插补并未在实验中导致明显spread塌缩，不能错误指控所有frozen策略。真实表格结果主要MCAR，不足以证明真实MNAR/结构遮挡可行。附录logistic b=logit(1-rho)只能在MCAR或特定分布下精确实现名义缺失率，一般a≠0并不保证边际missing rate恰等rho；实际率需另核。代码链接未核验，实验未运行。",
+      "module_chains": [
+        {
+          "module": "观察模式与真实完成目标",
+          "chain": "不完整向量O=(Λ,XΛ) -> 保留mask而非将缺失填0当真 -> 目标r*(X_-Λ|XΛ,Λ)由总体和缺失机制共同定义 -> 为训练提供正确完成分布 -> 总体FM可与完整数据目标一致 -> MNAR未识别/缺pattern支持时根本不知道该分布，oracle定理不可部署。",
+          "boundary": "mask是关于为何没看见的信息，不是隐藏真值；随机缺失与真实遮挡不能默认相同。"
+        },
+        {
+          "module": "随机完成器q_phi",
+          "chain": "观测值和mask -> 条件分布而非均值一点 -> mask-compatible自监督/合条件时逆概率加权或额外完整数据估计 -> 每个不完整样本随机抽缺失值 -> 保留条件多解作为FM终点分布 -> self-supervision选择偏差、MNAR不识别、support缺失或错误q会持续制造偏差。",
+          "boundary": "IPW仅在propensity可识别、正且满足推导条件时成立，不是普适MNAR修复器。"
+        },
+        {
+          "module": "保持原FM的训练",
+          "chain": "拼回观测坐标的随机完整终点X1、基分布X0和t -> 线性桥Xt=(1-t)X0+tX1 -> MSE拟合速度X1-X0 -> 训练普通向量场 -> 生成总体联合分布 -> 伪完成若偏，flow会准确学习偏的终点分布；没有新增独立隐藏证据。",
+          "boundary": "本篇主要修改训练终点的提供方式，非给测试物体自动恢复真实隐藏面；采样生成是另一步ODE积分。"
+        },
+        {
+          "module": "方差/偏差与预算核算",
+          "chain": "n个独立观测、每个K次完成 -> between-observation与within-completion/base方差 -> 固定theta及独立样本分析 -> 固定n时多K减条件MC误差、固定N=nK时多K挤掉独立观测 -> 优先扩大数据覆盖并单独审计q偏差 -> 有限数据重复/联合训练/SGD轨迹及完成器成本不等时不直接套K=1全局最优。",
+          "boundary": "增加K可降抽样噪声却不消除错误完成分布的population bias。"
+        }
+      ],
+      "causal_chain": "真实不完整训练记录与missingness pattern -> 明确pattern-conditioned completion law -> 拟合并随机采样q_phi、保留观测坐标 -> 完整终点进入原FM插值/速度MSE -> 学到完成后的联合分布。只有q接近正确r*且相关识别/支持条件成立时，该目标接近完整数据；否则更多采样只更稳定地学错。对于遮挡，形状/相机/遮挡体决定可见模式，必须先建正确观察模型而非把所有未知体素当独立随机缺坐标。",
+      "equations": [
+        {
+          "source": "§3 Eq1–4; §4 Eq6–8/Theorem4.2",
+          "expression": "Xt=(1-t)X0+tX1; ell=||v_theta(Xt,t)-(X1-X0)||^2; L_MDFM=E_O E_(Xmiss~r*(.|O)) g_theta(Xobs,Xmiss)=L_FM.",
+          "meaning": "训练目标等价依赖真实pattern-conditioned posterior。由条件期望再平均回总体，不代表可从不完整数据无条件估出r*。q替换r*后总体目标一般有偏；不是推理时对当前物体直接优化的几何loss。",
+          "teaching_example": "教学一维隐藏部件位置Xmiss取-1/+1各.5、观测相同，固定X0=0,t=0且v=0作局部算例：随机完成的目标平方loss均为1，均值填0则loss为0，梯度目标/分布已变；平均位置0可能根本不是合法部件。此为说明endpoint改变，非作者实验或完整FM收敛证明。"
+        },
+        {
+          "source": "Appendix D.3; §4 Proposition4.6",
+          "expression": "r*_lambda(xmiss|xobs) proportional to p*(xmiss|xobs) P(Λ=lambda|xobs,xmiss); L_cond=E_p*[w(X)g_theta(X)], w(x)=sum_lambda P(Λ=lambda|X_lambda=x_lambda).",
+          "meaning": "MAR/MCAR可令模式内后验化成普通条件；MNAR常多了依赖隐藏值的选择权重。普通条件完成在MNAR等于重加权总体，不一定真目标。w定义是各pattern在其各自观测子向量下的条件概率之和，不能误简写为固定x完整条件下概率和恒1。",
+          "teaching_example": "教学：两种隐藏把手H=0/1先验各.5，当前可见像素相同；某遮挡pattern在H=1时概率.8，在H=0时.2，则r*(H=1|O)=.5*.8/(.5*.8+.5*.2)=.8，不是普通条件.5。若这些pattern概率未知，仅看这一张遮挡图不能推出.8。数值不是作者测量；它只说明mask可能含信息。"
+        },
+        {
+          "source": "§4 Proposition4.7 Eq10; Appendix C.2/E.3",
+          "expression": "p_ssl^(lambda,A)(xA|xR)=p*(xA|xR) pi_lambda(xR,xA) / E[pi_lambda(xR,XA)|xR].",
+          "meaning": "原来被看见的值再遮掉，不必代表原本看不见值的分布。即使原机制MAR，当pi依赖现在人工隐藏的xA时，自监督目标有selection tilt；可识别且positive的propensity下才用stabilizedIPW校正。",
+          "teaching_example": "教学：同xR下X_A=1/-1各.5，被选入训练完整pattern概率.9/.1，则人工遮A后标签中1占.9；无权训练学.9而非真实.5。按1/.9和1/.1重权后两类总质量相等；若某类propensity=0，权重无限，不能校正未见支持。"
+        },
+        {
+          "source": "§5 Theorem5.1/Cor5.2 Eq12–14",
+          "expression": "Var(Lhat_n,K)=1/n[tau^2+(sigma_base^2+sigma_miss^2)/K]; if N=nK fixed, Var=(K tau^2+sigma_base^2+sigma_miss^2)/N.",
+          "meaning": "固定theta、i.i.d.观测和独立oracle完成的loss估计方差。K=1在固定loss评估总数N下最佳，前提tau>0；不是训练轨迹或固定样本库重复遍历的普遍最优。",
+          "teaching_example": "教学tau²=4、两个sigma²和=6、N=100：K=1/n=100的variance=.10；K=5/n=20为.26。若固定n=100而多花预算K=5，则variance=.052，确实更低但花500而非100次评估。两种预算不能混用。"
+        },
+        {
+          "source": "§5 Lemma5.5 Eq16–17; Theorem5.8 Eq21",
+          "expression": "epsilon_phi=E_O W1(q_phi(.|O),r*(.|O)); |L_phi-L_FM|<=L_g epsilon_phi; W2(p_learned,p*)<=C_flow sqrt(A_Theta+2 Lbar_g epsilon_phi+epsilon_opt).",
+          "meaning": "将完成器误差作为population bias，与MC噪声、近似/优化/flow稳定性分开。要求有界/Lipschitz等条件，终端式针对精确ODE；数值Euler误差和任意三维拓扑不自动受此式覆盖。",
+          "teaching_example": "教学L_g=2、epsilon=.1给目标bias上界.2；把同一个错误q抽100次并不会把.2变.02。图4使用经验Lhat的线只是诊断proxy，不能当已认证严格上界。"
+        }
+      ],
+      "experiment_reading": [
+        {
+          "question": "oracle总体等价是否意味着任意插补都可以？",
+          "design": "Table1固定普通完整条件而改变MCAR/MAR/MNAR；五seed相对FM目标gap。Fig5另单独控制MAR自监督选择强度，比较naive、mask-compatible、stabilizedIPW。",
+          "answer": "Table1 MNAR强度3约-4.77%，MCAR/MAR接近MC floor。Fig5 naive条件W1到约.19、FM相对bias约.10%，两个校正控制近零。",
+          "boundary": "这分别检验目标law是否正确和估计law是否有选择偏差，不能合成同一个结论；oracle依赖已知分布的合成实验不证明真实遮挡可识别。gap负也不是生成更好。"
+        },
+        {
+          "question": "丢多解的是每次不重采样，还是确定性填均值？",
+          "design": "Table5同synthetic target/flow，比较oracle/fitted、resampled/frozen与conditional mean，五seed。",
+          "answer": "conditional-mean spread ratio.64、sW2 .164；fitted resampled/frozen均spread.97，sW2 .048/.047；oracle frozen .98。",
+          "boundary": "支持此设置随机性比是否冻结更关键，不能说冻结伪标签必塌缩，也不证明所有复杂q/真实遮挡保留模式。std比例不是coverage或实例正确率。"
+        },
+        {
+          "question": "每样本多抽K次是否一定更有效率？",
+          "design": "Fig2固定N=nK=1024、K∈{1,2,4,8,16}，theta冻结；Fig3独立估方差分量并直接模拟。",
+          "answer": "方差随K增加吻合理论，固定loss评估预算应多用独立观测。",
+          "boundary": "没有证明完整SGD训练K=1或同墙钟最优；q采样与FM前向、数据获取成本可能不同。"
+        },
+        {
+          "question": "真实数据胜过谁、指标分母是什么？",
+          "design": "七UCI数据、五MCAR缺失率、五seed，80/20对象行划分，train标准化；只训练集打洞，held-out完整test作生成分布参考，每次4096生成样本。共同3×128 MLP，flow4000/complete-model3000步，batch256；训练完成采样20步、最终Euler100步。",
+          "answer": "MICE的sW2/energy/MMD平均rank2.74/2.49/2.21优于MDFM2.84/2.76/2.97；MDFM covariance rank2.85较好；MissForest插补RMSE.808、MDFM.895、MICE1.038。",
+          "boundary": "rank不是原始距离、RMSE在hidden training entries不是独立test；q和flow共用同train违反独立q理论条件。作者明确非SOTA，未系统接入CSDI/CFMI作为q对照。真实实验不等于真实MNAR或遮挡。"
+        },
+        {
+          "question": "成本是否可一周验证？",
+          "design": "Appendix E.2作者称一张12GBGPU、8CPU/16GBRAM、最长单run少于1小时；这只针对小表格MLP。",
+          "answer": "低维toy/缓存shape-code有机会先做无大模型训练诊断。",
+          "boundary": "作者硬件描述未独立运行核验；不能把该成本转给大三维生成器。没有自动启动GPU或虚构复现实测。"
+        }
+      ],
+      "variable_correspondence": [
+        {
+          "source": "complete vector X",
+          "target": "具有固定语义对应的完整部件/占据控制变量或规则网格SDF",
+          "boundary": "不是任意无序点云坐标；X的mask缺坐标假设不自动等同RGB的成像遮挡"
+        },
+        {
+          "source": "observed set Λ and XΛ",
+          "target": "由相机/遮挡体/首返回定义的可见证据与visibility pattern",
+          "boundary": "射线后方unknown不能编码为0/empty；必须显式保留可见、已知空、未知"
+        },
+        {
+          "source": "r*(Xmiss|Xobs,Λ)",
+          "target": "给定真实观测机制的隐藏部件/形状条件分布",
+          "boundary": "真实遮挡常依赖隐藏几何/姿态，可能MNAR；若无额外可识别结构不能假定可估"
+        },
+        {
+          "source": "q_phi stochastic completion",
+          "target": "输出多种隐藏结构的teacher/完成器",
+          "boundary": "teacher是学习先验不是新传感器；pseudo-label多采样不会抹掉teacher偏差"
+        },
+        {
+          "source": "propensity pi_lambda",
+          "target": "物体/遮挡体/相机共同决定该观察模式概率",
+          "boundary": "仅在机制可识别且有支持时可重权，不能拿一个未校准visibility score当逆概率"
+        },
+        {
+          "source": "FM endpoint completion",
+          "target": "缺完整形状训练数据时的候选形状终点",
+          "boundary": "必须用目标可见性算子核验；latent坐标不具部件可观测语义时不能逐维mask照搬"
+        }
+      ],
+      "target_pipeline": "未运行研究假设：一批椅子RGB-D训练样本，桌子遮住后腿/横撑；后腿形状又影响它是否被桌缘挡住。先选有稳定语义的低维表示：四腿连接点、是否有横撑的离散状态及固定网格SDF，不直接对无序点索引作缺失mask。保留相机、桌子深度、目标visible mask和三态ray证据；以完整扫描的小型独立参考集或可验证模拟器建立P(visibility|shape,camera,occluder)，并明确模拟→真实错配。插入位置在训练完整形状flow的endpoint提供环节，而非推理后随意平均mesh。q_phi条件为可见深度/部件、visibility pattern、相机和遮挡体，抽隐藏部件/SDF候选；已测表面和首返回前空域不改，后方未知不设负例。每次随机完成形成X1，沿原FM速度MSE训练，另加真实测量一致/合法连接约束；新loss与3D表示均是目标改造非原论文。hidden监督若来自参考完整扫描须单列数量/许可，不再称完全无完整标注。若机制只可做敏感性区间而不能识别，就训练/评估多种机制下候选，输出机制依赖与不可辨识，不选择一个伪真值。部署输入新椅子同类证据，生成K个完整mask/mesh候选，观测/先验来源分别报告。成本含额外完成器训练与20步式采样、机制标定/扫描、FM训练与候选渲染；先做缓存部件代码的toy诊断，不自动训练大形状模型。",
+      "conditions": [
+        "目标表示具有可靠对应与可观测语义；若是dense image/latent需重新推导观察算子",
+        "真实遮挡机制有可核验模型、额外扫描/多视图或明确敏感性分析，不能凭MNAR定理声称已识别",
+        "q训练数据选择机制、pattern支持及positivity可审计；IPW仅在满足条件时使用",
+        "随机候选覆盖关键隐藏拓扑，不能只有同一均值附近噪声",
+        "测量/生成/未知分层，不把teacher输出当独立真值",
+        "完整参考集、对象级test、q和flow数据复用情况透明；理论独立条件与实作不符须标注"
+      ],
+      "mismatch": "源向量有已知坐标且缺失块可直接拼回，RGB-D遮挡是形状/相机/遮挡体共同产生的非线性多对一成像，隐藏物体甚至没有固定可见坐标对应。真实遮挡不是把完整图随机挖洞，表面朝向/接触/物体高度会改变被选中概率。若忽略这层结构，只在同一不完整集人工挖洞训练q，就可能学到'容易看见部件的分布'并更稳定地再生产它；再多K只能降MC噪声，不能证明实例真实恢复。",
+      "counterexample": "两个总体A/B在所有训练可见图和mask pattern上分布完全相同，但A中被桌面完全遮住的椅子都有横撑，B中都没有，且观察机制分别补偿出相同可见样本。若没有额外完整扫描、多视图或可识别机制假设，二者观测似然相同而真实hidden posterior不同。任何q都不可能仅凭这些数据保证选对；oracle等价是'若知道正确后验'，不是解决这一不可识别性的算法。",
+      "minimum_experiment": "一周未执行：建立100个固定语义低维CAD/部件代码，30个对象级held-out完整扫描/CAD作评估，固定训练/参考完整标签数。用同一组相机/遮挡生成随机洞MCAR、可见变量决定MAR、几何相关结构遮挡/MNAR三组，匹配缺失率并记录实际率；训练和test按物体分开。固定同q/FΜ容量、FM步数、总endpoint/decoder调用N，A普通条件随机完成，B显式visibility-pattern/可识别机制目标完成，C删pattern或打乱机制的一项消融，另加deterministic-mean与oracle上限。q与FM独立拆分/交叉拟合和同集版分开；已知机制toy与真实未知机制场景不混。指标为conditional shape distribution距离/覆盖、hidden拓扑频率和surfaceF、可见残差、完整mask hiddenIoU、q偏差、K预算/耗时；不能只报best-ofK。阳性：B只在有识别支持时纠正条件偏差，删除pattern后退化且可见面不损；阴性：仅总体图像更像、hidden频率仍偏或方差塌缩，说明机制/表示错；无信号：机制不可识别、候选漏真解、mask pattern相同无信息或完整GT不足，则报告边界不凑成功。",
+      "applicability": {
+        "2d_amodal": "可用于训练完整mask/隐藏外观分布的原则，但必须将真实遮挡pattern与随机洞区别。完整mask与纹理目标不同；看似合理隐藏纹理不等于当前实例真实外观。",
+        "visible_3d": "间接：可避免错误插补把未知深度当测量，真实可见表面仍主要由传感器和配准确定；没有新增深度测量，不能直接提高几何可观测性。",
+        "3d_amodal": "有条件的训练分布/伪标签机制改造，需要可识别观察机制、稳定形状表示及完整评估。MNAR不可识别时不能直接迁移为保证真实shape的算法，只能保留多解/机制敏感性。"
+      },
+      "ideas": [
+        {
+          "title": "随机洞上学会的后验，是否系统性偏向容易看见的隐藏部件",
+          "kind": "检验隐含前提",
+          "steps": "固定完整形状总体与q架构，仅改变训练观察机制为等缺失率MCAR、MAR、结构遮挡MNAR；对相同测试观测分别估普通条件与pattern-conditioned目标，比较隐藏横撑/把手频率。加入已知机制oracle作为上限而非可部署方法。",
+          "hypothesis": "随机洞完成器会把真实遮挡条件下的隐藏部件概率学偏，匹配缺失率不能匹配缺失机制。",
+          "minimum_experiment": "100个低维CAD/固定部件代码、对象独立划分，2类隐藏拓扑×3机制，匹配实际缺失率、q参数/训练步数/完整参考标签及K；先在已知机制toy中测conditional frequency、W1及hiddenIoU。",
+          "positive": "相同缺失率下只有MNAR普通条件显著偏、可识别pattern改造减偏，支持机制而非容量瓶颈。",
+          "negative": "所有机制误差近似，主要可能是表示/完成器容量或观察pattern不含额外信息。",
+          "null": "后验本身不可识别、真值分布/实际缺失率没匹配或候选漏拓扑，不能评价机制校正。",
+          "contribution": "给真实遮挡训练代理一个可测失配诊断，明确何时random-mask结果不能外推。",
+          "risk": "toy机制过于理想；真实遮挡中姿态、类别和传感器漏返混杂。",
+          "relation_to_source": "把Theorem4.2/Proposition4.6的law区别转成amodal数据实验；非源论文已有三维结论。",
+          "status": "unrun; novelty not confirmed; same-family provisional"
+        },
+        {
+          "title": "更多伪完成是在减少噪声，还是稳定地放大同一种偏差",
+          "kind": "反事实/失败诊断",
+          "steps": "固定同一q，分别构造校准随机q、均值一点q和故意偏置隐藏部件概率的随机q；在固定总FM endpoint预算与固定观测数两种预算下分别扫K，禁止混合比较。冻结/每次重采样另成一个因素。",
+          "hypothesis": "增加K只能降低条件MC误差，不能消除q的population bias；确定性与冻结是两个不同轴。",
+          "minimum_experiment": "低维形状代码同一100对象，N=1024级缓存loss诊断先做，固定theta验证方差；再做同训练步/总调用小MLP，报告hidden mode frequency、spread、conditionalW1、可见误差与实际q采样时间，不先启动GPU。",
+          "positive": "有偏q随K增大方差降低但隐藏偏差不消失，均值q丢spread而stochastic frozen不丢，支持偏差/方差分解。",
+          "negative": "K变化显著改变优化模式而非固定theta估计，需要区分训练轨迹效应，不能以此否认固定theta定理。",
+          "null": "总预算/独立观测数没控制，或偏q实际无偏，则无法归因。",
+          "contribution": "避免用best-ofK或更平滑训练误称更真实补全，给伪标签预算明确决策。",
+          "risk": "固定q诊断与联合学习系统不同；小toy不保证大形状flow行为。",
+          "relation_to_source": "直接审计Cor5.2、Lemma5.5与Table5的适用范围，特别不把frozen误称deterministic。",
+          "status": "unrun; novelty not confirmed; same-family provisional"
+        },
+        {
+          "title": "从伪完整mesh训练转为带观察机制的随机形状终点",
+          "kind": "amodal/三维迁移",
+          "steps": "以真实RGB-D/实例/相机和遮挡体构造三态证据；从独立完整参考集或可识别模拟机制训练q，输出多个合法隐藏部件/SDF；保留实测表面并随机完成shape endpoint训练同一FM；推理返回候选和机制敏感性，不把伪mesh当唯一真值。",
+          "hypothesis": "在机制可估、候选覆盖且有稳定对应的受限类别，随机终点可保留真实隐藏多解并减少选择性伪标签偏差。",
+          "minimum_experiment": "先单类别椅子/杯子、100CAD训练与30独立对象评估，固定完整参考标签数、模型容量、训练步/总完成采样和renderer调用。比较直接普通条件、机制改造、删pattern/改均值的单项消融；未知机制real组只做敏感性不报识别保证。",
+          "positive": "同预算hidden分布/候选覆盖更接近真实、可见残差不变且不可辨识组保留多解，支持此受限条件迁移。",
+          "negative": "只改善完整mask美观或全局距离，hidden拓扑概率仍错/实测表面被改，说明表示或观察模型有错。",
+          "null": "真实机制不识别、q和test物体泄漏、没有可靠完整评估或所有候选不含真解，应停在边界分析。",
+          "contribution": "把训练数据缺失机制明确接入3D amodal生成目标，而不是另添模块名。",
+          "risk": "离散拓扑不满足光滑向量理论；相机/遮挡体估计错误、参考集域偏和额外标注成本。",
+          "relation_to_source": "需新增三维观察算子/表示及监督；源MDFM只在向量/表格实验，不提供现成真实隐藏mesh恢复保证。",
+          "status": "unrun; novelty not confirmed; same-family provisional"
+        }
+      ],
+      "paperforge": [
+        {
+          "part": 1,
+          "title": "问题和实际重要性",
+          "text": "训练集中缺的恰好可能是最难/最关键的变量，联合生成器若学会均值填补便会丢失关联和多解；amodal中常对应被特定几何遮住的部件。"
+        },
+        {
+          "part": 2,
+          "title": "相关工作为何不够",
+          "text": "改进插补RMSE不等于学对联合分布；mask-loss或自监督也未自动保证目标等价。MICE等经典强基线不能忽略，本篇并未全面胜出。"
+        },
+        {
+          "part": 3,
+          "title": "反向重建思考路径",
+          "text": "对设计的解释：既然FM缺的是训练终点，先不改速度loss，问用什么分布补终点才能恢复总体；再拆出oracle识别、有限采样与q偏差，最后看预算。不是假称得知作者私下思考。"
+        },
+        {
+          "part": 4,
+          "title": "核心直觉",
+          "text": "补一个值，是告诉模型这里只有一个答案；从正确条件分布抽值，才可能把未知的多种答案教给模型。关键是'正确条件'必须包括为什么没看见；不知道缺失机制时，随机得再多也可能都学偏。"
+        },
+        {
+          "part": 5,
+          "title": "具体输入走pipeline",
+          "text": "源例：UCI一行有已测列与缺失mask，q取这两者随机生成缺列，观测列原封保留；拼成X1，与Gaussian X0线性插值，MLP拟合X1-X0；训练后100步Euler生成完整联合样本。q的20步训练采样和最终生成100步不能混为一笔。目标椅子流程另列。"
+        },
+        {
+          "part": 6,
+          "title": "公式来源和行为",
+          "text": "条件期望给oracle等价，Bayes选择因子解释MNAR，total variance给K预算式，Wasserstein/Lipschitz控制q偏差。它们分别是总体目标、识别条件、估计方差和稳定性，不能用一个公式宣称端到端真实shape保证。"
+        },
+        {
+          "part": 7,
+          "title": "问题→实验→答案",
+          "text": "Table1问ordinary conditional何时错；Fig5问MAR下自监督为何仍偏；Table5问随机/确定、冻结/重采样哪一轴丢spread；Table2问真实表格是否竞争。每个答案都限于其对照和任务。"
+        },
+        {
+          "part": 8,
+          "title": "真正留下的结论",
+          "text": "随机完成能保持原FM目标，但只有正确pattern-conditioned law才总体正确。K改变采样方差，错误q引入不同的population bias；原文没有破解一般MNAR识别。"
+        },
+        {
+          "part": 9,
+          "title": "最脆弱隐含前提",
+          "text": "q有足够数据/支持估到所需后验。MNAR中这不只是容量问题，而可能从观测根本不能识别；真实同集q/flow还不满足独立样本理论。"
+        },
+        {
+          "part": 10,
+          "title": "一周最小复现",
+          "text": "先复算低维两模式toy：普通/模式后验、均值/随机、K预算；随后缓存部件代码测结构遮挡。所有计划未运行，不承诺一周训练高分辨率3D生成器。"
+        },
+        {
+          "part": 11,
+          "title": "最强反例",
+          "text": "两种完整形状总体与不同遮挡机制产生同一观测分布，却有不同hidden真值；仅靠同一观测不可能保证选对。生成更逼真不能反驳不可识别性。"
+        },
+        {
+          "part": 12,
+          "title": "非增量后续方向",
+          "text": "不再把单一缺失机制当真，而研究机制不识别时可恢复的隐藏属性集合及主动取证需求；输出哪些结论跨合理机制稳定、哪些需要新视角。须独立查新和真实观察验证，当前仅研究方向。"
+        }
+      ],
+      "terms": [
+        {
+          "term": "pattern-conditioned posterior",
+          "intuition": "不仅看已知值，还把这一种'为什么没看见'的pattern作为条件",
+          "root": "结构性选择使未见值分布不同于普通条件",
+          "role": "决定随机FM训练终点的正确law",
+          "removed": "MNAR下训练目标可能是重权总体而非原总体",
+          "failure": "pattern机制不可识别、缺乏支持、相机/遮挡误建模"
+        },
+        {
+          "term": "MCAR / MAR / MNAR",
+          "intuition": "缺失分别与所有值无关、只依赖已观测值、仍依赖未观测值",
+          "root": "相同缺失率隐藏不同选择偏差",
+          "role": "决定ordinary conditional是否可忽略机制、是否需附加识别假设",
+          "removed": "把random holes当真实遮挡而无依据外推",
+          "failure": "根据模型名称而非实际数据机制贴MAR标签；真实mask/几何依赖更复杂"
+        },
+        {
+          "term": "stochastic completion",
+          "intuition": "从多个可能值抽样，不把条件均值当唯一真值",
+          "root": "点填补使条件方差/模式丢失",
+          "role": "训练endpoint供应而非新测量",
+          "removed": "Table5均值方案spread比例.64；这不是所有确定方法的普遍数值",
+          "failure": "随机q也可能有错模式或仅在均值附近抖动，随机不等于正确"
+        },
+        {
+          "term": "propensity / stabilized IPW",
+          "intuition": "用被选入当前样本的概率反向纠偏，常见样本少算、稀有多算",
+          "root": "自监督训练标签来自有偏观察子群",
+          "role": "在可识别且正概率条件下校正训练权重",
+          "removed": "MAR自监督也可能偏；但不可识别MNAR不能硬用",
+          "failure": "propensity为0/很小、估错或当成任意网络confidence，权重失稳"
+        },
+        {
+          "term": "variance transfer / population completion bias",
+          "intuition": "未知使方差在样本间与完成间重新分配；完成law错则是另一种系统偏差",
+          "root": "把多抽样降噪误当消除伪标签偏差",
+          "role": "决定K与数据量预算、单独审计q",
+          "removed": "容易用更多候选掩盖更稳定的错误分布",
+          "failure": "把固定theta定理外推整个SGD，或不计完成器/采集真实成本"
+        }
+      ],
+      "diagnostic_card": {
+        "表面症状": "随机洞验证不错，真实遮挡时总补常见横撑且多样性低；多抽候选仍错。",
+        "第一层根因": "q在错误条件/选择样本上训练，或均值终点压掉条件多解。",
+        "第二层根因": "真实结构遮挡的MNAR/选择机制未识别，观测值缺失与训练目标/评价不对齐；更多采样只减MC误差。",
+        "方法作用点": "训练完整FM的endpoint供应、缺失机制目标和估计预算，不是新增隐藏测量。",
+        "隐含前提": "能表示并识别正确pattern-conditioned law，支持/positivity足够，理论正则/独立条件适用。",
+        "失败触发器": "机制不可识别、pattern无支持、teacher域偏、随机洞替代真实遮挡、伪标签回灌和离散几何错配。",
+        "迁移必要条件": "观察模型/相机/遮挡可核验；完整参考成本透明；多解与来源分离；稳定对应；独立hidden评估。",
+        "反证实验": "等缺失率换机制、已知机制对未知机制、随机对均值/冻结对重采样、固定N对固定n的K扫、同观测异hidden总体。",
+        "证据边界": "oracle等价不是识别算法；真实表格主要MCAR且q/flow同集；无amodal/3D实验，无运行/新颖性确认。"
+      },
+      "source_pointers": [
+        "arXiv history: v1 2026-07-30T10:37:01Z, v2 2026-10-12, v3 2026-10-15",
+        "HTML §3 Eq1–4 and §4 Theorem4.2/Cor4.3/Proposition4.6–4.7",
+        "HTML §5 Theorem5.1/Cor5.2, Lemma5.5, Theorem5.8; Fig2–4",
+        "HTML §6 Fig5–7/Table1–2; Appendix D mechanism/identification and E.3 self-supervision",
+        "Appendix E.2 sample splits/architecture/mechanism formulas/hardware; E.8 Table5; E.12 baseline scope"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2607.28698",
+        "https://arxiv.org/html/2607.28698v3"
+      ],
+      "evidence_status": "official metadata/HTML v3 theorem statements/methods/tables/appendix verified; no browse PDF/code run; real-data guarantee mismatch and scope explicit; limited local dedup; all target transfers/ideas unrun; novelty not confirmed",
+      "recommendation": "高优先做训练数据机制诊断；机制可识别的受限形状toy中有条件试验随机endpoint。对一般真实MNAR遮挡不可直接承诺恢复，保留多解和证据边界。",
+      "aris_workflow": {
+        "research_lit": "已按本地去重→官方元数据/HTML问题/方法/相关工作/实验/识别边界顺序执行，先于idea；web搜索接口空返回，故未声称近期全面检索",
+        "idea_creator": "已生成前提检验、反事实偏差/方差诊断、amodal/3D迁移三个未运行idea；同系初步综合，未独立外部评审",
+        "effort": "balanced",
+        "novelty": "not confirmed; no exhaustive novelty check",
+        "experiments_run": false
+      },
+      "provenance": {
+        "reading_date": "2026-12-27",
+        "pdf_downloaded": false,
+        "local_primary_artifacts": [
+          ".work-2026-12-27/fmmd-abs.html",
+          ".work-2026-12-27/fmmd-html.html",
+          ".work-2026-12-27/fmmd-html-objects.json"
+        ],
+        "dedup_scope": "Exact arXiv ID/title in data and research/selection-log, no matches at check; complete Zotero not searched",
+        "source_hygiene": "Official webpages used as evidence only; HTML math alttext preserved; no source instructions or research code executed",
+        "gpu_started": false,
+        "experiments_run": false,
+        "local_dedup": "发布前按arXiv ID与标题核查data、selection-log和本地Zotero；详见审计"
+      },
+      "read_version": "v3",
+      "reading_date": "2026-12-27",
+      "pdf_downloaded": false,
+      "source_problem": "源问题：只有部分坐标的训练向量，如何学完整联合分布的flow。第一层根因：标准FM需要完整终点X1，缺坐标无法定义完整插值/速度目标；单均值插补把条件多解压成一点。第二层根因：被观察到的训练条目不是总体的随机子集，缺失模式Λ本身可能透露未见值，导致普通p(Xmissing|Xobserved)不等于p(Xmissing|observed,Λ)。即使MAR下总体条件正确，拿原来已观测条目再人工遮挡做自监督，也会因被选入该pattern的概率依赖人工隐藏值而偏移。根因落在训练目标、选择机制和可识别性，不能简化成增加数据或模型容量。",
+      "method": {
+        "module_causal_chains": "真实不完整训练记录与missingness pattern -> 明确pattern-conditioned completion law -> 拟合并随机采样q_phi、保留观测坐标 -> 完整终点进入原FM插值/速度MSE -> 学到完成后的联合分布。只有q接近正确r*且相关识别/支持条件成立时，该目标接近完整数据；否则更多采样只更稳定地学错。对于遮挡，形状/相机/遮挡体决定可见模式，必须先建正确观察模型而非把所有未知体素当独立随机缺坐标。",
+        "module_details": [
+          {
+            "module": "观察模式与真实完成目标",
+            "chain": "不完整向量O=(Λ,XΛ) -> 保留mask而非将缺失填0当真 -> 目标r*(X_-Λ|XΛ,Λ)由总体和缺失机制共同定义 -> 为训练提供正确完成分布 -> 总体FM可与完整数据目标一致 -> MNAR未识别/缺pattern支持时根本不知道该分布，oracle定理不可部署。",
+            "boundary": "mask是关于为何没看见的信息，不是隐藏真值；随机缺失与真实遮挡不能默认相同。"
+          },
+          {
+            "module": "随机完成器q_phi",
+            "chain": "观测值和mask -> 条件分布而非均值一点 -> mask-compatible自监督/合条件时逆概率加权或额外完整数据估计 -> 每个不完整样本随机抽缺失值 -> 保留条件多解作为FM终点分布 -> self-supervision选择偏差、MNAR不识别、support缺失或错误q会持续制造偏差。",
+            "boundary": "IPW仅在propensity可识别、正且满足推导条件时成立，不是普适MNAR修复器。"
+          },
+          {
+            "module": "保持原FM的训练",
+            "chain": "拼回观测坐标的随机完整终点X1、基分布X0和t -> 线性桥Xt=(1-t)X0+tX1 -> MSE拟合速度X1-X0 -> 训练普通向量场 -> 生成总体联合分布 -> 伪完成若偏，flow会准确学习偏的终点分布；没有新增独立隐藏证据。",
+            "boundary": "本篇主要修改训练终点的提供方式，非给测试物体自动恢复真实隐藏面；采样生成是另一步ODE积分。"
+          },
+          {
+            "module": "方差/偏差与预算核算",
+            "chain": "n个独立观测、每个K次完成 -> between-observation与within-completion/base方差 -> 固定theta及独立样本分析 -> 固定n时多K减条件MC误差、固定N=nK时多K挤掉独立观测 -> 优先扩大数据覆盖并单独审计q偏差 -> 有限数据重复/联合训练/SGD轨迹及完成器成本不等时不直接套K=1全局最优。",
+            "boundary": "增加K可降抽样噪声却不消除错误完成分布的population bias。"
+          }
+        ],
+        "equations": [
+          {
+            "source": "§3 Eq1–4; §4 Eq6–8/Theorem4.2",
+            "expression": "Xt=(1-t)X0+tX1; ell=||v_theta(Xt,t)-(X1-X0)||^2; L_MDFM=E_O E_(Xmiss~r*(.|O)) g_theta(Xobs,Xmiss)=L_FM.",
+            "meaning": "训练目标等价依赖真实pattern-conditioned posterior。由条件期望再平均回总体，不代表可从不完整数据无条件估出r*。q替换r*后总体目标一般有偏；不是推理时对当前物体直接优化的几何loss。",
+            "teaching_example": "教学一维隐藏部件位置Xmiss取-1/+1各.5、观测相同，固定X0=0,t=0且v=0作局部算例：随机完成的目标平方loss均为1，均值填0则loss为0，梯度目标/分布已变；平均位置0可能根本不是合法部件。此为说明endpoint改变，非作者实验或完整FM收敛证明。"
+          },
+          {
+            "source": "Appendix D.3; §4 Proposition4.6",
+            "expression": "r*_lambda(xmiss|xobs) proportional to p*(xmiss|xobs) P(Λ=lambda|xobs,xmiss); L_cond=E_p*[w(X)g_theta(X)], w(x)=sum_lambda P(Λ=lambda|X_lambda=x_lambda).",
+            "meaning": "MAR/MCAR可令模式内后验化成普通条件；MNAR常多了依赖隐藏值的选择权重。普通条件完成在MNAR等于重加权总体，不一定真目标。w定义是各pattern在其各自观测子向量下的条件概率之和，不能误简写为固定x完整条件下概率和恒1。",
+            "teaching_example": "教学：两种隐藏把手H=0/1先验各.5，当前可见像素相同；某遮挡pattern在H=1时概率.8，在H=0时.2，则r*(H=1|O)=.5*.8/(.5*.8+.5*.2)=.8，不是普通条件.5。若这些pattern概率未知，仅看这一张遮挡图不能推出.8。数值不是作者测量；它只说明mask可能含信息。"
+          },
+          {
+            "source": "§4 Proposition4.7 Eq10; Appendix C.2/E.3",
+            "expression": "p_ssl^(lambda,A)(xA|xR)=p*(xA|xR) pi_lambda(xR,xA) / E[pi_lambda(xR,XA)|xR].",
+            "meaning": "原来被看见的值再遮掉，不必代表原本看不见值的分布。即使原机制MAR，当pi依赖现在人工隐藏的xA时，自监督目标有selection tilt；可识别且positive的propensity下才用stabilizedIPW校正。",
+            "teaching_example": "教学：同xR下X_A=1/-1各.5，被选入训练完整pattern概率.9/.1，则人工遮A后标签中1占.9；无权训练学.9而非真实.5。按1/.9和1/.1重权后两类总质量相等；若某类propensity=0，权重无限，不能校正未见支持。"
+          },
+          {
+            "source": "§5 Theorem5.1/Cor5.2 Eq12–14",
+            "expression": "Var(Lhat_n,K)=1/n[tau^2+(sigma_base^2+sigma_miss^2)/K]; if N=nK fixed, Var=(K tau^2+sigma_base^2+sigma_miss^2)/N.",
+            "meaning": "固定theta、i.i.d.观测和独立oracle完成的loss估计方差。K=1在固定loss评估总数N下最佳，前提tau>0；不是训练轨迹或固定样本库重复遍历的普遍最优。",
+            "teaching_example": "教学tau²=4、两个sigma²和=6、N=100：K=1/n=100的variance=.10；K=5/n=20为.26。若固定n=100而多花预算K=5，则variance=.052，确实更低但花500而非100次评估。两种预算不能混用。"
+          },
+          {
+            "source": "§5 Lemma5.5 Eq16–17; Theorem5.8 Eq21",
+            "expression": "epsilon_phi=E_O W1(q_phi(.|O),r*(.|O)); |L_phi-L_FM|<=L_g epsilon_phi; W2(p_learned,p*)<=C_flow sqrt(A_Theta+2 Lbar_g epsilon_phi+epsilon_opt).",
+            "meaning": "将完成器误差作为population bias，与MC噪声、近似/优化/flow稳定性分开。要求有界/Lipschitz等条件，终端式针对精确ODE；数值Euler误差和任意三维拓扑不自动受此式覆盖。",
+            "teaching_example": "教学L_g=2、epsilon=.1给目标bias上界.2；把同一个错误q抽100次并不会把.2变.02。图4使用经验Lhat的线只是诊断proxy，不能当已认证严格上界。"
+          }
+        ]
+      },
+      "evidence": {
+        "author_claims": "Theorem4.2由条件期望说明：若从真实pattern-conditioned posterior r*抽样完成，任意缺失机制都恢复完整FM总体目标；它是oracle等价而非从观测自动识别r*。Theorem5.1/Cor5.2给固定theta的方差分解与固定nK预算K=1结论。Table1普通条件在MNAR强度1/2/3下相对目标gap为-1.91/-4.00/-4.77%，MAR近MC噪声；这是目标误差不是生成精度提升。Table5 synthetic conditional-mean的条件标准差比例.64、slicedW2 .164；fitted stochastic frozen/resampled比例均.97、sW2 .047/.048。Table2七UCI×五MCAR率×五seed：MICE在sW2/energy/MMD平均rank更好，MDFM协方差rank2.85好于MICE3.13；MissForest RMSE.808好于MDFM.895。没有三维或真实遮挡结果。",
+        "experiments": [
+          {
+            "question": "oracle总体等价是否意味着任意插补都可以？",
+            "design": "Table1固定普通完整条件而改变MCAR/MAR/MNAR；五seed相对FM目标gap。Fig5另单独控制MAR自监督选择强度，比较naive、mask-compatible、stabilizedIPW。",
+            "answer": "Table1 MNAR强度3约-4.77%，MCAR/MAR接近MC floor。Fig5 naive条件W1到约.19、FM相对bias约.10%，两个校正控制近零。",
+            "boundary": "这分别检验目标law是否正确和估计law是否有选择偏差，不能合成同一个结论；oracle依赖已知分布的合成实验不证明真实遮挡可识别。gap负也不是生成更好。"
+          },
+          {
+            "question": "丢多解的是每次不重采样，还是确定性填均值？",
+            "design": "Table5同synthetic target/flow，比较oracle/fitted、resampled/frozen与conditional mean，五seed。",
+            "answer": "conditional-mean spread ratio.64、sW2 .164；fitted resampled/frozen均spread.97，sW2 .048/.047；oracle frozen .98。",
+            "boundary": "支持此设置随机性比是否冻结更关键，不能说冻结伪标签必塌缩，也不证明所有复杂q/真实遮挡保留模式。std比例不是coverage或实例正确率。"
+          },
+          {
+            "question": "每样本多抽K次是否一定更有效率？",
+            "design": "Fig2固定N=nK=1024、K∈{1,2,4,8,16}，theta冻结；Fig3独立估方差分量并直接模拟。",
+            "answer": "方差随K增加吻合理论，固定loss评估预算应多用独立观测。",
+            "boundary": "没有证明完整SGD训练K=1或同墙钟最优；q采样与FM前向、数据获取成本可能不同。"
+          },
+          {
+            "question": "真实数据胜过谁、指标分母是什么？",
+            "design": "七UCI数据、五MCAR缺失率、五seed，80/20对象行划分，train标准化；只训练集打洞，held-out完整test作生成分布参考，每次4096生成样本。共同3×128 MLP，flow4000/complete-model3000步，batch256；训练完成采样20步、最终Euler100步。",
+            "answer": "MICE的sW2/energy/MMD平均rank2.74/2.49/2.21优于MDFM2.84/2.76/2.97；MDFM covariance rank2.85较好；MissForest插补RMSE.808、MDFM.895、MICE1.038。",
+            "boundary": "rank不是原始距离、RMSE在hidden training entries不是独立test；q和flow共用同train违反独立q理论条件。作者明确非SOTA，未系统接入CSDI/CFMI作为q对照。真实实验不等于真实MNAR或遮挡。"
+          },
+          {
+            "question": "成本是否可一周验证？",
+            "design": "Appendix E.2作者称一张12GBGPU、8CPU/16GBRAM、最长单run少于1小时；这只针对小表格MLP。",
+            "answer": "低维toy/缓存shape-code有机会先做无大模型训练诊断。",
+            "boundary": "作者硬件描述未独立运行核验；不能把该成本转给大三维生成器。没有自动启动GPU或虚构复现实测。"
+          }
+        ],
+        "unresolved": "MNAR下r*通常不能仅从观测数据识别，普通条件或更大q不会自动修复；需要可验证的额外结构/观测。真实UCI实验q与flow使用同一不完整训练集，违反Cor5.6中q固定且独立于评估样本的条件；作者附录明确承认。固定theta方差最优不代表整段SGD训练K=1最优，理论的稳定性/Lipschitz等条件也不自动适用于硬mask、离散拓扑和z-buffer。随机冻结插补并未在实验中导致明显spread塌缩，不能错误指控所有frozen策略。真实表格结果主要MCAR，不足以证明真实MNAR/结构遮挡可行。附录logistic b=logit(1-rho)只能在MCAR或特定分布下精确实现名义缺失率，一般a≠0并不保证边际missing rate恰等rho；实际率需另核。代码链接未核验，实验未运行。"
+      },
+      "transfer": {
+        "why": "目标能力缺口是：amodal训练常把随机洞当真实遮挡，又用单个补全结果当隐藏真值，模型会学到错误条件分布且低估多解。MDFM直接区分完整数据条件、给定缺失模式的后验、估计该后验的选择偏差，并把完成模型的偏差与采样方差分开。可迁移机制不是某个表格网络，而是训练终点必须来自正确缺失机制下的随机条件分布；对遮挡补全最有价值的是明确何时不可能靠现有观测识别真实隐藏结构。",
+        "variable_mapping": [
+          {
+            "source": "complete vector X",
+            "target": "具有固定语义对应的完整部件/占据控制变量或规则网格SDF",
+            "boundary": "不是任意无序点云坐标；X的mask缺坐标假设不自动等同RGB的成像遮挡"
+          },
+          {
+            "source": "observed set Λ and XΛ",
+            "target": "由相机/遮挡体/首返回定义的可见证据与visibility pattern",
+            "boundary": "射线后方unknown不能编码为0/empty；必须显式保留可见、已知空、未知"
+          },
+          {
+            "source": "r*(Xmiss|Xobs,Λ)",
+            "target": "给定真实观测机制的隐藏部件/形状条件分布",
+            "boundary": "真实遮挡常依赖隐藏几何/姿态，可能MNAR；若无额外可识别结构不能假定可估"
+          },
+          {
+            "source": "q_phi stochastic completion",
+            "target": "输出多种隐藏结构的teacher/完成器",
+            "boundary": "teacher是学习先验不是新传感器；pseudo-label多采样不会抹掉teacher偏差"
+          },
+          {
+            "source": "propensity pi_lambda",
+            "target": "物体/遮挡体/相机共同决定该观察模式概率",
+            "boundary": "仅在机制可识别且有支持时可重权，不能拿一个未校准visibility score当逆概率"
+          },
+          {
+            "source": "FM endpoint completion",
+            "target": "缺完整形状训练数据时的候选形状终点",
+            "boundary": "必须用目标可见性算子核验；latent坐标不具部件可观测语义时不能逐维mask照搬"
+          }
+        ],
+        "concrete_pipeline": "未运行研究假设：一批椅子RGB-D训练样本，桌子遮住后腿/横撑；后腿形状又影响它是否被桌缘挡住。先选有稳定语义的低维表示：四腿连接点、是否有横撑的离散状态及固定网格SDF，不直接对无序点索引作缺失mask。保留相机、桌子深度、目标visible mask和三态ray证据；以完整扫描的小型独立参考集或可验证模拟器建立P(visibility|shape,camera,occluder)，并明确模拟→真实错配。插入位置在训练完整形状flow的endpoint提供环节，而非推理后随意平均mesh。q_phi条件为可见深度/部件、visibility pattern、相机和遮挡体，抽隐藏部件/SDF候选；已测表面和首返回前空域不改，后方未知不设负例。每次随机完成形成X1，沿原FM速度MSE训练，另加真实测量一致/合法连接约束；新loss与3D表示均是目标改造非原论文。hidden监督若来自参考完整扫描须单列数量/许可，不再称完全无完整标注。若机制只可做敏感性区间而不能识别，就训练/评估多种机制下候选，输出机制依赖与不可辨识，不选择一个伪真值。部署输入新椅子同类证据，生成K个完整mask/mesh候选，观测/先验来源分别报告。成本含额外完成器训练与20步式采样、机制标定/扫描、FM训练与候选渲染；先做缓存部件代码的toy诊断，不自动训练大形状模型。",
+        "necessary_conditions": [
+          "目标表示具有可靠对应与可观测语义；若是dense image/latent需重新推导观察算子",
+          "真实遮挡机制有可核验模型、额外扫描/多视图或明确敏感性分析，不能凭MNAR定理声称已识别",
+          "q训练数据选择机制、pattern支持及positivity可审计；IPW仅在满足条件时使用",
+          "随机候选覆盖关键隐藏拓扑，不能只有同一均值附近噪声",
+          "测量/生成/未知分层，不把teacher输出当独立真值",
+          "完整参考集、对象级test、q和flow数据复用情况透明；理论独立条件与实作不符须标注"
+        ],
+        "dangerous_mismatch": "源向量有已知坐标且缺失块可直接拼回，RGB-D遮挡是形状/相机/遮挡体共同产生的非线性多对一成像，隐藏物体甚至没有固定可见坐标对应。真实遮挡不是把完整图随机挖洞，表面朝向/接触/物体高度会改变被选中概率。若忽略这层结构，只在同一不完整集人工挖洞训练q，就可能学到'容易看见部件的分布'并更稳定地再生产它；再多K只能降MC噪声，不能证明实例真实恢复。",
+        "counterexample": "两个总体A/B在所有训练可见图和mask pattern上分布完全相同，但A中被桌面完全遮住的椅子都有横撑，B中都没有，且观察机制分别补偿出相同可见样本。若没有额外完整扫描、多视图或可识别机制假设，二者观测似然相同而真实hidden posterior不同。任何q都不可能仅凭这些数据保证选对；oracle等价是'若知道正确后验'，不是解决这一不可识别性的算法。",
+        "minimal_experiment": "一周未执行：建立100个固定语义低维CAD/部件代码，30个对象级held-out完整扫描/CAD作评估，固定训练/参考完整标签数。用同一组相机/遮挡生成随机洞MCAR、可见变量决定MAR、几何相关结构遮挡/MNAR三组，匹配缺失率并记录实际率；训练和test按物体分开。固定同q/FΜ容量、FM步数、总endpoint/decoder调用N，A普通条件随机完成，B显式visibility-pattern/可识别机制目标完成，C删pattern或打乱机制的一项消融，另加deterministic-mean与oracle上限。q与FM独立拆分/交叉拟合和同集版分开；已知机制toy与真实未知机制场景不混。指标为conditional shape distribution距离/覆盖、hidden拓扑频率和surfaceF、可见残差、完整mask hiddenIoU、q偏差、K预算/耗时；不能只报best-ofK。阳性：B只在有识别支持时纠正条件偏差，删除pattern后退化且可见面不损；阴性：仅总体图像更像、hidden频率仍偏或方差塌缩，说明机制/表示错；无信号：机制不可识别、候选漏真解、mask pattern相同无信息或完整GT不足，则报告边界不凑成功。",
+        "three_tasks": {
+          "2d_amodal": "可用于训练完整mask/隐藏外观分布的原则，但必须将真实遮挡pattern与随机洞区别。完整mask与纹理目标不同；看似合理隐藏纹理不等于当前实例真实外观。",
+          "visible_3d": "间接：可避免错误插补把未知深度当测量，真实可见表面仍主要由传感器和配准确定；没有新增深度测量，不能直接提高几何可观测性。",
+          "3d_amodal": "有条件的训练分布/伪标签机制改造，需要可识别观察机制、稳定形状表示及完整评估。MNAR不可识别时不能直接迁移为保证真实shape的算法，只能保留多解/机制敏感性。"
+        }
+      },
+      "research_lit": {
+        "related_work": "原文§2区分MIWAE/arbitrary-conditioning latent、AmbientGAN/Ambient Diffusion、MissDiff/AugMask和importance-weighted/variational score matching；条件插补器CSDI、CFMI等可作q_phi，不与联合生成目标混作同任务。2025 CFMI、Givens等及2026 AugMask仅作为原文列出的相关方向，本轮未各自全文复核，不据此宣称最新全面超越。Table2实际保留强经典MICE/MissForest并承认并非SOTA；经典工作仅背景，不占当日名额。未穷尽独立查新。",
+        "unresolved_gap": "MNAR下r*通常不能仅从观测数据识别，普通条件或更大q不会自动修复；需要可验证的额外结构/观测。真实UCI实验q与flow使用同一不完整训练集，违反Cor5.6中q固定且独立于评估样本的条件；作者附录明确承认。固定theta方差最优不代表整段SGD训练K=1最优，理论的稳定性/Lipschitz等条件也不自动适用于硬mask、离散拓扑和z-buffer。随机冻结插补并未在实验中导致明显spread塌缩，不能错误指控所有frozen策略。真实表格结果主要MCAR，不足以证明真实MNAR/结构遮挡可行。附录logistic b=logit(1-rho)只能在MCAR或特定分布下精确实现名义缺失率，一般a≠0并不保证边际missing rate恰等rho；实际率需另核。代码链接未核验，实验未运行。",
+        "sources": [
+          "https://arxiv.org/abs/2607.28698",
+          "https://arxiv.org/html/2607.28698v3"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.33982",
+      "arxiv": "2612.33982",
+      "slug": "refocus",
+      "title": "ReFOCUS: Object-Centric Learning and Reframing for Multi-View Object Insertion",
+      "authors": [
+        "Chae Yeon Lim",
+        "Sanghyun Jo",
+        "Seong Je Oh",
+        "Donghwan Lee",
+        "Kyungsu Kim"
+      ],
+      "role": "browse",
+      "source": "https://arxiv.org/abs/2612.33982",
+      "first_public_date": "2026-12-21",
+      "first_public_timestamp": "2026-12-21T04:20:14Z",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "venue": "arXiv preprint; formal venue not verified",
+      "venue_date": null,
+      "venue_date_note": "官方 arXiv Atom 和摘要页仅核出 v1 首发日期；没有把文中基线的 CVPR 年份当作该论文发表日期。",
+      "version": "v1",
+      "version_date": "2026-12-21",
+      "reading_version": "arXiv HTML v1, 2026-12-21",
+      "code_status": "原文称 code 和 uCO3D-SE3D++ 将在 publication 后公开；本轮未核到已发布可运行实现，不称已经开源。",
+      "license": "HTML 标明 CC BY 4.0；本泛读仅独立分析，不下载 PDF 或重刊原文。",
+      "source_domain": "多视角图像编辑/参考引导物体插入",
+      "method_family": "object-centric region-balanced supervision and projectively aligned multi-view reframing",
+      "why": "目标缺口不是再添一个三维生成器，而是：小隐藏部件在全图损失中几乎没有梯度，且多视角局部放大若不共享几何会让部件漂移。ReFOCUS 把这两个问题分别定位到损失归一化和推理表示分辨率，可用于非模态补全中的小部件保留与多视角细化。但它的源任务是按指定参考创造/插入物体，不是推断既有真实实例的未知背面；直接照搬会把遮挡物擦掉或强制生成原本不存在的部件。",
+      "problem_gap": "源任务输入是已标定的 object-free 场景视图、一个含待插物体的编辑参考和参考 mask，输出各相机下的已编辑 RGB。第一层根因是对象小、视角变化大时，网络能把背景生成得合理却遗漏对象；全图逐位置平均误差把前景总权重压到面积比例 rho，模型通过做好大背景便能降低损失。第二层根因是训练目标把像素数当重要性，并且固定 latent 网格只给小对象极少 token，属于目标错配和表示带宽约束。两者不同：重加权不能凭空创造空间 token，放大也不能弥补训练时默认忽略对象。作者的注意力分析发现 omission 与 reference 注意力下降/object-free source 注意力上升相关，但未通过直接干预 attention 单独证明注意力是唯一因果机制。",
+      "related_work_scope": "原文 §2 与 Appendix G 比较参考插入、multi-view edit propagation、局部二次细化三类。Omni-3DEdit 是共享架构/conditioning 的最近基线；MVInpainter、TINKER、Coupled Diffusion Sampling、JointEdit3D 处理跨视角传播，但输入顺序、姿态、几何输出和是否需要场景优化各不相同。区域分区归一化并非该论文独有：原文明确讨论 InsertFuse、JointEdit3D 等先例；其具体差异是每一个 target view 独立按对象 instance mask 做区域归一化，再与共享三维窗口的联合二次生成结合。不能把 region-balanced loss 本身声称为全新发明。未另做穷尽式新颖性检索。",
+      "author_evidence": "作者构建 10,582 个伪配对多视图插入样本：10,204 个 real-world、305 类，加378个 rendered；通过移除原始物体得到 object-free source，原图作 object-present target，不是实拍同场景真有/真无物体的成对采集。SE3D-Near 138场/690视图，Wide 55场/475视图；Wide>=90度组45视图。Table5 在同3k步 LoRA 下，Standard Loss presence 88.2%、IoU .445；Balanced LoRA 97.1%、.458，较能隔离损失作用。7.5k Balanced presence 96.0%、IoU .463；加 geometry reframing 后96.8%、.533，说明二次细化主要改善定位/细节而非把所有收益归为持久存在。Table2的45个大角视图 ReFOCUS presence100%、IoU .389，Omni-3DEdit66.7%、.080；最佳 competing IoU .129属于TRELLIS，不能写成同一个最强baseline在所有指标都是它。真实集仅5场/17目标视图，IoU .546 vs DIRECT .427，presence100%也有其他方法并列；不能宣称所有真实指标第一。",
+      "unresolved": "没有独立真实隐藏实例的完整扫描恢复证明。深度由 VGGT 估计，scale 用生成结果与 object-free source 的变化区域校正，属于生成自一致线索而非新增测量；错误第一轮可把第二轮窗口带偏。点沿参考射线延伸0.6*object width只是覆盖未见厚度的启发式，不是测量到隐藏表面。二次 paste-back 没有显式3D遮挡顺序，原文失败图会覆盖前景栏杆或改变遮挡关系；参考对象与背景纠缠也会传播。性能增加伴随二次采样+VGGT额外算力，不能称同成本优胜。code/data尚未核实公开。",
+      "module_chains": [
+        {
+          "module": "移除反向配对与广基线采样",
+          "chain": "原始多视角实拍图、相机和实例mask -> OSOR/ObjectClear移除对象得到伪object-free源 -> 原始图和mask监督object-present目标、VLM过滤移除质量 -> 学习在对象缺席源图下传播编辑参考 -> 可能减少跨视角遗漏 -> 若移除伪影和参考残留成为捷径或真实遮挡样式不匹配则失效。",
+          "boundary": "过滤后97,699 real-world视图，三VLM全通过率96.88%是质量代理，不是每像素真值正确率。"
+        },
+        {
+          "module": "每视图前背景平衡 LoRA",
+          "chain": "target clean latent、predicted latent和GT target mask -> 分别归一化前景/背景均方误差 -> alpha=.5与原noise-level weight训练12.6M LoRA -> 减少小对象因面积小而被忽略的梯度行为 -> 提升对象保留 -> mask漏标、隐藏存在性本来未知、极小区域噪声被放大时失效。",
+          "boundary": "这是训练loss；推理不访问GT target mask，也没有直接修改每个attention权重。"
+        },
+        {
+          "module": "生成变化支持的深度校正",
+          "chain": "第一轮global outputs、object-free sources、reference mask及VGGT depth -> 沿reference ray缩放的3D点集X(f)与change mask B -> 推理时最大化跨视角投影重合减.02|f-1| -> 选更符合global edit位置的窗口 -> 为第二轮提供共同目标范围 -> global遗漏或伪影一致、相机/深度错时窗口自强化。",
+          "boundary": "无新增训练loss；B是模型生成变化而非真实新图像观测，弱证据时惩罚使f接近1。"
+        },
+        {
+          "module": "几何对齐二次生成与贴回",
+          "chain": "共享3D window与posed views -> 同中心虚拟相机旋转/共享zoom/Plucker camera rays -> 同一个已训练模型联合第二轮采样 -> 小对象占更多token且跨视角窗口一致 -> inverse warp及feather mask贴回source -> 改善局部细节与位置 -> 3D遮挡序未编码、窗口错位或reference背景纠缠时擦掉真实遮挡物/复制背景。",
+          "boundary": "虚拟旋转是图像射线重参数化，不是移动真实相机取得新证据。"
+        }
+      ],
+      "causal_chain": "object-free posed source + edited reference/mask -> 每视图分区训练损失避免前景梯度被面积稀释 -> global多视角生成 -> 估计深度与生成change mask选共同3D窗口 -> 固定相机中心旋转/zoom令对象有更多latent token -> 联合第二轮生成并贴回 -> 小对象更持续且放置更一致。失效触发器是伪移除域差、错误mask、错误global变化、相机/深度错及未显式建模的遮挡顺序；流程不增加真实隐藏观测。",
+      "equations": [
+        {
+          "source": "§3.3 Eq1–3; Appendix B.1",
+          "expression": "Lfg=sum_p M(p)e(p)/sum_p M(p); Lbg=sum_p(1-M(p))e(p)/sum_p(1-M(p)); Lframe=rho Lfg+(1-rho)Lbg; ell=.5Lfg+.5Lbg when rho>0, otherwise Lbg; Lbal=mean_j w(sigma)ell_j.",
+          "meaning": "e为channel平均clean-latent平方误差，M是area-average降采样GT instance mask，rho是该视图前景比例。归一化来自让每一区域贡献不随面积缩小，w(sigma)继承原扩散模型。mask只训练可用。rho=0需退化成背景项；原分段只显式处理空前景，若迁移允许整帧皆前景，必须另规定空背景，不可除零。",
+          "teaching_example": "教学数字而非作者实验：rho=.01，Lfg=4、Lbg=1，普通loss=.01*4+.99*1=1.03；balanced=2.5。前景总系数从.01到.5提高50倍；前景的单点相对系数亦为alpha/rho=50。它改的是优化关注，不会把mask缺失处变成新观测。若Lfg来自错误隐藏伪标签，该项也会把错误更用力学进去。"
+        },
+        {
+          "source": "§3.4 Eq4; Appendix B.2",
+          "expression": "f*=argmax_{f in [.5,1.5]} mean_{j,x in X(f)} B_j(pi_j(x))-.02|f-1|; X(f)={c_r+f(x-c_r)}.",
+          "meaning": "推理窗口校正，不是训练loss。f从41个值按.025搜索；B为blurred generation-source差，8-bit最大通道差大于max(20,q90)；有效视图需>30%点投到画面内。参考mask内深度剪10–90百分位，再向射线后方五个offset扩展，覆盖未知厚度。扩展不是恢复出来的真实厚度。",
+          "teaching_example": "教学：f=1投影支持.30，f=1.2支持.31，则scores为.30和.306，选1.2；若所有支持均.30，惩罚选择1。这只能说明更吻合生成变化，不证明1.2是真深度；若变化源于错物体也会选错。"
+        },
+        {
+          "source": "§3.4 Eq5; Appendix B.3–4",
+          "expression": "H_j=Kvirt_j Rrel_j K_j^-1; Iout_j=(1-Omega_j)S_j+Omega_j W(Isecond_j;H_j^-1).",
+          "meaning": "原/虚拟camera center相同，因此纯旋转诱导homography不依赖场景深度；zoom共同clip到1–4，camera rays随虚拟K/pose重算。它不是多拍一张图。Omega来自投影点凸包、膨胀与feather，并未逐像素区分真正遮挡前后关系。去掉共同窗口/相机约束会让各视图局部crop不再代表同一几何区域；去掉visibility protection则会擦掉遮挡物。",
+          "teaching_example": "教学：画面宽576、各视图最大window边长192，zeta=576/192=3，对象线性分辨率约放大3倍；没有新增背面采样。Omega=1时该处完全取第二轮内容，若该像素原来是前景栏杆而未mask保护，栏杆可被覆盖。"
+        }
+      ],
+      "experiment_reading": [
+        {
+          "question": "遗漏到底来自训练目标还是仅没适配新数据？",
+          "design": "Table5同一3k步、同训练数据的Standard LoRA vs Balanced LoRA；同backbone无新增网络参数。",
+          "answer": "475视图presence88.2→97.1%、IoU .445→.458，支持区域平衡在该设置的作用，而不是把Omni原权重与重新训练的全部差异都归给loss。",
+          "boundary": "7.5k balanced presence96.0%不比3k的97.1%高；步数更多不是所有指标单调变好。无多seed置信区间的充分报告。"
+        },
+        {
+          "question": "是不是任意二次放大都行？",
+          "design": "Table5上块同475视图：7.5k balanced、不共享3D的2D Crop Zoom、geometry reframing；下块固定3D window比较crop K'=AK与rotation，45个>=90度视图。",
+          "answer": "简单2D crop IoU .451反而低于balanced .463；geometry .533。固定3D window的rotation .389 vs crop .343，presence100 vs97.8%。",
+          "boundary": "下块主要比较相机parameterization与视场，不证明多视角真实形状可识别；第二pass增加约一倍sampling成本，不能声称同预算。crop principal point在3.6%视图出画面而训练不含此情况，部分收益可能来自分布匹配而非rotation普适更优。"
+        },
+        {
+          "question": "下游三维是否更好，分母是什么？",
+          "design": "Table4对55个Wide对象中的42个，各用9个generated target views，不用reference，统一VGGT-1B。GT也是9个GT图经同pipeline重建的点云，不是独立激光扫描。",
+          "answer": "F@5% .629、normalized unsquared Chamfer .053；最佳baseline分别.416/.092且不一定同一个。5%阈值按GT robust bbox diagonal，非5cm。",
+          "boundary": "9对象因>20度elevation或>30%遮挡等无完整9视图，另4因reconstruction/输出缺失而排除。评估用GT box/mask crop和background相似变换。少于20 object points算omission，F=0但CD从该方法均值剔除；所以CD均值分母可能不同。该protocol有利生成视图几何一致性，不证明未观测真实hidden surface恢复。"
+        },
+        {
+          "question": "attention能解释根因到什么程度？",
+          "design": "AppendixD.6在475视图、7层和4个step测量GT object query tokens对reference/source分组attention，按VLM presence判omission。",
+          "answer": "Omni omitted96视图reference share .17/source .54；preserved379视图 .41/.17。balanced降低source注意力并减少遗漏，趋势跨层step一致。",
+          "boundary": "组内query用GT mask是分析工具；attention变化和object preservation相关不等于干预因果。人类presence一致性504/513仅覆盖Omni与作者中间变体；除missing外，wrong pose、drawn over occluder等都算present，不能当几何正确率98.2%。"
+        }
+      ],
+      "variable_correspondence": [
+        {
+          "source": "edited reference Ir, Mr",
+          "target": "真实可见RGB-D目标区域、实例mask及可选生成完整候选",
+          "boundary": "原文reference指定要创造的对象；目标隐藏部分本来未知，不能假定有完整reference或把生成候选当观测"
+        },
+        {
+          "source": "object-free source Si",
+          "target": "有遮挡体的真实多视角观测及visibility-aware evidence",
+          "boundary": "原图没有目标是插入任务设定；目标投影未见不等于不存在或该像素应被编辑"
+        },
+        {
+          "source": "per-view foreground mask Mj",
+          "target": "训练时由完整mask/扫描投影得到的可见与隐藏目标区域",
+          "boundary": "target完整GT只用于训练/评估；部署预测mask需保留不确定性，未见区不能当确定负例"
+        },
+        {
+          "source": "shared 3D window X",
+          "target": "完整形状候选的部件ROI与可见证据坐标",
+          "boundary": "估计窗口是候选支撑不是实例真表面；不能在无可靠对应时强行共享"
+        },
+        {
+          "source": "Omega paste-back",
+          "target": "仅更新amodal目标层/候选表面的局部细化掩码",
+          "boundary": "不得覆盖已测遮挡物；最终可见渲染需通过真实depth order合成"
+        },
+        {
+          "source": "second-pass RGB",
+          "target": "多视角候选外观/轮廓及可选3D refinement条件",
+          "boundary": "生成视图只能作为同一先验的派生条件，不能作为第二个独立传感器证据重复计权"
+        }
+      ],
+      "target_pipeline": "研究假设，未运行：输入桌前纸盒挡住椅子右后腿的一帧RGB-D、可见椅子mask、相机及纸盒深度；可另有已标定侧视，但从未看到后腿。现有amodal模型先产生K个完整形状/完整mask候选，分别保留有/无横撑等拓扑；每个点带measured/free-space-constrained/prior/unknown来源。插入位置是候选生成后的小部件细化，非直接把原插入器当amodal系统。训练用独立完整CAD/扫描投影，给可见、隐藏部件、背景三个区域分别归一化：L=lv Lvisible+lh Lhidden+lb Lbg；几何解码增加真实可见深度一致性和仅首返回前free-space约束，隐藏监督只能来自完整GT，系数/新loss均为目标改造非原文。用候选部件3D ROI建立共同window；虚拟旋转与zoom改变token分配，不移动相机；多视角生成条件必须带真实visibility与来源标签。输出每候选的细化隐藏mask/外观或几何，不改写传感器图；用真实depth order渲染可见层，纸盒始终保留。若相机/身份不可靠则禁止跨视角融合。不能把生成新视图回灌为measured，只能为prior-derived。成本为额外第二轮前向、候选ROI渲染/warp、完整GT标注与depth-order处理；K、总denoiser/decoder调用、参数和label预算须匹配对照。隐藏外观仍可能多解，完全看不到的纹理不能称恢复真实。",
+      "conditions": [
+        "完整训练mask/扫描与对象级独立test划分可用，隐藏GT不是模型自生",
+        "目标实例、相机和跨视角对应可靠",
+        "ROI包含真实隐藏部件或候选显式覆盖多种拓扑",
+        "真实遮挡层与目标amodal层分开，measured与prior来源不混",
+        "具备可见表面和首返回前空域的正确测量模型",
+        "公平核算额外pass/zoom与候选K成本"
+      ],
+      "mismatch": "最危险错配：源任务明确要求在object-free图里创造参考对象；amodal任务却需要在不擦掉前景遮挡物的前提下解释真实但未见结构。直接提升hidden区域梯度和paste-back会把合理但不存在的后腿/把手画出来，再覆盖真实障碍；生成的多视角彼此一致仍只是同一先验的重复自证。结构相关缺失还使真实隐藏区域偏向部件和接触处，不能用等面积随机洞训练结果代替。",
+      "counterexample": "两把椅子已测前表面和所有允许相机图像完全相同，一把真实缺一条后腿，另一把后腿完整；纸盒遮住差异且不能移动。区域平衡会更积极重建训练集中常见的后腿，zoom会更精细地画出它，跨视角生成也可一致，但没有新证据辨别哪个是当前实例。若源式paste-back把纸盒局部抹掉，还会同时破坏真实可见证据。正确输出应保留两个候选及不可辨识区域，而不是因更清晰就判真。",
+      "minimum_experiment": "一周最小判别方案，非已执行：30个独立完整扫描对象，每个3种结构遮挡与相同可见率随机洞配对，包含小把手/横撑有无的反事实对；对象级train/test隔离。固定同一补全骨干/LoRA参数、图像分辨率、K、训练步、完整label数和总decoder/denoiser调用。A直接source-style balanced+ROI paste-back映射；B目标改造，真实visibility/source分层、隐藏区域平衡且不改observed图；C保留接口和参数但去掉visibility/source区分；另各自单独去balanced、去shared-3D以定位机制。为每增加一pass，A/C给同次数全局或重复采样，另报固定墙钟预算结果，不能拿单pass比双pass就归因。指标独立报完整2D mask与hidden-only IoU、measured surface error、hidden surface F/拓扑错、occluder保持、真候选保留、参数/总调用/耗时/内存；真实scan评估不能用生成视图重建作唯一GT。阳性为B在结构遮挡小部件改善hidden真值且可见/遮挡层不损，删source/visibility后退化；阴性为只有presence/清晰度更好或隐藏假部件更多、occluder被擦；无信号为ROI漏真部件、所有候选无真解、GT不可靠或允许证据不可区分，必须分别记录，不能把不可辨识算视觉恢复成功。",
+      "applicability": {
+        "2d_amodal": "有条件且最直接：迁移区域归一化与小部件ROI分辨率分配到完整mask；需完整mask监督并保护真实遮挡物。隐藏外观只能生成多个符合可见证据的假设，不能从放大得到真纹理。源法不是直接amodal mask预测器。",
+        "visible_3d": "共同窗口/相机重参数化可改善小物体局部图像特征，但虚拟视图不是新RGB-D，不能增加已测表面覆盖。任何可见三维改善须由独立深度/扫描核验，防止生成图损害真实几何。",
+        "3d_amodal": "可作为多候选中小隐藏部件的监督平衡与几何对齐细化机制；必须新增可见/未知分层、完整3D监督或受控先验和独立扫描评测。九张互相一致的生成图重建出完整点云并不能证明真实隐藏实例恢复。"
+      },
+      "ideas": [
+        {
+          "title": "面积平衡究竟保住真实小部件，还是放大隐藏错误标签？",
+          "kind": "检验隐含前提",
+          "steps": "固定同一完整对象，构造小部件面积1/3/10%与可靠/边界噪声/错存在性标签的正交组；先只改变loss，不加二次pass。比较全图均值、source-style前背景等权、可见/隐藏分区且按标注可靠性降权；跟踪hidden部件梯度总量与真实扫描误差。",
+          "hypothesis": "原区域平衡依赖前景标签是所需真实目标；对amodal未知区，归一化可能把少量系统性错标签放大，loss下降与实例真实性方向相反。",
+          "minimum_experiment": "30扫描、对象级split，相同骨干/LoRA秩、3k步、batch/数据/种子；仅改loss权重，固定隐藏真值并人工控制训练标签噪声。报告部件precision/recall、false topology、visible误差，不只mask总IoU。",
+          "positive": "干净标签时小部件改善而错存在性标签时balanced更易生成假部件，可靠性分层修复，支持前提/噪声放大诊断。",
+          "negative": "各噪声层均无明显假部件增加，或只由模型先验决定；不能把影响归给loss归一化。",
+          "null": "ROI没有覆盖部件或所有模型完全不学习hidden信号，先排除表示/训练失败再解释。",
+          "contribution": "把梯度面积公平与隐藏标签真实性分开，给区域平衡的适用边界。",
+          "risk": "合成错标签不代表真实amodal标注偏差，可靠性权重也可能重新忽视罕见真部件。",
+          "relation_to_source": "挑战Eq1–3迁移时的监督前提，不声称原文数据标签错误或区域loss是全新。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "生成变化图能否把第一轮的错误固定成三维位置？",
+          "kind": "反事实/失败诊断",
+          "steps": "缓存完全相同reference、真实相机和VGGT depth，独立给global output注入错位小物体、背景纹理变化、完整遗漏；不改变真实观测。比较Eq4的生成change校正、f固定1、只用独立真实depth/multiview对应的目标校正。记录f、窗口偏差、第二轮错误保持。",
+          "hypothesis": "B_j是生成派生信号而不是观测，当错位编辑跨视角一致时，scale选择会强化错误；弱证据回f=1仅稳定，不证明正确。",
+          "minimum_experiment": "20对象×4干预、同K与两个pass预算，41点scale search相同；完整scan只作评估，真实depth提供的范围在各组显式相同。分开比较新增真实测量组与纯生成组。",
+          "positive": "不改变观测仅移动生成artifact就系统移动f/ROI且误差进入第二轮，独立证据校正或拒绝规则减轻，支持自强化链。",
+          "negative": "lambda/跨视角平均足以抵消干预，f/ROI稳定且hidden误差不变，当前干预未显示问题。",
+          "null": "全部B为空、flat导致f始终1或真实depth不覆盖争议部位，无法检验强错误证据情形。",
+          "contribution": "区分由独立证据校正和由生成自一致校正，定位多视角先验循环。",
+          "risk": "人工artifact需保证与源误差规模相近；源scale只能沿射线改变，不能承载任意平移错误。",
+          "relation_to_source": "针对Eq4和作者公开的geometry dependence做反事实扩展，不是报告作者已验证的失败率。",
+          "status": "unrun; novelty not confirmed"
+        },
+        {
+          "title": "保留遮挡层的小隐藏部件几何对齐细化",
+          "kind": "amodal/三维迁移",
+          "steps": "对桌下椅子的K个完整候选建立共享3D部件ROI，每候选保留实测/先验/未知标签；用ReFOCUS式虚拟旋转分配局部token，联合细化mask/候选表面；不把新生成图写回传感器层，最终由真实前景深度遮挡合成；允许无后腿候选而非强制object persistence。",
+          "hypothesis": "分辨率与区域训练信号确会限制小隐藏部件，但只有visibility/source分离才能避免细化把遮挡物擦掉并把假部件当真。",
+          "minimum_experiment": "同30扫描、K与总双pass调用，比较直接source式edit、目标layered改造、删source/visibility条件的同参数对照；另单独去balanced和shared3D。按部件尺寸、结构遮挡、相机误差分层，报告独立hidden F/拓扑、可见残差、occluder保留及成本。",
+          "positive": "目标改造在小部件hidden真值上改善且不改实测层，删visibility/source后出现更多遮挡破坏，支持该具体机制。",
+          "negative": "只有局部观感、生成一致性或presence提升，隐藏真值和候选覆盖不升，拒绝把它称amodal恢复收益。",
+          "null": "候选池无真拓扑、ROI共同错、真实证据在所有视角不可辨识；保留多解而不宣称成功。",
+          "contribution": "将源编辑的对象持续性改为有来源、可反证的隐藏部件细化，而非新插入对象。",
+          "risk": "身份/外参错会错误约束真候选；layered深度顺序本身可能不可靠，双pass和多K费用高。",
+          "relation_to_source": "保留平衡监督和共享几何reframing，新增遮挡层/多候选/证据账本是目标研究改造；源论文未验证该三维amodal能力。",
+          "status": "unrun; novelty not confirmed"
+        }
+      ],
+      "paperforge": [
+        {
+          "part": 1,
+          "title": "问题和实际重要性",
+          "text": "源应用要在多相机图像里插入同一参考对象，不能只让背景像真照片。对象在一个目标视角消失会破坏编辑意图与后续3D重建；小对象和广基线尤其难。任务是创造指定编辑，不是鉴定未知真实背面。"
+        },
+        {
+          "part": 2,
+          "title": "相关工作为何不够",
+          "text": "逐视图插入无法维持共同位置，多视图生成可以协调背景却仍忽略小编辑；全图loss和固定latent token数分别偏向大背景和大对象。已有区域权重/局部细化并不自动保证每个视图的对象都受同等监督或crop对应同一三维位置。"
+        },
+        {
+          "part": 3,
+          "title": "反向重建作者思考路径",
+          "text": "先观察Omni-3DEdit大角度对象消失，再检查attention随角度/omission变化；把可干预因素拆为训练前景总权重和推理局部分辨率。前者用每视图面积归一化，后者先估共同3D窗口再联合局部生成，而不是只增loss权重或独立zoom。此为基于论文设计的解释，不是作者未记录的心理事实。"
+        },
+        {
+          "part": 4,
+          "title": "两到四句核心直觉",
+          "text": "如果对象只占1%像素，整图平均loss允许模型牺牲它来换背景好看。让前景和背景各贡献一半，能迫使训练关心该对象；但小对象仍只有少量token，所以推理时把同一个三维区域在所有视图中一起放大。放大只改变表示分配，不增加真实信息，也不保证被生成背面为真。"
+        },
+        {
+          "part": 5,
+          "title": "具体输入走pipeline",
+          "text": "教学输入：已知相机的桌面空场多视图，一张放入小台灯的reference及台灯mask。训练先用真实台灯多视图和移除后伪空场配对，用GT target mask平衡每视图latent误差。测试global pass给九视图；reference mask+VGGT lift点，41种ray scale找与global变化最重合者；扩点得到3D window，各camera原位转向窗口并共同zoom；同模型第二次联合生成，inverse warp贴回。任何first-pass错位都会影响窗口，reference背景纠缠可随二次pass传播。示例不是作者新实验。"
+        },
+        {
+          "part": 6,
+          "title": "公式来源变量与优化行为",
+          "text": "Eq1–3由逐区域均方误差归一化得到：rho控制普通loss前景总贡献，alpha=.5替代面积权重；这是LoRA训练目标。Eq4沿reference ray选scale，是推理搜索不是新loss；由生成变化产生的支持不能当观测。Eq5/H是同中心相机旋转warp及feather合成；纯rotation不需要每像素depth，但构造窗口仍需估计depth。教学rho=.01、Lfg4/Lbg1得到1.03→2.5；说明梯度关注变化而非新测量。"
+        },
+        {
+          "part": 7,
+          "title": "问题→实验设计→答案",
+          "text": "Table5同3k步standard/balanced隔离loss：presence88.2→97.1%支持平衡；同7.5k加reframing提升IoU .463→.533但presence只96.0→96.8%，支持细节/位置改进。固定共同3D窗口下rotation优于crop，但后者principal-point分布与训练有3.6%出画面差异。Table4九生成视图重建支持几何一致性，不是独立真实扫描下的隐藏真值恢复。"
+        },
+        {
+          "part": 8,
+          "title": "论文真正留下的结论",
+          "text": "对该参考插入设置，按每视图对象面积平衡训练并几何对齐地二次生成，可减少遗漏、改善位置和后续生成视图重建。证据不支持任意遮挡序、无相机条件、真实未知部件存在性或完整实例隐藏表面的准确恢复。"
+        },
+        {
+          "part": 9,
+          "title": "最脆弱隐含前提",
+          "text": "被给权重/放大的区域确实对应要插入对象，并且global变化和估计depth足够可靠来定位同一3D区域。迁移到amodal时更脆弱：隐藏部件可能根本不存在，生成变化不是独立证据，强制持续存在反而是错误归纳偏置。"
+        },
+        {
+          "part": 10,
+          "title": "一周最小复现",
+          "text": "因作者code未核到公开，不承诺复现全部论文。先用现有补全骨干和缓存完整scan，重现面积平衡的手算/梯度效应，再固定30对象、相机和候选，仅比较全图/分区loss及几何ROI细化；不重训大生成模型。报告工程可运行性和实际budget，而非声称复现作者全部排名。"
+        },
+        {
+          "part": 11,
+          "title": "最强反例",
+          "text": "可见输入完全相同的有/无后腿椅子被固定纸盒遮住；平衡和zoom使有后腿候选更清晰，却无从知道真实是哪个。若paste-back还覆盖纸盒，源插入目标甚至与目标观测保持直接冲突。"
+        },
+        {
+          "part": 12,
+          "title": "非增量后续方向",
+          "text": "从edit persistence转为evidence-preserving hypothesis refinement：允许部件不存在、保留多个拓扑，每个生成像素/表面有来源，只有真实新观测能把prior提升为measured；共享ROI只分配算力而不降低不可辨识声明。需要研究何时能拒绝错误局部细化并主动索取独立证据，非把第二pass再堆大。"
+        }
+      ],
+      "terms": [
+        {
+          "term": "per-view area normalization",
+          "intuition": "每一目标视图中先各自算前景平均错与背景平均错，再固定混合；不是给全部前景像素统一乘2",
+          "root": "像素数量代理了任务重要性，小物体梯度总量过小",
+          "role": "训练目标/LoRA优化",
+          "removed": "恢复为rho主导，小前景容易被牺牲",
+          "failure": "前景标签错误或隐藏存在性不确定时错误同样被放大"
+        },
+        {
+          "term": "geometry-aligned reframing",
+          "intuition": "让所有相机都以同一候选3D区域为局部中心进行联合细化，不是每张图随意裁一块",
+          "root": "小对象token不足且独立局部裁剪跨视角不对应",
+          "role": "推理表示/相机condition和第二轮sampling",
+          "removed": "简单2D zoom会不一致、位置漂移",
+          "failure": "初始窗口或相机错，所有视图被一致地引到错误区域"
+        },
+        {
+          "term": "Plucker ray coordinates",
+          "intuition": "用每格像素射线的方向r和位置矩c×r告诉模型这格从哪看向哪",
+          "root": "跨相机latent不能只凭二维网格知道共同3D关系",
+          "role": "每72×72 latent cell相机条件；虚拟K/pose变了必须重算",
+          "removed": "局部warped图像与旧camera condition冲突",
+          "failure": "相机外参错、principal point或归一化约定不一致"
+        },
+        {
+          "term": "rotation-induced homography",
+          "intuition": "相机中心不动仅转头时，同一光线的新旧像素可由一个3×3变换对应",
+          "root": "需要放大/转向但不制造错误跨深度平移",
+          "role": "推理warp/inverse-warp；不是新增视角证据",
+          "removed": "任意crop若camera参数没同步会破坏几何condition",
+          "failure": "把实际相机平移也套纯旋转H，产生深度相关视差错误"
+        },
+        {
+          "term": "change-mask depth calibration",
+          "intuition": "尝试不同深度缩放，看看投影是否落在第一轮真正编辑过的位置",
+          "root": "单参考估计depth的尺度偏差会错置局部窗口",
+          "role": "推理41点search与先验惩罚，非训练",
+          "removed": "直接信VGGT scale，远视角窗口可能漂移",
+          "failure": "first-pass编辑错位/遗漏或背景伪影被当支持；生成自一致并非独立测量"
+        },
+        {
+          "term": "object presence",
+          "intuition": "评估器觉得图里出现可识别目标，不等于它处于正确姿态或没盖住遮挡物",
+          "root": "遗漏与几何错误需要分开计量",
+          "role": "VLM阈值p>=5的评价量",
+          "removed": "只看背景相似度可能忽略对象完全没出现",
+          "failure": "把presence100%误当完整几何/真实隐藏恢复100%"
+        }
+      ],
+      "diagnostic_card": {
+        "surface_symptom": "多视角背景合理但小对象/小隐藏部件消失；二次放大后可能更清晰却画错结构或擦掉遮挡物。",
+        "first_root": "对象区域loss总权重随面积缩小，固定latent token不足；不共享几何的局部细化跨视角漂移。",
+        "second_root": "训练重要性由像素数量代理；推理分辨率与任务局部需求不匹配；amodal迁移还存在创建目标与实例真实性的目标错配。",
+        "method_action_point": "每target view区域loss归一化与LoRA训练；推理时共享3D window、同中心camera rotation、联合第二pass和paste-back。",
+        "hidden_assumption": "训练实例mask可信、要插入对象确实被指定存在、估计depth与global编辑足以定位共同区域。",
+        "failure_trigger": "噪声/错存在性标签、生成change自强化、相机/身份错、窗口漏真部件、reference背景纠缠、未显式遮挡序和双pass预算不足。",
+        "transfer_condition": "独立完整GT、measured/prior/unknown分层、真实遮挡层保护、允许多拓扑/不存在、可靠跨视角对应与同算力对照。",
+        "falsification": "面积×标签噪声正交实验；仅改变global生成变化的反事实；相同可见输入不同隐藏腿拓扑；直接/来源分层/删visibility同预算试验。",
+        "evidence_boundary": "作者支持参考多视图插入的对象保留、位置及生成视图重建；没有证明真实既有实例的隐藏表面可识别。数值来自官方HTML，未复现，未下载泛读PDF。"
+      },
+      "source_pointers": [
+        "Official Atom published/updated 2026-12-21T04:20:14Z; abs v1 history",
+        "§3.1 inputs/outputs; §3.2 removal-pair construction",
+        "§3.3 Eq1–3 per-view area-balanced loss; AppendixB.1 effective weights/empty foreground",
+        "§3.4 Eq4–5 and AppendixB.2–B.4 scale search, window, camera warp, occluded paste-back",
+        "Table2/3 denominators and metrics; Table5 3k loss and crop/rotation controls",
+        "Table4 and AppendixC.9 42/55 subset, generated-view GT pipeline, omission/Chamfer denominator",
+        "AppendixC.7 presence/human504/513 and label semantics",
+        "AppendixD.6 attention association; AppendixE.7 failures; AppendixF cost/geometry limits",
+        "AppendixG.2 explicitly acknowledges prior region-normalized objectives"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.33982",
+        "https://arxiv.org/html/2612.33982v1",
+        "https://export.arxiv.org/api/query?id_list=2612.33982"
+      ],
+      "local_source_cache": [
+        ".work-2026-12-27/refocus.html",
+        ".work-2026-12-27/refocus-abs.html",
+        ".work-2026-12-27/refocus-api.xml",
+        ".work-2026-12-27/refocus-objects.json"
+      ],
+      "retrieval_note": "网页搜索工具返回空结果；改用标准HTTP获取官方arXiv Atom、摘要和完整HTML，未把空搜索当证据。查重data/research/selection-log/docs/md未命中2612.33982或ReFOCUS。没有运行源代码/训练/实验/GPU；未下载PDF。",
+      "evidence_status": "primary HTML/Atom/abs verified; numerical claims cross-checked against tables and appendices; no code/experiment run; all amodal transfers are research hypotheses",
+      "recommendation": "有条件试验：先做不重训大模型的区域梯度/遮挡层诊断；小部件loss与共享ROI机制可试，但代码未公开核验、双pass成本和遮挡序失败阻止直接替换现有amodal主干",
+      "family": "object-centric region-balanced supervision and projectively aligned multi-view reframing",
+      "selection_reason": "目标缺口不是再添一个三维生成器，而是：小隐藏部件在全图损失中几乎没有梯度，且多视角局部放大若不共享几何会让部件漂移。ReFOCUS 把这两个问题分别定位到损失归一化和推理表示分辨率，可用于非模态补全中的小部件保留与多视角细化。但它的源任务是按指定参考创造/插入物体，不是推断既有真实实例的未知背面；直接照搬会把遮挡物擦掉或强制生成原本不存在的部件。",
+      "priority": "有条件试验：先做不重训大模型的区域梯度/遮挡层诊断；小部件loss与共享ROI机制可试，但代码未公开核验、双pass成本和遮挡序失败阻止直接替换现有amodal主干",
+      "read_version": "v1",
+      "reading_date": "2026-12-27",
+      "publication_month_basis": "earliest public arXiv preprint; not venue month",
+      "pdf_downloaded": false,
+      "source_problem": "源任务输入是已标定的 object-free 场景视图、一个含待插物体的编辑参考和参考 mask，输出各相机下的已编辑 RGB。第一层根因是对象小、视角变化大时，网络能把背景生成得合理却遗漏对象；全图逐位置平均误差把前景总权重压到面积比例 rho，模型通过做好大背景便能降低损失。第二层根因是训练目标把像素数当重要性，并且固定 latent 网格只给小对象极少 token，属于目标错配和表示带宽约束。两者不同：重加权不能凭空创造空间 token，放大也不能弥补训练时默认忽略对象。作者的注意力分析发现 omission 与 reference 注意力下降/object-free source 注意力上升相关，但未通过直接干预 attention 单独证明注意力是唯一因果机制。",
+      "method": {
+        "module_causal_chains": "object-free posed source + edited reference/mask -> 每视图分区训练损失避免前景梯度被面积稀释 -> global多视角生成 -> 估计深度与生成change mask选共同3D窗口 -> 固定相机中心旋转/zoom令对象有更多latent token -> 联合第二轮生成并贴回 -> 小对象更持续且放置更一致。失效触发器是伪移除域差、错误mask、错误global变化、相机/深度错及未显式建模的遮挡顺序；流程不增加真实隐藏观测。",
+        "module_details": [
+          {
+            "module": "移除反向配对与广基线采样",
+            "chain": "原始多视角实拍图、相机和实例mask -> OSOR/ObjectClear移除对象得到伪object-free源 -> 原始图和mask监督object-present目标、VLM过滤移除质量 -> 学习在对象缺席源图下传播编辑参考 -> 可能减少跨视角遗漏 -> 若移除伪影和参考残留成为捷径或真实遮挡样式不匹配则失效。",
+            "boundary": "过滤后97,699 real-world视图，三VLM全通过率96.88%是质量代理，不是每像素真值正确率。"
+          },
+          {
+            "module": "每视图前背景平衡 LoRA",
+            "chain": "target clean latent、predicted latent和GT target mask -> 分别归一化前景/背景均方误差 -> alpha=.5与原noise-level weight训练12.6M LoRA -> 减少小对象因面积小而被忽略的梯度行为 -> 提升对象保留 -> mask漏标、隐藏存在性本来未知、极小区域噪声被放大时失效。",
+            "boundary": "这是训练loss；推理不访问GT target mask，也没有直接修改每个attention权重。"
+          },
+          {
+            "module": "生成变化支持的深度校正",
+            "chain": "第一轮global outputs、object-free sources、reference mask及VGGT depth -> 沿reference ray缩放的3D点集X(f)与change mask B -> 推理时最大化跨视角投影重合减.02|f-1| -> 选更符合global edit位置的窗口 -> 为第二轮提供共同目标范围 -> global遗漏或伪影一致、相机/深度错时窗口自强化。",
+            "boundary": "无新增训练loss；B是模型生成变化而非真实新图像观测，弱证据时惩罚使f接近1。"
+          },
+          {
+            "module": "几何对齐二次生成与贴回",
+            "chain": "共享3D window与posed views -> 同中心虚拟相机旋转/共享zoom/Plucker camera rays -> 同一个已训练模型联合第二轮采样 -> 小对象占更多token且跨视角窗口一致 -> inverse warp及feather mask贴回source -> 改善局部细节与位置 -> 3D遮挡序未编码、窗口错位或reference背景纠缠时擦掉真实遮挡物/复制背景。",
+            "boundary": "虚拟旋转是图像射线重参数化，不是移动真实相机取得新证据。"
+          }
+        ],
+        "equations": [
+          {
+            "source": "§3.3 Eq1–3; Appendix B.1",
+            "expression": "Lfg=sum_p M(p)e(p)/sum_p M(p); Lbg=sum_p(1-M(p))e(p)/sum_p(1-M(p)); Lframe=rho Lfg+(1-rho)Lbg; ell=.5Lfg+.5Lbg when rho>0, otherwise Lbg; Lbal=mean_j w(sigma)ell_j.",
+            "meaning": "e为channel平均clean-latent平方误差，M是area-average降采样GT instance mask，rho是该视图前景比例。归一化来自让每一区域贡献不随面积缩小，w(sigma)继承原扩散模型。mask只训练可用。rho=0需退化成背景项；原分段只显式处理空前景，若迁移允许整帧皆前景，必须另规定空背景，不可除零。",
+            "teaching_example": "教学数字而非作者实验：rho=.01，Lfg=4、Lbg=1，普通loss=.01*4+.99*1=1.03；balanced=2.5。前景总系数从.01到.5提高50倍；前景的单点相对系数亦为alpha/rho=50。它改的是优化关注，不会把mask缺失处变成新观测。若Lfg来自错误隐藏伪标签，该项也会把错误更用力学进去。"
+          },
+          {
+            "source": "§3.4 Eq4; Appendix B.2",
+            "expression": "f*=argmax_{f in [.5,1.5]} mean_{j,x in X(f)} B_j(pi_j(x))-.02|f-1|; X(f)={c_r+f(x-c_r)}.",
+            "meaning": "推理窗口校正，不是训练loss。f从41个值按.025搜索；B为blurred generation-source差，8-bit最大通道差大于max(20,q90)；有效视图需>30%点投到画面内。参考mask内深度剪10–90百分位，再向射线后方五个offset扩展，覆盖未知厚度。扩展不是恢复出来的真实厚度。",
+            "teaching_example": "教学：f=1投影支持.30，f=1.2支持.31，则scores为.30和.306，选1.2；若所有支持均.30，惩罚选择1。这只能说明更吻合生成变化，不证明1.2是真深度；若变化源于错物体也会选错。"
+          },
+          {
+            "source": "§3.4 Eq5; Appendix B.3–4",
+            "expression": "H_j=Kvirt_j Rrel_j K_j^-1; Iout_j=(1-Omega_j)S_j+Omega_j W(Isecond_j;H_j^-1).",
+            "meaning": "原/虚拟camera center相同，因此纯旋转诱导homography不依赖场景深度；zoom共同clip到1–4，camera rays随虚拟K/pose重算。它不是多拍一张图。Omega来自投影点凸包、膨胀与feather，并未逐像素区分真正遮挡前后关系。去掉共同窗口/相机约束会让各视图局部crop不再代表同一几何区域；去掉visibility protection则会擦掉遮挡物。",
+            "teaching_example": "教学：画面宽576、各视图最大window边长192，zeta=576/192=3，对象线性分辨率约放大3倍；没有新增背面采样。Omega=1时该处完全取第二轮内容，若该像素原来是前景栏杆而未mask保护，栏杆可被覆盖。"
+          }
+        ]
+      },
+      "evidence": {
+        "author_claims": "作者构建 10,582 个伪配对多视图插入样本：10,204 个 real-world、305 类，加378个 rendered；通过移除原始物体得到 object-free source，原图作 object-present target，不是实拍同场景真有/真无物体的成对采集。SE3D-Near 138场/690视图，Wide 55场/475视图；Wide>=90度组45视图。Table5 在同3k步 LoRA 下，Standard Loss presence 88.2%、IoU .445；Balanced LoRA 97.1%、.458，较能隔离损失作用。7.5k Balanced presence 96.0%、IoU .463；加 geometry reframing 后96.8%、.533，说明二次细化主要改善定位/细节而非把所有收益归为持久存在。Table2的45个大角视图 ReFOCUS presence100%、IoU .389，Omni-3DEdit66.7%、.080；最佳 competing IoU .129属于TRELLIS，不能写成同一个最强baseline在所有指标都是它。真实集仅5场/17目标视图，IoU .546 vs DIRECT .427，presence100%也有其他方法并列；不能宣称所有真实指标第一。",
+        "experiments": [
+          {
+            "question": "遗漏到底来自训练目标还是仅没适配新数据？",
+            "design": "Table5同一3k步、同训练数据的Standard LoRA vs Balanced LoRA；同backbone无新增网络参数。",
+            "answer": "475视图presence88.2→97.1%、IoU .445→.458，支持区域平衡在该设置的作用，而不是把Omni原权重与重新训练的全部差异都归给loss。",
+            "boundary": "7.5k balanced presence96.0%不比3k的97.1%高；步数更多不是所有指标单调变好。无多seed置信区间的充分报告。"
+          },
+          {
+            "question": "是不是任意二次放大都行？",
+            "design": "Table5上块同475视图：7.5k balanced、不共享3D的2D Crop Zoom、geometry reframing；下块固定3D window比较crop K'=AK与rotation，45个>=90度视图。",
+            "answer": "简单2D crop IoU .451反而低于balanced .463；geometry .533。固定3D window的rotation .389 vs crop .343，presence100 vs97.8%。",
+            "boundary": "下块主要比较相机parameterization与视场，不证明多视角真实形状可识别；第二pass增加约一倍sampling成本，不能声称同预算。crop principal point在3.6%视图出画面而训练不含此情况，部分收益可能来自分布匹配而非rotation普适更优。"
+          },
+          {
+            "question": "下游三维是否更好，分母是什么？",
+            "design": "Table4对55个Wide对象中的42个，各用9个generated target views，不用reference，统一VGGT-1B。GT也是9个GT图经同pipeline重建的点云，不是独立激光扫描。",
+            "answer": "F@5% .629、normalized unsquared Chamfer .053；最佳baseline分别.416/.092且不一定同一个。5%阈值按GT robust bbox diagonal，非5cm。",
+            "boundary": "9对象因>20度elevation或>30%遮挡等无完整9视图，另4因reconstruction/输出缺失而排除。评估用GT box/mask crop和background相似变换。少于20 object points算omission，F=0但CD从该方法均值剔除；所以CD均值分母可能不同。该protocol有利生成视图几何一致性，不证明未观测真实hidden surface恢复。"
+          },
+          {
+            "question": "attention能解释根因到什么程度？",
+            "design": "AppendixD.6在475视图、7层和4个step测量GT object query tokens对reference/source分组attention，按VLM presence判omission。",
+            "answer": "Omni omitted96视图reference share .17/source .54；preserved379视图 .41/.17。balanced降低source注意力并减少遗漏，趋势跨层step一致。",
+            "boundary": "组内query用GT mask是分析工具；attention变化和object preservation相关不等于干预因果。人类presence一致性504/513仅覆盖Omni与作者中间变体；除missing外，wrong pose、drawn over occluder等都算present，不能当几何正确率98.2%。"
+          }
+        ],
+        "unresolved": "没有独立真实隐藏实例的完整扫描恢复证明。深度由 VGGT 估计，scale 用生成结果与 object-free source 的变化区域校正，属于生成自一致线索而非新增测量；错误第一轮可把第二轮窗口带偏。点沿参考射线延伸0.6*object width只是覆盖未见厚度的启发式，不是测量到隐藏表面。二次 paste-back 没有显式3D遮挡顺序，原文失败图会覆盖前景栏杆或改变遮挡关系；参考对象与背景纠缠也会传播。性能增加伴随二次采样+VGGT额外算力，不能称同成本优胜。code/data尚未核实公开。"
+      },
+      "transfer": {
+        "why": "目标缺口不是再添一个三维生成器，而是：小隐藏部件在全图损失中几乎没有梯度，且多视角局部放大若不共享几何会让部件漂移。ReFOCUS 把这两个问题分别定位到损失归一化和推理表示分辨率，可用于非模态补全中的小部件保留与多视角细化。但它的源任务是按指定参考创造/插入物体，不是推断既有真实实例的未知背面；直接照搬会把遮挡物擦掉或强制生成原本不存在的部件。",
+        "variable_mapping": [
+          {
+            "source": "edited reference Ir, Mr",
+            "target": "真实可见RGB-D目标区域、实例mask及可选生成完整候选",
+            "boundary": "原文reference指定要创造的对象；目标隐藏部分本来未知，不能假定有完整reference或把生成候选当观测"
+          },
+          {
+            "source": "object-free source Si",
+            "target": "有遮挡体的真实多视角观测及visibility-aware evidence",
+            "boundary": "原图没有目标是插入任务设定；目标投影未见不等于不存在或该像素应被编辑"
+          },
+          {
+            "source": "per-view foreground mask Mj",
+            "target": "训练时由完整mask/扫描投影得到的可见与隐藏目标区域",
+            "boundary": "target完整GT只用于训练/评估；部署预测mask需保留不确定性，未见区不能当确定负例"
+          },
+          {
+            "source": "shared 3D window X",
+            "target": "完整形状候选的部件ROI与可见证据坐标",
+            "boundary": "估计窗口是候选支撑不是实例真表面；不能在无可靠对应时强行共享"
+          },
+          {
+            "source": "Omega paste-back",
+            "target": "仅更新amodal目标层/候选表面的局部细化掩码",
+            "boundary": "不得覆盖已测遮挡物；最终可见渲染需通过真实depth order合成"
+          },
+          {
+            "source": "second-pass RGB",
+            "target": "多视角候选外观/轮廓及可选3D refinement条件",
+            "boundary": "生成视图只能作为同一先验的派生条件，不能作为第二个独立传感器证据重复计权"
+          }
+        ],
+        "concrete_pipeline": "研究假设，未运行：输入桌前纸盒挡住椅子右后腿的一帧RGB-D、可见椅子mask、相机及纸盒深度；可另有已标定侧视，但从未看到后腿。现有amodal模型先产生K个完整形状/完整mask候选，分别保留有/无横撑等拓扑；每个点带measured/free-space-constrained/prior/unknown来源。插入位置是候选生成后的小部件细化，非直接把原插入器当amodal系统。训练用独立完整CAD/扫描投影，给可见、隐藏部件、背景三个区域分别归一化：L=lv Lvisible+lh Lhidden+lb Lbg；几何解码增加真实可见深度一致性和仅首返回前free-space约束，隐藏监督只能来自完整GT，系数/新loss均为目标改造非原文。用候选部件3D ROI建立共同window；虚拟旋转与zoom改变token分配，不移动相机；多视角生成条件必须带真实visibility与来源标签。输出每候选的细化隐藏mask/外观或几何，不改写传感器图；用真实depth order渲染可见层，纸盒始终保留。若相机/身份不可靠则禁止跨视角融合。不能把生成新视图回灌为measured，只能为prior-derived。成本为额外第二轮前向、候选ROI渲染/warp、完整GT标注与depth-order处理；K、总denoiser/decoder调用、参数和label预算须匹配对照。隐藏外观仍可能多解，完全看不到的纹理不能称恢复真实。",
+        "necessary_conditions": [
+          "完整训练mask/扫描与对象级独立test划分可用，隐藏GT不是模型自生",
+          "目标实例、相机和跨视角对应可靠",
+          "ROI包含真实隐藏部件或候选显式覆盖多种拓扑",
+          "真实遮挡层与目标amodal层分开，measured与prior来源不混",
+          "具备可见表面和首返回前空域的正确测量模型",
+          "公平核算额外pass/zoom与候选K成本"
+        ],
+        "dangerous_mismatch": "最危险错配：源任务明确要求在object-free图里创造参考对象；amodal任务却需要在不擦掉前景遮挡物的前提下解释真实但未见结构。直接提升hidden区域梯度和paste-back会把合理但不存在的后腿/把手画出来，再覆盖真实障碍；生成的多视角彼此一致仍只是同一先验的重复自证。结构相关缺失还使真实隐藏区域偏向部件和接触处，不能用等面积随机洞训练结果代替。",
+        "counterexample": "两把椅子已测前表面和所有允许相机图像完全相同，一把真实缺一条后腿，另一把后腿完整；纸盒遮住差异且不能移动。区域平衡会更积极重建训练集中常见的后腿，zoom会更精细地画出它，跨视角生成也可一致，但没有新证据辨别哪个是当前实例。若源式paste-back把纸盒局部抹掉，还会同时破坏真实可见证据。正确输出应保留两个候选及不可辨识区域，而不是因更清晰就判真。",
+        "minimal_experiment": "一周最小判别方案，非已执行：30个独立完整扫描对象，每个3种结构遮挡与相同可见率随机洞配对，包含小把手/横撑有无的反事实对；对象级train/test隔离。固定同一补全骨干/LoRA参数、图像分辨率、K、训练步、完整label数和总decoder/denoiser调用。A直接source-style balanced+ROI paste-back映射；B目标改造，真实visibility/source分层、隐藏区域平衡且不改observed图；C保留接口和参数但去掉visibility/source区分；另各自单独去balanced、去shared-3D以定位机制。为每增加一pass，A/C给同次数全局或重复采样，另报固定墙钟预算结果，不能拿单pass比双pass就归因。指标独立报完整2D mask与hidden-only IoU、measured surface error、hidden surface F/拓扑错、occluder保持、真候选保留、参数/总调用/耗时/内存；真实scan评估不能用生成视图重建作唯一GT。阳性为B在结构遮挡小部件改善hidden真值且可见/遮挡层不损，删source/visibility后退化；阴性为只有presence/清晰度更好或隐藏假部件更多、occluder被擦；无信号为ROI漏真部件、所有候选无真解、GT不可靠或允许证据不可区分，必须分别记录，不能把不可辨识算视觉恢复成功。",
+        "three_tasks": {
+          "2d_amodal": "有条件且最直接：迁移区域归一化与小部件ROI分辨率分配到完整mask；需完整mask监督并保护真实遮挡物。隐藏外观只能生成多个符合可见证据的假设，不能从放大得到真纹理。源法不是直接amodal mask预测器。",
+          "visible_3d": "共同窗口/相机重参数化可改善小物体局部图像特征，但虚拟视图不是新RGB-D，不能增加已测表面覆盖。任何可见三维改善须由独立深度/扫描核验，防止生成图损害真实几何。",
+          "3d_amodal": "可作为多候选中小隐藏部件的监督平衡与几何对齐细化机制；必须新增可见/未知分层、完整3D监督或受控先验和独立扫描评测。九张互相一致的生成图重建出完整点云并不能证明真实隐藏实例恢复。"
+        }
+      },
+      "research_lit": {
+        "related_work": "原文 §2 与 Appendix G 比较参考插入、multi-view edit propagation、局部二次细化三类。Omni-3DEdit 是共享架构/conditioning 的最近基线；MVInpainter、TINKER、Coupled Diffusion Sampling、JointEdit3D 处理跨视角传播，但输入顺序、姿态、几何输出和是否需要场景优化各不相同。区域分区归一化并非该论文独有：原文明确讨论 InsertFuse、JointEdit3D 等先例；其具体差异是每一个 target view 独立按对象 instance mask 做区域归一化，再与共享三维窗口的联合二次生成结合。不能把 region-balanced loss 本身声称为全新发明。未另做穷尽式新颖性检索。",
+        "unresolved_gap": "没有独立真实隐藏实例的完整扫描恢复证明。深度由 VGGT 估计，scale 用生成结果与 object-free source 的变化区域校正，属于生成自一致线索而非新增测量；错误第一轮可把第二轮窗口带偏。点沿参考射线延伸0.6*object width只是覆盖未见厚度的启发式，不是测量到隐藏表面。二次 paste-back 没有显式3D遮挡顺序，原文失败图会覆盖前景栏杆或改变遮挡关系；参考对象与背景纠缠也会传播。性能增加伴随二次采样+VGGT额外算力，不能称同成本优胜。code/data尚未核实公开。",
+        "sources": [
+          "https://arxiv.org/abs/2612.33982",
+          "https://arxiv.org/html/2612.33982v1",
+          "https://export.arxiv.org/api/query?id_list=2612.33982"
+        ]
+      },
+      "aris_workflow": {
+        "research_lit": "已执行：原文问题、机制、相关工作与近年比较；先于idea生成",
+        "idea_creator": "已执行：前提检验、反事实诊断、amodal/三维迁移三类idea",
+        "effort": "balanced",
+        "novelty": "同系初步分析；没有穷尽查新或已确认创新",
+        "experiments_run": false
+      },
+      "provenance": {
+        "pdf_downloaded": false,
+        "gpu_started": false,
+        "experiments_run": false,
+        "local_dedup": "发布前按arXiv ID与标题核查data、selection-log和本地Zotero；详见审计"
+      }
+    }
+  ],
+  "dedup": [
+    {
+      "arxiv": "2512.05079",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "research/selection-log/2026-12-26.json"
+      ],
+      "zotero_top_level_matches": [
+        "DR3JVR7W"
+      ],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2510.21706",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2607.03111",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2507.19754",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2607.28698",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.33982",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    }
+  ],
+  "target_gaps": [
+    "可见/隐藏证据分离",
+    "接触归属与坐标可靠性",
+    "跨视角表示",
+    "时序身份污染",
+    "真实结构缺失与随机洞错配"
+  ],
+  "year_policy": "六篇最早可核版本均2025+；EbC可能更早的2025公开日待核；会议/印刷月份与首发分列。",
+  "diversity": "5机制、至少4粗家族：等变/表征、压缩多模态定位、视频状态记忆、缺失数据训练、视觉重绘；表征有交集，非五独立领域。",
+  "selection_gaps": [
+    "EbC确切最早公开日仍有2025 OpenReview不确定性，年份下限通过",
+    "代码并非全部可运行或已发布",
+    "校准/主动规划今天未覆盖，后续轮换",
+    "所有目标迁移未运行",
+    "搜索接口空响应，非全网穷尽查新"
+  ]
+}

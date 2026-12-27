@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-27",
+  "status": "content and local acceptance passed; publication tracked separately",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "2025+ verified release year; EbC exact earlier 2025 public date unresolved",
+  "zotero": {
+    "status": "verified",
+    "item_key": "DR3JVR7W",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "NTSYN3AP",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\NTSYN3AP\\Zhu 等 - 2025 - Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints.pdf",
+    "download_sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+    "storage_sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-27/zotero-backup/zotero.sqlite",
+    "backup_sha256": "090c6311e7b9fa04ff8d02c1b4a7d2d68a78d86d6dc822f67ec3e95323aebd5a",
+    "verification": ".work-2026-12-27/zotero-verified.json",
+    "import_method": "supported localhost Connector; read-only API verification; no database writes"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/contactgen3d-reader/paper.md",
+    "html": "docs/html/longform/2026-12/contactgen3d-reader.html",
+    "source_map": "docs/md/longform/2026-12/contactgen3d-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/contactgen3d-reader.html",
+      "bilingual_pairs": 13,
+      "images": 4,
+      "tables": 5,
+      "equations": 5,
+      "page_links": 8
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "dedup": [
+    {
+      "arxiv": "2512.05079",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "research/selection-log/2026-12-26.json"
+      ],
+      "zotero_top_level_matches": [
+        "DR3JVR7W"
+      ],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2510.21706",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2607.03111",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2507.19754",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2607.28698",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.33982",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    }
+  ],
+  "source_manifest": "research/source-manifest/2026-12-27.json",
+  "source_limits": [
+    "3–7页关键图式视觉核对，不称每页逐图验收",
+    "真实视频分母与正式出版月份部分未核",
+    "没有运行代码或迁移",
+    "feature论文步长1/demo5.0冲突",
+    "EbC更早2025公开日不确定",
+    "两泛读论文/代码或理论/实验前提不一致已逐篇保留"
+  ],
+  "revision_scope": "Only new 2026-12-27 ContactGen3D reader plus independent longform; no historical rewrite",
+  "visual_acceptance": {
+    "status": "passed",
+    "viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "daily_viewports": [
+      390,
+      1440
+    ],
+    "report": {
+      "path": ".work-2026-12-27/browser-checks.json",
+      "bytes": 6246,
+      "sha256": "52b33c02cbb35c56104c9c4b193b1f37229c416d33e034096e9cb65dba4aab37"
+    },
+    "checks": [
+      "image loading",
+      "Chinese/English layout",
+      "language switching",
+      "table local scrolling",
+      "TOC navigation",
+      "image zoom and native size",
+      "Escape and close button",
+      "math rendering and clipping",
+      "document overflow",
+      "duplicate anchors and page errors"
+    ],
+    "screenshot_inspection": "Desktop top/failure and mobile formula/native zoom manually inspected; other screenshots retained. Not every pixel or every PDF page inspected.",
+    "screenshots": [
+      {
+        "path": ".work-2026-12-27/contactgen3d-cosine-1440.png",
+        "bytes": 178701,
+        "sha256": "b471c90ff3c6b078f6e6bf881c2d7359b4962ea884d44b185a29cb6f86220da3"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-cosine-390.png",
+        "bytes": 72179,
+        "sha256": "dcd167b2b890d1ee975897a19a8f4f1d4396974f76418fcb024ba940010ec0f8"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-failure-1440.png",
+        "bytes": 351995,
+        "sha256": "a09e7897a5e66c1412ab259aabc48b31adc50c1ae349eb08903667c54006428f"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-failure-390.png",
+        "bytes": 120877,
+        "sha256": "0836fb5df33379141586b6b02c76ff8606b95f1b43bcd47fc72007fdfc4ebf91"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-feature-1440.png",
+        "bytes": 179846,
+        "sha256": "93f53e39974504f654d697312b6b531c5b6bd1ee6eaa570cdc18e944e4bc720f"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-feature-390.png",
+        "bytes": 69947,
+        "sha256": "9e3adb588272c29a509908fc5a3162cda414460f2d4a0c582789a90d32096445"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-frames-1440.png",
+        "bytes": 191207,
+        "sha256": "d06e4bf59a9af0973ad521a3c0311220c379255d2c0ca9d758836cf3623cf8eb"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-frames-390.png",
+        "bytes": 77823,
+        "sha256": "c4b73f259483dbc90989c3f40d2f6f4fc884b67e51cf7e95f23a23eb1d39e8c0"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-geometry-1440.png",
+        "bytes": 256711,
+        "sha256": "5206b68f845c32b8b1dfca52ebf92661590a30c4bd49c533c4320739256f5764"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-geometry-390.png",
+        "bytes": 82910,
+        "sha256": "5cc4a805f502f043a0d5542b7254af125c568ffb8066d617f5481b21bdf911e3"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-gradient-1440.png",
+        "bytes": 196263,
+        "sha256": "7117066ae047e8710ee2dd3f10c7509ab71e7d17be4cf314ebbdccd92c6401a6"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-gradient-390.png",
+        "bytes": 75699,
+        "sha256": "3a016ec4c0e7c0174d38f196c166cd6d05659f98bc7269bf384c86770e719455"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-latent-1440.png",
+        "bytes": 179555,
+        "sha256": "f753f4620de6839868df173e85129f284f468f3d788897fec96afee0bb07c8fb"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-latent-390.png",
+        "bytes": 68646,
+        "sha256": "d8cc89f72bab2aa10c3f926d8337802705a886d599c5a5ad0acbaf6ba7c66203"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-pipeline-1440.png",
+        "bytes": 191467,
+        "sha256": "0e8f0da209f6d87e8f1d25e8ca2e08a71dc867a5023d5110da6b5bb25948f0a7"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-pipeline-390.png",
+        "bytes": 73576,
+        "sha256": "2f63988a54c3a58a959e81825bbb8231006a0984d29d71b0038112e5e4f063ed"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-synthetic-1440.png",
+        "bytes": 200447,
+        "sha256": "125ec31122261480166f37a913261913b594d216b34b684b828b0b926dd00a33"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-synthetic-390.png",
+        "bytes": 52656,
+        "sha256": "1cd6cc9ebcf9238efebdebad70c31e597d54b610a711c5531d3c29009559b0c2"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-top-1440.png",
+        "bytes": 226268,
+        "sha256": "47d1dff218df6be58b81d78f4b572dae665a093a29764c5607ae52b55c2482f4"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-top-390.png",
+        "bytes": 84896,
+        "sha256": "47179197cb44f334342a517b2cb58ac649ed1fd0fd636ae9d5dd575cbf2f8bf2"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-voxel-1440.png",
+        "bytes": 181772,
+        "sha256": "6f1b60cda275d3a2b86f49f38f93a449a4b6411e777bf8336e92479f561adcbd"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-voxel-390.png",
+        "bytes": 72787,
+        "sha256": "ef583d6304336ef0e6d1992c12aabe311bd689b00ab86895c50f488be5737e3c"
+      },
+      {
+        "path": ".work-2026-12-27/contactgen3d-zoom-390.png",
+        "bytes": 52706,
+        "sha256": "f4fc0fc668cb013bc9e35783bdce418f8412b554dfe56bb037efa6eedd4bd2d5"
+      },
+      {
+        "path": ".work-2026-12-27/daily-1440.png",
+        "bytes": 122666,
+        "sha256": "62d5930bdb6c76edadc58b32120999386921f38d47ebf4895584d7f78aa48315"
+      },
+      {
+        "path": ".work-2026-12-27/daily-390.png",
+        "bytes": 78461,
+        "sha256": "2cb9ca18ca1827ed7c7d69c21dc57dadbdbaee44b929a77767e10b8c0e7e39bd"
+      }
+    ],
+    "evidence_storage": "Local .work directory is intentionally not published; hashes and results are recorded here."
+  },
+  "remote_push": {
+    "status": "pending content commit",
+    "preflight": {
+      "ls_remote": "success",
+      "fetch": "success",
+      "remote_branch": "main",
+      "remote_head": "0101cb4dfc31ddafcf7d7909d90e43637bab6421",
+      "note": "Earlier connection timeouts were transient; push has not yet been attempted at this audit revision."
+    }
+  },
+  "remote": "https://github.com/coolyoji/commen.git",
+  "static_acceptance": {
+    "status": "passed",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "earliest_release_year_gate": "2025+",
+    "exact_first_date_caveat": "EbC verified arXiv 2025-10-24; possible earlier 2025 public date unverified",
+    "bilingual_pairs": 13,
+    "exact_pair_text": true,
+    "equations": 5,
+    "figures": 4,
+    "checked_local_links": 36,
+    "pdf_hash_match": true,
+    "backup_hash_match": true,
+    "note": "Static checks do not replace source interpretation or browser inspection.",
+    "report": {
+      "path": ".work-2026-12-27/static-checks.json",
+      "bytes": 490,
+      "sha256": "bc544900069e0b4efd49a5cfc4534d2f07ad3b8c86f41e010a0a5ee4f6b56407"
+    },
+    "math_strict": "passed: no math validation findings"
+  },
+  "quality_corrections": [
+    "Only the new Dec 27 reader was optimized; no claim that historical readers were rewritten.",
+    "Chinese-first aligned independent English paraphrases; extra teaching notes explicitly separated.",
+    "A concrete occluded-bottle pipeline, source-linked figures, formula examples and failure cases.",
+    "Measured geometry, inferred contacts, generative priors and unresolved hidden shape kept distinct.",
+    "Independent research longform retained; no GPU, reproduction or transfer experiments run."
+  ]
+}

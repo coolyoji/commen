@@ -397,6 +397,20 @@
       "path": "docs/md/longform/2026-12/simuscene.md",
       "reader": "docs/md/longform/2026-12/simuscene-reader/paper.md",
       "html": "docs/html/longform/2026-12/simuscene-reader.html"
+    },
+    {
+      "date": "2026-12-27",
+      "id": "arxiv:2512.05079",
+      "title": "Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints",
+      "slug": "contactgen3d",
+      "original_source": "https://arxiv.org/abs/2512.05079",
+      "first_public_date": "2025-12-04",
+      "publication_year": 2025,
+      "publication_month": "2025-12",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/contactgen3d.md",
+      "reader": "docs/md/longform/2026-12/contactgen3d-reader/paper.md",
+      "html": "docs/html/longform/2026-12/contactgen3d-reader.html"
     }
   ]
 }

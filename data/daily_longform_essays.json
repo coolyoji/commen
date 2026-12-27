@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "essays": [
     {
-      "slug": "simuscene",
-      "title": "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image",
-      "path": "docs/md/longform/2026-12/simuscene.md",
-      "reader": "docs/md/longform/2026-12/simuscene-reader/paper.md",
-      "html": "docs/html/longform/2026-12/simuscene-reader.html"
+      "slug": "contactgen3d",
+      "title": "Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints",
+      "path": "docs/md/longform/2026-12/contactgen3d.md",
+      "reader": "docs/md/longform/2026-12/contactgen3d-reader/paper.md",
+      "html": "docs/html/longform/2026-12/contactgen3d-reader.html"
     }
   ]
 }

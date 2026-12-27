@@ -1,0 +1,495 @@
+{
+  "paper_title": "Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints",
+  "arxiv": "2512.05079v2",
+  "source_format": "pdf-text",
+  "date": "2026-12-27",
+  "source_pdf_sha256": "f40333125a344f667fc48c4831031b15731fa50534ebd4319bacd294fdb7a0dd",
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S002"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S003"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S010",
+        "S011"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S008",
+        "S009"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S012",
+        "S013"
+      ],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 8,
+      "block_ids": [],
+      "status": "text extracted; independently paraphrased sections, not full translation",
+      "visually_checked": false
+    }
+  ],
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "source_location": "Abstract; §I Introduction",
+      "chinese_text": "遮挡让不同完整形状产生同一张可见图。大规模生成先验能给出合理模型，却不一定是这个实例；接触只能发生在物体边界，因此可为隐藏几何提供额外约束。作者将两者结合，在生成过程中引导完整形状，而非先重建后只挪动网格。",
+      "english_text": "Occlusion allows different complete shapes to explain the same visible image. A large generative prior proposes plausible objects, but not necessarily the actual instance. Contact occurs on an object boundary and supplies an additional geometric constraint. The paper combines both by guiding shape generation rather than merely repositioning a completed mesh.",
+      "teaching_note": "两层为什么：第一层，右半瓶身没有像素，模型没有直接量到宽度；第二层，可见投影对隐藏形状是多对一映射，训练集中常见瓶型只能提供先验，不能变成该实例证据。接触位置能排除某些过窄形状，却不能决定瓶底凹槽或背后标签。这里修的是可观测性的一部分，不是消灭所有未知。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S002",
+      "page": 2,
+      "source_location": "§II Related Work; p.3 §III-C",
+      "chinese_text": "作者把方法放在图像条件三维生成、可控生成编辑和物理重建之间。Amodal3R负责遮挡图到完整形状；Vysics从交互视频估计接触；drag-based editing提供“把源位置的局部表示带到目标位置”的引导思路。本文新增的是将这套编辑式能量用于原生三维生成的接触条件。",
+      "english_text": "The work connects image-conditioned 3D generation, controllable editing, and physics-based reconstruction. Amodal3R supplies complete shapes from occluded images; Vysics estimates contacts from interaction video; drag-based editing motivates moving a local source representation toward a target location. The added mechanism is contact-conditioned guidance inside native 3D generation.",
+      "teaching_note": "反向重建作者思路（我们的解释）：直接拿接触点优化最终网格可能偏离生成流形；让生成轨迹中的目标邻域像参考表面邻域，可能同时保留“像瓶子”与“这里有表面”。这是设计动机，不是已证明的流形保持定理。昨天的SimuScene用内部仿真诊断；本篇接触来自真实交互的估计，两类信号不能混称。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S003",
+      "page": 3,
+      "source_location": "§III-A TRELLIS and Amodal3R",
+      "chinese_text": "TRELLIS先生成64³占据网格，第一阶段的稠密潜变量为16³空间格点、每点8维；第二阶段在占据位置生成结构化潜变量，得到细节和外观。Amodal3R在这套模型中加入可见mask和遮挡mask。本文主要引导第一阶段，保留第二阶段不变。",
+      "english_text": "TRELLIS first generates a 64³ occupancy grid from a dense latent with 16³ spatial locations and eight channels per location. A second stage places structured latents on occupied sites to produce detail and appearance. Amodal3R adds visibility and occlusion masks. The paper mainly guides the first stage and leaves the second stage unchanged.",
+      "teaching_note": "占据格是“这里是否属于物体”的粗结构；潜变量是解码器能读懂的压缩表示，不是米制点坐标；feature则是网络去噪时的内部激活。DiT是Diffusion Transformer，即在带噪表示上预测生成变化的Transformer骨干，这里不重新训练它。16³不是网格只有16个顶点，也不是最终纹理分辨率。第一阶段改对宽度后，第二阶段仍可能补错凹槽或纹理。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S004",
+      "page": 4,
+      "source_location": "§IV-B reference and source point construction",
+      "chinese_text": "先无引导生成一个参考形状，再对每个目标接触点寻找参考表面最近点作为源点。引导时比较目标点周围与源点周围的局部表示。它不是把一组已知对应的真实表面点刚性配准，也不是直接把最终网格顶点吸到接触点。",
+      "english_text": "An unguided pass first creates a reference shape. For each target contact, the nearest reference-surface point becomes the source. Guidance compares neighborhoods around the target and source. This is neither rigid registration of known true correspondences nor direct attraction of final mesh vertices to contacts.",
+      "teaching_note": "瓶子例：接触点在瓶身右侧外部，最近源点在生成瓶身右侧，将“像表面的局部模式”迁向目标位置。如果参考生成了两个瓶颈，最近点可能来自错误瓶颈；距离近不代表部件对。作者在结论明确要求参考大体结构正确。删去参考就没有该drag目标，必须另定义接触似然，不能继续称相同方法。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S005",
+      "page": 4,
+      "source_location": "Figure 2; §IV-A",
+      "chinese_text": "图中左边带噪状态进入DiT，得到速度预测与中间特征；中间得到无噪状态估计，右边经解码器变成占据。特征、潜变量、体素三种引导分别在这三个位置计算偏差，梯度最终影响采样状态。越靠右，回到采样状态的反向传播路径越长。",
+      "english_text": "In the diagram, a noisy state enters the DiT, which produces a velocity prediction and intermediate features. A clean-state estimate is formed and then decoded into occupancy. Feature, latent, and voxel guidance measure discrepancy at these three locations, ultimately affecting sampling. Moving right lengthens the backward path to the sampling state.",
+      "teaching_note": "读图先沿顶部左→右，再沿下方三个能量箭头看它们接在哪个变量。蓝块表示网络模块，不是置信度。图支持梯度路径比较，不证明短路径总是更准，也没有给出每种方案同算力耗时。瓶子宽度不是直接改一个标量，而是通过许多潜变量共同改变。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S006",
+      "page": 4,
+      "source_location": "§IV-B1; §V-A",
+      "chinese_text": "体素空间有较高空间分辨率，但能量要穿过解码器、无噪估计和DiT回传，数值噪声可累积。原文邻域为21³体素；粗特征邻域为5³，旨在近似覆盖同一空间范围，而不是用同样格数表示公平。",
+      "english_text": "Voxel space offers higher spatial resolution, but its gradient traverses the decoder, clean-state estimate, and DiT, allowing numerical noise to accumulate. The paper uses 21³ voxel neighborhoods and 5³ coarse feature neighborhoods to cover roughly comparable physical regions, not identical index counts.",
+      "teaching_note": "证据→表示→信号→行为→结果→触发器：接触位置与参考表面→解码占据邻域→平方差→改采样latent→把局部边界推向接触→解码非线性/长反传/错误源点时可能破坏形状与纹理。高分辨率不等于更强可观测性，21³格里仍是同一生成参考的模式。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S007",
+      "page": 4,
+      "source_location": "§IV-B3; §V-B p.6",
+      "chinese_text": "特征引导缩短反传路径并避开无噪状态估计的不稳定，但受16³粗空间分辨率限制。实验使用12个生成步；体素/latent每步重复引导3次，步长按每4步分0.2、1.0、0.5；论文特征引导用步长1且不重复。",
+      "english_text": "Feature guidance shortens the gradient path and avoids instability from clean-state prediction, but is limited by the 16³ spatial grid. There are 12 sampling steps. Voxel and latent variants apply three recurrent guidance iterations per step with step sizes 0.2, 1.0, and 0.5 over groups of four steps. The paper uses feature step size one without recurrence.",
+      "teaching_note": "删掉特征引导回到无引导先验，不是删掉所有视觉条件。体素/latent与feature的反传次数不同，所以表格是作者配置比较，不是严格同墙钟/同梯度预算的层级因果证明。公开feature演示脚本写step_size=5.0，与论文1不同；这项差异需先解决再谈复现。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S008",
+      "page": 6,
+      "source_location": "Figure 4; §V-D real-world protocol",
+      "chinese_text": "Vysics使用约10秒的RGB-D交互视频与机器人运动估计接触、物体几何和逐帧位姿；生成器则只取可见mask面积最大的单帧。先用OBB对角线匹配初始化两个物体尺度，再用FoundationPose及尺度细化对齐RGB-D，最后把Vysics物体坐标中的接触转到Amodal3R物体坐标。",
+      "english_text": "Vysics uses roughly ten-second RGB-D interaction videos and robot motion to estimate contacts, geometry, and per-frame poses; generation uses only the frame with the largest visible-mask area. The protocol initializes scale by matching OBB diagonals, refines pose and scale with FoundationPose against RGB-D, and transforms contacts from the Vysics object frame into the Amodal3R frame.",
+      "teaching_note": "读图先看左上Video→Vysics，右侧黄框是转换后接触；下方Image→Amodal3R给另一物体模型，最右FoundationPose用来对齐。两条线不是两个独立真值扫描。若坐标旋转错10度，几乎正确的形状可能被错误接触“拉坏”。公式层面是坐标变换，而不是把厘米点直接塞进单位立方体格点。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S009",
+      "page": 6,
+      "source_location": "§III-B p.3; §V-D",
+      "chinese_text": "Vysics常得到数百个接触点，作者用最远点采样取20个用于引导。它们可来自推、绕支点转和倾倒等连续交互中高接触力区域，也包括面接触；接触点个数不是独立戳刺次数。",
+      "english_text": "Vysics often produces hundreds of contacts; twenty are retained by farthest-point sampling for guidance. They may arise from high-force regions during pushing, pivoting, or toppling and include surface contacts. The number of retained points is not a count of independent pokes.",
+      "teaching_note": "系统预算必须完整：单帧图像生成器和本文完整系统传感器预算不同，后者额外用RGB-D时序、运动信息、Vysics和姿态细化。20点只是几何子采样，不等于20次独立、无偏、精确测量；同一段错位轨迹可产生一片相关错误。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S010",
+      "page": 5,
+      "source_location": "Table I; §V-C and V-E p.6",
+      "chinese_text": "完整对象原裁剪把真中心和尺度带给了模型，因此无引导基线也占便宜。只按可见部分裁剪时，特征引导CD由0.0475降到0.0430，接触距离由0.0213降到0.0179；LPIPS却由0.161略升到0.162。两种裁剪下特征路径均改善几何，但没有各项同时最好。",
+      "english_text": "The original full-object crop leaks true centering and scale, benefiting even the unguided baseline. With visible-part cropping, feature guidance reduces CD from 0.0475 to 0.0430 and contact distance from 0.0213 to 0.0179, while LPIPS slightly worsens from 0.161 to 0.162. Feature guidance improves geometry under both crops without winning every metric.",
+      "teaching_note": "教学计算：(0.0475−0.0430)/0.0475≈9.47%是这个CD均值的相对下降，不是9.47%的完整恢复成功率。接触误差下降约15.96%，也不是隐藏所有点误差。表中没有给我们200个对象独立差值/置信区间，不能在此宣称统计显著或稳定提升。真实遮挡相关缺失也比人工半图截断更复杂。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S011",
+      "page": 5,
+      "source_location": "Figure 3 selected rows",
+      "chinese_text": "先固定同一物体，比较oracle与visible-part两行，再横向比较无引导与引导。网格蓝色为无引导、绿色为引导，灰色为真值；黄色叉为接触，红点是放大的一个接触，黑线连接它与预测最近表面点。热图只显示预测到真值的单向距离。",
+      "english_text": "For one object, first compare the oracle and visible-part rows, then compare unguided and guided columns. Blue denotes unguided geometry, green guided geometry, and gray ground truth. Yellow crosses are contacts; a red selected contact is enlarged with a black residual line to its nearest predicted surface point. Heatmaps show only prediction-to-ground-truth distance.",
+      "teaching_note": "不能把绿色读成低误差，绿色只是方法身份。黑线变短支持该局部更接近指定接触；单向热图不充分惩罚漏掉的GT结构，必须另看反向距离/完整表面。图片也没有证明每个案例都改善。原图其余对象不在此重复转载，可按第5页原图检视。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S012",
+      "page": 7,
+      "source_location": "Table II; Figure 5; §V-F",
+      "chinese_text": "真实数据的总体CD由1.18降到1.11厘米，但bottle从1.32恶化到1.54，milk从1.42恶化到1.60。Figure 5上行成功、下行失败，说明接触引导有时纠正长宽比例，有时把合理初值推向错误形状。",
+      "english_text": "On real data, overall CD drops from 1.18 to 1.11 cm, but bottle worsens from 1.32 to 1.54 and milk from 1.42 to 1.60. Figure 5 shows success above and failure below: contact guidance may correct aspect ratio but can also push a plausible initialization toward incorrect geometry.",
+      "teaching_note": "读图左→右：原始视频帧、裁剪输入、无引导、引导、GT物体；不要将GT物体照片当输出渲染。下行是反例而非被省略的成功。总体下降约5.93%只针对表中的聚合CD；聚合权重、独立视频分母与误差条不足，不能变成机器人成功率。和BundleSDF/Vysics的对照也涉及有无形状先验与不同推理链，不是单一引导模块的等预算消融。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S013",
+      "page": 7,
+      "source_location": "§VI Conclusions and explicit limitations",
+      "chinese_text": "作者承认三条限制：结果可能只靠近而不精确通过接触；引导会产生伪影；drag式能量依赖无引导形状大体结构正确。稀疏接触补充了视觉，却没有让未知几何唯一可识别。",
+      "english_text": "The authors explicitly note that guided shapes may approach rather than exactly meet contacts, guidance can introduce artifacts, and drag-based energy assumes a roughly correct unguided structure. Sparse contacts complement vision without making all hidden geometry identifiable.",
+      "teaching_note": "最强反例：两个瓶子可见左半、20个接触及外部接触凸包完全相同，但背面分别有凹槽/无凹槽。两者通过同样接触约束，至多一个是实例真值。更小的J只能说明更贴参考/接触，不足以证明选对。这里的缺陷来自不可观测多解与参考表示偏置，不只是“泛化差”。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 3,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "g_t(x_t)=-\\lambda_t\\nabla_{x_t}J(x_t;c)",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**推理引导能量**，不是新训练loss。$x_t$是当前带噪潜变量，$c$是接触条件，$J$越小代表局部越兼容，$\\lambda_t$为步长；原文把引导加到模型速度场。这里不把ODE积分方向、离散求解器和梯度步混成同一个操作。**局部下降教学例（非论文实际采样）：** 若只用标量$x=0.2$演示$J=(x-0.6)^2$，梯度为−0.8，取$\\lambda=0.1$，一次显式能量下降得到0.28，能量0.16→0.1024；去引导则该局部修正为零。这个例子只解释负梯度，不是TRELLIS的实际latent、作者loss或米制位移；完整生成还有模型速度、时间与求解器。"
+    },
+    {
+      "id": "E002",
+      "page": 4,
+      "original_number": "Eq.(2)",
+      "equation_number": "Eq.(2)",
+      "latex": "\\begin{aligned}J_{\\mathrm{vox}}={1\\over|\\mathcal N_\\epsilon|}\\sum_{\\Delta p\\in\\mathcal N_\\epsilon}\\big|&\\hat s_0(p^c+\\Delta p)\\\\&-s_0^*(p^s+\\Delta p)\\big|^2.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$p^c$是目标接触，$p^s$是参考最近源表面点，$\\Delta p$遍历邻域，$s_0^*$是参考占据，$\\hat s_0$是当前预测的无噪占据。原文用$\\hat s_0=\\mathcal D(x_t-v_t t)$从无噪latent估计解码；不是对真实扫描直接算重建loss。**教学手算：** 只取两格示意，参考占据为(1,0)，目标邻域为(0.2,0.4)，平均平方差为(0.64+0.16)/2=0.40；若变为(0.6,0.2)，则为0.10。复制邻域模式比只让中心格为1多保留边界局部结构，但不能证明整瓶正确。去参考邻域只约束中心，会丢掉这种局部形态目标。"
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "original_number": "Eq.(3)",
+      "equation_number": "Eq.(3)",
+      "latex": "\\begin{aligned}J_{\\mathrm{lat}}={1\\over|\\mathcal N_\\epsilon|}\\sum_{\\Delta p\\in\\mathcal N_\\epsilon}D\\big(&\\hat x_0(p^c+\\Delta p),\\\\&x_0^{**}(p^s+\\Delta p)\\big).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$\\hat x_0$是当前无噪latent估计；$x_0^{**}$来自将参考占据在64³格上平移后重新编码，目的是让源/目标差在16³粗格中成为整数位置，实现sub-coarse-grid精度。它不是任意连续高精度观测，更不是新增真值。绕过decoder的反传会少一段路径，但重编码仍增加计算，且无噪估计仍可能带来不稳定。"
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "original_number": "unnumbered definition after Eq.(3)",
+      "equation_number": "unnumbered definition after Eq.(3)",
+      "latex": "D(x,y)={1\\over 0.5\\,{x\\cdot y\\over\\|x\\|\\|y\\|}+0.5}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "原文是**归一余弦相似度的倒数**，不是$1-\\cos$。向量表示局部特征方向，非三维位置。**教学手算：** 同向时cos=1，$D=1$；正交时cos=0，$D=2$；cos=−0.5时$D=4$，越不相似惩罚越大。最小值1不表示存在1厘米误差，常数下界也不妨碍对方向求梯度。反向时分母为0，零范数向量也未定义；显示公式没有给出稳定化常数，读本不擅自补写作者实现。若复现必须查代码的归一化/截断与精度。"
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "original_number": "Eq.(4)",
+      "equation_number": "Eq.(4)",
+      "latex": "\\begin{aligned}J_{\\mathrm{feat}}={1\\over|\\mathcal N_\\epsilon|}\\sum_{\\Delta p\\in\\mathcal N_\\epsilon}D\\big(&F_t(p^c+\\Delta p),\\\\&F_t^*(p^s+\\Delta p)\\big).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$F_t$是当前DiT的中间特征，$F_t^*$是参考轨迹的特征。作者选中间及最后的块以平衡语义/几何，不经过预测无噪占据再回传。**延续计算：** 若目标和参考方向由正交变成同向，单邻域项由2降到1，表明内部表示更像参考局部表面；这不等于目标点已经精确落在最终mesh上。显示原式未展开多接触/多层的全部聚合细节，不编造权重或求和约定。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 4,
+      "file": "assets/guidance.png",
+      "crop_pdf_points": [
+        310,
+        47,
+        558,
+        125
+      ],
+      "source": "Figure 2 three guidance paths, caption excluded",
+      "caption_block": "S005",
+      "license": "arXiv nonexclusive distribution; no CC reuse claim",
+      "use": "limited attributed excerpt for critical explanation",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F002",
+      "page": 6,
+      "file": "assets/frames.png",
+      "crop_pdf_points": [
+        53,
+        49,
+        297,
+        151
+      ],
+      "source": "Figure 4 complete coordinate conversion",
+      "caption_block": "S008",
+      "license": "arXiv nonexclusive distribution; no CC reuse claim",
+      "use": "limited attributed excerpt for critical explanation",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F003",
+      "page": 5,
+      "file": "assets/geometry.png",
+      "crop_pdf_points": [
+        51,
+        64,
+        558,
+        181
+      ],
+      "source": "Figure 3 first object and complete column labels",
+      "caption_block": "S011",
+      "license": "arXiv nonexclusive distribution; no CC reuse claim",
+      "use": "limited attributed excerpt for critical explanation",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F004",
+      "page": 7,
+      "file": "assets/success-failure.png",
+      "crop_pdf_points": [
+        55,
+        155,
+        297,
+        278
+      ],
+      "source": "Figure 5 success and failure with labels",
+      "caption_block": "S012",
+      "license": "arXiv nonexclusive distribution; no CC reuse claim",
+      "use": "limited attributed excerpt for critical explanation",
+      "modifications": "crop and 3x rasterization"
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "遮挡让不同完整形状产生同一张可见图。大规模生成先验能给出合理模型，却不一定是这个实例；接触只能发生在物体边界，因此可为隐藏几何提供额外约束。作者将两者结合，在生成过程中引导完整形状，而非先重建后只挪动网格。",
+      "english_text": "Occlusion allows different complete shapes to explain the same visible image. A large generative prior proposes plausible objects, but not necessarily the actual instance. Contact occurs on an object boundary and supplies an additional geometric constraint. The paper combines both by guiding shape generation rather than merely repositioning a completed mesh.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "S002",
+      "page": 2,
+      "chinese_text": "作者把方法放在图像条件三维生成、可控生成编辑和物理重建之间。Amodal3R负责遮挡图到完整形状；Vysics从交互视频估计接触；drag-based editing提供“把源位置的局部表示带到目标位置”的引导思路。本文新增的是将这套编辑式能量用于原生三维生成的接触条件。",
+      "english_text": "The work connects image-conditioned 3D generation, controllable editing, and physics-based reconstruction. Amodal3R supplies complete shapes from occluded images; Vysics estimates contacts from interaction video; drag-based editing motivates moving a local source representation toward a target location. The added mechanism is contact-conditioned guidance inside native 3D generation.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "S003",
+      "page": 3,
+      "chinese_text": "TRELLIS先生成64³占据网格，第一阶段的稠密潜变量为16³空间格点、每点8维；第二阶段在占据位置生成结构化潜变量，得到细节和外观。Amodal3R在这套模型中加入可见mask和遮挡mask。本文主要引导第一阶段，保留第二阶段不变。",
+      "english_text": "TRELLIS first generates a 64³ occupancy grid from a dense latent with 16³ spatial locations and eight channels per location. A second stage places structured latents on occupied sites to produce detail and appearance. Amodal3R adds visibility and occlusion masks. The paper mainly guides the first stage and leaves the second stage unchanged.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "S004",
+      "page": 4,
+      "chinese_text": "先无引导生成一个参考形状，再对每个目标接触点寻找参考表面最近点作为源点。引导时比较目标点周围与源点周围的局部表示。它不是把一组已知对应的真实表面点刚性配准，也不是直接把最终网格顶点吸到接触点。",
+      "english_text": "An unguided pass first creates a reference shape. For each target contact, the nearest reference-surface point becomes the source. Guidance compares neighborhoods around the target and source. This is neither rigid registration of known true correspondences nor direct attraction of final mesh vertices to contacts.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "S005",
+      "page": 4,
+      "chinese_text": "图中左边带噪状态进入DiT，得到速度预测与中间特征；中间得到无噪状态估计，右边经解码器变成占据。特征、潜变量、体素三种引导分别在这三个位置计算偏差，梯度最终影响采样状态。越靠右，回到采样状态的反向传播路径越长。",
+      "english_text": "In the diagram, a noisy state enters the DiT, which produces a velocity prediction and intermediate features. A clean-state estimate is formed and then decoded into occupancy. Feature, latent, and voxel guidance measure discrepancy at these three locations, ultimately affecting sampling. Moving right lengthens the backward path to the sampling state.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "S006",
+      "page": 4,
+      "chinese_text": "体素空间有较高空间分辨率，但能量要穿过解码器、无噪估计和DiT回传，数值噪声可累积。原文邻域为21³体素；粗特征邻域为5³，旨在近似覆盖同一空间范围，而不是用同样格数表示公平。",
+      "english_text": "Voxel space offers higher spatial resolution, but its gradient traverses the decoder, clean-state estimate, and DiT, allowing numerical noise to accumulate. The paper uses 21³ voxel neighborhoods and 5³ coarse feature neighborhoods to cover roughly comparable physical regions, not identical index counts.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S007",
+      "page": 4,
+      "chinese_text": "特征引导缩短反传路径并避开无噪状态估计的不稳定，但受16³粗空间分辨率限制。实验使用12个生成步；体素/latent每步重复引导3次，步长按每4步分0.2、1.0、0.5；论文特征引导用步长1且不重复。",
+      "english_text": "Feature guidance shortens the gradient path and avoids instability from clean-state prediction, but is limited by the 16³ spatial grid. There are 12 sampling steps. Voxel and latent variants apply three recurrent guidance iterations per step with step sizes 0.2, 1.0, and 0.5 over groups of four steps. The paper uses feature step size one without recurrence.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "S008",
+      "page": 6,
+      "chinese_text": "Vysics使用约10秒的RGB-D交互视频与机器人运动估计接触、物体几何和逐帧位姿；生成器则只取可见mask面积最大的单帧。先用OBB对角线匹配初始化两个物体尺度，再用FoundationPose及尺度细化对齐RGB-D，最后把Vysics物体坐标中的接触转到Amodal3R物体坐标。",
+      "english_text": "Vysics uses roughly ten-second RGB-D interaction videos and robot motion to estimate contacts, geometry, and per-frame poses; generation uses only the frame with the largest visible-mask area. The protocol initializes scale by matching OBB diagonals, refines pose and scale with FoundationPose against RGB-D, and transforms contacts from the Vysics object frame into the Amodal3R frame.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "S009",
+      "page": 6,
+      "chinese_text": "Vysics常得到数百个接触点，作者用最远点采样取20个用于引导。它们可来自推、绕支点转和倾倒等连续交互中高接触力区域，也包括面接触；接触点个数不是独立戳刺次数。",
+      "english_text": "Vysics often produces hundreds of contacts; twenty are retained by farthest-point sampling for guidance. They may arise from high-force regions during pushing, pivoting, or toppling and include surface contacts. The number of retained points is not a count of independent pokes.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "S010",
+      "page": 5,
+      "chinese_text": "完整对象原裁剪把真中心和尺度带给了模型，因此无引导基线也占便宜。只按可见部分裁剪时，特征引导CD由0.0475降到0.0430，接触距离由0.0213降到0.0179；LPIPS却由0.161略升到0.162。两种裁剪下特征路径均改善几何，但没有各项同时最好。",
+      "english_text": "The original full-object crop leaks true centering and scale, benefiting even the unguided baseline. With visible-part cropping, feature guidance reduces CD from 0.0475 to 0.0430 and contact distance from 0.0213 to 0.0179, while LPIPS slightly worsens from 0.161 to 0.162. Feature guidance improves geometry under both crops without winning every metric.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "S011",
+      "page": 5,
+      "chinese_text": "先固定同一物体，比较oracle与visible-part两行，再横向比较无引导与引导。网格蓝色为无引导、绿色为引导，灰色为真值；黄色叉为接触，红点是放大的一个接触，黑线连接它与预测最近表面点。热图只显示预测到真值的单向距离。",
+      "english_text": "For one object, first compare the oracle and visible-part rows, then compare unguided and guided columns. Blue denotes unguided geometry, green guided geometry, and gray ground truth. Yellow crosses are contacts; a red selected contact is enlarged with a black residual line to its nearest predicted surface point. Heatmaps show only prediction-to-ground-truth distance.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "S012",
+      "page": 7,
+      "chinese_text": "真实数据的总体CD由1.18降到1.11厘米，但bottle从1.32恶化到1.54，milk从1.42恶化到1.60。Figure 5上行成功、下行失败，说明接触引导有时纠正长宽比例，有时把合理初值推向错误形状。",
+      "english_text": "On real data, overall CD drops from 1.18 to 1.11 cm, but bottle worsens from 1.32 to 1.54 and milk from 1.42 to 1.60. Figure 5 shows success above and failure below: contact guidance may correct aspect ratio but can also push a plausible initialization toward incorrect geometry.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S013",
+      "page": 7,
+      "chinese_text": "作者承认三条限制：结果可能只靠近而不精确通过接触；引导会产生伪影；drag式能量依赖无引导形状大体结构正确。稀疏接触补充了视觉，却没有让未知几何唯一可识别。",
+      "english_text": "The authors explicitly note that guided shapes may approach rather than exactly meet contacts, guidance can introduce artifacts, and drag-based energy assumes a roughly correct unguided structure. Sparse contacts complement vision without making all hidden geometry identifiable.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 5,
+      "source": "Table I selected means"
+    },
+    {
+      "id": "T002",
+      "page": 7,
+      "source": "Table II selected rows/columns"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "generative prior"
+    },
+    {
+      "term": "flow matching"
+    },
+    {
+      "term": "drag-based guidance"
+    },
+    {
+      "term": "latent"
+    },
+    {
+      "term": "feature"
+    },
+    {
+      "term": "occupancy"
+    },
+    {
+      "term": "sub-coarse-grid shifting"
+    },
+    {
+      "term": "inverse normalized cosine"
+    },
+    {
+      "term": "FPS"
+    },
+    {
+      "term": "OBB"
+    },
+    {
+      "term": "one-sided Chamfer"
+    },
+    {
+      "term": "identifiability"
+    }
+  ],
+  "rights": {
+    "license": "arXiv nonexclusive distribution",
+    "mode": "independent bilingual critical companion; limited attributed figure excerpts",
+    "full_text_translation": false
+  },
+  "omissions": [
+    "full references not reproduced",
+    "not a full-text translation",
+    "only four key figure excerpts",
+    "real video denominator and venue month unverified",
+    "code not executed; paper/demo step-size discrepancy retained"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "status": "completed; content and local acceptance passed; content pushed to origin/main",
+  "status": "content complete and pushed; final publication audit retained locally after network timeouts",
   "deep_count": 1,
   "browse_count": 5,
   "year_gate": "all earliest v1 dates 2026 verified",
@@ -278,6 +278,14 @@
       "error": "Operation too slow. Less than 1 bytes/sec transferred the last 20 seconds",
       "effect": "Content commit 11b6a97 was already published. The audit commit was retained locally for retry.",
       "note": "Historical failed attempt; this record does not claim the transport outcome of its own commit."
+    },
+    {
+      "commit": "9a88381",
+      "status": "failed",
+      "exit_code": 1,
+      "error": "Operation too slow. Less than 1 bytes/sec transferred the last 45 seconds",
+      "effect": "Final retry failed. Content commit 11b6a97 remains published; later audit commits remain local.",
+      "note": "No further push loop; preserve the local commits and explicitly report the publication boundary."
     }
   ],
   "static_acceptance": {

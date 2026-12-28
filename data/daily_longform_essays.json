@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "essays": [
     {
-      "slug": "contactgen3d",
-      "title": "Object Reconstruction under Occlusion with Generative Priors and Contact-induced Constraints",
-      "path": "docs/md/longform/2026-12/contactgen3d.md",
-      "reader": "docs/md/longform/2026-12/contactgen3d-reader/paper.md",
-      "html": "docs/html/longform/2026-12/contactgen3d-reader.html"
+      "slug": "axolotl3d",
+      "title": "Axolotl3D: a Unified Framework for Faithful 3D Shape Completion",
+      "path": "docs/md/longform/2026-12/axolotl3d.md",
+      "reader": "docs/md/longform/2026-12/axolotl3d-reader/paper.md",
+      "html": "docs/html/longform/2026-12/axolotl3d-reader.html"
     }
   ]
 }

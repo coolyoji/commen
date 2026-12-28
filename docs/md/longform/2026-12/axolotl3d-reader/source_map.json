@@ -1,0 +1,647 @@
+{
+  "paper_title": "Axolotl3D: a Unified Framework for Faithful 3D Shape Completion",
+  "arxiv": "2607.20660v1",
+  "source_format": "pdf-text",
+  "date": "2026-12-28",
+  "source_pdf_sha256": "232756ef43b055cac0ab7f9694027015b4d9b30dd5a7b62ab4ae080f29a65dcb",
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 2,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S002"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 4,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "S003",
+        "S004"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S005",
+        "S006"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S007",
+        "S008"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 8,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 9,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 10,
+      "block_ids": [
+        "S009"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 11,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 12,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 13,
+      "block_ids": [
+        "S010"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 14,
+      "block_ids": [
+        "S011"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 15,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 16,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 17,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 18,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 19,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 20,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 21,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 22,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 23,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 24,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 25,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 26,
+      "block_ids": [
+        "S012"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 27,
+      "block_ids": [
+        "S013"
+      ],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 28,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 29,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 30,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 31,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 32,
+      "block_ids": [],
+      "status": "text extracted; independent paraphrase, not full translation",
+      "visually_checked": false
+    }
+  ],
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "source_location": "Abstract; §1 Introduction pp.1–3",
+      "chinese_text": "作者针对只有局部图像和部分几何时的完整形状生成。单图三维生成有强类别先验，却可能忽略已知几何；只靠残缺点云又缺少外观和类别线索。Axolotl3D让图像、相机、可见性mask和点云共同条件化一个预训练三维生成模型，覆盖单视图、多视图及编辑。",
+      "english_text": "The paper studies complete shape generation from partial visual and geometric observations. Single-image generation offers strong category priors but may disregard known geometry, while partial points lack appearance and semantic cues. Axolotl3D jointly conditions a pretrained 3D generator on images, cameras, visibility masks, and points for single-view completion, multiview completion, and editing.",
+      "teaching_note": "两层为什么：第一层，纸盒后面没有马腿像素，点云也没有返回；第二层，成像是多对一的，可见马头无法唯一决定后腿姿态。先验提供可能性，点云提供部分实例约束，二者都不能单独消灭不可观测多解。源任务输出完整shape，不是只把测得点连成面。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S002",
+      "page": 3,
+      "source_location": "§2 Related Work; §3 opening p.4",
+      "chinese_text": "相关路线包括图像到三维、点云补全和遮挡感知的生成。作者在Hunyuan3D 2.1的形状VAE与flow生成骨干上增加多模态条件通道，并以统一的数据合成覆盖不同缺失方式。工作重点是让已有生成先验服从更多输入，而不是从零训练一个新的三维表示。",
+      "english_text": "Related lines include image-to-3D generation, point completion, and occlusion-aware generation. The method adds multimodal conditioning to the shape VAE and flow backbone of Hunyuan3D 2.1, and synthesizes diverse missing-observation regimes during training. Its focus is stronger conditioning of an existing generative prior rather than a new 3D representation trained from scratch.",
+      "teaching_note": "反向重建作者思路：先保留大模型的完整形状先验，再补“图像在哪里看、哪些像素可信、哪些点已知”三个接口，最后用多种缺失组合教模型不要只依赖某一种输入。此段是设计解释，不是作者思想过程的历史事实，也不是穷尽查新的创新性判定。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S003",
+      "page": 5,
+      "source_location": "Figure 2; §3.1 pp.5–6",
+      "chinese_text": "图像特征与相机编码相加后，经视觉专用FFN和模态标记；点云经VecSetX后进入另一专用FFN和模态标记。两路token拼接，作为DiT cross-attention的键和值；生成中的shape token是查询。最后由ShapeVAE解码成完整形状。",
+      "english_text": "Image features receive camera embeddings, a visual FFN, and a modality embedding. VecSetX point features pass through a separate FFN and point-modality embedding. Concatenated tokens provide keys and values for DiT cross-attention, while evolving shape tokens provide queries. The ShapeVAE finally decodes a complete shape.",
+      "teaching_note": "读图从左上蓝色图像路和左下点云路开始，沿加号到中间竖排条件token，再看右侧latent→DiT→VAE→椅子。下方灰/蓝小格是attention有效性，不是置信度热图。雪花表示对应模块冻结；不能据此声称整个模型都不训练。输出椅子只是架构示意，非贯穿马例的实测结果。删去模态标记会让共享attention更难区分“视觉描述”与“空间几何”，这是结构动机，原表未独立消融该标记。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S004",
+      "page": 5,
+      "source_location": "§3.1 Visual Encoding; camera ablation §4.5 p.13",
+      "chinese_text": "相机编码旨在让多视角视觉特征具有共同空间依据。无相机对照用可学习的逐视图embedding替代Plücker编码，仍保留每张图的身份；不能称为完全没有视图信息。多视图时部分指标变化很小，作者认为网络也能从多图外观推断相对相机关系。",
+      "english_text": "Camera embeddings give multiview features a common spatial reference. The no-camera variant replaces Plücker embeddings with learned per-view embeddings, so it still knows view identity. Some multiview metrics change little, which the authors interpret as evidence that visual cues can also reveal relative camera positions.",
+      "teaching_note": "马例：两张图都有一条细腿，射线帮助网络判断它们可能对应同一条腿还是不同腿。外参错会把原本一致的点/图强行解释成两个位置，错误进入后续共享token。相机编码只提供线索，不是显式三角化保证。删去射线并不使所有重建必然失败，消融数字必须允许这种反例。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S005",
+      "page": 6,
+      "source_location": "§3.1 Masked-biased Cross-Attention",
+      "chinese_text": "mask作用在条件cross-attention的视觉项，点云编码由于固定长度而不被此mask逐点遮掉。背景参与条件，作者用它帮助学习自由空间；这是学习到的约束作用，不是一个显式保证输出绝不侵入空域的硬几何投影。",
+      "english_text": "The mask affects visual entries in conditioning cross-attention. Fixed-length point encodings are not individually masked by this image mask. Background tokens help the model learn free-space constraints, but the architecture does not implement a hard geometric projection guaranteeing zero violations.",
+      "teaching_note": "两层缺陷：第一层，错误深度在纸盒边缘产生一串假点；第二层，图像可见性与几何可靠性不是同一变量，固定长度点token混合了多个点，不能由一个像素mask简单对应删除。链条为有效RGB/残缺点→联合token→训练flow条件化→完整shape→可能保住已知几何，也可能追随假点。最危险触发器是系统性深度错、错实例点和跨视角未对齐，不能只说“泛化差”。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S006",
+      "page": 6,
+      "source_location": "§3.1 Geometry Encoding and Multi-Modal Fusion; Appendix A.1 p.21",
+      "chinese_text": "VecSetX把无序点集变为固定长度latent codes。图像与点特征分别经过gated FFN，统一到1024维，再加入各自的模态embedding。生成器在这些条件下更新形状latent，VAE负责从latent解码表面。",
+      "english_text": "VecSetX maps an unordered point set to fixed-length latent codes. Separate gated FFNs map visual and geometric features to 1024 channels before modality embeddings are added. The generator updates shape latents under these conditions, and the VAE decodes their surface representation.",
+      "teaching_note": "token是网络能读的向量，不是一枚网格顶点；1024是通道宽度，不是点数。马背上的某个测量点会影响几何编码，却没有“该顶点被硬钉住”的保证。误差传播可能来自编码丢细节、融合不采纳几何、flow先验偏置或VAE解码平滑，不能把输出缺腿都归因图像遮挡。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S007",
+      "page": 7,
+      "source_location": "Figure 3; §3.2 pp.7–8",
+      "chinese_text": "训练时等概率采样三类条件：稀疏视图/遮挡、大区域点云丢失、局部编辑。第一类按可见性删点并对图像施加遮挡；第二类沿随机轴大块丢点，同时排除会直接看到缺失区的相机；第三类移除编辑框内的点，在其他视图屏蔽编辑区，让指定修改视图提供新形状提示。",
+      "english_text": "Training samples three equally likely regimes: sparse views and occlusion, large-area point dropout, and local editing. The first removes points by visibility and masks images. The second drops a large geometric region and excludes cameras that would directly reveal it. The third removes points inside an edit region and masks that region in other views, leaving a designated modified view as the shape-edit cue.",
+      "teaching_note": "按图中三列分别读上方点云、下方图像：灰块是遮挡/屏蔽，不是目标颜色。左列有些点本来可测却随遮挡去掉；中列不是独立均匀删点，而是整片表面缺失；右列人为让一个视图独享编辑线索。马例中，大块后腿缺失迫使模型学会从头身推断，而不是复制局部点；但训练缺失仍由合成规则定义，不等于覆盖所有真实MNAR遮挡。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S008",
+      "page": 7,
+      "source_location": "§3.2 Sparse Views & Occlusions; pp.8 editing",
+      "chinese_text": "稀疏/遮挡分支中，额外图像mask概率为0.5；单视图遮挡概率0.25，多视图为1。训练相机从每形状150个渲染视角中采样。局部编辑的完整提示是用户希望生成的结构，不是对真实隐藏面的独立观察。",
+      "english_text": "In the sparse/occlusion regime, additional image masking uses probability 0.5; occlusion probability is 0.25 for single-view and one for multiview. Cameras are sampled from 150 rendered views per shape. A complete edited-view cue expresses a desired structure, not an independent measurement of a real hidden surface.",
+      "teaching_note": "监督从完整训练mesh来，缺失输入由它合成，所以能学到“给定这些条件时什么形状合理”。这不等于部署时用不到完整监督，也不等于编辑结果证明恢复实例。真实遮挡与部件/摆放相关；如果训练马总是完整四腿，测试断腿玩具可能被先验修成四腿，视觉漂亮但事实错误。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S009",
+      "page": 10,
+      "source_location": "Table 1; §4.3",
+      "chinese_text": "Axolotl3D在Toys4K遮挡条件有较强结果；OmniObject3D六视图遮挡时F-score更高，但ShapeR的vIoU和CD更好。三种指标对细表面、覆盖与体积有不同敏感性，不能把“部分指标领先”压成“所有场景各项最优”。",
+      "english_text": "Axolotl3D performs strongly under Toys4K occlusion. For six-view occluded OmniObject3D, it has higher F-score, while ShapeR has better voxel IoU and Chamfer distance. These metrics emphasize different aspects of surface matching, coverage, and volume, so partial advantages do not imply dominance on every metric.",
+      "teaching_note": "教学计算：Toys单视图表中CD×10由0.4622到0.2402，相对下降约48.0%，只是这个平均距离的变化，不是48%的实例恢复成功率。Omni多视图反例说明表面阈值内点比例提高，仍可伴随体积/距离变差。没有每例配对误差和推断检验，不宣称统计显著。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S010",
+      "page": 13,
+      "source_location": "Figure 5; Table 2 p.10; §4.3",
+      "chinese_text": "预测深度测试先把DepthAnything3输出按每场景的scale/shift对齐到GT深度，再用GT相机反投影。Table2是在Toys4K、无额外遮挡条件；本文F-score为0.7616，加入特定相机扰动后0.7620。这支持该实验范围内的稳定性，不能解释成不需要标定、真实深度或任意相机的鲁棒恢复。",
+      "english_text": "The predicted-depth test aligns DepthAnything3 output to ground-truth depth by per-scene scale and shift, then backprojects it with ground-truth cameras. Table 2 uses Toys4K without additional occlusion. F-score is 0.7616, or 0.7620 under the specified camera perturbations. This supports stability within that setup, not uncalibrated recovery under arbitrary real depth or cameras.",
+      "teaching_note": "读图每行先看左侧输入RGB、再看稀疏蓝点，再横向读各方法两面输出。蓝色是统一渲染材质，不代表可靠度；最后一行输入点已严重畸变，输出跟随了错误几何。图没有逐点真值热图，不靠视觉判断哪边精确多了几毫米。源图直接说明“更遵守点”有条件：点要值得遵守。马的假后腿点会变成完整shape错误，mask不能自动救回。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S011",
+      "page": 14,
+      "source_location": "Table 4; Figure 7; §4.5 pp.12–13",
+      "chinese_text": "去点变体损失最大，但它还改变了融合层，不能将全部差异严格归因点信息本身。去mask数值变化较小；去camera在多视图F-score甚至略高0.0001。整体结果支持几何条件的重要性与部分互补性，不支持“每个模块在每项指标都严格必要”。",
+      "english_text": "The no-points variant drops the most, but also removes fusion layers, so the entire difference cannot be assigned solely to point information. Removing masks causes smaller numerical changes. The no-camera variant is even 0.0001 higher in multiview F-score. The study supports useful geometry and complementary conditioning, not strict necessity of every module for every metric.",
+      "teaching_note": "应问的问题→实验设计→能答什么：点信息有无价值→去点/融合联合改动→只能答联合配置；mask有无影响→只去bias→能看当前测试范围；相机几何有无独立价值→换view embedding→仍保留视图身份。马例想隔离点可靠性，应保持层数、token数、参数和训练预算，只打乱点与图像对应，并另做点噪声干预。这样的反证才检验究竟用了什么。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S012",
+      "page": 26,
+      "source_location": "§4.6; Appendix C.3 Figure 11",
+      "chinese_text": "单图应用用SAM2分割目标与地面，MapAnything估点和相机，再通过地面法向与主轴对齐到训练约定；没有地面时可用OrientAnything v2，但可能要人工纠正。补充图标题写自动流程，正文保留了这个人工纠正条件。",
+      "english_text": "The single-image application uses SAM2 for object and ground masks, MapAnything for points and cameras, and ground-normal plus principal-axis alignment to match training conventions. OrientAnything v2 can replace the ground-based orientation step, but manual correction may be needed. This qualification remains relevant despite the automated-pipeline figure caption.",
+      "teaching_note": "坐标链是RGB→mask→点/相机→方向/中心/尺度→生成→逆变换。地面估错使马侧躺，主轴的正负模糊可能让前后颠倒，错误不是补全网络能保证纠正的。项目网页的演示描述还提到Pi3X，读本以所读v1 PDF/HTML方法为准，不把网页演示实现混成论文统一协议。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    },
+    {
+      "id": "S013",
+      "page": 27,
+      "source_location": "Appendix C.4 capture and simulation",
+      "chinese_text": "真实采集演示人工挑选代表视图；用单图DepthAnything3避免多图深度对齐问题，将深度scale/shift对齐到Gaussian splat场景深度，人工定向后归一化。裁剪多视图条件下还关闭了camera conditioning。得到完整mesh后放进混合splat/mesh模拟，展示可用性。",
+      "english_text": "The capture demonstration manually selects views, uses single-image DepthAnything3 to avoid multiview depth inconsistency, aligns depth scale and shift to a Gaussian-splat scene, and manually orients the points before normalization. Camera conditioning is disabled for the cropped multiview inputs. Completed meshes are then used in mixed splat/mesh simulation as a usability demonstration.",
+      "teaching_note": "不能把它写成“全自动、全camera-conditioned、野外真实隐藏面有GT”的测试。仿真物体不会从缺口漏出，最多说明拓扑更适合模拟，不能说明碰撞边界、质量分布或隐藏凹槽与实物相同。编辑图是指令；由它生成的新腿也不是测量。",
+      "source_mode": "independent explanatory paraphrase; not source transcription"
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 5,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "\\mathbf p_{u,v}=\\left(\\mathbf o\\times\\mathbf d_{u,v},\\;\\mathbf d_{u,v}\\right)\\in\\mathbb R^6",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$\\mathbf o$是相机中心，$\\mathbf d_{u,v}$是该像素对应射线方向；前3维为线矩、后3维为方向。这是**条件表示**，不是训练loss。每像素先形成射线编码，平均池化到图像特征分辨率，经线性层后加到DINOv2特征。所有相机与点必须在兼容坐标系。**教学手算：** 若$\\mathbf o=(1,0,0)$，$\\mathbf d=(0,0,1)$，则$\\mathbf o\\times\\mathbf d=(0,-1,0)$，编码为$(0,-1,0,0,0,1)$。沿该射线移动起点不改变线矩，表示同一条空间直线；只读方向会丢掉不同平行射线的位置。它不额外测出纸盒后的腿。"
+    },
+    {
+      "id": "E002",
+      "page": 6,
+      "original_number": "Eq.(2)",
+      "equation_number": "Eq.(2)",
+      "latex": "\\begin{aligned}&\\operatorname{CrossAttn}\\\\&\\quad=\\operatorname{Softmax}\\left({QK^\\top\\over\\sqrt D}+B\\right)V,\\\\&Q=ZW_Q,\\quad K=FW_K,\\\\&V=FW_V.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$Z$是当前shape token，$F$是拼接后的条件token，$D$为每个attention head维度。$B$在被遮挡视觉token处为$-\\infty$，在有效视觉token及**全部点云token**处为0。每个14×14图像patch只有完全未遮挡才有效；背景也被视为未遮挡以学习自由空间线索。**教学手算：** 一个查询面对三个条件的logit为(2,1,0)，中间对应遮挡纸盒。屏蔽后权重约为(0.881,0,0.119)，不是原来的(0.665,0.245,0.090)。坏像素直接贡献归零；余下信息重新归一化。若所有有效图像都没有后腿，attention仍不能创造真实测量，只能用点云与先验。"
+    },
+    {
+      "id": "E003",
+      "page": 21,
+      "original_number": "Eq.(3)",
+      "equation_number": "Eq.(3)",
+      "latex": "\\begin{aligned}&\\operatorname{FFN}(x)\\\\&\\quad=W_2\\left(\\operatorname{SiLU}(W_1x)\\odot(W_3x)\\right)\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "一支变换后经SiLU门控，另一支保留可调内容，逐元素相乘后投影。SiLU为$z\\,\\sigma(z)$；它决定特征经过多少，不是物理可见概率。PDF文字提取曾破坏括号，但实际页面排版清楚，已用页面图像与HTML核对，不能把提取问题说成论文公式坏了。原文矩阵维度与列向量写法的约定仍需查实现。教学上两支为(0.5,1)与(2,3)时门控积为(1,3)，移除门控会改变条件变换，但原表未隔离其独立贡献。"
+    },
+    {
+      "id": "E004",
+      "page": 22,
+      "original_number": "Eq.(4)",
+      "equation_number": "Eq.(4)",
+      "latex": "f_{i,j}={|V_i\\cap V_j|\\over|V_i|}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$V_i$为填充体素的组件体积；交叠比达到0.95可删内部组件。分母是组件i，交换i/j结果通常不同。若i体积100、其中96在j中，比为0.96；删除的是训练采点来源，不是部署时证明那个零件不存在。"
+    },
+    {
+      "id": "E005",
+      "page": 24,
+      "original_number": "Eq.(5)",
+      "equation_number": "Eq.(5)",
+      "latex": "V_{\\mathrm{occ}}=s^3 V_{\\mathrm{obj}}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "为测试的三维遮挡基本体定体积，$V_{\\mathrm{obj}}$实际为对象轴对齐包围盒AABB体积，并非mesh实体体积；s是相对线尺度。s=0.5时遮挡体体积是AABB体积的1/8，不是遮挡图像50%。屏幕遮挡比例仍受相机与位置影响。附录未编号的box/球/柱/锥尺寸公式是满足这个体积的几何换算，非训练loss；以下保留。"
+    },
+    {
+      "id": "E006",
+      "page": 25,
+      "original_number": "unnumbered primitive dimensions, Appendix C.1",
+      "equation_number": "unnumbered primitive dimensions, Appendix C.1",
+      "latex": "\\begin{aligned}l_i&=r_i\\left({V_{\\mathrm{occ}}\\over r_xr_yr_z}\\right)^{1/3},\\\\&\\quad i\\in\\{x,y,z\\},\\\\r_{\\mathrm{sphere}}&=\\left({3V_{\\mathrm{occ}}\\over4\\pi}\\right)^{1/3},\\\\r_{\\mathrm{cyl}}&=\\left({V_{\\mathrm{occ}}\\over2\\pi a}\\right)^{1/3},\\\\r_{\\mathrm{cone}}&=\\left({3V_{\\mathrm{occ}}\\over\\pi a}\\right)^{1/3}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "上方box的$r_i$是随机长宽高比例，$l_i$是实际边长；下方半径符号加下标只为辨别各基本体，原文各写r。圆柱的高/直径比为a，圆锥高/半径比为a；两种a定义不同，故体积公式的系数不同。属于合成数据协议；改尺寸影响遮挡分布，不自动改善恢复。已用第25页图像核对自动提取中损坏的分式与指数。"
+    },
+    {
+      "id": "E007",
+      "page": 25,
+      "original_number": "Eq.(6), displayed across pp.25–26",
+      "equation_number": "Eq.(6), displayed across pp.25–26",
+      "latex": "F_m={\\sum M_{\\mathrm{occ}}\\over\\sum M_{\\mathrm{obj}}},\\qquad F_c={\\sum M_{\\mathrm{obj}}\\over R^2}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$F_m$为物体前景中被挡比例，$F_c$为整幅图里物体覆盖比例。Hy3D-Omni有遮挡时选最大$F_c(1-F_m)$的视图，无挡时选最大$F_c$；这是基线输入选择规则，不是本文训练loss。教学例：A覆盖0.4、遮挡0.5，得0.2；B覆盖0.3、遮挡0.1，得0.27，选B。更大物体投影不总是更多有效信息。公式在第25页、变量解释延到26页；文本提取损坏已用实际页面核对，不是原页公式有错。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 5,
+      "file": "assets/architecture.png",
+      "crop_pdf_points": [
+        132,
+        110,
+        482,
+        250
+      ],
+      "source": "Figure 2 architecture only",
+      "license": "arXiv nonexclusive; limited attributed critical excerpt",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F002",
+      "page": 21,
+      "file": "assets/ffn-source.png",
+      "crop_pdf_points": [
+        134,
+        448,
+        480,
+        506
+      ],
+      "source": "Eq3 and adjacent variable definitions",
+      "license": "arXiv nonexclusive; limited attributed critical excerpt",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F003",
+      "page": 7,
+      "file": "assets/augmentation.png",
+      "crop_pdf_points": [
+        134,
+        112,
+        480,
+        179
+      ],
+      "source": "Figure 3 augmentation panel only",
+      "license": "arXiv nonexclusive; limited attributed critical excerpt",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F004",
+      "page": 13,
+      "file": "assets/depth-failure.png",
+      "crop_pdf_points": [
+        136,
+        110,
+        480,
+        306
+      ],
+      "source": "Figure 5 comparison panel with labels",
+      "license": "arXiv nonexclusive; limited attributed critical excerpt",
+      "modifications": "crop and 3x rasterization"
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "作者针对只有局部图像和部分几何时的完整形状生成。单图三维生成有强类别先验，却可能忽略已知几何；只靠残缺点云又缺少外观和类别线索。Axolotl3D让图像、相机、可见性mask和点云共同条件化一个预训练三维生成模型，覆盖单视图、多视图及编辑。",
+      "english_text": "The paper studies complete shape generation from partial visual and geometric observations. Single-image generation offers strong category priors but may disregard known geometry, while partial points lack appearance and semantic cues. Axolotl3D jointly conditions a pretrained 3D generator on images, cameras, visibility masks, and points for single-view completion, multiview completion, and editing.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "S002",
+      "page": 3,
+      "chinese_text": "相关路线包括图像到三维、点云补全和遮挡感知的生成。作者在Hunyuan3D 2.1的形状VAE与flow生成骨干上增加多模态条件通道，并以统一的数据合成覆盖不同缺失方式。工作重点是让已有生成先验服从更多输入，而不是从零训练一个新的三维表示。",
+      "english_text": "Related lines include image-to-3D generation, point completion, and occlusion-aware generation. The method adds multimodal conditioning to the shape VAE and flow backbone of Hunyuan3D 2.1, and synthesizes diverse missing-observation regimes during training. Its focus is stronger conditioning of an existing generative prior rather than a new 3D representation trained from scratch.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "S003",
+      "page": 5,
+      "chinese_text": "图像特征与相机编码相加后，经视觉专用FFN和模态标记；点云经VecSetX后进入另一专用FFN和模态标记。两路token拼接，作为DiT cross-attention的键和值；生成中的shape token是查询。最后由ShapeVAE解码成完整形状。",
+      "english_text": "Image features receive camera embeddings, a visual FFN, and a modality embedding. VecSetX point features pass through a separate FFN and point-modality embedding. Concatenated tokens provide keys and values for DiT cross-attention, while evolving shape tokens provide queries. The ShapeVAE finally decodes a complete shape.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "S004",
+      "page": 5,
+      "chinese_text": "相机编码旨在让多视角视觉特征具有共同空间依据。无相机对照用可学习的逐视图embedding替代Plücker编码，仍保留每张图的身份；不能称为完全没有视图信息。多视图时部分指标变化很小，作者认为网络也能从多图外观推断相对相机关系。",
+      "english_text": "Camera embeddings give multiview features a common spatial reference. The no-camera variant replaces Plücker embeddings with learned per-view embeddings, so it still knows view identity. Some multiview metrics change little, which the authors interpret as evidence that visual cues can also reveal relative camera positions.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "S005",
+      "page": 6,
+      "chinese_text": "mask作用在条件cross-attention的视觉项，点云编码由于固定长度而不被此mask逐点遮掉。背景参与条件，作者用它帮助学习自由空间；这是学习到的约束作用，不是一个显式保证输出绝不侵入空域的硬几何投影。",
+      "english_text": "The mask affects visual entries in conditioning cross-attention. Fixed-length point encodings are not individually masked by this image mask. Background tokens help the model learn free-space constraints, but the architecture does not implement a hard geometric projection guaranteeing zero violations.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "S006",
+      "page": 6,
+      "chinese_text": "VecSetX把无序点集变为固定长度latent codes。图像与点特征分别经过gated FFN，统一到1024维，再加入各自的模态embedding。生成器在这些条件下更新形状latent，VAE负责从latent解码表面。",
+      "english_text": "VecSetX maps an unordered point set to fixed-length latent codes. Separate gated FFNs map visual and geometric features to 1024 channels before modality embeddings are added. The generator updates shape latents under these conditions, and the VAE decodes their surface representation.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S007",
+      "page": 7,
+      "chinese_text": "训练时等概率采样三类条件：稀疏视图/遮挡、大区域点云丢失、局部编辑。第一类按可见性删点并对图像施加遮挡；第二类沿随机轴大块丢点，同时排除会直接看到缺失区的相机；第三类移除编辑框内的点，在其他视图屏蔽编辑区，让指定修改视图提供新形状提示。",
+      "english_text": "Training samples three equally likely regimes: sparse views and occlusion, large-area point dropout, and local editing. The first removes points by visibility and masks images. The second drops a large geometric region and excludes cameras that would directly reveal it. The third removes points inside an edit region and masks that region in other views, leaving a designated modified view as the shape-edit cue.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "S008",
+      "page": 7,
+      "chinese_text": "稀疏/遮挡分支中，额外图像mask概率为0.5；单视图遮挡概率0.25，多视图为1。训练相机从每形状150个渲染视角中采样。局部编辑的完整提示是用户希望生成的结构，不是对真实隐藏面的独立观察。",
+      "english_text": "In the sparse/occlusion regime, additional image masking uses probability 0.5; occlusion probability is 0.25 for single-view and one for multiview. Cameras are sampled from 150 rendered views per shape. A complete edited-view cue expresses a desired structure, not an independent measurement of a real hidden surface.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "S009",
+      "page": 10,
+      "chinese_text": "Axolotl3D在Toys4K遮挡条件有较强结果；OmniObject3D六视图遮挡时F-score更高，但ShapeR的vIoU和CD更好。三种指标对细表面、覆盖与体积有不同敏感性，不能把“部分指标领先”压成“所有场景各项最优”。",
+      "english_text": "Axolotl3D performs strongly under Toys4K occlusion. For six-view occluded OmniObject3D, it has higher F-score, while ShapeR has better voxel IoU and Chamfer distance. These metrics emphasize different aspects of surface matching, coverage, and volume, so partial advantages do not imply dominance on every metric.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "S010",
+      "page": 13,
+      "chinese_text": "预测深度测试先把DepthAnything3输出按每场景的scale/shift对齐到GT深度，再用GT相机反投影。Table2是在Toys4K、无额外遮挡条件；本文F-score为0.7616，加入特定相机扰动后0.7620。这支持该实验范围内的稳定性，不能解释成不需要标定、真实深度或任意相机的鲁棒恢复。",
+      "english_text": "The predicted-depth test aligns DepthAnything3 output to ground-truth depth by per-scene scale and shift, then backprojects it with ground-truth cameras. Table 2 uses Toys4K without additional occlusion. F-score is 0.7616, or 0.7620 under the specified camera perturbations. This supports stability within that setup, not uncalibrated recovery under arbitrary real depth or cameras.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "S011",
+      "page": 14,
+      "chinese_text": "去点变体损失最大，但它还改变了融合层，不能将全部差异严格归因点信息本身。去mask数值变化较小；去camera在多视图F-score甚至略高0.0001。整体结果支持几何条件的重要性与部分互补性，不支持“每个模块在每项指标都严格必要”。",
+      "english_text": "The no-points variant drops the most, but also removes fusion layers, so the entire difference cannot be assigned solely to point information. Removing masks causes smaller numerical changes. The no-camera variant is even 0.0001 higher in multiview F-score. The study supports useful geometry and complementary conditioning, not strict necessity of every module for every metric.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "S012",
+      "page": 26,
+      "chinese_text": "单图应用用SAM2分割目标与地面，MapAnything估点和相机，再通过地面法向与主轴对齐到训练约定；没有地面时可用OrientAnything v2，但可能要人工纠正。补充图标题写自动流程，正文保留了这个人工纠正条件。",
+      "english_text": "The single-image application uses SAM2 for object and ground masks, MapAnything for points and cameras, and ground-normal plus principal-axis alignment to match training conventions. OrientAnything v2 can replace the ground-based orientation step, but manual correction may be needed. This qualification remains relevant despite the automated-pipeline figure caption.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S013",
+      "page": 27,
+      "chinese_text": "真实采集演示人工挑选代表视图；用单图DepthAnything3避免多图深度对齐问题，将深度scale/shift对齐到Gaussian splat场景深度，人工定向后归一化。裁剪多视图条件下还关闭了camera conditioning。得到完整mesh后放进混合splat/mesh模拟，展示可用性。",
+      "english_text": "The capture demonstration manually selects views, uses single-image DepthAnything3 to avoid multiview depth inconsistency, aligns depth scale and shift to a Gaussian-splat scene, and manually orients the points before normalization. Camera conditioning is disabled for the cropped multiview inputs. Completed meshes are then used in mixed splat/mesh simulation as a usability demonstration.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 10,
+      "source": "Table1 selected rows/columns"
+    },
+    {
+      "id": "T002",
+      "page": 14,
+      "source": "Table4 selected columns"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "amodal completion"
+    },
+    {
+      "term": "Plücker embedding"
+    },
+    {
+      "term": "VecSetX"
+    },
+    {
+      "term": "masked cross-attention"
+    },
+    {
+      "term": "gated FFN"
+    },
+    {
+      "term": "ShapeVAE latent"
+    },
+    {
+      "term": "CFG"
+    },
+    {
+      "term": "ICP"
+    },
+    {
+      "term": "structure-dependent missingness"
+    },
+    {
+      "term": "identifiability"
+    }
+  ],
+  "rights": {
+    "license": "arXiv nonexclusive distribution",
+    "mode": "independent bilingual explanation; limited critical excerpts",
+    "full_text_translation": false
+  },
+  "omissions": [
+    "not a source full-text translation",
+    "references and full qualitative gallery not reproduced",
+    "equations recovered from HTML and page images after unreliable text extraction",
+    "evaluation cell denominators, venue month, runnable code unverified"
+  ]
+}

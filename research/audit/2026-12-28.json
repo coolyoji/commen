@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-28",
+  "status": "content and local acceptance passed; publication tracked separately",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "all earliest v1 dates 2026 verified",
+  "zotero": {
+    "status": "verified",
+    "item_key": "U7M5WRK7",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "WLDYH7ZH",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\WLDYH7ZH\\Hu和Shugrina - 2026 - Axolotl3D a Unified Framework for Faithful 3D Shape Completion.pdf",
+    "download_sha256": "232756ef43b055cac0ab7f9694027015b4d9b30dd5a7b62ab4ae080f29a65dcb",
+    "storage_sha256": "232756ef43b055cac0ab7f9694027015b4d9b30dd5a7b62ab4ae080f29a65dcb",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-28/zotero-backup/zotero.sqlite",
+    "backup_sha256": "0ece871c5d323d6fa5bb1f1dc67531c6a8277aa77aafa80e57c08c323d2d002c",
+    "verification": ".work-2026-12-28/zotero-verified.json",
+    "import_method": "supported local Connector; read-only API and storage verification"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/axolotl3d-reader/paper.md",
+    "html": "docs/html/longform/2026-12/axolotl3d-reader.html",
+    "source_map": "docs/md/longform/2026-12/axolotl3d-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/axolotl3d-reader.html",
+      "bilingual_pairs": 13,
+      "images": 4,
+      "tables": 5,
+      "equations": 7,
+      "page_links": 32
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "dedup": [
+    {
+      "arxiv": "2607.20660",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [
+        "U7M5WRK7"
+      ],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.25367",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2608.09026",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2609.05307",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2609.38112",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2601.01075",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    }
+  ],
+  "source_manifest": "research/source-manifest/2026-12-28.json",
+  "source_limits": [
+    "精读未核到公开可运行代码入口，优先条件未满足但直接相关与全文证据充分",
+    "官方精读/泛读正式出版月份部分未核",
+    "目标迁移均未运行",
+    "非穷尽新颖性确认",
+    "接触物理/组合图今天未覆盖"
+  ],
+  "revision_scope": "only new 2026-12-28 Axolotl3D reader and independent research longform; no historical rewrite",
+  "visual_acceptance": {
+    "status": "passed",
+    "viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "daily_viewports": [
+      390,
+      1440
+    ],
+    "report": {
+      "path": ".work-2026-12-28/browser-checks.json",
+      "bytes": 6238,
+      "sha256": "72b0b2808cd672a98d096b3dde9ac07165740b9721b3323cb35e3bbdeb82a221"
+    },
+    "checks": [
+      "image loading",
+      "Chinese/English semantic-pair layout",
+      "language switching",
+      "table local scrolling",
+      "TOC navigation",
+      "image zoom and native size",
+      "Escape and close button",
+      "math rendering and clipping",
+      "document overflow",
+      "duplicate anchors and page errors"
+    ],
+    "screenshot_inspection": "Desktop architecture, augmentation and depth-failure comparisons, and mobile top, attention, dimensions, table and native zoom manually inspected. Other screenshots retained; not every pixel or every PDF page inspected.",
+    "screenshots": [
+      {
+        "path": ".work-2026-12-28/axolotl3d-ablation-1440.png",
+        "bytes": 186881,
+        "sha256": "fd79f75959200d40ebf32f991d666fc7bd42b164269e16db15c4973de59e9154"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-ablation-390.png",
+        "bytes": 61120,
+        "sha256": "68e853de61aae71df0daf854abddd1693dbde77405d449a38776f92f99b16b2a"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-attention-1440.png",
+        "bytes": 195873,
+        "sha256": "5a116b398460e79081a7f1bad0b4c3364d1a12485566a2a6f9ebdeafd67ff678"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-attention-390.png",
+        "bytes": 79645,
+        "sha256": "3d3bd3e4f0f88ed43fa4e6990fcb0942b2519bddb19b709dae5acdd0827b28b6"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-augmentation-1440.png",
+        "bytes": 259871,
+        "sha256": "c33bbd9871bb5b67d77d7fd6d4d3d78cd7045de016633849c87fe59a8e5773be"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-augmentation-390.png",
+        "bytes": 86803,
+        "sha256": "2ef4edb89fb6aa61da2cd325ce1bc64c6f6e8ff3dd82500c33043b3b1f8f919d"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-dimensions-1440.png",
+        "bytes": 185131,
+        "sha256": "b77267c2574b5410806bfd102ebd184bcc3d5c1b64a608d5ef3b7dd605e37ece"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-dimensions-390.png",
+        "bytes": 71647,
+        "sha256": "a6a016c9e9e1835f2b4aecfc4056ed46221659a7adf78a542df1439c212cd98e"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-failure-1440.png",
+        "bytes": 389400,
+        "sha256": "074548c33e8b27897ece41887db4f4a69d9a19698ce1501a35f80bde52d1404e"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-failure-390.png",
+        "bytes": 114636,
+        "sha256": "aa593260e2e519897da2a7e2618e83be74603a3974c8c60978a3f60a2d1d40ec"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-ffn-1440.png",
+        "bytes": 279837,
+        "sha256": "f6c12a84aa98afb1f3340f0d02e6e7d5cd526e44e73db23c908f25ce9413de25"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-ffn-390.png",
+        "bytes": 86844,
+        "sha256": "d9a7d04871476d4746e622ea5261380cae050c9ce0b6ed897e1727ef7c96bb3d"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-pipeline-1440.png",
+        "bytes": 202296,
+        "sha256": "43cd05d5578a7549535104acae4a05e8ef4540b5e9dc5e3faa04432f429fae70"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-pipeline-390.png",
+        "bytes": 82061,
+        "sha256": "621c3aed6e83259242186845e1c86f0460bdd36a9a5f6ce22c397466f7257615"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-ray-1440.png",
+        "bytes": 199306,
+        "sha256": "086e50d774fe3c16405552e0a1b692e86d3554f937da39c8c154ff55c46f06de"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-ray-390.png",
+        "bytes": 80004,
+        "sha256": "ea49784e5336f337771f3b53f45529b73b2cb48ff607b365b6b3a1718ccc39e8"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-synthetic-1440.png",
+        "bytes": 180957,
+        "sha256": "eeeee4ef34a25d1a8cc393e5021c18028c8b1c590676731a629afe8d2741f068"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-synthetic-390.png",
+        "bytes": 58915,
+        "sha256": "b18defac706de6e4123ecd4920daf371a862cf12da903e18dece3c7e125c3039"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-top-1440.png",
+        "bytes": 236844,
+        "sha256": "75cebaf487227e36b3d9e0a7f6c554686974f4f0078f5612902d2b1d735df57f"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-top-390.png",
+        "bytes": 84592,
+        "sha256": "b03ef19844623aa530a812a2481014547bc4748debab78dbbb1315529ef0121c"
+      },
+      {
+        "path": ".work-2026-12-28/axolotl3d-zoom-390.png",
+        "bytes": 73175,
+        "sha256": "1e4d948ba0a5d18b5084841edcfc255838e8426af91593a27eb44e0283e3f5de"
+      },
+      {
+        "path": ".work-2026-12-28/daily-1440.png",
+        "bytes": 122697,
+        "sha256": "5ab18a07b3df17fc261121055b9f8b432eca867dc72d6413f28a614f2f14e5d1"
+      },
+      {
+        "path": ".work-2026-12-28/daily-390.png",
+        "bytes": 78106,
+        "sha256": "167d1d44f4861afc41fde7ce1becc97182f79ebe82e410b4f7196ead716d6608"
+      }
+    ],
+    "evidence_storage": "Local .work cache is intentionally not published; hashes and results recorded here."
+  },
+  "remote_push": "pending",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "static_acceptance": {
+    "status": "passed",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "earliest_release_year_gate": "2025+",
+    "bilingual_pairs": 13,
+    "exact_pair_text": true,
+    "equations": 7,
+    "figures": 4,
+    "checked_local_links": 40,
+    "pdf_hash_match": true,
+    "backup_hash_match": true,
+    "note": "static checks supplement source interpretation and actual screenshot inspection",
+    "report": {
+      "path": ".work-2026-12-28/static-checks.json",
+      "bytes": 385,
+      "sha256": "ab70ed05f3397824fa4162535c560d4bb86100d0076fa978a7d2942a0d4a3787"
+    },
+    "math_strict": "passed: no math validation findings"
+  },
+  "quality_corrections": [
+    "Only the new December 28 reader was optimized; no historical rewrite claimed.",
+    "Chinese-first independent English paraphrases remain aligned; extra Chinese teaching notes separated.",
+    "An occluded-toy-horse input connects cameras, masks, geometry tokens and generated shape.",
+    "Four nearby source crops, formula calculations, failure cases and three-task transfer protocols included.",
+    "Long attention, FFN and primitive-dimension expressions split by logical step; original operations retained.",
+    "TOC target offset clears the sticky toolbar; navigation test waits for smooth scrolling to reach the heading.",
+    "PDF page typography was clear: extraction damage was not attributed to a source equation error.",
+    "AABB volume, point-token mask limits, coupled ablations and unequal baseline inputs explicitly explained.",
+    "Full independent longform retained; no GPU, reproduction or transfer experiments run."
+  ],
+  "paper_evidence_boundaries": [
+    "No verified publicly runnable Axolotl3D code entry; upstream dependencies do not establish code release.",
+    "Dataset totals are not evaluation-cell denominators; actual valid counts remain unverified.",
+    "Predicted-depth tests use ground-truth scale/shift alignment and cameras; not uncalibrated reconstruction evidence.",
+    "Image occlusion masking does not individually filter unreliable point tokens.",
+    "Omni six-view occluded results do not win every metric; no-points ablation also removes fusion layers.",
+    "Generated hidden geometry is a prior-conditioned hypothesis, not independently observed instance truth.",
+    "Formal publication month and source Eq3 implementation dimension conventions remain unverified."
+  ]
+}

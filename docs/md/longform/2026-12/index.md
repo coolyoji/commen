@@ -11,3 +11,4 @@
 - [ReGIC](regic.md)｜阅读 2026-12-15，首发2026-12-04 · [图文双语伴读](regic-reader/paper.md)
 - [SAM 3D: 3Dfy Anything in Images](sam-3d.md)｜阅读 2026-12-21，首发2025-11-20 · [中英图文读本](sam-3d-reader/paper.md)
 - [CODA: Depth-Aligned Scene Completion and Object Decomposition](coda.md)｜阅读 2026-12-22，首发2026-09-22 · [中英图文读本](coda-reader/paper.md)
+- [Axolotl3D: a Unified Framework for Faithful 3D Shape Completion](axolotl3d.md)｜阅读2026-12-28，首发2026-07-22 · [中文先行图文双语精读](../../../html/longform/2026-12/axolotl3d-reader.html)；完整形状条件补全，明确错误几何、跨视角与隐藏真值边界。

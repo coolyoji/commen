@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-28",
+  "sources": [
+    "https://arxiv.org/abs/2607.20660",
+    "https://arxiv.org/html/2607.20660v1",
+    "https://research.nvidia.com/labs/sil/projects/axolotl3d",
+    "https://arxiv.org/abs/2612.25367",
+    "https://arxiv.org/html/2612.25367v1",
+    "https://arxiv.org/abs/2608.09026",
+    "https://arxiv.org/html/2608.09026v1",
+    "https://arxiv.org/abs/2609.05307",
+    "https://arxiv.org/html/2609.05307v1",
+    "https://github.com/hashimo262/AQD-IDA",
+    "https://github.com/leducvn/dajax",
+    "https://arxiv.org/abs/2609.38112",
+    "https://arxiv.org/html/2609.38112v1",
+    "https://github.com/heltongraziadei/ReCIRC",
+    "https://arxiv.org/abs/2601.01075",
+    "https://arxiv.org/html/2601.01075v3",
+    "https://flowm.lillemark.net/",
+    "https://arxiv.org/pdf/2607.20660v1"
+  ],
+  "cached_artifacts": [
+    {
+      "path": ".work-2026-12-28/2607.20660-abs.html",
+      "bytes": 40009,
+      "sha256": "c80d9ce072671c75708792c7f589489c73721a383e2d1f4df54dec97befc5055",
+      "source": "https://arxiv.org/abs/2607.20660"
+    },
+    {
+      "path": ".work-2026-12-28/2607.20660-html.html",
+      "bytes": 700685,
+      "sha256": "8c8f23553e9dc2ded2a80d942f1244f0f73eba01ce32ac02a40c3777fe1f5ef0",
+      "source": "https://arxiv.org/html/2607.20660v1"
+    },
+    {
+      "path": ".work-2026-12-28/2612.25367-abs.html",
+      "bytes": 42419,
+      "sha256": "a76f1dc0398b14bf4d4bce8c4f50e5d59cd503f18ffe29bc563fc562ea58883e",
+      "source": "https://arxiv.org/abs/2612.25367"
+    },
+    {
+      "path": ".work-2026-12-28/2612.25367-html.html",
+      "bytes": 381097,
+      "sha256": "f0756bf5a8e6c4e5465772a21f736fda5c21992f6ba2fb4eb4efa722525a479a",
+      "source": "https://arxiv.org/html/2612.25367v1"
+    },
+    {
+      "path": ".work-2026-12-28/2608.09026-abs.html",
+      "bytes": 41253,
+      "sha256": "a6a055c2c3cd1f565fdac5e6f9c314e1230ab90dc8de8009c9c41616a29c217d",
+      "source": "https://arxiv.org/abs/2608.09026"
+    },
+    {
+      "path": ".work-2026-12-28/2608.09026-html.html",
+      "bytes": 1157619,
+      "sha256": "1383080cceb3cf6c4d7e3a047bf218638e7fd0868fc6ea4563135cd817590f31",
+      "source": "https://arxiv.org/html/2608.09026v1"
+    },
+    {
+      "path": ".work-2026-12-28/2609.05307-abs.html",
+      "bytes": 43337,
+      "sha256": "eb3be436cf8b4658a1f02dd465a376934b6963d05827b9debe16261bacc690bd",
+      "source": "https://arxiv.org/abs/2609.05307"
+    },
+    {
+      "path": ".work-2026-12-28/2609.05307-html.html",
+      "bytes": 408464,
+      "sha256": "ae0ece2b2ac512abeba19bed6a0b62fb7d23a63337e73c2e6e79e4a4c4d05854",
+      "source": "https://arxiv.org/html/2609.05307v1"
+    },
+    {
+      "path": ".work-2026-12-28/2609.38112-abs.html",
+      "bytes": 41233,
+      "sha256": "feb916aac2f5f934730325ad5d5898ca03852587d497d886533c08d8bdfd5480",
+      "source": "https://arxiv.org/abs/2609.38112"
+    },
+    {
+      "path": ".work-2026-12-28/2609.38112-html.html",
+      "bytes": 771199,
+      "sha256": "da166b7ad324cbff2a653f176155af3515f5abc182f531bbc665d46541910979",
+      "source": "https://arxiv.org/html/2609.38112v1"
+    },
+    {
+      "path": ".work-2026-12-28/2601.01075-abs.html",
+      "bytes": 43178,
+      "sha256": "9aa0a1354439d338ac6b884f879b02b16d1b9602bb68c1dc485da4e3c9aac961",
+      "source": "https://arxiv.org/abs/2601.01075"
+    },
+    {
+      "path": ".work-2026-12-28/2601.01075-html.html",
+      "bytes": 708898,
+      "sha256": "d60e739ae141336a80789f8dc7f40e009ecfaabec374110dd381f21aba3061da",
+      "source": "https://arxiv.org/html/2601.01075v3"
+    },
+    {
+      "path": ".work-2026-12-28/axolotl-abs.html",
+      "bytes": 40009,
+      "sha256": "c80d9ce072671c75708792c7f589489c73721a383e2d1f4df54dec97befc5055",
+      "source": "https://arxiv.org/abs/2607.20660"
+    },
+    {
+      "path": ".work-2026-12-28/axolotl.html",
+      "bytes": 700685,
+      "sha256": "8c8f23553e9dc2ded2a80d942f1244f0f73eba01ce32ac02a40c3777fe1f5ef0",
+      "source": "https://arxiv.org/html/2607.20660v1"
+    },
+    {
+      "path": ".work-2026-12-28/axolotl-project.html",
+      "bytes": 37379,
+      "sha256": "6d1445569fe1caab2fd399ad05320afd12c09f87376a292a4aaaf24c0b379293",
+      "source": "https://research.nvidia.com/labs/sil/projects/axolotl3d"
+    },
+    {
+      "path": ".work-2026-12-28/download-cache/Axolotl3D-2607.20660v1.pdf",
+      "bytes": 30687767,
+      "sha256": "232756ef43b055cac0ab7f9694027015b4d9b30dd5a7b62ab4ae080f29a65dcb",
+      "source": "https://arxiv.org/pdf/2607.20660v1"
+    }
+  ],
+  "browse_pdf_downloads": 0,
+  "retrieval": "official primary HTTP and local/Zotero; web tool returned no content",
+  "discarded_guess": {
+    "url": "https://axolotl-3d.github.io/",
+    "result": "404; guessed URL discarded; official NVIDIA project used"
+  },
+  "cache_note": "全文缓存只在本机；发布来源/哈希/独立教学分析，非第三方全文镜像",
+  "sources_without_retained_raw_response": [
+    {
+      "source": "https://github.com/hashimo262/AQD-IDA",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; the source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://github.com/leducvn/dajax",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; the source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://github.com/heltongraziadei/ReCIRC",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; the source list does not imply a cached or freshly re-fetched response."
+    },
+    {
+      "source": "https://flowm.lillemark.net/",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; the source list does not imply a cached or freshly re-fetched response."
+    }
+  ],
+  "cache_integrity_checked_at_utc": "2026-12-28T15:07:19.782371+00:00"
+}

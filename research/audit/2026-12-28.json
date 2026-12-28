@@ -270,6 +270,16 @@
     "audit_note": "This record reports the completed content push. The audit update is committed and pushed separately to avoid a self-referential commit hash."
   },
   "remote": "https://github.com/coolyoji/commen.git",
+  "publication_audit_push_attempts": [
+    {
+      "commit": "89c3997",
+      "status": "failed",
+      "exit_code": 1,
+      "error": "Operation too slow. Less than 1 bytes/sec transferred the last 20 seconds",
+      "effect": "Content commit 11b6a97 was already published. The audit commit was retained locally for retry.",
+      "note": "Historical failed attempt; this record does not claim the transport outcome of its own commit."
+    }
+  ],
   "static_acceptance": {
     "status": "passed",
     "papers": 6,

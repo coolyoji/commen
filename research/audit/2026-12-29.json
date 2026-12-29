@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "status": "content and local acceptance passed; publication tracked separately",
+  "status": "content accepted and published; origin/main verified",
   "deep_count": 1,
   "browse_count": 5,
   "year_gate": "all earliest v1 dates 2026 verified",
@@ -96,7 +96,17 @@
   ],
   "revision_scope": "only new Dec29 FIRE3D reader and separate full research longform; no historical rewrites claimed",
   "remote": "https://github.com/coolyoji/commen.git",
-  "remote_push": "pending",
+  "remote_push": {
+    "status": "succeeded",
+    "remote": "origin",
+    "branch": "main",
+    "content_commit": "53d417a8e41c8fa375790ae4884eabd0895ccd7e",
+    "push_exit_code": 0,
+    "push_result": "11b6a97..53d417a main -> main",
+    "remote_head_verified": "53d417a8e41c8fa375790ae4884eabd0895ccd7e",
+    "verified_at_utc": "2026-12-29T15:17:05Z",
+    "scope": "Content commit and preceding Dec28 audit commits are present on origin/main. This receipt is committed afterwards; its own final push is verified separately in the task."
+  },
   "static_acceptance": {
     "status": "passed",
     "papers": 6,

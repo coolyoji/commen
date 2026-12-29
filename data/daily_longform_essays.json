@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "essays": [
     {
-      "slug": "axolotl3d",
-      "title": "Axolotl3D: a Unified Framework for Faithful 3D Shape Completion",
-      "path": "docs/md/longform/2026-12/axolotl3d.md",
-      "reader": "docs/md/longform/2026-12/axolotl3d-reader/paper.md",
-      "html": "docs/html/longform/2026-12/axolotl3d-reader.html"
+      "slug": "fire3d",
+      "title": "FIRE3D: Feed-forward Interactive 3D Scene Reconstruction Within A Minute",
+      "path": "docs/md/longform/2026-12/fire3d.md",
+      "reader": "docs/md/longform/2026-12/fire3d-reader/paper.md",
+      "html": "docs/html/longform/2026-12/fire3d-reader.html"
     }
   ]
 }

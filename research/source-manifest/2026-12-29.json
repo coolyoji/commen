@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-29",
+  "sources": [
+    "https://arxiv.org/abs/2609.08848",
+    "https://arxiv.org/html/2609.08848v3",
+    "https://xiahongchi.github.io/Fire3D/",
+    "https://github.com/xiahongchi/Fire3D",
+    "https://raw.githubusercontent.com/xiahongchi/Fire3D/main/README.md",
+    "https://arxiv.org/abs/2612.37501",
+    "https://arxiv.org/html/2612.37501v1",
+    "https://arxiv.org/abs/2607.05279",
+    "https://arxiv.org/html/2607.05279v1",
+    "https://arxiv.org/abs/2612.06659",
+    "https://arxiv.org/html/2612.06659v1",
+    "https://arxiv.org/abs/2612.42007",
+    "https://arxiv.org/html/2612.42007v1",
+    "https://nju3dv-humanoidgroup.github.io/CLARiM",
+    "https://arxiv.org/abs/2611.38697",
+    "https://arxiv.org/html/2611.38697v1",
+    "https://dongwon-son.github.io/palettesim/",
+    "https://arxiv.org/pdf/2609.08848v3"
+  ],
+  "cached_artifacts": [
+    {
+      "source": "https://arxiv.org/abs/2609.08848",
+      "path": ".work-2026-12-29/fire3d-abs.html",
+      "bytes": 40807,
+      "sha256": "e5d943f1b38822a1c55dfaa2f57ccab1bf76bb05310f6766da921344947ef4fc"
+    },
+    {
+      "source": "https://arxiv.org/html/2609.08848v3",
+      "path": ".work-2026-12-29/fire3d.html",
+      "bytes": 537521,
+      "sha256": "27d8ed92a57c6f3af793a168912c128de18a0b6089bede73dc0d4d584766b6ec"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.37501",
+      "path": ".work-2026-12-29/rda-abs.html",
+      "bytes": 41980,
+      "sha256": "efc28dcb2835ade4a84fc592d15ab27e330a1cebe516c202ad101277c1c55765"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.37501v1",
+      "path": ".work-2026-12-29/rda-html.html",
+      "bytes": 1063734,
+      "sha256": "c2500111961f4c77ff52e7d895eaa6d005080b86154647df4e1dff3472a971f5"
+    },
+    {
+      "source": "https://arxiv.org/abs/2607.05279",
+      "path": ".work-2026-12-29/emputation-abs.html",
+      "bytes": 39700,
+      "sha256": "a257f42ee6da70e4964d4d91435e65942ad8e0fbf0adaffb70d73015226556cf"
+    },
+    {
+      "source": "https://arxiv.org/html/2607.05279v1",
+      "path": ".work-2026-12-29/emputation-html.html",
+      "bytes": 656121,
+      "sha256": "0fdd626baf8fcd8887dc495adf72d831e18c07b5567bbc306c95d70714d81dbf"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.06659",
+      "path": ".work-2026-12-29/metrology-abs.html",
+      "bytes": 42334,
+      "sha256": "0e45d8220409f9ee1fe6994ad3c165c1ffc4783d718251923c2f2aaadfa43243"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.06659v1",
+      "path": ".work-2026-12-29/metrology-html.html",
+      "bytes": 267202,
+      "sha256": "dd1583cf4fd3b2ec615dad9d2dd678f46535d0def8bed3bf5faddafbcccfd47d"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.42007",
+      "path": ".work-2026-12-29/clarim-abs.html",
+      "bytes": 43949,
+      "sha256": "5c1304c74ba509e3b2e6a2945e8034ca636bf88088f054d9adc60cbd43e0d753"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.42007v1",
+      "path": ".work-2026-12-29/clarim-full.html",
+      "bytes": 203230,
+      "sha256": "319a365dcc6aee9da170f8594b4e852bcb41af9ea8c1a1dec8589fd5cf0b5d32"
+    },
+    {
+      "source": "https://arxiv.org/abs/2611.38697",
+      "path": ".work-2026-12-29/palettesim-abs.html",
+      "bytes": 39739,
+      "sha256": "fa31dfe19ded95dcf89678d5967786e36e30ea88723364ac91ac039985463e12"
+    },
+    {
+      "source": "https://arxiv.org/html/2611.38697v1",
+      "path": ".work-2026-12-29/palettesim-full.html",
+      "bytes": 164846,
+      "sha256": "999ddf5b07a9305d162cd40ba4d35f5b4dcc2f1453b4c9edb4d588756a54ceea"
+    },
+    {
+      "source": "https://xiahongchi.github.io/Fire3D/",
+      "path": ".work-2026-12-29/fire3d-project.html",
+      "bytes": 41540,
+      "sha256": "2dd3a731a361f01c52af668fd71272aa4f95daf9e2b561c4bab49be3c3d64220"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/xiahongchi/Fire3D/main/README.md",
+      "path": ".work-2026-12-29/fire3d-code-readme.md",
+      "bytes": 11968,
+      "sha256": "2448f94188700392a97092b0253b45b46e9947086d6f17375a528fa40006e565"
+    },
+    {
+      "source": "https://arxiv.org/pdf/2609.08848v3",
+      "path": ".work-2026-12-29/download-cache/FIRE3D-2609.08848v3.pdf",
+      "bytes": 16067618,
+      "sha256": "adeb559a527b3fbc05d9df6eb06cd58d47b78d8ccef02eca9f92aa87a215ba92"
+    }
+  ],
+  "browse_pdf_downloads": 0,
+  "sources_without_retained_raw_response": [
+    {
+      "source": "https://github.com/xiahongchi/Fire3D",
+      "evidence_limit": "No separate raw HTTP response retained in the day cache; this list does not imply a freshly re-fetched response."
+    },
+    {
+      "source": "https://nju3dv-humanoidgroup.github.io/CLARiM",
+      "evidence_limit": "No separate raw HTTP response retained in the day cache; this list does not imply a freshly re-fetched response."
+    },
+    {
+      "source": "https://dongwon-son.github.io/palettesim/",
+      "evidence_limit": "No separate raw HTTP response retained in the day cache; this list does not imply a freshly re-fetched response."
+    }
+  ],
+  "retrieval": "official primary HTTP and local/Zotero; web.run gave empty responses",
+  "cache_note": "raw fulltexts retained locally, not republished as source mirrors",
+  "cache_integrity_checked_at_utc": "2026-12-29T15:05:31.673074+00:00"
+}

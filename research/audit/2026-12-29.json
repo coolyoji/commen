@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-29",
+  "status": "content and local acceptance passed; publication tracked separately",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "all earliest v1 dates 2026 verified",
+  "zotero": {
+    "status": "verified",
+    "item_key": "D2YVAL9Y",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "T8TLFJKG",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\T8TLFJKG\\Xia 等 - 2026 - FIRE3D Feed-forward Interactive 3D Scene Reconstruction Within A Minute.pdf",
+    "download_sha256": "adeb559a527b3fbc05d9df6eb06cd58d47b78d8ccef02eca9f92aa87a215ba92",
+    "storage_sha256": "adeb559a527b3fbc05d9df6eb06cd58d47b78d8ccef02eca9f92aa87a215ba92",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-29/zotero-backup/zotero.sqlite",
+    "backup_sha256": "869bdc327379b31e613ac0e1968f673d66403a71e5c5706777033bba3e2d0f15",
+    "verification": ".work-2026-12-29/zotero-verified.json",
+    "import_method": "supported local Connector; read-only API and storage verification; no DB writes"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/fire3d-reader/paper.md",
+    "html": "docs/html/longform/2026-12/fire3d-reader.html",
+    "source_map": "docs/md/longform/2026-12/fire3d-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/fire3d-reader.html",
+      "bilingual_pairs": 20,
+      "images": 4,
+      "tables": 6,
+      "equations": 5,
+      "page_links": 31
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "dedup": [
+    {
+      "arxiv": "2609.08848",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [
+        "D2YVAL9Y"
+      ],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.37501",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2607.05279",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.06659",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.42007",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2611.38697",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    }
+  ],
+  "source_manifest": "research/source-manifest/2026-12-29.json",
+  "source_limits": [
+    "正式会刊月份部分未独立核实",
+    "迁移未运行、新颖性未穷尽确认",
+    "web.run空响应，实际以官方HTTP缓存及本地资料为准",
+    "源代码可得但未复现；80GB论文与96GB发布环境不同",
+    "不能由扫描一致或可见拟合证明真背面恢复"
+  ],
+  "revision_scope": "only new Dec29 FIRE3D reader and separate full research longform; no historical rewrites claimed",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "remote_push": "pending",
+  "static_acceptance": {
+    "status": "passed",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "earliest_release_year_gate": "2025+",
+    "bilingual_pairs": 20,
+    "mapped_blocks": 25,
+    "exact_pair_text": true,
+    "equations": 5,
+    "figures": 4,
+    "tables": 6,
+    "extracted_pages": 31,
+    "checked_local_links": 40,
+    "pdf_hash_match": true,
+    "backup_hash_match": true,
+    "note": "Static checks supplement source interpretation and actual screenshot inspection.",
+    "report": {
+      "path": ".work-2026-12-29/static-checks.json",
+      "bytes": 454,
+      "sha256": "8b1b79cc915949dec40a8ed6b85fb298442498af83fe75357b354a0099376718"
+    },
+    "math_strict": "passed after final formula changes: zero failures and zero warnings"
+  },
+  "visual_acceptance": {
+    "status": "passed",
+    "viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "daily_viewports": [
+      390,
+      1440
+    ],
+    "report": {
+      "path": ".work-2026-12-29/browser-checks.json",
+      "bytes": 6568,
+      "sha256": "d2060bba7cba481df276c452a5de735bf253722995f24d0de1940cf3f962e764"
+    },
+    "checks": [
+      "image loading",
+      "Chinese/English pair layout",
+      "language switching",
+      "table local scrolling",
+      "TOC navigation and toolbar clearance",
+      "image zoom and native size",
+      "Escape and close button",
+      "math rendering and clipping",
+      "document overflow",
+      "anchors and page errors"
+    ],
+    "screenshot_inspection": "The named mobile and desktop screenshots were visually inspected; remaining screenshots are retained, not all pixels or every PDF page manually inspected.",
+    "manually_inspected": [
+      "fire3d-top-390.png",
+      "fire3d-pipeline-1440.png",
+      "fire3d-failure-1440.png",
+      "fire3d-inferred-1440.png",
+      "fire3d-compression-390.png",
+      "fire3d-coordinates-390.png",
+      "fire3d-recall-390.png",
+      "fire3d-capacity-390.png",
+      "fire3d-zoom-390.png",
+      "daily-390.png"
+    ],
+    "screenshots": [
+      {
+        "path": ".work-2026-12-29/fire3d-capacity-390.png",
+        "bytes": 75108,
+        "sha256": "92c4911196953689a71bcea383308c9d01beb23df92caff715e40158ae515fdc"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-compression-390.png",
+        "bytes": 81490,
+        "sha256": "363e07029d2dcd8fcaa5ce98c8e34c61f9829a09cd12f10333b6708c0bceec61"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-coordinates-390.png",
+        "bytes": 90648,
+        "sha256": "e260b30a57f5b839a99b86d1f68377616cb044d7fbe008b1189ed54b87efdc1b"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-failure-390.png",
+        "bytes": 121693,
+        "sha256": "92caffa8a3a18a6ca9c539baf61bf05a2bb38fffe6d345baa3124f2ce733751b"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-geometry-390.png",
+        "bytes": 62018,
+        "sha256": "9fed62a5ae88a758168e8a4768820d0e63a8046154d5b118e175eaf886514d0f"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-inferred-390.png",
+        "bytes": 92171,
+        "sha256": "c0ffead8db3e7031e15e07a8c902ef01af4bbf12e99a619e33618649a5ee228a"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-instances-390.png",
+        "bytes": 79675,
+        "sha256": "6a03abef88eb87c49e897af28b122531c866bd3c8784e3f29e0cb75ff76c45d9"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-pipeline-390.png",
+        "bytes": 115348,
+        "sha256": "9aa8a3d2a44925979b65ad2787792324427eabba80bd06f86b3ca44da9f08acf"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-recall-390.png",
+        "bytes": 69067,
+        "sha256": "adb9bbc5ab146eb4098c194363ad6260dbd6d14cec61437982c561956e207f8b"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-runtime-390.png",
+        "bytes": 74146,
+        "sha256": "8e88af05bb2c617d748027aacaa4c66e6caaf45f191aa69cbd8ea5a9c7b63d0f"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-top-390.png",
+        "bytes": 80102,
+        "sha256": "07b021535a09bc3608126b5a23856644f0850e6817581e9ad666ad3277177e26"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-zoom-390.png",
+        "bytes": 234977,
+        "sha256": "12730d2d9441e6690f0c2607c0987afe32a8d5e783a97a4e1eaa203c5a184300"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-capacity-1440.png",
+        "bytes": 203156,
+        "sha256": "fe248a3579e54620627ba071d64b507d9a0a92314ceeb3a4cbe9eeff9f6efcc7"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-compression-1440.png",
+        "bytes": 263238,
+        "sha256": "4e3eb5f08f0dfb1fb7243ac73d18760fa61fb4a0ba75d4e1245739503ab8afce"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-coordinates-1440.png",
+        "bytes": 256558,
+        "sha256": "d97c395812ab46fc6ff1ac22bd934ccb30810c10d87b9908f0320f6218111c4b"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-failure-1440.png",
+        "bytes": 459438,
+        "sha256": "74e125abc5533a3f0d6d716b5340473cdd782d480e5a3d209ae16d87e697b6c3"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-geometry-1440.png",
+        "bytes": 202504,
+        "sha256": "2be1cbd00ac53915e0bb7ae1672e885c67f7b1b83d02166dc1129bce6e92ab2b"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-inferred-1440.png",
+        "bytes": 308465,
+        "sha256": "3b760279644a94a85dacfebe68ddbbbb6e10f13348c645daac52cd0d5db18a98"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-instances-1440.png",
+        "bytes": 202033,
+        "sha256": "2a911d5e17c05549755517ba94d99193c70853976f428c0b43b732610e5a1a4c"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-pipeline-1440.png",
+        "bytes": 524605,
+        "sha256": "e58a9818ba2dbaa2c456f4de8ae50e8c372c48ec9034ba32f0185027131f9441"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-recall-1440.png",
+        "bytes": 204487,
+        "sha256": "709a10ac240222dbd033f2dcce28914d62c5bb05c5946503889a08b9246d9bc2"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-runtime-1440.png",
+        "bytes": 191222,
+        "sha256": "e4c47beef68b30be6b1ec3de21a159bfe0d0f0f570e5fcbf479e5135f7136cab"
+      },
+      {
+        "path": ".work-2026-12-29/fire3d-top-1440.png",
+        "bytes": 236623,
+        "sha256": "261fedf913407d2b654511489b09151a00bbf3842b42d4dcf615e72f7d5b145d"
+      },
+      {
+        "path": ".work-2026-12-29/daily-1440.png",
+        "bytes": 127077,
+        "sha256": "b599ead43bb774bcf5671be923ed534a7b6ce5ab71e663df5adeaf8b9945654c"
+      },
+      {
+        "path": ".work-2026-12-29/daily-390.png",
+        "bytes": 81036,
+        "sha256": "baa07b5b037a38f30eca27e9f87b7410865c8a132dda7cb42809ceee2a007a15"
+      }
+    ],
+    "evidence_storage": "Raw caches/PDF/screenshots stay local; published audit records hashes and results."
+  },
+  "quality_corrections": [
+    "Only the new December 29 FIRE3D reader and independent longform are in revision scope.",
+    "Twenty aligned Chinese-first English-paraphrase pairs, four nearby source crops, five equations and six tables; separate teaching notes, not a source full-text translation.",
+    "A table-occluded chair and thin mug handle connect every representation and error path.",
+    "Memory arithmetic was split into logical rows after a 360px clipping failure; the final four-viewport checks pass without clipping or reduced text size.",
+    "Two numbered source equations are separated from three labelled teaching derivations.",
+    "GT/inferred perception, matched-object denominators, nonuniform geometry rankings, small-object recall, millimeter errors and flow-budget limits are explicit.",
+    "Complete research longform retained; no GPU, model reproduction or target transfer experiment run."
+  ],
+  "paper_evidence_boundaries": [
+    "Generated hidden shape/material is prior-conditioned, not independently measured instance truth.",
+    "RGB-only input uses Pi3X geometry; camera/depth/instance errors propagate downstream.",
+    "Batch object-index separation does not enforce contact, stability, articulation or sim-to-real validity.",
+    "AEO AP improves while mask mIoU trails Boxer; real ShapeR geometry does not uniformly improve.",
+    "Matched-object geometry excludes misses; small-object recall and end-to-end count must be checked.",
+    "Equal flow GPU-hours exclude HC-VAE training; the uncompressed baseline was not converged.",
+    "ScanNet++ scans lack true complete per-object geometry; aligned single-image scores have limited scope.",
+    "Table A14 timing separates network and postprocessing, and twelve instances include background.",
+    "Paper timings use an 80GB A100; released protocols are validated on a 96GB GPU.",
+    "Code entry points and README were verified, but dependencies/weights have separate terms and no code was installed or executed.",
+    "Author repository labels ICLR 2027; formal venue and publication month not independently verified.",
+    "AI disclosure wording and Flux appearance editing leave an unresolved scope tension.",
+    "All target-task ideas are unrun hypotheses; no success rates or novelty claims invented."
+  ]
+}

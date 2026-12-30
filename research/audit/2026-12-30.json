@@ -96,7 +96,18 @@
   ],
   "revision_scope": "only new Dec30 SAMVAS reader and independent full longform; no historical rewrites claimed",
   "remote": "https://github.com/coolyoji/commen.git",
-  "remote_push": "pending",
+  "remote_push": {
+    "status": "succeeded",
+    "remote": "origin",
+    "branch": "main",
+    "content_commit": "f33a485b8685f46569ed145ebd14959ffa56cf97",
+    "push_exit_code": 0,
+    "push_result": "f8a40cc..f33a485 main -> main",
+    "remote_head_verified": "f33a485b8685f46569ed145ebd14959ffa56cf97",
+    "verified_at_utc": "2026-12-30T15:07:34Z",
+    "preflight_note": "An earlier ls-remote preflight failed to connect to github.com:443; the actual content push and subsequent remote-head verification succeeded.",
+    "scope": "The content commit is verified on origin/main. This receipt is committed afterwards; its own final push is verified separately in the task."
+  },
   "static_acceptance": {
     "status": "passed",
     "papers": 6,

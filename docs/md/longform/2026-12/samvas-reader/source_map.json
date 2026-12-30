@@ -1,0 +1,839 @@
+{
+  "paper_title": "Adapting SAM2 for Video Amodal Segmentation with Self-Guided Temporal Propagation",
+  "arxiv": "2612.04970v1",
+  "source_format": "pdf-text",
+  "date": "2026-12-30",
+  "source_pdf_sha256": "755b527c7cd4e2aa46b776ac4f44fd7318a299624b03d10dca10eb94f599b2ea",
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S002"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "S004",
+        "E001",
+        "E002",
+        "E003",
+        "S005"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "F001",
+        "S003",
+        "E004",
+        "S006",
+        "E005",
+        "E007",
+        "S007",
+        "E008",
+        "S008"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "E006",
+        "S009",
+        "S010"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "F002",
+        "S011",
+        "F003",
+        "S014"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S012",
+        "S013",
+        "F004",
+        "S015"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "S016"
+      ],
+      "status": "text extracted; independent companion, not full translation",
+      "visually_checked": true
+    }
+  ],
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "source_location": "Abstract; §I pp.1–2",
+      "chinese_text": "SAMVAS从RGB视频和一个初始提示预测同一目标的逐帧完整mask。它基于SAM2，改用可见比例预测与可靠记忆筛选，并把上一帧完整mask的外接框作为下一帧提示。作者在MOVI-B、MOVI-D和KITTI报告优于表中对照的方法，不要求每帧提供外部可见mask、光流、位姿或深度。",
+      "english_text": "SAMVAS predicts framewise complete masks of one target from RGB video and an initial prompt. Built on SAM2, it predicts visibility, selects reliable memories, and uses the bounding box of the previous amodal prediction as the next prompt. The reported MOVI-B, MOVI-D, and KITTI results exceed the listed baselines without externally supplied visible masks, flow, poses, or depth in every frame.",
+      "teaching_note": "先问两层为什么：车被卡车挡住时，直接症状是mask缩成可见车头或消失；第一层原因是当前像素不足，旧记忆还可能混入卡车；第二层原因是预训练目标把可见性/存在性绑定，配合预测再入记忆产生闭环自强化。目标任务却要求“存在但不可见也继续估计”。改变存在判定与记忆路径解决这种目标错配，不会从没有观测的地方创造真形证据。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 1015
+    },
+    {
+      "id": "S002",
+      "page": 2,
+      "source_location": "§I–II pp.1–3",
+      "chinese_text": "作者将现有方案分为生成式补全与依赖逐帧辅助输入的视频方法。扩散方法有迭代采样开销；带可见mask、光流、位姿或深度的方案会受这些输入的获取与误差影响。SAM2本来具有记忆传播，但其可见区域偏好和目标存在分数会抑制完全遮挡目标。",
+      "english_text": "The paper contrasts generative completion with video methods that need auxiliary inputs in each frame. Diffusion entails iterative sampling, while visible masks, flow, poses, or depth require acquisition and can introduce errors. SAM2 already propagates memory, but its visible-region preference and object-presence score can suppress a fully occluded target.",
+      "teaching_note": "反向重建设计路径（我们的解释）：先保留SAM2现成的视频身份与图像表示；再把“该不该继续预测”和“该不该信这一帧”分开；最后只传粗位置而非整张旧mask，让当前形状有重新估计的余地。核心直觉用三句讲完：看不见不等不存在；低证据预测可以暂时输出，却不宜自动成为可靠记忆；下一帧需要位置线索，不必继承上一帧每个边界错误。这是基于源机制的解释，不是作者思考过程的可考记录。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 1845
+    },
+    {
+      "id": "F001",
+      "page": 4,
+      "type": "caption",
+      "chinese_text": "当前帧特征读取筛选后的历史记忆，与提示一起解码完整mask、IoU和可见比例；绿色SPP由上次预测生成新框，粉色VGMS筛选历史帧且保留首帧。",
+      "english_text": "Current features read selected memories and combine with a prompt to decode an amodal mask, IoU, and visibility; green SPP derives a new box from the preceding prediction, while pink VGMS selects memories and retains the first frame.",
+      "source_location": "Figure 2 pipeline, caption excluded",
+      "confidence": "high",
+      "order": 2655
+    },
+    {
+      "id": "S003",
+      "page": 4,
+      "source_location": "Figure 2; §III pp.3–5",
+      "chinese_text": "读图先看上方蓝色冻结模块与橙色可训练部分，再看下方两条回路。绿色框是mask到box再到prompt；粉色框是按IoU和visibility双条件选历史，蓝色虚线标出被选帧，首帧有锁定标记。火焰/雪花表示训练状态，绿色勾号表示筛选通过，不是实验成功率。",
+      "english_text": "Read the blue frozen and orange trainable modules at the top before the two lower loops. Green maps a mask to a box and then a prompt. Pink selects history using both IoU and visibility; blue dashed borders mark selected frames, and the first frame is locked. Flames and snowflakes denote training status, and green checks denote eligibility rather than empirical success rates.",
+      "teaching_note": "图里没有额外三维重建器，也没有独立传感器真值回路。memory-conditioned不是“真实条件”，只是读取了历史表示。t=3输出仍是状态估计/补全假设；只有t=4确实看见对应部位，才增加可反证的观测。图支持数据流设计，不能单独证明它抵抗任意长遮挡或未知物体运动。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 3629
+    },
+    {
+      "id": "S004",
+      "page": 3,
+      "source_location": "§III-A/B p.3; §IV-A p.5",
+      "chinese_text": "输入帧先经图像编码器，初始框的左上/右下角经位置编码形成提示embedding。实验框由第1帧GT完整mask导出，而不是GT可见mask。模型以SAM2.1 Hiera Base+初始化，在图像编码器attention中插LoRA，原权重冻结；完整微调mask decoder，prompt encoder与memory system冻结。",
+      "english_text": "The image encoder processes each frame, while positional embeddings of the initial box corners form prompt embeddings. The experimental initial box is derived from the first-frame ground-truth amodal mask, not its visible mask. SAM2.1 Hiera Base+ is adapted with LoRA in image-encoder attention, a fully tuned mask decoder, and frozen original encoder weights, prompt encoder, and memory system.",
+      "teaching_note": "车的GT完整框在首帧已经给出一部分隐藏空间范围，因此“只有一个prompt”不等于“完全不含隐藏标注线索”。部署若用户只框可见车头，输入分布就变了；需另测可见框、人工框、噪声框，而不能直接照搬表I收益。LoRA是低秩增量，约束可训练方向并省参数；删掉增量仅冻结编码器会减少任务适配能力，原文TableIII确有对照，但没证明唯一原因是保留知识。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 4437
+    },
+    {
+      "id": "E001",
+      "page": 3,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "\\begin{aligned}(\\hat M_t,\\hat s_{t,\\mathrm{iou}},\\hat s_{t,\\mathrm{obj}})\\\\=\\operatorname{MaskDecoder}(\\tilde F_t,P_t,Q).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是源文介绍SAM2解码接口的定义，不是训练loss。$\\tilde F_t$是读过记忆的当前图像特征，$P_t$是提示特征，$Q$是共享可学习token；输出mask及质量/存在分数。**适配后存在头换为可见比例头**，不能把原式obj与vis当同一个量。原SAM2的modal任务与此处amodal监督也须分开。",
+      "type": "equation",
+      "order": 5339
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "original_number": "Eq.(2)",
+      "equation_number": "Eq.(2)",
+      "latex": "E_t=\\operatorname{MemoryEncoder}(F_t,\\hat M_t).",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$F_t$是当前图像embedding，$\\hat M_t$强调预测目标区域，$E_t$保存空间特征，另存对象pointer $o_t$以表示身份。记忆是“图像特征经过预测mask组织”的结果，非直接把完整真值形状存入。t=2若错mask覆盖卡车，污染可经$E_t$传向后续；冻结记忆网络不等于冻结其输入错误。",
+      "type": "equation",
+      "order": 5687
+    },
+    {
+      "id": "E003",
+      "page": 3,
+      "original_number": "Eq.(3)",
+      "equation_number": "Eq.(3)",
+      "latex": "\\tilde F_t=\\operatorname{MemoryAttention}(F_t,\\mathcal B_t).",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$\\mathcal B_t$为选出的$(E_i,o_i)$集合，实验$N_{\\rm mem}=7$；当前特征读旧空间/身份线索后进入decoder。t=3完全遮挡时，历史可支持继续估计但不知车是否突然转弯。删记忆就更依赖当前像素/先验；本论文未给独立“无记忆全部删除”的同预算消融，不能报其精确代价。",
+      "type": "equation",
+      "order": 5945
+    },
+    {
+      "id": "S005",
+      "page": 3,
+      "source_location": "§III-A pp.3–4",
+      "chinese_text": "空间记忆来自图像特征与预测mask，对象pointer提供紧凑身份表示；memory attention在当前图像与选中历史之间交互。SAMVAS不重新训练prompt encoder或memory system，而是调整其接收的预测、提示与记忆选择。",
+      "english_text": "Spatial memory combines image features with predicted masks, and an object pointer supplies a compact identity representation. Memory attention relates current features to selected history. SAMVAS leaves the prompt encoder and memory system frozen while changing predictions, prompts, and memory selection at their interfaces.",
+      "teaching_note": "因果链：RGB证据→带预测区域标记的历史特征→完整mask/质量/可见监督间接改变记忆输入→筛选后跨帧读取→连续目标mask→错身份或相关误判触发自强化。第一层错误是坏帧被反复读，第二层是系统把内生预测当可靠证据，没有独立来源标签；SAMVAS过滤能缓解，但两个分数仍由同一个模型产生，相关自信错误不一定被挡住。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 6211
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "original_number": "Eq.(4)",
+      "equation_number": "Eq.(4)",
+      "latex": "\\begin{aligned}\\hat s_{i,\\mathrm{iou}}&>\\tau_{\\mathrm{iou}},\\\\\\text{and}\\quad\\hat s_{i,\\mathrm{vis}}&>\\tau_{\\mathrm{vis}}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**推理记忆准入条件**，两个严格大于必须同时成立。候选按时间近优先，最多选7帧；**首帧无条件保留是明确例外**。默认两阈值均0.5。**教学手算：** 帧A=(0.85,0.8)通过；B=(0.9,0.3)因遮挡多不通过；C=(0.4,0.9)因预测质量低不通过；D=(0.5,0.8)严格大于不成立。若首帧=(0.2,0.1)，仍保留。因此门槛不等于全部记忆都可靠，也不等于禁止输出被遮挡目标mask。",
+      "type": "equation",
+      "order": 6981
+    },
+    {
+      "id": "S006",
+      "page": 4,
+      "source_location": "§III-B Visibility-guided memory selection pp.3–4",
+      "chinese_text": "VGMS把存在预测改为可见比例估计，visibility token经双向transformer和三层MLP、sigmoid输出0到1分数。该分数与预测IoU共同筛历史；最近但严重遮挡的帧可不被采用，提示首帧则始终保留以维持初始目标参照。",
+      "english_text": "VGMS replaces presence prediction with visibility estimation: a visibility token passes through the two-way transformer, a three-layer MLP, and a sigmoid. Visibility and predicted IoU jointly filter history, so a recent heavily occluded frame can be skipped. The prompted first frame is always retained as the initial target reference.",
+      "teaching_note": "为什么有两个量：可见很多仍可能分错目标，所以可见比例不能代替质量；完整mask看似好也可能几乎全靠先验，所以质量不能代替直接可见证据。可是一个标量比例只计面积，不说明露出的是独特车牌还是相似车门。首帧保留避免彻底丢身份，也可能永久保存错误初始化，这是稳定性与可纠错性的冲突。两个head共享上游，不可把两次高分当两个独立证据。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 7378
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "original_number": "Eq.(7)",
+      "equation_number": "Eq.(7)",
+      "latex": "s_{t,\\mathrm{vis}}=\\frac{\\sum_{x,y}V_t(x,y)}{\\sum_{x,y}M_t(x,y)}.",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$V_t$为GT可见mask，$M_t$为GT完整mask；比值是训练可见比例目标，不是由预测mask相除得到独立真值。**教学手算：** 完整车1000像素、可见300像素，$s_{t,\\rm vis}=0.3$；它并不表示完整预测有30%概率正确。若完整GT面积本身错了，比例标签也随之错。空完整mask分母为0时的实现处理未明述，不补造。",
+      "type": "equation",
+      "order": 8164
+    },
+    {
+      "id": "E006",
+      "page": 5,
+      "original_number": "Eq.(8)",
+      "equation_number": "Eq.(8)",
+      "latex": "\\mathcal L_{\\mathrm{vis}}=\\frac1{|\\mathcal V|}\\sum_{t\\in\\mathcal V}\\operatorname{SmoothL1}(\\hat s_{t,\\mathrm{vis}},s_{t,\\mathrm{vis}}).",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$\\mathcal V$是有有效标注的帧集，不是上式可见mask $V_t$。这是**训练**visibility head的回归loss。若仅为教学采用常见$\\beta=1$的SmoothL1，目标0.3、预测0.7，误差0.4进入二次区，单项为$0.5(0.4)^2=0.08$；两个有效帧另一项0.02，则均值0.05。原文未给$\\beta$和具体reduction实现，不把教学约定冒充源码。删此监督后head缺乏可见比例训练约束，但删监督与保存在头/删筛选是不同对照。",
+      "type": "equation",
+      "order": 8457
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "original_number": "Eq.(5)",
+      "equation_number": "Eq.(5)",
+      "latex": "\\begin{aligned}\\mathcal S_{t-1}&=\\{(x,y)\\mid\\hat M_{t-1}(x,y)>0\\},\\\\p_t&=\\big(\\min_{\\mathcal S_{t-1}}x,\\min_{\\mathcal S_{t-1}}y,\\\\&\\qquad\\max_{\\mathcal S_{t-1}}x,\\max_{\\mathcal S_{t-1}}y\\big).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "源文先定义前景集合再取四个极值；为手机分行，原四元组顺序不变。**教学手算：** 上帧前景包含(100,80)、(160,90)、(110,120)，本帧prompt为(100,80,160,120)。若误检点在(300,100)，框会变成(100,80,300,120)，即使仅一像素也把范围拉宽；若车跳到x=400，旧框并无运动预测。原文写$\\hat M>0$，未清楚交代这里是logit还是二值化mask；不能把所有sigmoid概率>0解释成全图前景。空集合时min/max没有定义，fallback未核到。",
+      "type": "equation",
+      "order": 9081
+    },
+    {
+      "id": "S007",
+      "page": 4,
+      "source_location": "§III-B Self-prompt propagation p.4; Table V p.8",
+      "chinese_text": "SPP把上一帧完整预测的空间范围转成框，再由冻结prompt encoder编码给当前帧。传播的是粗范围，不是旧mask的每个像素，因此当前形状可依据当前图像与记忆重新估计。Table V中稀疏box提示优于dense mask提示，也优于不使用SPP。",
+      "english_text": "SPP converts the spatial extent of the preceding amodal prediction into a box encoded by the frozen prompt encoder for the current frame. It propagates coarse extent rather than every old mask pixel, allowing shape to be re-estimated using current imagery and memory. In Table V, a sparse box prompt outperforms a dense mask prompt and no SPP.",
+      "teaching_note": "第一层原因是整张旧mask会强绑定旧轮廓，第二层是时间变化/预测误差经密集条件再注入，形成路径依赖。框减少形状锁定，但没有取消自举：错框也可锁错目标，离群像素影响极值且没有鲁棒性保证。删SPP不是删全部时间信息，memory还在；dense-vs-sparse差异也不能证明所有误差都因形状锁定，提示编码机制和容量同时不同。因果链：旧预测→四极值粗提示→完整mask监督训练的decoder重新估计→位置连续→完整mask；触发器是大位移、同类交叉、离群前景和空mask。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 9600
+    },
+    {
+      "id": "E008",
+      "page": 4,
+      "original_number": "Eq.(6)",
+      "equation_number": "Eq.(6)",
+      "latex": "\\begin{aligned}\\mathcal L={}&\\lambda_{\\mathrm{focal}}\\mathcal L_{\\mathrm{focal}}+\\lambda_{\\mathrm{dice}}\\mathcal L_{\\mathrm{dice}}\\\\&+\\lambda_{\\mathrm{iou}}\\mathcal L_{\\mathrm{iou}}+\\lambda_{\\mathrm{vis}}\\mathcal L_{\\mathrm{vis}},\\\\\\lambda_{\\mathrm{focal}}&=20,\\quad\\lambda_{\\mathrm{dice}}=1,\\\\\\lambda_{\\mathrm{iou}}&=1,\\quad\\lambda_{\\mathrm{vis}}=1.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**训练目标**，不是对测试视频做逐帧拟合。focal/Dice用预测与GT完整mask；IoU回归用预测mask相对GT的IoU作目标；可见loss用GT visible/full面积比。**教学手算：** 四项原值为0.03、0.2、0.04、0.08时，总loss=$20\\times0.03+0.2+0.04+0.08=0.92$；去可见项成0.84，去focal项成0.32。这只是loss标量，不能据权重20断言其梯度/贡献恰为20倍，也不代表性能提升。",
+      "type": "equation",
+      "order": 10503
+    },
+    {
+      "id": "S008",
+      "page": 4,
+      "source_location": "§III-C Loss function pp.4–5",
+      "chinese_text": "focal的前景/背景alpha分别0.25/0.75，gamma为2；soft Dice的epsilon为1e-6；预测IoU用L2监督；visibility用有效标注帧上的SmoothL1。完整mask监督教模型把隐藏区域也判为目标，可见比例监督则教它区分当前真正可见程度。",
+      "english_text": "Focal uses foreground/background alpha values of 0.25/0.75 and gamma two; soft Dice uses epsilon 1e-6. Predicted IoU receives L2 supervision, and visibility uses SmoothL1 on valid annotated frames. Amodal mask supervision teaches hidden pixels to remain part of the object, while visibility supervision estimates how much is directly observable now.",
+      "teaching_note": "为何完整mask loss还不够：监督改变输出目标，但若存在头仍把全遮挡判无物体，推理路径就会抑制正确学习；若坏记忆照常回流，错误仍积累。loss与推理接口必须一致。反过来，训练时知道完整GT不等当前部署知道车尾真形：完全未观测且异形的车尾由数据先验决定。源文给了loss种类和超参，未给完整实现细节、所有reduction/mask阈值和异常情况，精确复现仍有缺口。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 11157
+    },
+    {
+      "id": "S009",
+      "page": 5,
+      "source_location": "§IV-A/B p.5",
+      "chinese_text": "实验在三个全监督基准上评价完整区域mIoU和遮挡区域mIoU，只在有GT完整标注的帧计算。SaVos使用全监督版本；Diffusion-VAS在统一评价协议下重新实现。MOVI设置中物体固定而相机运动，KITTI只测汽车。",
+      "english_text": "The three fully supervised benchmarks report full-mask and occluded-region mIoU only on frames with amodal ground truth. SaVos uses its supervised variant, and Diffusion-VAS is reimplemented under a unified evaluation protocol. In the MOVI setting objects are fixed while cameras move, and KITTI evaluates cars only.",
+      "teaching_note": "不能把全监督结果称zero-shot；“少辅助输入”也不是“少标注训练”。遮挡由几何/物体结构决定，真实缺失并非随机挖洞；固定物体绕拍给过去视角的价值，和UAV上相机/目标均快速运动的对应难度不同。跨帧样本高度相关，评价分母应按独立序列和遮挡段分组。本文没有逐遮挡时长/可见比例分层或完整不确定性覆盖评价，这限制了严重遮挡泛化的结论。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 12595
+    },
+    {
+      "id": "S010",
+      "page": 5,
+      "source_location": "Table I; §IV-C pp.5–6",
+      "chinese_text": "SAMVAS在Table I列出的三个基准、两类mIoU均最高。MOVI-B完整mIoU比EoRaS高6.12pp，隐藏mIoU比Diffusion-VAS高2.08pp；MOVI-D完整mIoU比Diffusion-VAS高6.57pp，但相对该列更强的EoRaS只高1.11pp；KITTI相对EoRaS分别高1.36pp和4.53pp。",
+      "english_text": "SAMVAS leads both mIoU metrics on all three benchmarks in Table I. On MOVI-B it gains 6.12pp full mIoU over EoRaS and 2.08pp occluded mIoU over Diffusion-VAS. On MOVI-D its full mIoU gain is 6.57pp over Diffusion-VAS but only 1.11pp over the stronger EoRaS in that column. KITTI gains over EoRaS are 1.36pp and 4.53pp.",
+      "teaching_note": "问题→实验→答案：在作者训练/初始化与提示协议下，一个只需初始框的系统能否有竞争力？表I给肯定证据。但它不是同参数/同预训练/同算力地只替换VGMS的实验；不同输入、backbone和重实现预算没完全配平，不能把跨方法全部增益归因给过滤。隐藏区分数明显低于full也提醒：大面积可见区域可以掩盖补全部分困难，不能拿88.43 full当88.43隐藏恢复。pp是百分点，不是相对百分比。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 13731
+    },
+    {
+      "id": "F002",
+      "page": 6,
+      "type": "caption",
+      "chinese_text": "摘录上方MOVI-B与下方MOVI-D各一组序列，时间从上往下。蓝色是GT可见mask，绿色是GT完整mask，红色是各方法预测；只展示原图右半，不代表全测试集。",
+      "english_text": "The excerpt shows one MOVI-B sequence above and one MOVI-D sequence below, with time running downward. Blue marks ground-truth visible masks, green ground-truth complete masks, and red each method’s prediction; only the right half of the source figure is shown, not the test population.",
+      "source_location": "Figure 3 right-half panels with column labels",
+      "confidence": "high",
+      "order": 14554
+    },
+    {
+      "id": "S011",
+      "page": 6,
+      "source_location": "Figure 3; §IV-C p.6",
+      "chinese_text": "看图按RGB、蓝色可见GT、绿色完整GT、三个红色预测列横向比较，再沿同一序列向下追踪。原图中SAMVAS在所示遮挡例子上更接近完整范围；这些是代表性可视化，并没有逐例数值或置信区间。",
+      "english_text": "Compare each row from RGB to blue visible ground truth, green complete ground truth, and the three red prediction columns, then follow the same sequence downward. SAMVAS is closer to the complete extent in the illustrated occlusion cases. These are representative visualizations without per-example scores or confidence intervals.",
+      "teaching_note": "颜色不表示深度、概率或误差热图。右半上组环状物体的孔洞/朝向和下组复杂物体的细结构，要对照绿色GT看，而不只是看红色面积大不大。连续红色mask可来自旧状态维持，也可来自真实新证据；这张图不分两者，不能证明完全不可见时恢复了真实运动或所有拓扑。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 15075
+    },
+    {
+      "id": "S012",
+      "page": 7,
+      "source_location": "Table II; §IV-D pp.6–7",
+      "chinese_text": "MOVI-B中head阶段增4.45pp full和3.64pp occ；在其上加筛选只再增0.13pp与0.15pp；SPP再增2.40pp与3.03pp。MOVI-D筛选阶段增1.32pp与0.71pp，SPP增1.13pp与1.79pp。全系统相对微调基线D提高9.86pp full、8.22pp occ。",
+      "english_text": "On MOVI-B, the head stage adds 4.45pp full and 3.64pp occluded mIoU; selection then adds only 0.13pp and 0.15pp, and SPP adds 2.40pp and 3.03pp. On MOVI-D, selection adds 1.32pp and 0.71pp, and SPP adds 1.13pp and 1.79pp. The complete system gains 9.86pp full and 8.22pp occluded mIoU over the tuned baseline on MOVI-D.",
+      "teaching_note": "表II能回答累加阶段在该协议下是否增益，不能单独回答visibility监督、取消存在抑制、head结构各贡献多少，因为head阶段捆绑改变。也不能声称memory filtering单项带来全部4.58/3.79pp，那个是head+selection对基线的总差。只有单seed42，0.13pp是否超过训练随机波动未知。最好补独立因素消融，先测行为变化，再决定要不要加更复杂门控。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 16202
+    },
+    {
+      "id": "S013",
+      "page": 7,
+      "source_location": "Tables III/IV p.7; Table V p.8",
+      "chinese_text": "LoRA在报告中兼顾更少可训练参数与更高分数。阈值表以0.5/0.5最好，但列出的差异很小且该表没有SPP收益。SPP中box优于mask，作者解释为粗位置让当前形状更容易重新估计、较少复制旧误差。",
+      "english_text": "LoRA combines fewer trainable parameters with higher reported scores. Thresholds 0.5/0.5 perform best among the listed settings, but differences are small and the threshold table excludes SPP gains. Box-based SPP outperforms mask-based SPP; the paper interprets coarse localization as allowing shape re-estimation with less copying of previous errors.",
+      "teaching_note": "“为什么有效”的证据强度分层：数值排序是论文事实；粗提示降低轮廓锁定是与设计相容的解释；对离群像素、大位移或UAV有效仍是未检验推断。TableIII73.3M/8.3M约8.83倍是可训练参数比，不能当总耗时比。TableIV最高只是当前网格局部最优，不是所有域都该用0.5，也不说明预测IoU/visibility经过校准。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 17597
+    },
+    {
+      "id": "F003",
+      "page": 6,
+      "type": "caption",
+      "chinese_text": "四列依次为GT可见mask、GT完整mask、EoRaS与SAMVAS；蓝、绿为对应GT，红为预测。N/A表示完整标注不可用，不是空mask或预测失败。",
+      "english_text": "Columns show ground-truth visible masks, ground-truth complete masks, EoRaS, and SAMVAS. Blue and green mark the respective ground truth and red predictions. N/A means the amodal annotation is unavailable, not an empty mask or a prediction failure.",
+      "source_location": "Figure 4 KITTI panels and labels, caption excluded",
+      "confidence": "high",
+      "order": 18396
+    },
+    {
+      "id": "S014",
+      "page": 6,
+      "source_location": "Figure 4 p.6",
+      "chinese_text": "KITTI例子展示相似汽车遮挡和较差照明下的目标保持。先比较第一列的可见车部，再看第二列是否有绿色完整GT，最后对照两个红色预测。第一/第三行完整GT是N/A，因此这两行只能支持定性身份/范围判断，不能直接量出隐藏mask准确率。",
+      "english_text": "KITTI examples illustrate tracking amid similar cars and poor illumination. Inspect visible target parts first, check whether green amodal ground truth exists in the second column, and then compare red predictions. The first and third rows have N/A amodal ground truth, so those rows support qualitative identity/extent observations rather than measured hidden-mask accuracy.",
+      "teaching_note": "不要把红色“更完整”自动理解为“更真实”。首帧错误框、重现时同类交叉、车被挡期间急转弯，是最强失败触发器：可观测证据不足加内生prompt/记忆相关，可能使模型稳定跟错车。源文没有系统失败图集或按全遮挡时长的失败率；这里提出的车急转弯不是作者已展示失败，明确是反例设计。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 18855
+    },
+    {
+      "id": "F004",
+      "page": 7,
+      "type": "caption",
+      "chinese_text": "时间从左向右，前两行分别是蓝色可见GT和绿色完整GT，后两行红色显示微调SAM2与SAMVAS。所示全遮挡阶段，本文仍输出完整目标估计。",
+      "english_text": "Time runs left to right. The first rows show blue visible ground truth and green complete ground truth; red predictions from tuned SAM2 and SAMVAS follow. In the illustrated full-occlusion stage, SAMVAS continues to output an amodal target estimate.",
+      "source_location": "Figure 5 panels with temporal and row labels",
+      "confidence": "high",
+      "order": 19612
+    },
+    {
+      "id": "S015",
+      "page": 7,
+      "source_location": "Figure 5; §IV-D p.7",
+      "chinese_text": "先沿第一/二行比较同一时刻可见区域和完整范围，再向下看SAM2与SAMVAS。图中后者在严重遮挡时较能保留目标范围，呼应存在机制与传播路径的适配。它没有把head、筛选和SPP分别可视化，也没有给出所有全遮挡序列的统计。",
+      "english_text": "Compare visible and complete ground truth at each time in the first two rows, then read downward to SAM2 and SAMVAS. The latter retains target extent more effectively in the shown severe-occlusion cases, consistent with adapting presence handling and propagation. The figure does not visualize the head, selection, and SPP separately or quantify every fully occluded sequence.",
+      "teaching_note": "最重要的区分：保持一个连贯估计是有用工程能力；真正恢复完全不可见期间的实例轮廓是更强主张。若同样的历史后车可以右转或左转，而遮挡期像素完全相同，两个未来都兼容输入；单mask无法证明唯一真解。该不可识别性来自观测结构，不是增加训练loss就能消除。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 20084
+    },
+    {
+      "id": "S016",
+      "page": 8,
+      "source_location": "§V p.8; implementation §IV-A; official abs/HTML checked 2026-12-30",
+      "chinese_text": "论文支持的结论是：在这三个监督基准与初始完整框协议下，对SAM2的head、记忆和提示接口作适配能提高视频完整mask指标。正式会刊月份未核实，官方abs/HTML没有提供本方法代码或权重入口；未核到不等于断言绝不存在。论文也未报告FPS、端到端延迟、训练小时或峰值显存。",
+      "english_text": "The evidence supports improved video amodal-mask metrics through head, memory, and prompt adaptations to SAM2 under three supervised benchmarks and an initial amodal-box protocol. Formal publication month is unverified, and the checked official abstract/HTML provide no SAMVAS code or weight link; this does not prove none exists. FPS, end-to-end latency, training hours, and peak memory are not reported.",
+      "teaching_note": "为何仍选作精读：它比继续选一个三维生成器更直接回应“遮挡期间身份/完整范围怎样传播”，8页方法/实验可核，且能具体定位假设与消融误读。相对公开代码优先条件存在不足，本次明确记录，不冒称可直接复现。源SAM2代码公开不等SAMVAS代码已发布；手工实现属于独立重建，空mask、分数阈值、prompt细节需作者确认。没有自动装环境、下载权重或启动GPU。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 20863
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 3,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "\\begin{aligned}(\\hat M_t,\\hat s_{t,\\mathrm{iou}},\\hat s_{t,\\mathrm{obj}})\\\\=\\operatorname{MaskDecoder}(\\tilde F_t,P_t,Q).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是源文介绍SAM2解码接口的定义，不是训练loss。$\\tilde F_t$是读过记忆的当前图像特征，$P_t$是提示特征，$Q$是共享可学习token；输出mask及质量/存在分数。**适配后存在头换为可见比例头**，不能把原式obj与vis当同一个量。原SAM2的modal任务与此处amodal监督也须分开。",
+      "type": "equation",
+      "order": 5339
+    },
+    {
+      "id": "E002",
+      "page": 3,
+      "original_number": "Eq.(2)",
+      "equation_number": "Eq.(2)",
+      "latex": "E_t=\\operatorname{MemoryEncoder}(F_t,\\hat M_t).",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$F_t$是当前图像embedding，$\\hat M_t$强调预测目标区域，$E_t$保存空间特征，另存对象pointer $o_t$以表示身份。记忆是“图像特征经过预测mask组织”的结果，非直接把完整真值形状存入。t=2若错mask覆盖卡车，污染可经$E_t$传向后续；冻结记忆网络不等于冻结其输入错误。",
+      "type": "equation",
+      "order": 5687
+    },
+    {
+      "id": "E003",
+      "page": 3,
+      "original_number": "Eq.(3)",
+      "equation_number": "Eq.(3)",
+      "latex": "\\tilde F_t=\\operatorname{MemoryAttention}(F_t,\\mathcal B_t).",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$\\mathcal B_t$为选出的$(E_i,o_i)$集合，实验$N_{\\rm mem}=7$；当前特征读旧空间/身份线索后进入decoder。t=3完全遮挡时，历史可支持继续估计但不知车是否突然转弯。删记忆就更依赖当前像素/先验；本论文未给独立“无记忆全部删除”的同预算消融，不能报其精确代价。",
+      "type": "equation",
+      "order": 5945
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "original_number": "Eq.(4)",
+      "equation_number": "Eq.(4)",
+      "latex": "\\begin{aligned}\\hat s_{i,\\mathrm{iou}}&>\\tau_{\\mathrm{iou}},\\\\\\text{and}\\quad\\hat s_{i,\\mathrm{vis}}&>\\tau_{\\mathrm{vis}}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**推理记忆准入条件**，两个严格大于必须同时成立。候选按时间近优先，最多选7帧；**首帧无条件保留是明确例外**。默认两阈值均0.5。**教学手算：** 帧A=(0.85,0.8)通过；B=(0.9,0.3)因遮挡多不通过；C=(0.4,0.9)因预测质量低不通过；D=(0.5,0.8)严格大于不成立。若首帧=(0.2,0.1)，仍保留。因此门槛不等于全部记忆都可靠，也不等于禁止输出被遮挡目标mask。",
+      "type": "equation",
+      "order": 6981
+    },
+    {
+      "id": "E005",
+      "page": 4,
+      "original_number": "Eq.(7)",
+      "equation_number": "Eq.(7)",
+      "latex": "s_{t,\\mathrm{vis}}=\\frac{\\sum_{x,y}V_t(x,y)}{\\sum_{x,y}M_t(x,y)}.",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$V_t$为GT可见mask，$M_t$为GT完整mask；比值是训练可见比例目标，不是由预测mask相除得到独立真值。**教学手算：** 完整车1000像素、可见300像素，$s_{t,\\rm vis}=0.3$；它并不表示完整预测有30%概率正确。若完整GT面积本身错了，比例标签也随之错。空完整mask分母为0时的实现处理未明述，不补造。",
+      "type": "equation",
+      "order": 8164
+    },
+    {
+      "id": "E006",
+      "page": 5,
+      "original_number": "Eq.(8)",
+      "equation_number": "Eq.(8)",
+      "latex": "\\mathcal L_{\\mathrm{vis}}=\\frac1{|\\mathcal V|}\\sum_{t\\in\\mathcal V}\\operatorname{SmoothL1}(\\hat s_{t,\\mathrm{vis}},s_{t,\\mathrm{vis}}).",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "$\\mathcal V$是有有效标注的帧集，不是上式可见mask $V_t$。这是**训练**visibility head的回归loss。若仅为教学采用常见$\\beta=1$的SmoothL1，目标0.3、预测0.7，误差0.4进入二次区，单项为$0.5(0.4)^2=0.08$；两个有效帧另一项0.02，则均值0.05。原文未给$\\beta$和具体reduction实现，不把教学约定冒充源码。删此监督后head缺乏可见比例训练约束，但删监督与保存在头/删筛选是不同对照。",
+      "type": "equation",
+      "order": 8457
+    },
+    {
+      "id": "E007",
+      "page": 4,
+      "original_number": "Eq.(5)",
+      "equation_number": "Eq.(5)",
+      "latex": "\\begin{aligned}\\mathcal S_{t-1}&=\\{(x,y)\\mid\\hat M_{t-1}(x,y)>0\\},\\\\p_t&=\\big(\\min_{\\mathcal S_{t-1}}x,\\min_{\\mathcal S_{t-1}}y,\\\\&\\qquad\\max_{\\mathcal S_{t-1}}x,\\max_{\\mathcal S_{t-1}}y\\big).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "源文先定义前景集合再取四个极值；为手机分行，原四元组顺序不变。**教学手算：** 上帧前景包含(100,80)、(160,90)、(110,120)，本帧prompt为(100,80,160,120)。若误检点在(300,100)，框会变成(100,80,300,120)，即使仅一像素也把范围拉宽；若车跳到x=400，旧框并无运动预测。原文写$\\hat M>0$，未清楚交代这里是logit还是二值化mask；不能把所有sigmoid概率>0解释成全图前景。空集合时min/max没有定义，fallback未核到。",
+      "type": "equation",
+      "order": 9081
+    },
+    {
+      "id": "E008",
+      "page": 4,
+      "original_number": "Eq.(6)",
+      "equation_number": "Eq.(6)",
+      "latex": "\\begin{aligned}\\mathcal L={}&\\lambda_{\\mathrm{focal}}\\mathcal L_{\\mathrm{focal}}+\\lambda_{\\mathrm{dice}}\\mathcal L_{\\mathrm{dice}}\\\\&+\\lambda_{\\mathrm{iou}}\\mathcal L_{\\mathrm{iou}}+\\lambda_{\\mathrm{vis}}\\mathcal L_{\\mathrm{vis}},\\\\\\lambda_{\\mathrm{focal}}&=20,\\quad\\lambda_{\\mathrm{dice}}=1,\\\\\\lambda_{\\mathrm{iou}}&=1,\\quad\\lambda_{\\mathrm{vis}}=1.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**训练目标**，不是对测试视频做逐帧拟合。focal/Dice用预测与GT完整mask；IoU回归用预测mask相对GT的IoU作目标；可见loss用GT visible/full面积比。**教学手算：** 四项原值为0.03、0.2、0.04、0.08时，总loss=$20\\times0.03+0.2+0.04+0.08=0.92$；去可见项成0.84，去focal项成0.32。这只是loss标量，不能据权重20断言其梯度/贡献恰为20倍，也不代表性能提升。",
+      "type": "equation",
+      "order": 10503
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 4,
+      "file": "assets/pipeline.png",
+      "crop_pdf_points": [
+        53,
+        50,
+        558,
+        265
+      ],
+      "source": "Figure 2 pipeline, caption excluded",
+      "license": "CC BY-NC-ND 4.0 per official abstract; limited attributed excerpt for criticism, not blanket adaptation permission",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F002",
+      "page": 6,
+      "file": "assets/movi-excerpt.png",
+      "crop_pdf_points": [
+        307,
+        49,
+        558,
+        302
+      ],
+      "source": "Figure 3 right-half panels with column labels",
+      "license": "CC BY-NC-ND 4.0 per official abstract; limited attributed excerpt for criticism, not blanket adaptation permission",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F003",
+      "page": 6,
+      "file": "assets/kitti.png",
+      "crop_pdf_points": [
+        311,
+        354,
+        559,
+        542
+      ],
+      "source": "Figure 4 KITTI panels and labels, caption excluded",
+      "license": "CC BY-NC-ND 4.0 per official abstract; limited attributed excerpt for criticism, not blanket adaptation permission",
+      "modifications": "crop and 3x rasterization"
+    },
+    {
+      "id": "F004",
+      "page": 7,
+      "file": "assets/sam2-comparison.png",
+      "crop_pdf_points": [
+        53,
+        159,
+        299,
+        409
+      ],
+      "source": "Figure 5 panels with temporal and row labels",
+      "license": "CC BY-NC-ND 4.0 per official abstract; limited attributed excerpt for criticism, not blanket adaptation permission",
+      "modifications": "crop and 3x rasterization"
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "SAMVAS从RGB视频和一个初始提示预测同一目标的逐帧完整mask。它基于SAM2，改用可见比例预测与可靠记忆筛选，并把上一帧完整mask的外接框作为下一帧提示。作者在MOVI-B、MOVI-D和KITTI报告优于表中对照的方法，不要求每帧提供外部可见mask、光流、位姿或深度。",
+      "english_text": "SAMVAS predicts framewise complete masks of one target from RGB video and an initial prompt. Built on SAM2, it predicts visibility, selects reliable memories, and uses the bounding box of the previous amodal prediction as the next prompt. The reported MOVI-B, MOVI-D, and KITTI results exceed the listed baselines without externally supplied visible masks, flow, poses, or depth in every frame.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "S002",
+      "page": 2,
+      "chinese_text": "作者将现有方案分为生成式补全与依赖逐帧辅助输入的视频方法。扩散方法有迭代采样开销；带可见mask、光流、位姿或深度的方案会受这些输入的获取与误差影响。SAM2本来具有记忆传播，但其可见区域偏好和目标存在分数会抑制完全遮挡目标。",
+      "english_text": "The paper contrasts generative completion with video methods that need auxiliary inputs in each frame. Diffusion entails iterative sampling, while visible masks, flow, poses, or depth require acquisition and can introduce errors. SAM2 already propagates memory, but its visible-region preference and object-presence score can suppress a fully occluded target.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "F001",
+      "page": 4,
+      "chinese_text": "当前帧特征读取筛选后的历史记忆，与提示一起解码完整mask、IoU和可见比例；绿色SPP由上次预测生成新框，粉色VGMS筛选历史帧且保留首帧。",
+      "english_text": "Current features read selected memories and combine with a prompt to decode an amodal mask, IoU, and visibility; green SPP derives a new box from the preceding prediction, while pink VGMS selects memories and retains the first frame.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "S003",
+      "page": 4,
+      "chinese_text": "读图先看上方蓝色冻结模块与橙色可训练部分，再看下方两条回路。绿色框是mask到box再到prompt；粉色框是按IoU和visibility双条件选历史，蓝色虚线标出被选帧，首帧有锁定标记。火焰/雪花表示训练状态，绿色勾号表示筛选通过，不是实验成功率。",
+      "english_text": "Read the blue frozen and orange trainable modules at the top before the two lower loops. Green maps a mask to a box and then a prompt. Pink selects history using both IoU and visibility; blue dashed borders mark selected frames, and the first frame is locked. Flames and snowflakes denote training status, and green checks denote eligibility rather than empirical success rates.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "S004",
+      "page": 3,
+      "chinese_text": "输入帧先经图像编码器，初始框的左上/右下角经位置编码形成提示embedding。实验框由第1帧GT完整mask导出，而不是GT可见mask。模型以SAM2.1 Hiera Base+初始化，在图像编码器attention中插LoRA，原权重冻结；完整微调mask decoder，prompt encoder与memory system冻结。",
+      "english_text": "The image encoder processes each frame, while positional embeddings of the initial box corners form prompt embeddings. The experimental initial box is derived from the first-frame ground-truth amodal mask, not its visible mask. SAM2.1 Hiera Base+ is adapted with LoRA in image-encoder attention, a fully tuned mask decoder, and frozen original encoder weights, prompt encoder, and memory system.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "S005",
+      "page": 3,
+      "chinese_text": "空间记忆来自图像特征与预测mask，对象pointer提供紧凑身份表示；memory attention在当前图像与选中历史之间交互。SAMVAS不重新训练prompt encoder或memory system，而是调整其接收的预测、提示与记忆选择。",
+      "english_text": "Spatial memory combines image features with predicted masks, and an object pointer supplies a compact identity representation. Memory attention relates current features to selected history. SAMVAS leaves the prompt encoder and memory system frozen while changing predictions, prompts, and memory selection at their interfaces.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S006",
+      "page": 4,
+      "chinese_text": "VGMS把存在预测改为可见比例估计，visibility token经双向transformer和三层MLP、sigmoid输出0到1分数。该分数与预测IoU共同筛历史；最近但严重遮挡的帧可不被采用，提示首帧则始终保留以维持初始目标参照。",
+      "english_text": "VGMS replaces presence prediction with visibility estimation: a visibility token passes through the two-way transformer, a three-layer MLP, and a sigmoid. Visibility and predicted IoU jointly filter history, so a recent heavily occluded frame can be skipped. The prompted first frame is always retained as the initial target reference.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "S007",
+      "page": 4,
+      "chinese_text": "SPP把上一帧完整预测的空间范围转成框，再由冻结prompt encoder编码给当前帧。传播的是粗范围，不是旧mask的每个像素，因此当前形状可依据当前图像与记忆重新估计。Table V中稀疏box提示优于dense mask提示，也优于不使用SPP。",
+      "english_text": "SPP converts the spatial extent of the preceding amodal prediction into a box encoded by the frozen prompt encoder for the current frame. It propagates coarse extent rather than every old mask pixel, allowing shape to be re-estimated using current imagery and memory. In Table V, a sparse box prompt outperforms a dense mask prompt and no SPP.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "S008",
+      "page": 4,
+      "chinese_text": "focal的前景/背景alpha分别0.25/0.75，gamma为2；soft Dice的epsilon为1e-6；预测IoU用L2监督；visibility用有效标注帧上的SmoothL1。完整mask监督教模型把隐藏区域也判为目标，可见比例监督则教它区分当前真正可见程度。",
+      "english_text": "Focal uses foreground/background alpha values of 0.25/0.75 and gamma two; soft Dice uses epsilon 1e-6. Predicted IoU receives L2 supervision, and visibility uses SmoothL1 on valid annotated frames. Amodal mask supervision teaches hidden pixels to remain part of the object, while visibility supervision estimates how much is directly observable now.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "S009",
+      "page": 5,
+      "chinese_text": "实验在三个全监督基准上评价完整区域mIoU和遮挡区域mIoU，只在有GT完整标注的帧计算。SaVos使用全监督版本；Diffusion-VAS在统一评价协议下重新实现。MOVI设置中物体固定而相机运动，KITTI只测汽车。",
+      "english_text": "The three fully supervised benchmarks report full-mask and occluded-region mIoU only on frames with amodal ground truth. SaVos uses its supervised variant, and Diffusion-VAS is reimplemented under a unified evaluation protocol. In the MOVI setting objects are fixed while cameras move, and KITTI evaluates cars only.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "S010",
+      "page": 5,
+      "chinese_text": "SAMVAS在Table I列出的三个基准、两类mIoU均最高。MOVI-B完整mIoU比EoRaS高6.12pp，隐藏mIoU比Diffusion-VAS高2.08pp；MOVI-D完整mIoU比Diffusion-VAS高6.57pp，但相对该列更强的EoRaS只高1.11pp；KITTI相对EoRaS分别高1.36pp和4.53pp。",
+      "english_text": "SAMVAS leads both mIoU metrics on all three benchmarks in Table I. On MOVI-B it gains 6.12pp full mIoU over EoRaS and 2.08pp occluded mIoU over Diffusion-VAS. On MOVI-D its full mIoU gain is 6.57pp over Diffusion-VAS but only 1.11pp over the stronger EoRaS in that column. KITTI gains over EoRaS are 1.36pp and 4.53pp.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "F002",
+      "page": 6,
+      "chinese_text": "摘录上方MOVI-B与下方MOVI-D各一组序列，时间从上往下。蓝色是GT可见mask，绿色是GT完整mask，红色是各方法预测；只展示原图右半，不代表全测试集。",
+      "english_text": "The excerpt shows one MOVI-B sequence above and one MOVI-D sequence below, with time running downward. Blue marks ground-truth visible masks, green ground-truth complete masks, and red each method’s prediction; only the right half of the source figure is shown, not the test population.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S011",
+      "page": 6,
+      "chinese_text": "看图按RGB、蓝色可见GT、绿色完整GT、三个红色预测列横向比较，再沿同一序列向下追踪。原图中SAMVAS在所示遮挡例子上更接近完整范围；这些是代表性可视化，并没有逐例数值或置信区间。",
+      "english_text": "Compare each row from RGB to blue visible ground truth, green complete ground truth, and the three red prediction columns, then follow the same sequence downward. SAMVAS is closer to the complete extent in the illustrated occlusion cases. These are representative visualizations without per-example scores or confidence intervals.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B014",
+      "source_anchor": "S012",
+      "page": 7,
+      "chinese_text": "MOVI-B中head阶段增4.45pp full和3.64pp occ；在其上加筛选只再增0.13pp与0.15pp；SPP再增2.40pp与3.03pp。MOVI-D筛选阶段增1.32pp与0.71pp，SPP增1.13pp与1.79pp。全系统相对微调基线D提高9.86pp full、8.22pp occ。",
+      "english_text": "On MOVI-B, the head stage adds 4.45pp full and 3.64pp occluded mIoU; selection then adds only 0.13pp and 0.15pp, and SPP adds 2.40pp and 3.03pp. On MOVI-D, selection adds 1.32pp and 0.71pp, and SPP adds 1.13pp and 1.79pp. The complete system gains 9.86pp full and 8.22pp occluded mIoU over the tuned baseline on MOVI-D.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B015",
+      "source_anchor": "S013",
+      "page": 7,
+      "chinese_text": "LoRA在报告中兼顾更少可训练参数与更高分数。阈值表以0.5/0.5最好，但列出的差异很小且该表没有SPP收益。SPP中box优于mask，作者解释为粗位置让当前形状更容易重新估计、较少复制旧误差。",
+      "english_text": "LoRA combines fewer trainable parameters with higher reported scores. Thresholds 0.5/0.5 perform best among the listed settings, but differences are small and the threshold table excludes SPP gains. Box-based SPP outperforms mask-based SPP; the paper interprets coarse localization as allowing shape re-estimation with less copying of previous errors.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B016",
+      "source_anchor": "F003",
+      "page": 6,
+      "chinese_text": "四列依次为GT可见mask、GT完整mask、EoRaS与SAMVAS；蓝、绿为对应GT，红为预测。N/A表示完整标注不可用，不是空mask或预测失败。",
+      "english_text": "Columns show ground-truth visible masks, ground-truth complete masks, EoRaS, and SAMVAS. Blue and green mark the respective ground truth and red predictions. N/A means the amodal annotation is unavailable, not an empty mask or a prediction failure.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B017",
+      "source_anchor": "S014",
+      "page": 6,
+      "chinese_text": "KITTI例子展示相似汽车遮挡和较差照明下的目标保持。先比较第一列的可见车部，再看第二列是否有绿色完整GT，最后对照两个红色预测。第一/第三行完整GT是N/A，因此这两行只能支持定性身份/范围判断，不能直接量出隐藏mask准确率。",
+      "english_text": "KITTI examples illustrate tracking amid similar cars and poor illumination. Inspect visible target parts first, check whether green amodal ground truth exists in the second column, and then compare red predictions. The first and third rows have N/A amodal ground truth, so those rows support qualitative identity/extent observations rather than measured hidden-mask accuracy.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B018",
+      "source_anchor": "F004",
+      "page": 7,
+      "chinese_text": "时间从左向右，前两行分别是蓝色可见GT和绿色完整GT，后两行红色显示微调SAM2与SAMVAS。所示全遮挡阶段，本文仍输出完整目标估计。",
+      "english_text": "Time runs left to right. The first rows show blue visible ground truth and green complete ground truth; red predictions from tuned SAM2 and SAMVAS follow. In the illustrated full-occlusion stage, SAMVAS continues to output an amodal target estimate.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B019",
+      "source_anchor": "S015",
+      "page": 7,
+      "chinese_text": "先沿第一/二行比较同一时刻可见区域和完整范围，再向下看SAM2与SAMVAS。图中后者在严重遮挡时较能保留目标范围，呼应存在机制与传播路径的适配。它没有把head、筛选和SPP分别可视化，也没有给出所有全遮挡序列的统计。",
+      "english_text": "Compare visible and complete ground truth at each time in the first two rows, then read downward to SAM2 and SAMVAS. The latter retains target extent more effectively in the shown severe-occlusion cases, consistent with adapting presence handling and propagation. The figure does not visualize the head, selection, and SPP separately or quantify every fully occluded sequence.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B020",
+      "source_anchor": "S016",
+      "page": 8,
+      "chinese_text": "论文支持的结论是：在这三个监督基准与初始完整框协议下，对SAM2的head、记忆和提示接口作适配能提高视频完整mask指标。正式会刊月份未核实，官方abs/HTML没有提供本方法代码或权重入口；未核到不等于断言绝不存在。论文也未报告FPS、端到端延迟、训练小时或峰值显存。",
+      "english_text": "The evidence supports improved video amodal-mask metrics through head, memory, and prompt adaptations to SAM2 under three supervised benchmarks and an initial amodal-box protocol. Formal publication month is unverified, and the checked official abstract/HTML provide no SAMVAS code or weight link; this does not prove none exists. FPS, end-to-end latency, training hours, and peak memory are not reported.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 5,
+      "source": "§IV-A/B setup and datasets"
+    },
+    {
+      "id": "T002",
+      "page": 5,
+      "source": "Table I selected rows"
+    },
+    {
+      "id": "T003",
+      "page": 7,
+      "source": "Table II all rows"
+    },
+    {
+      "id": "T004",
+      "page": 7,
+      "additional_pages": [
+        8
+      ],
+      "source": "Tables III–V key rows"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "video amodal segmentation"
+    },
+    {
+      "term": "modal bias"
+    },
+    {
+      "term": "object presence / visibility"
+    },
+    {
+      "term": "predicted IoU"
+    },
+    {
+      "term": "memory feature / object pointer"
+    },
+    {
+      "term": "VGMS"
+    },
+    {
+      "term": "SPP sparse box"
+    },
+    {
+      "term": "LoRA"
+    },
+    {
+      "term": "focal / Dice"
+    },
+    {
+      "term": "SmoothL1 visibility regression"
+    },
+    {
+      "term": "identifiability"
+    },
+    {
+      "term": "evidence/prior separation"
+    }
+  ],
+  "rights": {
+    "license": "CC BY-NC-ND 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "evidence": "official abstract .abs-license link",
+    "mode": "independent bilingual explanation and limited critical figure excerpts; no broader adaptation authorization claimed",
+    "full_text_translation": false
+  },
+  "omissions": [
+    "not a full source translation",
+    "full qualitative galleries and references not reproduced",
+    "official SAMVAS implementation/weights not verified",
+    "FPS/latency/memory and multiseed uncertainty not reported",
+    "empty-mask and mask-logit semantics unspecified",
+    "no model/GPU/target-transfer run"
+  ]
+}

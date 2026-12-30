@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "essays": [
     {
-      "slug": "fire3d",
-      "title": "FIRE3D: Feed-forward Interactive 3D Scene Reconstruction Within A Minute",
-      "path": "docs/md/longform/2026-12/fire3d.md",
-      "reader": "docs/md/longform/2026-12/fire3d-reader/paper.md",
-      "html": "docs/html/longform/2026-12/fire3d-reader.html"
+      "slug": "samvas",
+      "title": "Adapting SAM2 for Video Amodal Segmentation with Self-Guided Temporal Propagation",
+      "path": "docs/md/longform/2026-12/samvas.md",
+      "reader": "docs/md/longform/2026-12/samvas-reader/paper.md",
+      "html": "docs/html/longform/2026-12/samvas-reader.html"
     }
   ]
 }

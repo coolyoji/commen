@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-30",
+  "sources": [
+    "https://arxiv.org/abs/2612.04970",
+    "https://arxiv.org/html/2612.04970v1",
+    "https://arxiv.org/abs/2612.40150",
+    "https://arxiv.org/html/2612.40150v1",
+    "https://arxiv.org/abs/2612.38420",
+    "https://arxiv.org/html/2612.38420v1",
+    "https://arxiv.org/abs/2601.19275",
+    "https://arxiv.org/html/2601.19275v1",
+    "https://arxiv.org/abs/2609.32900",
+    "https://arxiv.org/html/2609.32900v1",
+    "https://arxiv.org/abs/2510.15040",
+    "https://arxiv.org/html/2510.15040v1",
+    "https://arxiv.org/pdf/2612.04970v1"
+  ],
+  "cached_artifacts": [
+    {
+      "source": "https://arxiv.org/abs/2612.04970",
+      "path": ".work-2026-12-30/samvas-abs.html",
+      "bytes": 40491,
+      "sha256": "aca72cc5002e75eca43ea61a302b15b307291e84545b96de345fb865de0b5a49"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.04970v1",
+      "path": ".work-2026-12-30/samvas.html",
+      "bytes": 168219,
+      "sha256": "1b764f90d1ff9560eca93f0e8e26912257db0c9fa4212fb8f021b87c7b5b7790"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.40150",
+      "path": ".work-2026-12-30/browse-inverse-waltz-abs.html",
+      "bytes": 41067,
+      "sha256": "2c431c686429e8fe2334438b5a65584f7a08e7b59ad5868aa39bba90c9d62a6f"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.40150v1",
+      "path": ".work-2026-12-30/browse-inverse-waltz-html.html",
+      "bytes": 1221874,
+      "sha256": "53fc6840860e7f6f92359f18cd266e0ae4439511e914e64d743624bf145406ad"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.38420",
+      "path": ".work-2026-12-30/browse-inverse-twospaces-abs.html",
+      "bytes": 41052,
+      "sha256": "77e0946c63e700f1a10078544168b9c4db06e8c1e17a0f64ee9054c8282b859e"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.38420v1",
+      "path": ".work-2026-12-30/browse-inverse-twospaces-html.html",
+      "bytes": 1183108,
+      "sha256": "14399a186879e1a8ba092081e313a7f060dc88aefdcfc6dfa8328669f9bf0b43"
+    },
+    {
+      "source": "https://arxiv.org/abs/2601.19275",
+      "path": ".work-2026-12-30/browse-structure-tameso-abs.html",
+      "bytes": 44032,
+      "sha256": "68b44d1840dac64ba1422e8abc9943d477b7bb9dadf40c90c52f9cda6b3fb903"
+    },
+    {
+      "source": "https://arxiv.org/html/2601.19275v1",
+      "path": ".work-2026-12-30/browse-structure-tameso-full.html",
+      "bytes": 213101,
+      "sha256": "e288d3890b65e351a03ccca66bc853d81d44b49debd13a20a6631f4327344a13"
+    },
+    {
+      "source": "https://arxiv.org/abs/2609.32900",
+      "path": ".work-2026-12-30/browse-structure-factordlm-abs.html",
+      "bytes": 42651,
+      "sha256": "9c02b03471eddc175aa574e03ff3bdce05b5f06f7dd4285da234cd1fba8bc252"
+    },
+    {
+      "source": "https://arxiv.org/html/2609.32900v1",
+      "path": ".work-2026-12-30/browse-structure-factordlm-full.html",
+      "bytes": 521485,
+      "sha256": "e39589321d7504d223ce1702bc3f57f1a41dac25de8f424e65d99505903e2890"
+    },
+    {
+      "source": "https://arxiv.org/abs/2510.15040",
+      "path": ".work-2026-12-30/browse-structure-cogs-abs.html",
+      "bytes": 42498,
+      "sha256": "fe353932da57c7be5d28d197bb9b9bd7562461a702ecd29ea7c6a7ea195cdd2c"
+    },
+    {
+      "source": "https://arxiv.org/html/2510.15040v1",
+      "path": ".work-2026-12-30/browse-structure-cogs-full.html",
+      "bytes": 259221,
+      "sha256": "ee34e3906f119f5083eb7e8ec30ae316ddb477747b5d1545cd8b110b26bab689"
+    },
+    {
+      "source": "https://arxiv.org/pdf/2612.04970v1",
+      "path": ".work-2026-12-30/download-cache/SAMVAS-2612.04970v1.pdf",
+      "bytes": 5554446,
+      "sha256": "755b527c7cd4e2aa46b776ac4f44fd7318a299624b03d10dca10eb94f599b2ea"
+    }
+  ],
+  "browse_pdf_downloads": 0,
+  "sources_without_retained_raw_response": [],
+  "retrieval": "official primary HTTP, local/Zotero; web.run gave empty responses",
+  "cache_note": "full sources/PDF retained locally, not republished as mirrors",
+  "cache_integrity_checked_at_utc": "2026-12-30T15:04:19.176789+00:00"
+}

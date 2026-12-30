@@ -13,3 +13,4 @@
 - [CODA: Depth-Aligned Scene Completion and Object Decomposition](coda.md)｜阅读 2026-12-22，首发2026-09-22 · [中英图文读本](coda-reader/paper.md)
 - [Axolotl3D: a Unified Framework for Faithful 3D Shape Completion](axolotl3d.md)｜阅读2026-12-28，首发2026-07-22 · [中文先行图文双语精读](../../../html/longform/2026-12/axolotl3d-reader.html)；完整形状条件补全，明确错误几何、跨视角与隐藏真值边界。
 - [FIRE3D](fire3d.md)｜阅读2026-12-29，首发2026-09-08 · [中文先行图文双语精读](../../../html/longform/2026-12/fire3d-reader.html)；实例/坐标/压缩与完整隐藏几何分开诊断。
+- [SAMVAS](samvas.md)｜阅读2026-12-30，首发2026-12-03 · [中文先行图文双语精读](../../../html/longform/2026-12/samvas-reader.html)；首帧/记忆/提示闭环与不可观测三维分开。

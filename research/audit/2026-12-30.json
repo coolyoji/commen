@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-30",
+  "status": "content and local acceptance passed; publication tracked separately",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "earliest v1 >=2025",
+  "zotero": {
+    "status": "verified",
+    "item_key": "UIPVECB2",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "B7UPZEY8",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\B7UPZEY8\\Son和Lee - 2026 - Adapting SAM2 for Video Amodal Segmentation with Self-Guided Temporal Propagation.pdf",
+    "download_sha256": "755b527c7cd4e2aa46b776ac4f44fd7318a299624b03d10dca10eb94f599b2ea",
+    "storage_sha256": "755b527c7cd4e2aa46b776ac4f44fd7318a299624b03d10dca10eb94f599b2ea",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-30/zotero-backup/zotero.sqlite",
+    "backup_sha256": "d2179f26b4612744ef472690c57e11373779d30095401a6b19b0849289a6f7c8",
+    "verification": ".work-2026-12-30/zotero-verified.json",
+    "import_method": "supported local Connector; read-only API and storage verification; no DB writes"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/samvas-reader/paper.md",
+    "html": "docs/html/longform/2026-12/samvas-reader.html",
+    "source_map": "docs/md/longform/2026-12/samvas-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/samvas-reader.html",
+      "bilingual_pairs": 20,
+      "images": 4,
+      "tables": 7,
+      "equations": 8,
+      "page_links": 8
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "dedup": [
+    {
+      "arxiv": "2612.04970",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [
+        "UIPVECB2"
+      ],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.40150",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.38420",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2601.19275",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2609.32900",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2510.15040",
+      "prior_selected_matches": [],
+      "background_mentions": [],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    }
+  ],
+  "source_manifest": "research/source-manifest/2026-12-30.json",
+  "source_limits": [
+    "SAMVAS代码/权重及正式出版月份未核实，代码优先条件不足已披露",
+    "web.run空响应，实际以官方HTTP缓存/本地资料为准",
+    "只读指定v1，正式会刊与后续版本分开",
+    "不从二维mask推出真实三维表面/纹理",
+    "迁移未运行、新颖性未穷尽；COGS策略排序证明需失败子奖励均值不随策略变化的条件"
+  ],
+  "revision_scope": "only new Dec30 SAMVAS reader and independent full longform; no historical rewrites claimed",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "remote_push": "pending",
+  "static_acceptance": {
+    "status": "passed",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "earliest_release_year_gate": "2025+",
+    "bilingual_pairs": 20,
+    "mapped_blocks": 28,
+    "exact_pair_text": true,
+    "equations": 8,
+    "figures": 4,
+    "tables": 7,
+    "extracted_pages": 8,
+    "checked_local_links": 40,
+    "pdf_hash_match": true,
+    "backup_hash_match": true,
+    "note": "Static checks supplement source interpretation and real screenshot inspection.",
+    "report": {
+      "path": ".work-2026-12-30/static-checks.json",
+      "bytes": 451,
+      "sha256": "6cec2d350214c259a80076a7da16cc301cc6bb24ea704b917ca2a6b9c2faca8e"
+    },
+    "math_strict": {
+      "path": ".work-2026-12-30/math-checks.json",
+      "bytes": 114,
+      "sha256": "8500070cdd45554fbf4b8acd64b45413f39435b7996f817e40d106c428fcae40"
+    },
+    "math_status": "zero failures and zero warnings",
+    "source_review": {
+      "path": ".work-2026-12-30/deep-review.json",
+      "bytes": 29252,
+      "sha256": "97ff16e1f0371a7f8f5ac7dec2d820ff1d1fc551ce4a12ec1f8e38afa20a13c6"
+    }
+  },
+  "visual_acceptance": {
+    "status": "passed",
+    "viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "daily_viewports": [
+      390,
+      1440
+    ],
+    "report": {
+      "path": ".work-2026-12-30/browser-checks.json",
+      "bytes": 6922,
+      "sha256": "064431d25d5e5e1db31fd4c736c7ca1c1830b5266dccfe4580556955d4ba69af"
+    },
+    "checks": [
+      "image loading",
+      "aligned Chinese/English layout",
+      "language switching",
+      "local table scrolling",
+      "TOC and toolbar clearance",
+      "zoom and native size",
+      "Escape and close",
+      "math and clipping",
+      "document overflow",
+      "anchors and errors"
+    ],
+    "screenshot_inspection": "Named screenshots visually inspected; remaining screenshots retained, not every pixel manually reviewed.",
+    "manually_inspected": [
+      "samvas-top-390.png",
+      "samvas-pipeline-1440.png",
+      "samvas-memory-390.png",
+      "samvas-prompt-390.png",
+      "samvas-main-1440.png",
+      "samvas-ablation-390.png",
+      "samvas-kitti-1440.png",
+      "samvas-zoom-390.png",
+      "samvas-loss-390.png",
+      "daily-390.png"
+    ],
+    "screenshots": [
+      {
+        "path": ".work-2026-12-30/samvas-ablation-390.png",
+        "bytes": 54689,
+        "sha256": "fa4bdaad603f5ba95388fb0bc669c56a2ce3e8a7b233a886cd06d97c8da877e5"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-comparison-390.png",
+        "bytes": 234984,
+        "sha256": "b65bbd57932926d4e38c6f88e1dcc1a0dc3e45c9148612d2f6215c70bacb1b9d"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-gate-390.png",
+        "bytes": 72794,
+        "sha256": "9908a11e37b654af6b12520742bfe1c228762011c62139f27d8c517099aaab58"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-kitti-390.png",
+        "bytes": 198171,
+        "sha256": "7533630cb9c3abd3c99b20ee2de439a48ec3acfc09d2da868b3cb21b10c5eb6b"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-loss-390.png",
+        "bytes": 73447,
+        "sha256": "5ab05a7824ed8946aaed0c94bc1daa991fcf5eb2bd912f2ba6970072cd4d691c"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-main-390.png",
+        "bytes": 61651,
+        "sha256": "55ad6ddc2b21a74916f6ceb09a752e31cb9b3127491ca575aea215035db2a1b0"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-memory-390.png",
+        "bytes": 76940,
+        "sha256": "167632913441e7fb91e866178886ac0d674ee881ac5c79994155a9f58aa8c1e7"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-movi-390.png",
+        "bytes": 256691,
+        "sha256": "ebc47ad678f9d23a59715aa738a1fdf8887f71e78ce5b2073a3720e55fa59e40"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-pipeline-390.png",
+        "bytes": 87367,
+        "sha256": "f99b86be7abd7a6a9131b048005f089cc69db1c97dbd853ef4709be1757d551f"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-prompt-390.png",
+        "bytes": 77152,
+        "sha256": "ffbfbe37ba60cdf7d9ac216c71425c4cb4044f430e6f39a3664a8cc0e30a81a8"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-top-390.png",
+        "bytes": 82172,
+        "sha256": "0d0bf926d8c64b23e800230de8893142473617581b9dd14240adee77f51b3c1f"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-visibility-390.png",
+        "bytes": 79086,
+        "sha256": "092994856dc928857ff42281c0f7c7de89b3291f863b5ae535fcbed5bd1a0bed"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-zoom-390.png",
+        "bytes": 80848,
+        "sha256": "3672f2d56cc30f9da16bbfac9b407bb16940a2ebafef3247a5d3c0641863f8fa"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-ablation-1440.png",
+        "bytes": 193771,
+        "sha256": "b6ed9d6953555d2102bc27d16c77df05ebdc25245b2f9f650f6c782c16b526fa"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-comparison-1440.png",
+        "bytes": 722297,
+        "sha256": "e702c5751a258fa997e6296f6854d1ba3e7f95006f15310d8ade69094c2b5408"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-gate-1440.png",
+        "bytes": 195940,
+        "sha256": "f2555ad57a2edc08690b49927e29638c71e6b41c2bf16fdb8a1200fefb5f0c29"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-kitti-1440.png",
+        "bytes": 662849,
+        "sha256": "485e054b05982f2c59c564de48b895d53ac1000abfb2fa362d8cca5ec313865c"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-loss-1440.png",
+        "bytes": 199216,
+        "sha256": "10c75245a704cdd9bdf331a1db9665dbc5994c2decaeea21eafdd0651ad6b8e6"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-main-1440.png",
+        "bytes": 367708,
+        "sha256": "097f1c4e4fe3a592939cd9aae247e70f351e6f9b241c6eaff03fb4a7052f6db1"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-memory-1440.png",
+        "bytes": 215503,
+        "sha256": "cd994de93ec5c5cc62c3203132c95f19f447b46afe3ae99205e46fae7b103241"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-movi-1440.png",
+        "bytes": 821052,
+        "sha256": "366060bd4c838eefbde8570231d154a972477b91776df3a5f76f6f931689b3f9"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-pipeline-1440.png",
+        "bytes": 325763,
+        "sha256": "4ca17982105721a496a6ab52705b4ff2c3e4b2659ca081e69eb8b4e6a91747af"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-prompt-1440.png",
+        "bytes": 210618,
+        "sha256": "905663b88f3f26230222c1369f3dae8b145a937d2554177bc2965c27e9ee4559"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-top-1440.png",
+        "bytes": 241532,
+        "sha256": "46bbb623877e92b68e68eb34bd1f88b12f6eb4758af97e39b86ef6dd18788a37"
+      },
+      {
+        "path": ".work-2026-12-30/samvas-visibility-1440.png",
+        "bytes": 210995,
+        "sha256": "3b84e4e8c7b88329ccc622c445ba93bdb508d7378240f829068ab3bbc7367d70"
+      },
+      {
+        "path": ".work-2026-12-30/daily-1440.png",
+        "bytes": 134501,
+        "sha256": "9a0924ba9f57ac9179a358af25e6a5954ebfad948555d154853c07f13bc60a47"
+      },
+      {
+        "path": ".work-2026-12-30/daily-390.png",
+        "bytes": 82429,
+        "sha256": "77e9b4fa03638e1cc5db29f4b23c883de9f811fcdc5faf2376bda586e5665619"
+      }
+    ],
+    "evidence_storage": "Raw sources/PDF/screenshots retained locally; published audit records hashes and acceptance."
+  },
+  "quality_corrections": [
+    "Only the new Dec30 SAMVAS reader and independent full research longform; no past-day rewrites claimed.",
+    "Twenty Chinese-first English-paraphrase pairs, four nearby critical figure excerpts, eight source equations and seven text tables.",
+    "Continuous occluded-car example explains representations, training supervision, feedback, missing evidence and failure triggers.",
+    "Source CC BY-NC-ND 4.0 verified and corrected from an erroneous draft nonexclusive label before publication.",
+    "Eq2 memory construction and Eq3 attention; original equation numbers retained despite pedagogical reordering.",
+    "A real 360/390px check caught the loss-weight tuple clipping; weights were split into equivalent aligned rows without shrinking text or weakening checks.",
+    "GT amodal initial box, unconditional first-frame retention, head/presence coupling and lack of motion prediction are explicit.",
+    "Head-stage and filter-only marginal gains separated; nearest MOVI-D full baseline gain is 1.11pp; thresholds use no-SPP baseline.",
+    "KITTI N/A means absent full annotation, not failed/empty prediction; suggested failures are not invented source results.",
+    "Complete 2D mask is separated from hidden appearance, visible geometry and full 3D instance recovery.",
+    "Full research longform retained; no GPU/model execution, target experiments or fabricated success probabilities."
+  ],
+  "paper_evidence_boundaries": [
+    "Video 2D amodal masks only, no metric 3D, hidden RGB or mesh output.",
+    "GT full-mask first box supplies hidden extent; deployment visible boxes require separate evaluation.",
+    "Presence handling replacement, new head and its supervision are bundled in the head ablation.",
+    "Visibility is area fraction, not independent identity information or calibrated uncertainty.",
+    "Predicted IoU and visibility share model errors; first memory bypasses both gates.",
+    "SPP uses prior predicted-mask extrema without explicit motion; empty-mask and logit details unverified.",
+    "Full/occ annotated-frame aggregation and empty occult region handling not fully reported.",
+    "Cross-method auxiliary inputs, backbones and budgets differ; one seed only.",
+    "No reported FPS, wall clock, peak memory, training hours or multiseed significance.",
+    "Trainable parameter savings do not establish equal inference speed or total model size.",
+    "Official SAMVAS implementation/weights and formal venue month not verified; source SAM2 openness is not equivalent.",
+    "All transfer claims and ideas remain unrun hypotheses; novelty not exhaustively established.",
+    "COGS max-reward policy-ordering argument depends on policy-invariant failure subcredit; counterexample is our analysis, not new empirical result."
+  ]
+}

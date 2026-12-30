@@ -439,6 +439,20 @@
       "path": "docs/md/longform/2026-12/fire3d.md",
       "reader": "docs/md/longform/2026-12/fire3d-reader/paper.md",
       "html": "docs/html/longform/2026-12/fire3d-reader.html"
+    },
+    {
+      "date": "2026-12-30",
+      "id": "arxiv:2612.04970",
+      "title": "Adapting SAM2 for Video Amodal Segmentation with Self-Guided Temporal Propagation",
+      "slug": "samvas",
+      "original_source": "https://arxiv.org/abs/2612.04970",
+      "first_public_date": "2026-12-03",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/samvas.md",
+      "reader": "docs/md/longform/2026-12/samvas-reader/paper.md",
+      "html": "docs/html/longform/2026-12/samvas-reader.html"
     }
   ]
 }

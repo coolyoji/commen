@@ -111,7 +111,17 @@
   ],
   "revision_scope": "only new Dec31 SLALOM reader and independent full research essay; no historical rewrite claimed",
   "remote": "https://github.com/coolyoji/commen.git",
-  "remote_push": "pending",
+  "remote_push": {
+    "status": "succeeded",
+    "remote": "origin",
+    "branch": "main",
+    "content_commit": "43862d42dc4475ca8a92667f13dfef69b5caeeb5",
+    "push_exit_code": 0,
+    "push_result": "601fcbc..43862d4 main -> main",
+    "remote_head_verified": "43862d42dc4475ca8a92667f13dfef69b5caeeb5",
+    "verified_at_utc": "2026-12-31T14:56:50Z",
+    "scope": "The content commit is verified on origin/main. This receipt is committed afterwards; its own final push is verified separately in the task."
+  },
   "static_acceptance": {
     "status": "passed",
     "papers": 6,

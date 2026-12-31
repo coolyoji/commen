@@ -1,0 +1,979 @@
+{
+  "paper_title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+  "arxiv": "2612.42257v1",
+  "source_format": "pdf-text",
+  "date": "2026-12-31",
+  "source_pdf_sha256": "051e6af47640ca9a85f8109ef680564662a2cce5de98bf97fb6cbd8ed2da9176",
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "S001"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "S002"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "F001",
+        "S003"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "S004",
+        "E001",
+        "S005",
+        "E002",
+        "E003",
+        "S008",
+        "E004",
+        "S009"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "E005",
+        "S010",
+        "S012",
+        "S013"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "S014"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "S016"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "F002",
+        "S015",
+        "F003",
+        "S019"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 9,
+      "block_ids": [],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 10,
+      "block_ids": [],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 11,
+      "block_ids": [],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": false
+    },
+    {
+      "page": 12,
+      "block_ids": [
+        "S006",
+        "S007"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 13,
+      "block_ids": [
+        "E006",
+        "S011"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 14,
+      "block_ids": [
+        "S017",
+        "S018"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 15,
+      "block_ids": [],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    },
+    {
+      "page": 16,
+      "block_ids": [
+        "F004",
+        "S020",
+        "F005"
+      ],
+      "status": "text extracted; independent bilingual explanation, not full translation",
+      "visually_checked": true
+    }
+  ],
+  "blocks": [
+    {
+      "id": "S001",
+      "page": 1,
+      "source_location": "Abstract; §1 pp.1–2",
+      "chinese_text": "SLALOM从短RGB窗口共同预测相机运动、完整三维定向包围盒和语义embedding，再把局部检测放入长期物体地图。重见的同一物体通过增量相机–对象因子图连接相隔很远的时刻，让相机与物体几何互相校正。系统推理不接收外部相机位姿或深度。",
+      "english_text": "SLALOM jointly predicts camera motion, amodal oriented 3D cuboids, and semantic embeddings from short RGB windows, then integrates detections into a persistent object map. Reobserved objects connect distant times through an incremental camera–object factor graph, allowing camera and object geometry to refine each other. Inference takes no externally supplied poses or depth.",
+      "teaching_note": "表面症状是绕回原处却出现两把同一椅子的盒，或者相机走出一个闭合不了的圈。第一层为什么：短窗只有局部几何，跨窗位姿有漂移，物体未被认作同一实体。第二层为什么：局部预测缺少跨长时间共享状态；同一物体的相对测量没有成为约束两段轨迹的共同变量。建立持久对象能约束漂移，但若把两把邻椅认成同一个，错误约束也会反过来拉坏相机。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 1076
+    },
+    {
+      "id": "S002",
+      "page": 2,
+      "source_location": "§1–2 pp.2–3",
+      "chinese_text": "相关路线分别擅长SLAM轨迹、前馈稠密几何、多视图检测或依赖已知相机的物体融合。本文继承物体SLAM与多视图几何先验，将无外部位姿的局部检测、长期身份和联合优化接成在线系统。VGGT-Det、Rooms from Motion、DetAny4D等是近邻，本文强调流式持久地图而不是把既有因子图或transformer本身当新发明。",
+      "english_text": "Related lines separately target SLAM trajectories, feed-forward dense geometry, multiview detection, or object fusion with known cameras. This work combines object-SLAM principles and multiview geometric priors into online pose-free local detection, long-term identities, and joint optimization. VGGT-Det, Rooms from Motion, and DetAny4D are close neighbors; the distinction is persistent streaming mapping, not the invention of factor graphs or transformers.",
+      "teaching_note": "反向重建设计路径是我们的解释：先让同一网络把相机与盒放在相容局部坐标；再问哪些检测是同一实体；最后用同一实体的跨时刻一致性回改相机。核心直觉三句：物体离开画面不等于不存在；同一物体可成为长程几何锚点；只有身份正确，锚点才是帮助而非破坏。与“补一个更好看的背面”是不同问题，本文先解决对象状态是否持续且坐标一致。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 1867
+    },
+    {
+      "id": "F001",
+      "page": 3,
+      "type": "caption",
+      "chinese_text": "左边短RGB窗口预测相机、amodal盒和语义；中间匹配旧地标、建立新地标、保留暂未观测者；右边将相机里程计与对象观测组成因子图，优化结果返回后续关联。",
+      "english_text": "Short RGB windows predict cameras, amodal cuboids, and semantics; detections match old landmarks, initialize new ones, or leave unobserved landmarks intact. Camera odometry and object observations form a factor graph whose refined estimates feed subsequent association.",
+      "source_location": "Figure 2 full pipeline, caption excluded",
+      "confidence": "high",
+      "order": 2799
+    },
+    {
+      "id": "S003",
+      "page": 3,
+      "source_location": "Figure 2; §3.1 pp.3–4",
+      "chinese_text": "图中紫色左栏是局部多视图预测，绿色中栏做几何加语义匹配，红色右栏执行增量优化。灰色盒表示保留但当前未观测，蓝色为新建，绿色为匹配更新；右侧实线对象连接跨时刻相机，点线为相机里程计，底部箭头把改好的地图和轨迹送回下一窗口。深度头只作为训练辅助。",
+      "english_text": "The purple left panel predicts locally, the green middle panel matches geometry and semantics, and the red right panel optimizes incrementally. Gray cuboids are retained but unobserved, blue cuboids are new, and green cuboids are updated matches. Object edges link distant cameras, dotted edges denote odometry, and the lower feedback reuses refined maps and poses. The depth head is auxiliary during training.",
+      "teaching_note": "按图从左读到右，不把颜色当置信度热图。椅子消失期间，灰盒是状态保留，非灰色区域被实际看见。图中没有完整shape decoder，也没有用独立传感器验证隐藏后腿的回路。闭环箭头说明结果会影响后续输入资格，因此错误身份不只错一个盒，还可能改变下一轮世界坐标和匹配。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 3776
+    },
+    {
+      "id": "S004",
+      "page": 4,
+      "source_location": "§3.2; Appendix A p.12",
+      "chinese_text": "骨干为1B参数VGGT-Ω。图像编码器冻结，多视图aggregator、相机/深度头微调，检测器联合训练。检测器取第4/11/17/23层2048维token投影到256维，经两阶段deformable结构和6层decoder，每视图预测100个查询。窗口默认4帧，学习共享跨视图表示，而非逐帧盒事后拼接。",
+      "english_text": "The backbone is 1B-parameter VGGT-Ω. Its image encoder is frozen, while the multiview aggregator and camera/depth heads are adapted with the detector. Tokens from layers 4/11/17/23 are projected from 2048 to 256 dimensions for a two-stage deformable detector with six decoder layers and 100 queries per view. Four-frame windows provide shared cross-view features rather than merely fusing independent boxes.",
+      "teaching_note": "deformable attention的直觉是在预测参考位置周围取少量相关特征，减轻密集注意的计算；它不意味着自动知道物体后面。中心直接回归，尺寸用log，旋转用连续6D表示，每层旋转更新限每轴π/4。4帧可让椅背随视角变化提供约束，但共同模型的尺度先验也会造成相关误差。删跨视图信息不只是少几帧，还改变表示和可观测基线，需固定参数/训练预算才可归因。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 4611
+    },
+    {
+      "id": "E001",
+      "page": 4,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "\\begin{aligned}\\mathcal D_{k\\mid t}&=\\{(B^C_{ki},o_{ki},s_{ki})\\}_{i=1}^{N_{k\\mid t}},\\\\B^C_{ki}&=(c^C_{ki},d_{ki},R^C_{ki}).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "源式(1)定义每视图检测集，第二行展开紧邻原文的盒定义，不是新增loss。$k$为窗口内相机，$i$为检测，$c^C\\in\\mathbb R^3$是中心，$d\\in\\mathbb R_+^3$是三边长，$R^C\\in SO(3)$是朝向；$o$是objectness，$s$是语义embedding。相机头$T_{tk}$把相机$k$坐标变到本窗口最后相机$t$。**教学例：** 椅子的$c^C=(0.2,0,2)$米、$d=(0.6,0.6,1)$米只是完整外接盒；盒内部既有椅子也有腿间空气，不能当实心几何或深度。",
+      "type": "equation",
+      "order": 5490
+    },
+    {
+      "id": "S005",
+      "page": 4,
+      "source_location": "§3.2 geometric supervision; Table 4 p.7",
+      "chinese_text": "训练时以objectness和三维几何做Hungarian预测/真值分配，监督完整中心、尺寸、朝向及投影二维框。相同空间盒存在24种保向轴重排参数化，匹配和几何损失处理这些等价表示。amodal监督让不同视角预测同一完整空间范围；改用truncated盒会降低映射结果。",
+      "english_text": "Training assigns predictions to ground truth through objectness and 3D geometry, supervising complete centers, dimensions, orientations, and projected 2D boxes. Matching and geometric losses account for 24 orientation-preserving axis reparameterizations of the same spatial cuboid. Amodal targets encourage a stable full extent across views; truncated-box supervision degrades mapping results.",
+      "teaching_note": "为什么完整盒有用：只见椅背时的可见盒中心偏向椅背，露出椅腿后中心又移，第一层是中心随可见片变化，第二层是监督对象变成“当时看见的碎片”而非同一实体。完整盒监督把变量定义对齐。注意24种只是坐标轴符号/尺寸排列后的同一盒，**不是椅子物理上有24重对称**，更不能据此镜像生成后腿。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 5944
+    },
+    {
+      "id": "E002",
+      "page": 4,
+      "original_number": "Eq.(2)",
+      "equation_number": "Eq.(2)",
+      "latex": "\\begin{aligned}\\mathcal L&=\\lambda_{\\rm det}\\mathcal L_{\\rm det}+\\lambda_{\\rm cam}\\mathcal L_{\\rm cam}\\\\&\\quad+\\lambda_{\\rm depth}\\mathcal L_{\\rm depth}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**训练loss**。检测包含几何、objectness、二维框、语义；相机和深度沿用VGGT-Ω目标。深度是训练辅助，不是测试输入，也不是因子图实测深度。源文给检测内部权重，未在此完整展开两个骨干loss，不臆造缺失公式/顶层权重。训练所有metric量除以固定$\\rho=1.7$米再在推理还原；固定归一化不是每窗口用GT拟合尺度，也不使单目尺度成为可观测真值。",
+      "type": "equation",
+      "order": 6802
+    },
+    {
+      "id": "S006",
+      "page": 12,
+      "source_location": "Appendix A architecture/data/losses p.12",
+      "chinese_text": "训练使用CA-1M的3118个训练场景、512×512图像、窗口间隔随机1–5帧，并做光度增强及同步更新内参的主点缩放裁剪。完整模型训练100k步、4张H100、有效batch48，约两天；消融为50k步、2张H100、batch24。检测器/骨干初始学习率分别1e-4/1e-5，AdamW与cosine下降到十分之一。",
+      "english_text": "Training uses 3,118 CA-1M scenes, 512×512 images, random gaps of one to five frames, photometric augmentation, and principal-point zoom crops with updated intrinsics. The full model takes 100k iterations on four H100s with effective batch 48, roughly two days. Ablations use 50k iterations, two H100s, and batch 24. AdamW starts at 1e-4/1e-5 for detector/backbone and decays to one tenth.",
+      "teaching_note": "检测内部权重按源为objectness5、center7.5、log-size2、rotation0.5、cosine0.25、InfoNCE0.1、2D L1 2、GIoU1，窗口各视图平均。不能仅因中心权重7.5就推断其真实梯度最大。更不能把50k消融表和100k主表的绝对值当同一训练预算。本文在线的是推理，非每新场景再训练这个1B模型。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 7209
+    },
+    {
+      "id": "S007",
+      "page": 12,
+      "source_location": "Appendix A semantic targets; §3.2 p.4",
+      "chinese_text": "类别名称经SigLIP2文本编码，减去训练类别embedding均值再归一化，作为cosine和InfoNCE监督；温度0.07。505333个标注对象中211713个泛称object，不施加语义监督，293620个即58.1%有该监督。推理直接预测embedding，无需额外图像编码器或文本提示。",
+      "english_text": "SigLIP2 encodes category names, which are mean-centered and renormalized for cosine and InfoNCE supervision at temperature 0.07. Of 505,333 annotated objects, 211,713 with the generic label object receive no semantic supervision, leaving 293,620 or 58.1% supervised. Inference predicts embeddings directly without an extra image encoder or text prompts.",
+      "teaching_note": "两层根因：同款邻椅的语义很像，第一层是embedding不能区分身份，第二层是类别监督只要求chair靠近chair，并没要求椅A远离椅B；去均值只缓解共享方向，不会凭空补实例监督。因果链：类别词+图像→中心化语义空间→类别对齐loss→关联过滤异类→减少错合；失效触发器是同类近邻、错误标签和缺语义监督对象。删语义门控原文有消融，但加实例监督的收益仍是我们的研究假设。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 8092
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "original_number": "Eq.(3)",
+      "equation_number": "Eq.(3)",
+      "latex": "\\mathcal M_t=\\{(B^W_j,\\bar s_j,\\mathcal H_j)\\}_{j=1}^{K_t}.",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是地图的状态定义，非loss。$j$是持久地标，$B^W_j$是世界坐标完整盒，$\\bar s_j$是历史语义均值，$\\mathcal H_j$是观测历史。$T_k$是camera-to-world，故本地盒用$T_k\\cdot B^C$进世界，优化预测观测用$T_k^{-1}\\cdot B^W$回相机。**教学例：** 暂设相机只有$x$向1米平移，椅中心$(0.2,0,2)$变为$(1.2,0,2)$米；误把逆变换用于前向会变$(-0.8,0,2)$，即使局部检测完全对也放错2米。",
+      "type": "equation",
+      "order": 8969
+    },
+    {
+      "id": "S008",
+      "page": 4,
+      "source_location": "§3.3 pp.4–5; Appendix B pp.12–13",
+      "chinese_text": "初始4帧窗口贡献所有视图的检测，以后每次默认前进一帧，只把最新视图加入地图一次。窗口重叠用于几何上下文，不可反复把相同帧当新检测；未观测地标继续保留。新地标在与旧盒IoU>0.25且语义cosine≥0.8时合并，保留较旧身份且每帧最多一条观测。",
+      "english_text": "The initial four-frame window contributes all its views, while each subsequent one-frame advance integrates only the newest view. Overlap supplies geometric context rather than repeated independent detections. Unobserved landmarks persist. A new landmark merges with an old one when cuboid IoU is above 0.25 and semantic cosine is at least 0.8, retaining the older identity and at most one observation per frame.",
+      "teaching_note": "例如[1,2,3,4]已接入4次观测，下一窗口[2,3,4,5]只增加第5帧，不会变成8次。第一层根因是重叠重复计数，第二层是把相关证据误当独立来源；“每帧一次”只去掉精确重复，不消除相邻帧共享像素和模型先验的相关性。合并阈值比普通关联更严，仍不能保证两把同款邻椅不会误合并。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 9330
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "original_number": "Eq.(4)",
+      "equation_number": "Eq.(4)",
+      "latex": "\\begin{aligned}D_{ij}&=\\|c^W_i-c^W_j\\|_2\\leq\\tau_c,\\\\\\operatorname{sim}(s_i,\\bar s_j)&\\geq\\tau_s,\\\\\\tau_c&=0.5\\ {\\rm m},\\qquad\\tau_s=0.5.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**推理关联门槛**。源式(4)给两条件，$D$定义及数值来自相邻正文/Appendix B。两者同时成立才是合法边；Hungarian**先最大化合法匹配数，再最小化总中心距离**，不是随意把距离与cosine加权求和。**教学例：** 检测A到旧椅1为0.2m/0.7，到旧椅2为0.3m/0.8，均可；检测B只到椅1合法，则一对一会把B给1、A给2，不能A先贪心占1再让B新建。若椅2实际是同款他物，组合可行也不等身份真实。",
+      "type": "equation",
+      "order": 10182
+    },
+    {
+      "id": "S009",
+      "page": 4,
+      "source_location": "§3.3; Appendix B pp.12–13",
+      "chinese_text": "匹配上的观测更新原地标和历史，没匹配上的检测初始化新地标，后续再检验合并。关联使用当前优化后的地图/相机，语义为全部历史embedding的running mean。几何提供位置约束，类别语义排除部分不相容物体，但系统未显式给出实例级身份概率。",
+      "english_text": "Matched observations update existing landmarks and histories; unmatched detections initialize landmarks that are subsequently checked for merging. Association reuses refined maps and poses, with semantics averaged over the complete history. Geometry constrains location and category semantics reject some incompatible objects, but the system does not explicitly supply instance-identity probabilities.",
+      "teaching_note": "椅A离开后椅B挪到A原地时，中心很近且都像chair，两门槛都会通过；running mean还可能逐渐把B写进A。根因不是“遮挡难”四个字，而是身份不可由类别+接近唯一确定，静态假设也被破坏。因果链：RGB/旧地图→门控二部图→一对一分配→持久地标和远程因子→轨迹约束；失效一旦发生，会沿优化反馈扩大，不是只影响标签。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 10605
+    },
+    {
+      "id": "E005",
+      "page": 5,
+      "original_number": "Eq.(5)",
+      "equation_number": "Eq.(5)",
+      "latex": "\\begin{aligned}\\min_{\\mathcal P_t,\\mathcal B_t}\\;&\\sum_{(a,b)\\in\\mathcal E_t^{\\rm cam}}\\|\\operatorname{Log}(T_{ab}^{-1}T_a^{-1}T_b)\\|^2_{\\Sigma^{\\rm cam}_{ab}}\\\\&+\\frac18\\sum_{(k,i,j)\\in\\mathcal K_t}\\min_{\\pi\\in\\Pi}\\|\\mathcal C(T_k^{-1}\\cdot B^W_j)\\\\&\\hspace{42mm}-\\mathcal C_\\pi(B^C_{ki})\\|^2_{\\Sigma_{\\rm box}}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**测试时增量几何优化**，不是Eq2训练loss；为手机分行，括号/求和范围不变。$\\mathcal P_t$为全局相机，$\\mathcal B_t$为全局盒；$T_{ab}$测量把$b$到$a$，预测$T_a^{-1}T_b$，两者相除后的Log给6D位姿残差。对象项先把世界盒变回相机$k$，$\\mathcal C$堆8角点的24个坐标，$\\pi\\in\\Pi$选24个等价轴参数化中的最小残差。$\\|r\\|_\\Sigma^2=r^\\top\\Sigma^{-1}r$，小方差表示高权重；$1/8$归一化角点项，不表示8个独立传感器。",
+      "type": "equation",
+      "order": 11463
+    },
+    {
+      "id": "S010",
+      "page": 5,
+      "source_location": "§3.4; Appendix B p.13",
+      "chinese_text": "相机因子连接每窗口最新帧和上下文帧，重见物体的观测则共享同一个全局盒变量，形成跨长时间约束。系统用GTSAM的iSAM2增量求解，固定第一相机消除整体坐标自由度，每帧一次更新，不做最终batch refinement；盒的对称参数化在每次线性化重新选择。",
+      "english_text": "Camera factors connect each newest frame to its context views, while reobserved objects share one global cuboid variable and thus provide long-range constraints. GTSAM iSAM2 solves incrementally with the first camera fixed, one update per frame, and no final batch refinement. Equivalent cuboid parameterizations are reconsidered at each linearization.",
+      "teaching_note": "**教学手算：** 假设24个角点坐标每个相差0.1m，源对象σ=0.5m，平方加权和是24×(0.1/0.5)²=0.96，乘1/8得0.12。优化可移盒中心、尺寸、朝向，也能改相机，以同时减小两类残差；不是“把盒完全相信再改相机”。若一个同类错关联带来系统性0.5m偏差，Gaussian平方项会施加强拉力，优化收敛也不等身份变真。删对象因子退化为相机约束；删相机因子会缺局部运动锚。源无robust kernel及尺寸先验，不擅加鲁棒机制替原文圆场。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 12115
+    },
+    {
+      "id": "E006",
+      "page": 13,
+      "original_number": "Eq.(6)",
+      "equation_number": "Eq.(6)",
+      "latex": "\\begin{aligned}\\Sigma^{\\rm cam}_{tk}&=(w-1)(t-k)^2\\\\&\\quad\\cdot\\operatorname{diag}(\\sigma_R^2 I_3,\\sigma_p^2 I_3),\\\\\\sigma_R&=0.005\\ {\\rm rad},\\qquad\\sigma_p=0.02\\ {\\rm m}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "附录源式(6)，用于推理因子权重。$w=4$时，相邻帧平移方差$3\\times0.02^2=0.0012\\,\\mathrm m^2$，标准差约0.0346m；同样0.1m单坐标残差贡献约8.33。间隔3时方差变0.0108，贡献约0.926，权重是间隔1的1/9。$(w-1)$减弱重叠预测的相关影响，$(t-k)^2$减弱长间隔测量，不是学出的置信概率。若真误差随场景/速度异方差，固定经验权重仍可错配。",
+      "type": "equation",
+      "order": 12993
+    },
+    {
+      "id": "S011",
+      "page": 13,
+      "source_location": "Appendix B representative observations/factor graph",
+      "chinese_text": "相近视角连续帧按相对组首相机距离0.2m内、旋转10°内分成非重叠组，只把离组中位盒最近的观测放进因子图；所有历史仍用于语义和支持统计。对象协方差为0.5²I24，尺寸参数逐元素max(|δ|,ε)确保正值；所有因子使用Gaussian，没有robust kernel和尺寸先验。",
+      "english_text": "Consecutive views within 0.2 m and 10° of the first camera of a nonoverlapping group share one representative observation, chosen closest to the median cuboid. All history remains available for semantics and support. Object covariance is 0.5²I24, positive dimensions use elementwise max(|δ|,ε), and every factor is Gaussian without robust kernels or dimension priors.",
+      "teaching_note": "代表观测解决计算冗余，经验协方差缓和重复权重，但二者不证明统计独立。原地轻抖相机看同一张错误椅背100帧，语义均值和支持数都可能更加稳定地错。第一层是重复误差，第二层是证据相关结构未被完整建模；删相近视角分组主要加计算/相关约束，不能笼统称“加入更多证据”。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 13438
+    },
+    {
+      "id": "S012",
+      "page": 5,
+      "source_location": "§3.4 geometric support filtering p.5",
+      "chinese_text": "优化后，将每地标与它全部关联的旧观测比较；与优化盒定向三维IoU≥0.25的观测才算几何支持。至少3个不同帧有支持才输出，排名按支持观测数，而不是全部观测数或网络objectness。因子图只用代表帧，输出支持却用全部历史，两处集合不同。",
+      "english_text": "After optimization, each landmark is compared with every associated observation. An observation supports it when oriented 3D IoU with the refined cuboid is at least 0.25. Output requires support from three distinct frames and is ranked by supporting observations rather than total observation count or network objectness. Optimization representatives and full-history support are different sets.",
+      "teaching_note": "**教学例：** 某地标10帧被指派，其中3帧IoU≥0.25，支持分为3，刚好可输出；另7帧即使objectness很高也不加支持。3帧都来自同一错误尺度不代表有3个独立真测量，分数3不是“75%可靠”。支持过滤是紧凑地图的取舍，源消融保留all tracks反而AP/AR略升，因此不能说删过滤必然降低AP。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 14247
+    },
+    {
+      "id": "S013",
+      "page": 5,
+      "source_location": "§4.1; Appendix C pp.5–6,13",
+      "chinese_text": "CA-1M评定向盒IoU；ScanNet200把预测改成enclosing AABB，GT是实例点的轴对齐外接盒，且不筛类别。主地图结果用相机中心估计尺度固定为1的SE(3)对齐后评价。window Sim(3)另外利用GT相机和逐窗尺度拟合，并重跑关联与对象优化，是诊断oracle。",
+      "english_text": "CA-1M uses oriented cuboid IoU. ScanNet200 converts predictions to enclosing AABBs and uses boxes of instance points without category filtering. Primary maps are evaluated after camera-center-based SE(3) alignment with scale fixed to one. The window Sim(3) diagnostic additionally uses ground-truth cameras, per-window scale fitting, and reruns association and object optimization.",
+      "teaching_note": "ScanNet实例点包围盒不等独立完整扫描真背面，AABB还忽略部分朝向误差；这些分数不能验证精细三维amodal。AP是按分数排序后的精确率–召回折中，AR是召回上限，两者都要看。源文明确100个定位test场景和3118训练场景，但未在本文同处给所有映射样本/实例分母及多seed区间；不补造显著性或样本量。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 15426
+    },
+    {
+      "id": "S014",
+      "page": 6,
+      "source_location": "§4.2; Table 1 p.5",
+      "chinese_text": "CA-1M上SLALOM AP25为14.2，比MapDet3D的10.6高3.6个百分点，但AR25为24.0，远低于50.8；原文解释对照发布约8倍盒。ScanNet AP15较高，却在AP25/AP50未超过两个pose-assisted RGB对照。oracle改善幅度显示相机/尺度仍是瓶颈，不是主设置已获得该结果。",
+      "english_text": "On CA-1M, SLALOM reaches 14.2 AP25 versus 10.6 for MapDet3D, a 3.6-point gain, but its 24.0 AR25 is far below 50.8; the paper notes roughly eight times more output boxes for the comparator. ScanNet AP15 is higher, whereas AP25/AP50 do not exceed the two pose-assisted RGB baselines. Oracle gains expose remaining camera/scale limitations rather than deployed performance.",
+      "teaching_note": "回答实验问题：少外部输入也能得到有竞争力、较紧凑的对象地图；**没有回答**“所有物体找得更全”“所有阈值更准”“隐藏形状真实恢复”。CA AP25的相对提升约34%，更易误导读者，优先写+3.6pp并并列召回损失。不同骨干、GT位姿、深度和输出数量都不同，不能把差异全部归因amodal盒或joint optimization。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 16854
+    },
+    {
+      "id": "F002",
+      "page": 8,
+      "type": "caption",
+      "chinese_text": "横轴为同一物体允许的最大观测间隔；超出间隔就新建身份。红线AP25用左轴百分数，蓝线ATE用右轴厘米；Unrestricted是系统默认的不限间隔。",
+      "english_text": "The horizontal axis limits the gap between associated observations of one object; longer gaps start new tracks. Red AP25 uses the left percentage axis, blue ATE the right centimeter axis, and unrestricted association is the default.",
+      "source_location": "Figure 4 curve and both axis labels",
+      "confidence": "high",
+      "order": 17721
+    },
+    {
+      "id": "S015",
+      "page": 8,
+      "source_location": "Figure 4; §4.3–4.5 pp.6–8",
+      "chinese_text": "允许长时间重见时，CA AP25为14.2、metric ATE约8.7cm；限制30帧降至10.7并升至10.5cm，限制1帧AP25仅7.6，FPE从10.4升至16.1cm。这里改变的是跨长间隔共享对象身份，不是让transformer一次读取整个视频。",
+      "english_text": "With unrestricted reobservation, CA AP25 is 14.2 and metric ATE about 8.7 cm. A 30-frame cap gives 10.7 AP25 and 10.5 cm ATE; a one-frame cap gives 7.6 AP25 and raises FPE from 10.4 to 16.1 cm. The intervention changes shared object identities across gaps, not the transformer context to the entire video.",
+      "teaching_note": "读红线从左到右是增加，读蓝线是减少；双轴单位不同，曲线相交没有物理含义。支持“长程对象约束有帮助”，不能推出任意长遮挡都能重认正确。重见与相机漂移共同影响匹配，这是系统层证据；没有独立的隐藏形状测量。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 18171
+    },
+    {
+      "id": "S016",
+      "page": 7,
+      "source_location": "§4.4 Table 3; Appendix C p.13",
+      "chinese_text": "为隔离refinement，论文保留full系统的track assignments，再比较链式相机/融合盒、camera-only、object-only和joint。No refinement实际AP25为11.39、ATE为11.44cm。保留all tracks增加AP/AR但更杂乱，作者保留过滤是偏好紧凑地图；几何支持排名的收益与删除地标的收益不是同一件事。",
+      "english_text": "To isolate refinement, the paper retains full-system track assignments before comparing chained cameras/fused cuboids, camera-only, object-only, and joint refinement. No refinement gives 11.39 AP25 and 11.44 cm ATE. Keeping all tracks raises AP and AR but clutters maps; compactness motivates filtering. Better geometric-support ranking and landmark removal are distinct effects.",
+      "teaching_note": "为什么固定tracks重要：联合优化会改变后续关联，若完整移除它再在线运行，身份路径也会变。现有设计有利于分析已给身份下的几何校正，不足以量化完整部署闭环总收益。center-only损失小，支持中心一致性是主要渠道之一；但不能推出尺寸/朝向在amodal形状中不重要，因为评价仅盒级且细IoU已低。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 20124
+    },
+    {
+      "id": "S017",
+      "page": 14,
+      "source_location": "Appendix D Table 7 p.14",
+      "chinese_text": "在匹配检测上替换一个量为GT并重跑，CA中心oracle将AP25从14.2提高到25.4，ScanNet从20.2到37.2；仅替GT相机为19.0/21.4，GT尺寸为15.6/23.6，GT朝向为14.7/18.3。相机与检测同窗耦合，仅换相机保留原检测可能低估相机误差，且ScanNet朝向oracle甚至降低AP25。",
+      "english_text": "Replacing one quantity of matched detections with ground truth and rerunning gives center-oracle AP25 of 25.4 versus 14.2 on CA and 37.2 versus 20.2 on ScanNet. Camera-only oracle yields 19.0/21.4, size oracle 15.6/23.6, and rotation oracle 14.7/18.3. Camera and detections are coupled within windows, so replacing cameras alone may understate pose effects; ScanNet rotation replacement even lowers AP25.",
+      "teaching_note": "问题→设计→答案：问瓶颈是否中心/尺度；设计是单量GT替换；回答是当前系统对中心纠正很敏感。它不是“真实中心占总误差的某百分比”的可加分解，因为匹配、优化与尺度互相作用，替换只在已匹配检测上发生。不能补漏掉的对象，更不能证明学一个更好中心头就能获得全部oracle提升。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 21474
+    },
+    {
+      "id": "S018",
+      "page": 14,
+      "source_location": "Appendix D Tables 8–10, Figure 5 pp.14–15",
+      "chinese_text": "随机2–8视图训练的窗口变体在4视图得AP25 14.6/16FPS，10视图16.6/6.8FPS；不是同一个主4视图checkpoint简单延长。主模型stride1/2/3每次加入最新1/2/3视图，AP25为14.2/13.6/13.1，吞吐15.8/31.7/43.4FPS。30Hz ScanNet全帧的定位反而较差，训练10Hz和帧间运动范围不同是作者解释。",
+      "english_text": "A variant trained with two to eight random views gives 14.6 AP25/16 FPS at four views and 16.6/6.8 FPS at ten, not a simple context extension of the main checkpoint. Main-model strides of one/two/three integrate that many newest views, yielding 14.2/13.6/13.1 AP25 and 15.8/31.7/43.4 FPS. Full-rate 30 Hz ScanNet localization is worse; the authors attribute it to different 10 Hz training motion statistics.",
+      "teaching_note": "stride s是从原视频隔几帧取一次，窗口stride r是每次前向推进几个已采样帧，不能混用。10Hz训练的s1中位旋转/平移2.6°/2.8cm，ScanNet30Hz为0.6°/1.0cm；更密帧可能小基线不可观测且超训练运动分布，不是“帧越多一定越好”。FPS有并行CPU优化和H100条件；s/r/窗口长度改变了输入预算及延迟，泛化到UAV大运动或动态物体无直接实证。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 22322
+    },
+    {
+      "id": "F003",
+      "page": 8,
+      "type": "caption",
+      "chinese_text": "上方为一个CA-1M场景的选中RGB帧和局部盒，下面是累计物体地图叠加GT点云；圆圈编号把输入视角与地图位置对应。",
+      "english_text": "Selected RGB frames and local cuboids from one CA-1M scene appear above an accumulated object map overlaid on the ground-truth point cloud. Numbered circles connect the views to their map locations.",
+      "source_location": "Figure 3 left scene, labels retained",
+      "confidence": "high",
+      "order": 23299
+    },
+    {
+      "id": "S019",
+      "page": 8,
+      "source_location": "Figure 3; §4.6",
+      "chinese_text": "累计地图能把不同视角看到的盒放到同一场景，颜色区分盒/对象，图中GT点云只作可视化，不是RGB-only推理输入。成功例展示大尺度布局和持久对象的可读性；它不是系统生成了下面那张完整彩色场景mesh。",
+      "english_text": "The accumulated map places cuboids from different views into one scene. Colors distinguish objects; the ground-truth point cloud is for visualization, not RGB-only inference input. The success case illustrates layout and readable persistent objects, not a complete colored scene mesh generated by the system.",
+      "teaching_note": "先从上方编号1找到下方同编号相机位置，再看同一物体的盒是否在统一坐标。点云中椅腿的细节不是盒模型预测能力，不能拿背景点云的精细度替方法背书。此图只能定性显示选择场景，没有错误率或完整真形分母。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 23699
+    },
+    {
+      "id": "F004",
+      "page": 16,
+      "type": "caption",
+      "chinese_text": "两行为ScanNet和CA-1M，四列分别展示杂乱场景、尺度偏移、错误语义和关联失败；红箭头指出正文讨论的错误。",
+      "english_text": "ScanNet and CA-1M occupy the two rows. The four columns show clutter, scale shift, wrong semantics, and association failure; red arrows mark errors discussed in the paper.",
+      "source_location": "Figure 7 all four failure columns, both rows",
+      "confidence": "high",
+      "order": 24337
+    },
+    {
+      "id": "S020",
+      "page": 16,
+      "source_location": "Figure 7; Appendix D failure cases p.15",
+      "chinese_text": "源失败包括密集小物体的漏检/合并/重复，metric尺度错导致盒位移与变形，洗手台底座等被错标语义，以及相邻同类物体的错误关联。ScanNet堆叠音箱落在多个地标距离阈值内，可能错配，未匹配检测又新建且重叠不足以合并，从而留下重复盒。",
+      "english_text": "Source failures include missed/merged/duplicated small objects in clutter, metric-scale errors that displace and resize cuboids, wrong labels such as a sink pedestal, and association errors between nearby same-category objects. Stacked ScanNet speakers can lie inside several admissible distance gates; wrong assignments and insufficient overlap for later merging leave duplicate cuboids.",
+      "teaching_note": "逐列读：左列拥挤处没有“每物体恰一盒”保证；第二列比较盒与门/床的空间位置，不是光照问题；第三列红箭头是错语义，不是高不确定性标记；第四列音箱/家具重复盒是身份问题。语义错在class-agnostic几何AP里不直接罚，却可通过门控间接伤几何，形成指标盲区。全局尺度错先破坏距离门槛，错对应又破坏优化，是互相放大的系统链。图中案例是真实论文报告，下面移动椅子/异背面则是我们的反例，二者分开。",
+      "source_mode": "independent explanatory paraphrase; not source transcription",
+      "type": "prose",
+      "confidence": "high",
+      "order": 24706
+    },
+    {
+      "id": "F005",
+      "page": 16,
+      "type": "caption",
+      "chinese_text": "同一Figure 7的右半局部，语义标签与重复盒的红箭头可分开检查。",
+      "english_text": "This enlarged right-hand excerpt of the same Figure 7 separates the semantic-label and duplicate-cuboid errors marked by red arrows.",
+      "source_location": "Figure 7 right two columns enlarged, same experiment",
+      "confidence": "high",
+      "order": 25626
+    }
+  ],
+  "equations": [
+    {
+      "id": "E001",
+      "page": 4,
+      "original_number": "Eq.(1)",
+      "equation_number": "Eq.(1)",
+      "latex": "\\begin{aligned}\\mathcal D_{k\\mid t}&=\\{(B^C_{ki},o_{ki},s_{ki})\\}_{i=1}^{N_{k\\mid t}},\\\\B^C_{ki}&=(c^C_{ki},d_{ki},R^C_{ki}).\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "源式(1)定义每视图检测集，第二行展开紧邻原文的盒定义，不是新增loss。$k$为窗口内相机，$i$为检测，$c^C\\in\\mathbb R^3$是中心，$d\\in\\mathbb R_+^3$是三边长，$R^C\\in SO(3)$是朝向；$o$是objectness，$s$是语义embedding。相机头$T_{tk}$把相机$k$坐标变到本窗口最后相机$t$。**教学例：** 椅子的$c^C=(0.2,0,2)$米、$d=(0.6,0.6,1)$米只是完整外接盒；盒内部既有椅子也有腿间空气，不能当实心几何或深度。",
+      "type": "equation",
+      "order": 5490
+    },
+    {
+      "id": "E002",
+      "page": 4,
+      "original_number": "Eq.(2)",
+      "equation_number": "Eq.(2)",
+      "latex": "\\begin{aligned}\\mathcal L&=\\lambda_{\\rm det}\\mathcal L_{\\rm det}+\\lambda_{\\rm cam}\\mathcal L_{\\rm cam}\\\\&\\quad+\\lambda_{\\rm depth}\\mathcal L_{\\rm depth}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**训练loss**。检测包含几何、objectness、二维框、语义；相机和深度沿用VGGT-Ω目标。深度是训练辅助，不是测试输入，也不是因子图实测深度。源文给检测内部权重，未在此完整展开两个骨干loss，不臆造缺失公式/顶层权重。训练所有metric量除以固定$\\rho=1.7$米再在推理还原；固定归一化不是每窗口用GT拟合尺度，也不使单目尺度成为可观测真值。",
+      "type": "equation",
+      "order": 6802
+    },
+    {
+      "id": "E003",
+      "page": 4,
+      "original_number": "Eq.(3)",
+      "equation_number": "Eq.(3)",
+      "latex": "\\mathcal M_t=\\{(B^W_j,\\bar s_j,\\mathcal H_j)\\}_{j=1}^{K_t}.",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是地图的状态定义，非loss。$j$是持久地标，$B^W_j$是世界坐标完整盒，$\\bar s_j$是历史语义均值，$\\mathcal H_j$是观测历史。$T_k$是camera-to-world，故本地盒用$T_k\\cdot B^C$进世界，优化预测观测用$T_k^{-1}\\cdot B^W$回相机。**教学例：** 暂设相机只有$x$向1米平移，椅中心$(0.2,0,2)$变为$(1.2,0,2)$米；误把逆变换用于前向会变$(-0.8,0,2)$，即使局部检测完全对也放错2米。",
+      "type": "equation",
+      "order": 8969
+    },
+    {
+      "id": "E004",
+      "page": 4,
+      "original_number": "Eq.(4)",
+      "equation_number": "Eq.(4)",
+      "latex": "\\begin{aligned}D_{ij}&=\\|c^W_i-c^W_j\\|_2\\leq\\tau_c,\\\\\\operatorname{sim}(s_i,\\bar s_j)&\\geq\\tau_s,\\\\\\tau_c&=0.5\\ {\\rm m},\\qquad\\tau_s=0.5.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**推理关联门槛**。源式(4)给两条件，$D$定义及数值来自相邻正文/Appendix B。两者同时成立才是合法边；Hungarian**先最大化合法匹配数，再最小化总中心距离**，不是随意把距离与cosine加权求和。**教学例：** 检测A到旧椅1为0.2m/0.7，到旧椅2为0.3m/0.8，均可；检测B只到椅1合法，则一对一会把B给1、A给2，不能A先贪心占1再让B新建。若椅2实际是同款他物，组合可行也不等身份真实。",
+      "type": "equation",
+      "order": 10182
+    },
+    {
+      "id": "E005",
+      "page": 5,
+      "original_number": "Eq.(5)",
+      "equation_number": "Eq.(5)",
+      "latex": "\\begin{aligned}\\min_{\\mathcal P_t,\\mathcal B_t}\\;&\\sum_{(a,b)\\in\\mathcal E_t^{\\rm cam}}\\|\\operatorname{Log}(T_{ab}^{-1}T_a^{-1}T_b)\\|^2_{\\Sigma^{\\rm cam}_{ab}}\\\\&+\\frac18\\sum_{(k,i,j)\\in\\mathcal K_t}\\min_{\\pi\\in\\Pi}\\|\\mathcal C(T_k^{-1}\\cdot B^W_j)\\\\&\\hspace{42mm}-\\mathcal C_\\pi(B^C_{ki})\\|^2_{\\Sigma_{\\rm box}}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "这是**测试时增量几何优化**，不是Eq2训练loss；为手机分行，括号/求和范围不变。$\\mathcal P_t$为全局相机，$\\mathcal B_t$为全局盒；$T_{ab}$测量把$b$到$a$，预测$T_a^{-1}T_b$，两者相除后的Log给6D位姿残差。对象项先把世界盒变回相机$k$，$\\mathcal C$堆8角点的24个坐标，$\\pi\\in\\Pi$选24个等价轴参数化中的最小残差。$\\|r\\|_\\Sigma^2=r^\\top\\Sigma^{-1}r$，小方差表示高权重；$1/8$归一化角点项，不表示8个独立传感器。",
+      "type": "equation",
+      "order": 11463
+    },
+    {
+      "id": "E006",
+      "page": 13,
+      "original_number": "Eq.(6)",
+      "equation_number": "Eq.(6)",
+      "latex": "\\begin{aligned}\\Sigma^{\\rm cam}_{tk}&=(w-1)(t-k)^2\\\\&\\quad\\cdot\\operatorname{diag}(\\sigma_R^2 I_3,\\sigma_p^2 I_3),\\\\\\sigma_R&=0.005\\ {\\rm rad},\\qquad\\sigma_p=0.02\\ {\\rm m}.\\end{aligned}",
+      "confidence": "high",
+      "verification": "official HTML equation cross-checked with PDF page render",
+      "explanation": "附录源式(6)，用于推理因子权重。$w=4$时，相邻帧平移方差$3\\times0.02^2=0.0012\\,\\mathrm m^2$，标准差约0.0346m；同样0.1m单坐标残差贡献约8.33。间隔3时方差变0.0108，贡献约0.926，权重是间隔1的1/9。$(w-1)$减弱重叠预测的相关影响，$(t-k)^2$减弱长间隔测量，不是学出的置信概率。若真误差随场景/速度异方差，固定经验权重仍可错配。",
+      "type": "equation",
+      "order": 12993
+    }
+  ],
+  "figures": [
+    {
+      "id": "F001",
+      "page": 3,
+      "file": "assets/pipeline.png",
+      "crop_pdf_points": [
+        58,
+        69,
+        556,
+        276
+      ],
+      "source": "Figure 2 full pipeline, caption excluded",
+      "license": "CC BY 4.0; Fischer et al., SLALOM, arXiv:2612.42257v1",
+      "modifications": "crop and 3x rasterization; no alteration of plotted data"
+    },
+    {
+      "id": "F002",
+      "page": 8,
+      "file": "assets/association-gap.png",
+      "crop_pdf_points": [
+        67,
+        274,
+        298,
+        396
+      ],
+      "source": "Figure 4 curve and both axis labels",
+      "license": "CC BY 4.0; Fischer et al., SLALOM, arXiv:2612.42257v1",
+      "modifications": "crop and 3x rasterization; no alteration of plotted data"
+    },
+    {
+      "id": "F003",
+      "page": 8,
+      "file": "assets/map-example.png",
+      "crop_pdf_points": [
+        58,
+        68,
+        228,
+        219
+      ],
+      "source": "Figure 3 left scene, labels retained",
+      "license": "CC BY 4.0; Fischer et al., SLALOM, arXiv:2612.42257v1",
+      "modifications": "crop and 3x rasterization; no alteration of plotted data"
+    },
+    {
+      "id": "F004",
+      "page": 16,
+      "file": "assets/failures.png",
+      "crop_pdf_points": [
+        58,
+        440,
+        556,
+        625
+      ],
+      "source": "Figure 7 all four failure columns, both rows",
+      "license": "CC BY 4.0; Fischer et al., SLALOM, arXiv:2612.42257v1",
+      "modifications": "crop and 3x rasterization; no alteration of plotted data"
+    },
+    {
+      "id": "F005",
+      "page": 16,
+      "file": "assets/failures-detail.png",
+      "crop_pdf_points": [
+        332,
+        440,
+        556,
+        625
+      ],
+      "source": "Figure 7 right two columns enlarged, same experiment",
+      "license": "CC BY 4.0; Fischer et al., SLALOM, arXiv:2612.42257v1",
+      "modifications": "crop and 3x rasterization; no alteration of plotted data"
+    }
+  ],
+  "bilingual_pairs": [
+    {
+      "id": "B001",
+      "source_anchor": "S001",
+      "page": 1,
+      "chinese_text": "SLALOM从短RGB窗口共同预测相机运动、完整三维定向包围盒和语义embedding，再把局部检测放入长期物体地图。重见的同一物体通过增量相机–对象因子图连接相隔很远的时刻，让相机与物体几何互相校正。系统推理不接收外部相机位姿或深度。",
+      "english_text": "SLALOM jointly predicts camera motion, amodal oriented 3D cuboids, and semantic embeddings from short RGB windows, then integrates detections into a persistent object map. Reobserved objects connect distant times through an incremental camera–object factor graph, allowing camera and object geometry to refine each other. Inference takes no externally supplied poses or depth.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B002",
+      "source_anchor": "S002",
+      "page": 2,
+      "chinese_text": "相关路线分别擅长SLAM轨迹、前馈稠密几何、多视图检测或依赖已知相机的物体融合。本文继承物体SLAM与多视图几何先验，将无外部位姿的局部检测、长期身份和联合优化接成在线系统。VGGT-Det、Rooms from Motion、DetAny4D等是近邻，本文强调流式持久地图而不是把既有因子图或transformer本身当新发明。",
+      "english_text": "Related lines separately target SLAM trajectories, feed-forward dense geometry, multiview detection, or object fusion with known cameras. This work combines object-SLAM principles and multiview geometric priors into online pose-free local detection, long-term identities, and joint optimization. VGGT-Det, Rooms from Motion, and DetAny4D are close neighbors; the distinction is persistent streaming mapping, not the invention of factor graphs or transformers.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B003",
+      "source_anchor": "F001",
+      "page": 3,
+      "chinese_text": "左边短RGB窗口预测相机、amodal盒和语义；中间匹配旧地标、建立新地标、保留暂未观测者；右边将相机里程计与对象观测组成因子图，优化结果返回后续关联。",
+      "english_text": "Short RGB windows predict cameras, amodal cuboids, and semantics; detections match old landmarks, initialize new ones, or leave unobserved landmarks intact. Camera odometry and object observations form a factor graph whose refined estimates feed subsequent association.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B004",
+      "source_anchor": "S003",
+      "page": 3,
+      "chinese_text": "图中紫色左栏是局部多视图预测，绿色中栏做几何加语义匹配，红色右栏执行增量优化。灰色盒表示保留但当前未观测，蓝色为新建，绿色为匹配更新；右侧实线对象连接跨时刻相机，点线为相机里程计，底部箭头把改好的地图和轨迹送回下一窗口。深度头只作为训练辅助。",
+      "english_text": "The purple left panel predicts locally, the green middle panel matches geometry and semantics, and the red right panel optimizes incrementally. Gray cuboids are retained but unobserved, blue cuboids are new, and green cuboids are updated matches. Object edges link distant cameras, dotted edges denote odometry, and the lower feedback reuses refined maps and poses. The depth head is auxiliary during training.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B005",
+      "source_anchor": "S004",
+      "page": 4,
+      "chinese_text": "骨干为1B参数VGGT-Ω。图像编码器冻结，多视图aggregator、相机/深度头微调，检测器联合训练。检测器取第4/11/17/23层2048维token投影到256维，经两阶段deformable结构和6层decoder，每视图预测100个查询。窗口默认4帧，学习共享跨视图表示，而非逐帧盒事后拼接。",
+      "english_text": "The backbone is 1B-parameter VGGT-Ω. Its image encoder is frozen, while the multiview aggregator and camera/depth heads are adapted with the detector. Tokens from layers 4/11/17/23 are projected from 2048 to 256 dimensions for a two-stage deformable detector with six decoder layers and 100 queries per view. Four-frame windows provide shared cross-view features rather than merely fusing independent boxes.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B006",
+      "source_anchor": "S005",
+      "page": 4,
+      "chinese_text": "训练时以objectness和三维几何做Hungarian预测/真值分配，监督完整中心、尺寸、朝向及投影二维框。相同空间盒存在24种保向轴重排参数化，匹配和几何损失处理这些等价表示。amodal监督让不同视角预测同一完整空间范围；改用truncated盒会降低映射结果。",
+      "english_text": "Training assigns predictions to ground truth through objectness and 3D geometry, supervising complete centers, dimensions, orientations, and projected 2D boxes. Matching and geometric losses account for 24 orientation-preserving axis reparameterizations of the same spatial cuboid. Amodal targets encourage a stable full extent across views; truncated-box supervision degrades mapping results.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B007",
+      "source_anchor": "S006",
+      "page": 12,
+      "chinese_text": "训练使用CA-1M的3118个训练场景、512×512图像、窗口间隔随机1–5帧，并做光度增强及同步更新内参的主点缩放裁剪。完整模型训练100k步、4张H100、有效batch48，约两天；消融为50k步、2张H100、batch24。检测器/骨干初始学习率分别1e-4/1e-5，AdamW与cosine下降到十分之一。",
+      "english_text": "Training uses 3,118 CA-1M scenes, 512×512 images, random gaps of one to five frames, photometric augmentation, and principal-point zoom crops with updated intrinsics. The full model takes 100k iterations on four H100s with effective batch 48, roughly two days. Ablations use 50k iterations, two H100s, and batch 24. AdamW starts at 1e-4/1e-5 for detector/backbone and decays to one tenth.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B008",
+      "source_anchor": "S007",
+      "page": 12,
+      "chinese_text": "类别名称经SigLIP2文本编码，减去训练类别embedding均值再归一化，作为cosine和InfoNCE监督；温度0.07。505333个标注对象中211713个泛称object，不施加语义监督，293620个即58.1%有该监督。推理直接预测embedding，无需额外图像编码器或文本提示。",
+      "english_text": "SigLIP2 encodes category names, which are mean-centered and renormalized for cosine and InfoNCE supervision at temperature 0.07. Of 505,333 annotated objects, 211,713 with the generic label object receive no semantic supervision, leaving 293,620 or 58.1% supervised. Inference predicts embeddings directly without an extra image encoder or text prompts.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B009",
+      "source_anchor": "S008",
+      "page": 4,
+      "chinese_text": "初始4帧窗口贡献所有视图的检测，以后每次默认前进一帧，只把最新视图加入地图一次。窗口重叠用于几何上下文，不可反复把相同帧当新检测；未观测地标继续保留。新地标在与旧盒IoU>0.25且语义cosine≥0.8时合并，保留较旧身份且每帧最多一条观测。",
+      "english_text": "The initial four-frame window contributes all its views, while each subsequent one-frame advance integrates only the newest view. Overlap supplies geometric context rather than repeated independent detections. Unobserved landmarks persist. A new landmark merges with an old one when cuboid IoU is above 0.25 and semantic cosine is at least 0.8, retaining the older identity and at most one observation per frame.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B010",
+      "source_anchor": "S009",
+      "page": 4,
+      "chinese_text": "匹配上的观测更新原地标和历史，没匹配上的检测初始化新地标，后续再检验合并。关联使用当前优化后的地图/相机，语义为全部历史embedding的running mean。几何提供位置约束，类别语义排除部分不相容物体，但系统未显式给出实例级身份概率。",
+      "english_text": "Matched observations update existing landmarks and histories; unmatched detections initialize landmarks that are subsequently checked for merging. Association reuses refined maps and poses, with semantics averaged over the complete history. Geometry constrains location and category semantics reject some incompatible objects, but the system does not explicitly supply instance-identity probabilities.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B011",
+      "source_anchor": "S010",
+      "page": 5,
+      "chinese_text": "相机因子连接每窗口最新帧和上下文帧，重见物体的观测则共享同一个全局盒变量，形成跨长时间约束。系统用GTSAM的iSAM2增量求解，固定第一相机消除整体坐标自由度，每帧一次更新，不做最终batch refinement；盒的对称参数化在每次线性化重新选择。",
+      "english_text": "Camera factors connect each newest frame to its context views, while reobserved objects share one global cuboid variable and thus provide long-range constraints. GTSAM iSAM2 solves incrementally with the first camera fixed, one update per frame, and no final batch refinement. Equivalent cuboid parameterizations are reconsidered at each linearization.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B012",
+      "source_anchor": "S011",
+      "page": 13,
+      "chinese_text": "相近视角连续帧按相对组首相机距离0.2m内、旋转10°内分成非重叠组，只把离组中位盒最近的观测放进因子图；所有历史仍用于语义和支持统计。对象协方差为0.5²I24，尺寸参数逐元素max(|δ|,ε)确保正值；所有因子使用Gaussian，没有robust kernel和尺寸先验。",
+      "english_text": "Consecutive views within 0.2 m and 10° of the first camera of a nonoverlapping group share one representative observation, chosen closest to the median cuboid. All history remains available for semantics and support. Object covariance is 0.5²I24, positive dimensions use elementwise max(|δ|,ε), and every factor is Gaussian without robust kernels or dimension priors.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B013",
+      "source_anchor": "S012",
+      "page": 5,
+      "chinese_text": "优化后，将每地标与它全部关联的旧观测比较；与优化盒定向三维IoU≥0.25的观测才算几何支持。至少3个不同帧有支持才输出，排名按支持观测数，而不是全部观测数或网络objectness。因子图只用代表帧，输出支持却用全部历史，两处集合不同。",
+      "english_text": "After optimization, each landmark is compared with every associated observation. An observation supports it when oriented 3D IoU with the refined cuboid is at least 0.25. Output requires support from three distinct frames and is ranked by supporting observations rather than total observation count or network objectness. Optimization representatives and full-history support are different sets.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B014",
+      "source_anchor": "S013",
+      "page": 5,
+      "chinese_text": "CA-1M评定向盒IoU；ScanNet200把预测改成enclosing AABB，GT是实例点的轴对齐外接盒，且不筛类别。主地图结果用相机中心估计尺度固定为1的SE(3)对齐后评价。window Sim(3)另外利用GT相机和逐窗尺度拟合，并重跑关联与对象优化，是诊断oracle。",
+      "english_text": "CA-1M uses oriented cuboid IoU. ScanNet200 converts predictions to enclosing AABBs and uses boxes of instance points without category filtering. Primary maps are evaluated after camera-center-based SE(3) alignment with scale fixed to one. The window Sim(3) diagnostic additionally uses ground-truth cameras, per-window scale fitting, and reruns association and object optimization.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B015",
+      "source_anchor": "S014",
+      "page": 6,
+      "chinese_text": "CA-1M上SLALOM AP25为14.2，比MapDet3D的10.6高3.6个百分点，但AR25为24.0，远低于50.8；原文解释对照发布约8倍盒。ScanNet AP15较高，却在AP25/AP50未超过两个pose-assisted RGB对照。oracle改善幅度显示相机/尺度仍是瓶颈，不是主设置已获得该结果。",
+      "english_text": "On CA-1M, SLALOM reaches 14.2 AP25 versus 10.6 for MapDet3D, a 3.6-point gain, but its 24.0 AR25 is far below 50.8; the paper notes roughly eight times more output boxes for the comparator. ScanNet AP15 is higher, whereas AP25/AP50 do not exceed the two pose-assisted RGB baselines. Oracle gains expose remaining camera/scale limitations rather than deployed performance.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B016",
+      "source_anchor": "F002",
+      "page": 8,
+      "chinese_text": "横轴为同一物体允许的最大观测间隔；超出间隔就新建身份。红线AP25用左轴百分数，蓝线ATE用右轴厘米；Unrestricted是系统默认的不限间隔。",
+      "english_text": "The horizontal axis limits the gap between associated observations of one object; longer gaps start new tracks. Red AP25 uses the left percentage axis, blue ATE the right centimeter axis, and unrestricted association is the default.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B017",
+      "source_anchor": "S015",
+      "page": 8,
+      "chinese_text": "允许长时间重见时，CA AP25为14.2、metric ATE约8.7cm；限制30帧降至10.7并升至10.5cm，限制1帧AP25仅7.6，FPE从10.4升至16.1cm。这里改变的是跨长间隔共享对象身份，不是让transformer一次读取整个视频。",
+      "english_text": "With unrestricted reobservation, CA AP25 is 14.2 and metric ATE about 8.7 cm. A 30-frame cap gives 10.7 AP25 and 10.5 cm ATE; a one-frame cap gives 7.6 AP25 and raises FPE from 10.4 to 16.1 cm. The intervention changes shared object identities across gaps, not the transformer context to the entire video.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B018",
+      "source_anchor": "S016",
+      "page": 7,
+      "chinese_text": "为隔离refinement，论文保留full系统的track assignments，再比较链式相机/融合盒、camera-only、object-only和joint。No refinement实际AP25为11.39、ATE为11.44cm。保留all tracks增加AP/AR但更杂乱，作者保留过滤是偏好紧凑地图；几何支持排名的收益与删除地标的收益不是同一件事。",
+      "english_text": "To isolate refinement, the paper retains full-system track assignments before comparing chained cameras/fused cuboids, camera-only, object-only, and joint refinement. No refinement gives 11.39 AP25 and 11.44 cm ATE. Keeping all tracks raises AP and AR but clutters maps; compactness motivates filtering. Better geometric-support ranking and landmark removal are distinct effects.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B019",
+      "source_anchor": "S017",
+      "page": 14,
+      "chinese_text": "在匹配检测上替换一个量为GT并重跑，CA中心oracle将AP25从14.2提高到25.4，ScanNet从20.2到37.2；仅替GT相机为19.0/21.4，GT尺寸为15.6/23.6，GT朝向为14.7/18.3。相机与检测同窗耦合，仅换相机保留原检测可能低估相机误差，且ScanNet朝向oracle甚至降低AP25。",
+      "english_text": "Replacing one quantity of matched detections with ground truth and rerunning gives center-oracle AP25 of 25.4 versus 14.2 on CA and 37.2 versus 20.2 on ScanNet. Camera-only oracle yields 19.0/21.4, size oracle 15.6/23.6, and rotation oracle 14.7/18.3. Camera and detections are coupled within windows, so replacing cameras alone may understate pose effects; ScanNet rotation replacement even lowers AP25.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B020",
+      "source_anchor": "S018",
+      "page": 14,
+      "chinese_text": "随机2–8视图训练的窗口变体在4视图得AP25 14.6/16FPS，10视图16.6/6.8FPS；不是同一个主4视图checkpoint简单延长。主模型stride1/2/3每次加入最新1/2/3视图，AP25为14.2/13.6/13.1，吞吐15.8/31.7/43.4FPS。30Hz ScanNet全帧的定位反而较差，训练10Hz和帧间运动范围不同是作者解释。",
+      "english_text": "A variant trained with two to eight random views gives 14.6 AP25/16 FPS at four views and 16.6/6.8 FPS at ten, not a simple context extension of the main checkpoint. Main-model strides of one/two/three integrate that many newest views, yielding 14.2/13.6/13.1 AP25 and 15.8/31.7/43.4 FPS. Full-rate 30 Hz ScanNet localization is worse; the authors attribute it to different 10 Hz training motion statistics.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B021",
+      "source_anchor": "F003",
+      "page": 8,
+      "chinese_text": "上方为一个CA-1M场景的选中RGB帧和局部盒，下面是累计物体地图叠加GT点云；圆圈编号把输入视角与地图位置对应。",
+      "english_text": "Selected RGB frames and local cuboids from one CA-1M scene appear above an accumulated object map overlaid on the ground-truth point cloud. Numbered circles connect the views to their map locations.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B022",
+      "source_anchor": "S019",
+      "page": 8,
+      "chinese_text": "累计地图能把不同视角看到的盒放到同一场景，颜色区分盒/对象，图中GT点云只作可视化，不是RGB-only推理输入。成功例展示大尺度布局和持久对象的可读性；它不是系统生成了下面那张完整彩色场景mesh。",
+      "english_text": "The accumulated map places cuboids from different views into one scene. Colors distinguish objects; the ground-truth point cloud is for visualization, not RGB-only inference input. The success case illustrates layout and readable persistent objects, not a complete colored scene mesh generated by the system.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B023",
+      "source_anchor": "F004",
+      "page": 16,
+      "chinese_text": "两行为ScanNet和CA-1M，四列分别展示杂乱场景、尺度偏移、错误语义和关联失败；红箭头指出正文讨论的错误。",
+      "english_text": "ScanNet and CA-1M occupy the two rows. The four columns show clutter, scale shift, wrong semantics, and association failure; red arrows mark errors discussed in the paper.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B024",
+      "source_anchor": "S020",
+      "page": 16,
+      "chinese_text": "源失败包括密集小物体的漏检/合并/重复，metric尺度错导致盒位移与变形，洗手台底座等被错标语义，以及相邻同类物体的错误关联。ScanNet堆叠音箱落在多个地标距离阈值内，可能错配，未匹配检测又新建且重叠不足以合并，从而留下重复盒。",
+      "english_text": "Source failures include missed/merged/duplicated small objects in clutter, metric-scale errors that displace and resize cuboids, wrong labels such as a sink pedestal, and association errors between nearby same-category objects. Stacked ScanNet speakers can lie inside several admissible distance gates; wrong assignments and insufficient overlap for later merging leave duplicate cuboids.",
+      "chinese_label": "中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    },
+    {
+      "id": "B025",
+      "source_anchor": "F005",
+      "page": 16,
+      "chinese_text": "同一Figure 7的右半局部，语义标签与重复盒的红箭头可分开检查。",
+      "english_text": "This enlarged right-hand excerpt of the same Figure 7 separates the semantic-label and duplicate-cuboid errors marked by red arrows.",
+      "chinese_label": "图注中文独立释义：",
+      "source_mode": "independent paraphrase or explicitly labelled teaching example; not source transcription"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T001",
+      "page": 3,
+      "source": "Figure 2 pipeline teaching table"
+    },
+    {
+      "id": "T002",
+      "page": 5,
+      "source": "§4.1/Appendix C evaluation scope"
+    },
+    {
+      "id": "T003",
+      "page": 5,
+      "source": "Table 1 selected rows"
+    },
+    {
+      "id": "T004",
+      "page": 6,
+      "source": "Table 2 p6 and Table 5 p8 selected values"
+    },
+    {
+      "id": "T005",
+      "page": 7,
+      "source": "Table 3 full rows"
+    },
+    {
+      "id": "T006",
+      "page": 7,
+      "source": "Table 4 AP25 selected columns"
+    },
+    {
+      "id": "T007",
+      "page": 4,
+      "source": "Terminology ledger and analysis"
+    },
+    {
+      "id": "T008",
+      "page": 8,
+      "source": "Limitations and our diagnostic card"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "amodal cuboid"
+    },
+    {
+      "term": "persistent landmark"
+    },
+    {
+      "term": "deformable detector"
+    },
+    {
+      "term": "Hungarian assignment"
+    },
+    {
+      "term": "category vs instance embedding"
+    },
+    {
+      "term": "factor graph"
+    },
+    {
+      "term": "iSAM2"
+    },
+    {
+      "term": "cuboid axis equivalence"
+    },
+    {
+      "term": "covariance inflation"
+    },
+    {
+      "term": "geometric support"
+    },
+    {
+      "term": "SE(3) / Sim(3) alignment"
+    },
+    {
+      "term": "partial identifiability"
+    }
+  ],
+  "rights": {
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "official abstract .abs-license link",
+    "full_text_translation": false,
+    "mode": "independent Chinese/English explanatory companion and attributed figure excerpts"
+  },
+  "omissions": [
+    "references not translated individually",
+    "not a full paragraphwise source translation",
+    "complete qualitative galleries and remaining comparator rows not republished",
+    "official implementation/weights and formal venue date unverified",
+    "no model, GPU, transfer or novelty-confirmation experiment"
+  ]
+}

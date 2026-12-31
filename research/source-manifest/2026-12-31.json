@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-31",
+  "sources": [
+    "https://arxiv.org/abs/2612.42257",
+    "https://arxiv.org/html/2612.42257v1",
+    "https://fischer-tom.github.io/projects/slalom",
+    "https://arxiv.org/abs/2603.21410",
+    "https://arxiv.org/html/2603.21410v1",
+    "https://arxiv.org/abs/2605.05095",
+    "https://arxiv.org/html/2605.05095v1",
+    "https://github.com/jingsenzhu/BayesianNBV",
+    "https://arxiv.org/abs/2612.24683",
+    "https://arxiv.org/html/2612.24683v1",
+    "https://arxiv.org/abs/2612.14494",
+    "https://arxiv.org/html/2612.14494v1",
+    "https://arxiv.org/abs/2609.32661",
+    "https://arxiv.org/html/2609.32661v1",
+    "https://arxiv.org/pdf/2612.42257v1",
+    "https://export.arxiv.org/api/query?id_list=2605.05095"
+  ],
+  "cached_artifacts": [
+    {
+      "source": "https://arxiv.org/abs/2612.42257",
+      "path": ".work-2026-12-31/slalom-abs.html",
+      "bytes": 41584,
+      "sha256": "2e3a024e3e0d2ef6b71e20f3f58e47844f059b40cd235bc222168977b874eb2c"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.42257v1",
+      "path": ".work-2026-12-31/slalom.html",
+      "bytes": 394912,
+      "sha256": "a836158ccdfa22fcc523026f853f0321e319d049e46110d09ce4f61919faed43"
+    },
+    {
+      "source": "https://arxiv.org/abs/2603.21410",
+      "path": ".work-2026-12-31/browse-a/2603.21410-abs.html",
+      "bytes": 41656,
+      "sha256": "038a42854c5c6c1364f523e680ebc12f5455964b2779a0656c031f63661f05fe"
+    },
+    {
+      "source": "https://arxiv.org/html/2603.21410v1",
+      "path": ".work-2026-12-31/browse-a/2603.21410-html-v1.html",
+      "bytes": 376912,
+      "sha256": "d6c2dc6f91a213b45c037f32ffce7d83f9ecb302e96c9cd452269240857e8052"
+    },
+    {
+      "source": "https://arxiv.org/abs/2605.05095",
+      "path": ".work-2026-12-31/browse-a/2605.05095-abs.html",
+      "bytes": 42012,
+      "sha256": "69d37e88340a7b318838c03e407ec95fe0a9073561135ab1ad3e5b8d57089dce"
+    },
+    {
+      "source": "https://arxiv.org/html/2605.05095v1",
+      "path": ".work-2026-12-31/browse-a/2605.05095-html-v1.html",
+      "bytes": 219889,
+      "sha256": "0d9add5952a2d4b31f4f2970a29f76c9ade5e2e15323f2501f40a1d461a9c9c6"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.24683",
+      "path": ".work-2026-12-31/browse-b/2612.24683-abs.html",
+      "bytes": 42412,
+      "sha256": "a30fed33193bdbbf1c100f07b6d241cc6f1d41f2da8c9d6d5a7c10cd1dfdc086"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.24683v1",
+      "path": ".work-2026-12-31/browse-b/2612.24683-full.html",
+      "bytes": 1255483,
+      "sha256": "ec22565640c1ee9e7fcf6dbd2a344f4fe6253d348b3b95c8a0e723e2ef793c0b"
+    },
+    {
+      "source": "https://arxiv.org/abs/2612.14494",
+      "path": ".work-2026-12-31/browse-b/2612.14494-abs.html",
+      "bytes": 43733,
+      "sha256": "61f2153712ab6b9b108a99cfaaae79c80019068424145274d52a27a82a57e593"
+    },
+    {
+      "source": "https://arxiv.org/html/2612.14494v1",
+      "path": ".work-2026-12-31/browse-b/2612.14494-full.html",
+      "bytes": 675596,
+      "sha256": "7e2c296f652fa213a8c465ce1617d4aba1b8d4bff525f2efd1426a17e3c11fb8"
+    },
+    {
+      "source": "https://arxiv.org/abs/2609.32661",
+      "path": ".work-2026-12-31/browse-b/2609.32661-abs.html",
+      "bytes": 43875,
+      "sha256": "9ee05953002b8e8738b1143c79167d750dcd93952f56cd351c87c359a8855b72"
+    },
+    {
+      "source": "https://arxiv.org/html/2609.32661v1",
+      "path": ".work-2026-12-31/browse-b/2609.32661-full.html",
+      "bytes": 674801,
+      "sha256": "301754bcc9768c654212a8e819615a10d99ccaf65c66689a8549b2324801d4fe"
+    },
+    {
+      "source": "https://fischer-tom.github.io/projects/slalom",
+      "path": ".work-2026-12-31/slalom-project.html",
+      "bytes": 13004,
+      "sha256": "cb01d020713330877958515e87d77884a0d0db54301becde2c83011afa23f883"
+    },
+    {
+      "source": "https://arxiv.org/pdf/2612.42257v1",
+      "path": ".work-2026-12-31/download-cache/SLALOM-2612.42257v1.pdf",
+      "bytes": 14532515,
+      "sha256": "051e6af47640ca9a85f8109ef680564662a2cce5de98bf97fb6cbd8ed2da9176"
+    },
+    {
+      "source": "https://export.arxiv.org/api/query?id_list=2605.05095",
+      "path": ".work-2026-12-31/browse-a/2605.05095-api.xml",
+      "bytes": 2964,
+      "sha256": "30b298b8b315ab0c96dd03430bb29203066a1b44f7b79d8aadb1015df8605a05"
+    }
+  ],
+  "browse_pdf_downloads": 0,
+  "retrieval": "official primary HTTP and local/Zotero; web.run returned no content",
+  "retrieval_receipts": [
+    ".work-2026-12-31/retrieval.json",
+    ".work-2026-12-31/browse-a/retrieval.json",
+    ".work-2026-12-31/browse-b/retrieval.json"
+  ],
+  "retrieval_gaps": [
+    "First contact-paper export API returned HTTP429; official abs and HTML retained",
+    "Related deep-review papers are metadata/abstract-level, not full externally reviewed baselines"
+  ],
+  "cache_note": "完整来源、PDF和截图保留本机；发布独立分析/必要摘录和哈希，不镜像全文。",
+  "sources_without_retained_raw_response": [
+    {
+      "source": "https://github.com/jingsenzhu/BayesianNBV",
+      "evidence_limit": "No separate raw HTTP response retained in this day cache; not claimed freshly fetched."
+    }
+  ],
+  "cache_integrity_checked_at_utc": "2026-12-31T14:55:46.549656+00:00"
+}

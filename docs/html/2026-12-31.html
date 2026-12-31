@@ -1,0 +1,1346 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-31 CV文献更新</title><style>*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:24px;color:#252b29;background:#fff;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:#146a70}h1{font-size:28px;line-height:1.4}h2{font-size:23px;margin-top:2.1em;border-top:1px solid #d6dfdb;padding-top:18px}h3{font-size:19px}table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}th,td{border:1px solid #bcc8c2;padding:8px 10px;min-width:120px;vertical-align:top}th{background:#edf4ef}li{margin:12px 0}code{overflow-wrap:anywhere}.math,.inline-math{max-width:100%;overflow-x:auto;overflow-y:hidden}.inline-math{display:inline-block;vertical-align:middle}@media(max-width:520px){body{padding:15px;font-size:16px}h1{font-size:24px}h2{font-size:21px}}</style><script>MathJax={tex:{inlineMath:[["$","$"], ["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><p><a href="../index.html">文献归档</a> · <a href="../md/longform/2026-12/slalom-reader/paper.md">图文双语精读</a> · <a href="../md/2026-12-31.md">Markdown</a></p><h1>2026-12-31｜1篇精读 + 5篇跨领域泛读</h1>
+<p>今天精读 <strong>SLALOM</strong>（首发2026-12-25，v1）：绕回房间重见同一把椅子，怎样同时修相机轨迹和持久对象地图？输入只是RGB流，输出是相机、长期身份和<strong>完整定向三维盒</strong>，不是mesh、隐藏纹理或精细完整mask。</p>
+<ul>
+<li><a href="longform/2026-12/slalom-reader.html">中文先行图文双语精读</a> · <a href="../md/longform/2026-12/slalom.md">独立研究长文</a></li>
+<li><a href="../md/longform/2026-12/slalom-reader/paper.md">双语Markdown</a> · <a href="../md/longform/2026-12/slalom-reader/source_map.json">来源映射</a> · <a href="../md/longform/2026-12/slalom-reader/translation_notes.md">提取说明</a></li>
+<li><a href="../../research/aris/2026-12-31.json">六篇调研与ideas</a> · <a href="../../research/selection-log/2026-12-31.json">选文</a> · <a href="../../research/audit/2026-12-31.json">审计</a></li>
+</ul>
+<h2>与你的三条任务主线的关系</h2>
+<p><strong>二维amodal：</strong> 持久盒投影可给粗ROI和跨遮挡身份，不能把盒投影全填实；细腿间空隙与隐藏RGB另需表示/监督。<strong>可见三维：</strong> 借相机—对象联合校正、去重和测量归属，盒本身不是实测表面。<strong>完整三维amodal：</strong> 盒可提供实例坐标/尺度前端，仍需可反证的完整shape候选和真实新视角；同盒允许不同背面。具体目标输入、插入点、loss/监督、预算和反例见精读§14。</p>
+<h2>这次读本讲透什么</h2>
+<p>贯穿“椅子部分可见→离开视野→重见且旁有同款”的输入，逐步解释局部表示、训练loss、世界坐标、身份门控、因子图和支持筛选。25组逐段中英释义（含5图注）、6个源编号式、8文字表、5源图摘录含同一失败图局部放大；额外中文教学另列。16页PDF提取，无缺页；关键页视觉互核。</p>
+<p>固定rho1.7m不是GT逐窗尺度；类别embedding不是实例身份；24盒参数化不是物体24重对称；支持数不是概率。CA AP25为14.2，对MapDet已知GT相机的10.6更高，但AR25为24.0对50.8更低；ScanNet高IoU并不占优。NoRefine沿用full tracks，不是端到端重跑；all-tracks反而略增AP/AR，需承认紧凑性取舍。逐窗GT相机/scale oracle不是可部署系统。官方实现/权重和正式会刊月份未核到，代码优先条件不足已记，未运行GPU/模型/迁移。</p>
+<h2>年份、Zotero与多样性</h2>
+<p>六篇官方最早v1均为2026年，不用会刊年份包装更早预印本。精读关闭Zotero并新备份后，导入<code>每日精读论文/2026/12</code>；顶层NY8I3TSC、PDF子附件LSNR3H2X，下载与storage SHA256相同，没有日期集合。五篇泛读只读官方HTML，不下载PDF。</p>
+<p>五篇覆盖主动多模态触觉/贝叶斯过滤、任务特定NBV决策、联合conformal校准、等变几何与图组合指派，至少四个粗方法家族。前两篇同属主动感知但输入/目标不同；本周已有接触/校准主题，今天新增真实自由空间证据、任务损失决策和图价格竞争，未做到领域穷尽。真实遮挡非随机缺失、未知区多解、跨视角对应与证据/先验分离均逐篇核对；全部迁移与ideas是未运行研究假设。</p>
+<h2>泛读总览</h2>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>最早首发</th>
+<th>源机制</th>
+<th>具体目标缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bayesian Active Contact</td>
+<td>2026-03-22</td>
+<td>接触点、法线和真实自由空间的联合信念</td>
+<td>合理完整候选与真实扫掠空域冲突</td>
+</tr>
+<tr>
+<td>Task-specific Bayesian NBV</td>
+<td>2026-05-06</td>
+<td>按下游损失评估新视角</td>
+<td>新视角看得多但不区分隐藏候选</td>
+</tr>
+<tr>
+<td>FMCP</td>
+<td>2026-12-15</td>
+<td>输出分组与联合conformal校准</td>
+<td>每个量可靠不等整形可靠</td>
+</tr>
+<tr>
+<td>Same Pose, Different Pieces</td>
+<td>2026-12-09</td>
+<td>语义引导SO(3)等变池化</td>
+<td>不同可见部件造成规范朝向不一致</td>
+</tr>
+<tr>
+<td>ENPDA</td>
+<td>2026-09-26</td>
+<td>primal-dual价格竞争与组合匹配</td>
+<td>部件/实例争用同一证据，最优匹配仍可错身份</td>
+</tr>
+</tbody>
+</table>
+<p>以下源事实、证据解释与目标迁移分开；没有虚构目标成绩或成功概率。</p>
+<h2>泛读：把碰到与没碰到一起用：多模态接触的类别—位姿信念</h2>
+<p><strong>原题：</strong> Bayesian Active Object Recognition and 6D Pose Estimation from Multimodal Contact Sensing。首发 <strong>2026-03-22</strong>；阅读v1。首发月份2026-03，正式会议/期刊日期未独立核实。</p>
+<p><strong>源领域：</strong> 机器人主动触觉感知、贝叶斯状态估计与物理自由空间约束。<strong>方法家族：</strong> multimodal Bayesian filtering; positive/negative physical evidence; reachable MAP-based exploration。</p>
+<p><strong>为什么选：</strong> 目标缺口：遮挡后的完整候选常能解释少数可见点，却占据机器人确实无碰撞经过的空域。源方法把接触点、局部法线与真实扫掠自由空间同时用于候选筛选；可借鉴的是证据不相容约束，不是把已知YCB模型识别当未知完整形状恢复。Dec26仅背景引用，本次首次选读全文。</p>
+<p><strong>证据状态：</strong></p>
+<p><strong>source facts：</strong> 来源为官方abs与完整HTML v1，作者实证与我们的解释分开；不声称独立复现。</p>
+<p><strong>interpretation：</strong> 两层根因、作者设计路径的反向解释和证据批评是基于正文的分析，不是作者心路史。</p>
+<p><strong>transfer：</strong> 所有amodal/三维目标改造、预算和ideas均未运行研究假设；没有成功概率。</p>
+<p><strong>novelty：</strong> 局部相关工作调研，不是全面新颖性认证；跨方法对照见当日总览，尚不能据此证明目标任务的创新性。</p>
+<p>下文目标改造与idea全部未运行，不代表原文已验证amodal效果。</p>
+<h3>真实问题、两层根因与相关工作</h3>
+<p><strong>真实问题：</strong> 视觉受遮挡时，一次局部接触可能同时符合多个对象类别与6D位姿；怎样用少量实际可执行的接触把这些假设分开？</p>
+<p><strong>root level 1：</strong> 接触只约束一个小表面片，同样位置/法线能由很多相似平面、曲面解释；仅最小化点到表面残差会留下全局错姿态/错类别。</p>
+<p><strong>root level 2：</strong> 这是部分可观测的逆问题：测量支撑集由动作、可达性、对齐成功与物体几何共同决定，并非随机缺点。若把未测区当空或把所有局部点当独立新证据，就会把先验和重复测量变成虚假确定性。</p>
+<p><strong>为什么需要该方法：</strong> 必须利用“发生接触的位置”和“确认没有碰撞的扫掠体积”两种互补约束，并在多假设间累计证据；法线在棱角无定义时不能用同一可靠性硬评分。</p>
+<p><strong>why it might work：</strong> 接触残差只问候选表面是否经过小片测量，自由空间则问候选有没有不可能存在的占据；两者的可行集合交集可比任一单独条件更小。标签按平面/边/角切换法线项避免错误高精度约束。</p>
+<p><strong>nearby work：</strong> <strong>name：</strong> TANDEM3D / active tactile recognition</p>
+<p><strong>source locator：</strong> §II,ref3</p>
+<p><strong>comparison：</strong> 源文与二元接触/识别工作比较，本文额外融合GelSight、F/T和运动空域；不在本次下载其PDF。</p>
+<p><strong>name：</strong> manifold particle filter / MUKF / Bayesian object priors</p>
+<p><strong>source locator：</strong> §II,refs28–32</p>
+<p><strong>comparison：</strong> 既有工作区分已知物体位姿和类别—位姿联合估计；本文仍需要有限已知对象SDF，未知形状是未来工作。</p>
+<p><strong>name：</strong> ViTa-zero (2025 citation in source)</p>
+<p><strong>source locator：</strong> §I,ref4</p>
+<p><strong>comparison：</strong> 作为视觉触觉位姿方向的源文相关工作；本次未独立核最早版本或复现，不占今日篇额。</p>
+<p><strong>name：</strong> TaMeSo (本地2026-12-30)</p>
+<p><strong>source locator：</strong> data与前日选文</p>
+<p><strong>comparison：</strong> 前日是历史编码/动作记忆，本篇是显式类别—位姿后验与接触/空域似然；不能仅因都有触觉就当重复机制。</p>
+<p><strong>unresolved gap：</strong> 没有开放对象连续形状后验、动态或多物体建模；粒子近似和似然独立性没有给出隐藏形状覆盖保证。MAP上最远点采触不是全后验信息增益最优规划。</p>
+<h3>原方法、变量与公式</h3>
+<p><strong>module：</strong> 接触提取与可靠性分流</p>
+<p><strong>input evidence：</strong> GelSight图像、F/T wrench、机器人正运动学</p>
+<p><strong>representation：</strong> 深度&gt;0.5mm点降采样为每patch10点，世界坐标的有向接触点与flat/curved/edge/corner标签；F/T用单点接触模型估点</p>
+<p><strong>training signal or loss：</strong> GelSight与分类器为外部测量处理；主贝叶斯推理无端到端形状训练损失。Eq12用SDF距离与法线角误差Gaussian似然，Eq13棱角删法线项</p>
+<p><strong>inference behavior：</strong> 细局部几何与粗接触按不同sigma评分，不把棱角不稳定梯度当精确法线</p>
+<p><strong>target result：</strong> 留下能解释实际接触的类别/位姿</p>
+<p><strong>失败触发器：</strong> 多点接触违反F/T假设、标定或法线错误、标签错判、不同传感同一接触的相关性</p>
+<p><strong>locator：</strong> §III-A,C,D;Eq1–3,11–13</p>
+<p><strong>module：</strong> 运动自由空间与桌面约束</p>
+<p><strong>input evidence：</strong> 无碰撞经过的机器人末两link/末端几何与已知桌面</p>
+<p><strong>representation：</strong> 1m³工作区200³网格、5mm voxel；60Hz写扫掠空域，末端缩1cm留误差边界</p>
+<p><strong>training signal or loss：</strong> Eq15对候选200表面feature点进入空域的数量n施加强半硬似然；Eq16–17约束最低点在桌面±2cm</p>
+<p><strong>inference behavior：</strong> 对拟合接触但侵入已证空域/悬浮穿桌的假设强惩罚，仍避免所有权重变0</p>
+<p><strong>target result：</strong> 用负证据消除全局歧义，而不只把点拟合更好</p>
+<p><strong>失败触发器：</strong> 物体被推走、扫掠体积不可靠、网格/200点漏细部、把没到达误当没接触</p>
+<p><strong>locator：</strong> §III-A3,E,F;Eq4,14–17</p>
+<p><strong>module：</strong> 近似粒子后验</p>
+<p><strong>input evidence：</strong> 已知11类SDF、累计接触与空域</p>
+<p><strong>representation：</strong> z=(类别c,6D位姿p)的加权粒子；point-pair feature提议+前10粒子抖动，&gt;4个GelSight patch才ICP</p>
+<p><strong>training signal or loss：</strong> Eq8–10,19–20乘似然归一化；Eq21–25以接触子集近似新粒子权重，入池后再评空域/环境</p>
+<p><strong>inference behavior：</strong> 逐次收窄已知模型与姿态，输出MAP和belief</p>
+<p><strong>target result：</strong> 有限对象识别与位姿稳定</p>
+<p><strong>失败触发器：</strong> 真对象不在库、真姿态未进粒子、子集评分遗漏弱证据、误把近似权重当校准概率</p>
+<p><strong>locator：</strong> §III-B,G;Eq8–10,18–25</p>
+<p><strong>module：</strong> 可达触点与测量闭环</p>
+<p><strong>input evidence：</strong> 当前MAP mesh、已触点、过去不可达点</p>
+<p><strong>representation：</strong> 在MAP可达表面上与已探索/不可达点最远的目标点及法线</p>
+<p><strong>training signal or loss：</strong> Eq26几何最远启发式，不是learned loss或显式expected information gain；Bi-RRT*、柔顺控制和tactile servoing获取测量</p>
+<p><strong>inference behavior：</strong> 接近目标，提前碰撞也记录；对齐不成仍有F/T和真实无碰撞空域</p>
+<p><strong>target result：</strong> 实际产生可用于下一次更新的数据</p>
+<p><strong>失败触发器：</strong> 早期MAP错误导致探索盲区、关节极限/自碰、物体移动使旧空域失效</p>
+<p><strong>locator：</strong> §III-H,I;Eq26–44;Fig5–7</p>
+<p><strong>formula：</strong> b_t(c,p) proportional to b_(t-1)(c,p) * L_GS * L_FT * L_free * L_table</p>
+<p><strong>locator：</strong> Eq8–10,19–20的简写</p>
+<p><strong>类型：</strong> 原文贝叶斯推理递推，不是训练loss</p>
+<p><strong>variables：</strong> c为已知类别，p为静止刚体6D姿态；各L由测量模型给出，更新依赖条件独立近似。</p>
+<p><strong>optimization behavior：</strong> 新接触和已证空域重加权可行假设，而不是凭空增加新物体形状。</p>
+<p><strong>remove or degenerate：</strong> 删L_free时多个接触拟合很好的错假设可保留；真对象缺库时归一化也会把总质量分给错对象。</p>
+<p><strong>formula：</strong> L_contact(z) proportional to exp[-0.5*(f(x,z)^2/sigma_d^2 + theta(x,z)^2/sigma_theta^2)]</p>
+<p><strong>locator：</strong> Eq12；edge/corner按Eq13去theta项</p>
+<p><strong>类型：</strong> 测量似然</p>
+<p><strong>variables：</strong> f是给定对象模型/姿态的SDF；接触表面目标值0；theta是观测法线与SDF梯度夹角。</p>
+<p><strong>optimization behavior：</strong> 距离和角残差小则权重大；FT sigma为GS的2倍，可靠性不相同。</p>
+<p><strong>remove or degenerate：</strong> 角点SDF梯度不唯一时继续硬用theta会误拒真粒子；同一patch十点相关，不能把乘积天然视为十次独立证据。</p>
+<p><strong>formula：</strong> n=sum_(v in V(z)) m_free(v); L_free proportional to exp[-n/(2*sigma_gd^2)]</p>
+<p><strong>locator：</strong> Eq14–15，原文每次违例等价1m距离，式中省略(1m)^2</p>
+<p><strong>类型：</strong> 半硬非穿透约束</p>
+<p><strong>variables：</strong> V(z)为候选200个表面特征点，m_free是实际扫掠地图查询，不是全部未知空间。</p>
+<p><strong>optimization behavior：</strong> 用全局负证据强压侵入已测空域的粒子；并非直接精确碰撞检测或体积覆盖定理。</p>
+<p><strong>remove or degenerate：</strong> 错坐标/运动物体可能误拒真形；网格与表面点抽样会漏细薄突出部。累计地图是否按增量避免重复计权应单独审计，不据正文直接断言实现有bug。</p>
+<p><strong>formula：</strong> x_next=argmax_(x in MAP reachable vertices) min_(y in contacted or unreachable points) ||x-y||</p>
+<p><strong>locator：</strong> Eq26–27</p>
+<p><strong>类型：</strong> 原文主动采证启发式</p>
+<p><strong>variables：</strong> 只在当前MAP模型选远点；不可达点也加入排斥集合。</p>
+<p><strong>optimization behavior：</strong> 鼓励空间覆盖，不计算不同候选对此触点预测的分歧。</p>
+<p><strong>remove or degenerate：</strong> 可把远点换随机但需相同安全/可达预算；MAP错且远点均不分歧时触摸次数增加仍可能不辨识。</p>
+<h3>实验在回答什么</h3>
+<p><strong>问题：</strong> 哪些传感源减少识别和稳定姿态所需动作？</p>
+<p><strong>实验设计：</strong> 11个3D打印YCB对象×5 trial×15 action=825 action/场景域；同对象位姿固定、初始接触随机。实机消融FT/FT+GS/FT+FS以完整系统记录轨迹回放；仿真各方案在线采证。</p>
+<p><strong>答案：</strong> TableI实机完整法类别4.2±2.2、pose5.3±1.7 action；FT为6.6±4.7、8.6±4.5。对应基准是正确类别保持到末尾，姿态ADD-S&lt;6mm并保持。</p>
+<p><strong>证据边界：</strong> 独立形状只有11个，不是825；实机回放回答固定测量的融合效果，不能回答每策略自行采证的动作效率因果效应。</p>
+<p><strong>问题：</strong> 更多局部触觉是否必然更准？</p>
+<p><strong>实验设计：</strong> TableIII和§IV-A比较最终15步姿态；同时检查最坏例的接触拟合残差。</p>
+<p><strong>答案：</strong> 实机FT+GS误差可能比FT大，完整法报告2.9±0.8mm、FT6.1±8.6mm；正文解释局部接触都拟合好但类别/姿态仍歧义。</p>
+<p><strong>证据边界：</strong> 表格标题/正文对ADD与ADD-S用词不完全一致，数值仅按TableIII标签/作者报告列出，不混作统一独立验证指标。未测未知形状恢复。</p>
+<p><strong>问题：</strong> 计划触点真的都取得精细测量吗？</p>
+<p><strong>实验设计：</strong> 825实机动作统计接触与对齐分母。</p>
+<p><strong>答案：</strong> 755/825有F/T接触（91.5%）；550/755接触能GelSight对齐（72.8%），不是550/825的72.8%。</p>
+<p><strong>证据边界：</strong> 关节限制/自碰和对齐耗时导致结构性缺测；只看成功patch会产生选择偏差，触觉质量与可达性不能当独立随机噪声。</p>
+<h3>为什么认为能套用到非模态补全</h3>
+<p>同构处是“少数正证据允许很多全局解，而明确排除的区域可反证这些解”。可把类别—位姿粒子换成完整mask或完整3D候选，但源文仅在已知对象库选模型，不拥有生成未知拓扑能力。迁移必要改造是保留每条空域证据的动作/时间/坐标和可靠性，给新实例候选逐一验约束，不能把源模型名称当成当前隐藏真形。</p>
+<p><strong>源变量：</strong> z=(known class, rigid pose)</p>
+<p><strong>目标变量：</strong> (完整候选S_k,实例位姿T_k)</p>
+<p><strong>isomorphism：</strong> 每个假设对相同测量产生可检验预测</p>
+<p><strong>mismatch：</strong> 候选形状维度/拓扑未在源闭集类别空间建模；真候选可能缺失</p>
+<p><strong>源变量：</strong> oriented GelSight/FT contacts</p>
+<p><strong>目标变量：</strong> 标定触点+可见RGB-D/多视角表面</p>
+<p><strong>isomorphism：</strong> 真实局部表面是正证据</p>
+<p><strong>mismatch：</strong> 二维可见mask不直接提供毫米级表面/法线；材料/多接触会使触点模型错</p>
+<p><strong>源变量：</strong> swept-volume free-space map</p>
+<p><strong>目标变量：</strong> 已执行无碰撞轨迹或相机射线的已证空域账本</p>
+<p><strong>isomorphism：</strong> 存在可证明不能占据的局部区域</p>
+<p><strong>mismatch：</strong> 未触达/未看见不是空；遮挡物后方射线未穿过目标未知区</p>
+<p><strong>源变量：</strong> MAP farthest-point touch</p>
+<p><strong>目标变量：</strong> 对完整候选预测分歧区提出可达测量</p>
+<p><strong>isomorphism：</strong> 用当前信念规划下一次采证</p>
+<p><strong>mismatch：</strong> 源选点不是后验信息增益；增加候选分歧只是目标方案，需新对照</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>target input：</strong> 杯子下半被纸盒遮挡，RGB-D看见杯前壁；同实例已有两条离线无碰撞扫掠轨迹和一块右侧触觉patch。8个冻结补全候选含“后把手”“侧把手”“无把手”，独立完整扫描仅作评价。</p>
+<p><strong>insertion point：</strong> 放在候选补全器之后、最终单选之前；冻结候选生成，先只验证测量约束，不让生成器用自己的mesh写空域。</p>
+<p><strong>pipeline：</strong> 将相机可见点、确定到前表面的自由射线、实际无碰撞机器人扫掠以及触点分别写账本；给每条记录保存实例、时间、外参和误差边界。纸盒后未走过的区域保持unknown。</p>
+<p>给每个S_k对齐可见前壁，计算接触SDF/法线残差；棱角处不加法线，材料/多接触不可靠则增sigma或拒用该记录，不把十个同patch点当十个独立触摸。</p>
+<p>只对真实扫掠体积检查S_k占据冲突，边界按标定误差膨胀/收缩作敏感性分析；以同一测量集重算分数，避免累计同一空域重复相乘制造确定性。</p>
+<p>输出尚兼容的完整候选集合以及观测/先验区域。右侧扫掠若确实穿过“侧把手”位置可排除该候选；从未接近后方则不能判定后把手是否存在。需要新测量时只提出动作，不自动驱动机器人。</p>
+<p><strong>input output：</strong> 输入局部RGB-D、接触、已执行轨迹和K个完整候选；输出候选兼容度、冲突位置、剩余多解与测量来源，不把MAP当完整真值。</p>
+<p><strong>监督来源：</strong> 目标筛选层无需隐藏mesh训练；sigma/空域容差只在独立校准集定，测试完整扫描不得用于候选评分或选动作。</p>
+<p><strong>loss or constraints：</strong> 推理E_k=E_visible+E_contact+lambda_free*occupied(S_k)∩certified_free；这是拟议约束，非源论文训练损失。对真实遮挡、扫描空洞和随机丢点分开分组。</p>
+<p><strong>成本：</strong> 建议30对象离线回放，K=8、每对象同15测量预算、同网格与候选点数；计入SDF/碰撞检查时间与内存。无权重可用库mesh加可控改形作机制诊断，但不得宣称复现源系统；不启动GPU/硬件。</p>
+<p><strong>因果链：</strong> 实测接触和无碰撞轨迹→有来源/误差的表面与空域→几何兼容约束→拒绝不相容完整候选而保留不可辨多解→减少观测冲突和虚构占据→错坐标、物体移动、真候选不在集合或分歧永不触达时失败。</p>
+<h3>三任务边界、必要条件和最强反例</h3>
+<p><strong>two dimensional amodal mask and hidden appearance：</strong> 若候选有3D支撑可投影成完整mask，接触/扫掠可否定部分轮廓；纯单RGB只可用已证前景/背景/遮挡次序，不能照搬3D触觉似然。几何约束不恢复未见颜色纹理。</p>
+<p><strong>visible 3d reconstruction：</strong> 最直接：把已接触/可见点与确认自由空间用于对齐和重建，不把新触达点误标先验预测成功。需要坐标/时间一致。</p>
+<p><strong>complete 3d amodal：</strong> 有条件：从独立生成器取得多完整候选再反证筛选，源方法不生成未知形状。不可接触后面或内腔仍多解；只能报告与测量兼容，不叫真实恢复。</p>
+<p>刚体、静止单实例或有独立动态跟踪；旧空域需绑定对象/世界坐标与时间。</p>
+<p>传感器同步、外参、触点/碰撞检测置信和桌面等环境约束有独立校准。</p>
+<p>空域确实由已执行且无碰撞动作/未遮挡射线获得；未到达、对齐失败、传感器漏报不得直接当空。</p>
+<p>完整候选有覆盖并允许全部拒绝/保留多解；源闭集后验归一化没有库外拒识保证。</p>
+<p>按对象划分校准/测试，真实结构遮挡与随机丢点分开；接触簇、共享标定误差的相关性需敏感性分析。</p>
+<p>把“从11个已知3D模型里识别正确类别/位姿”偷换成“恢复当前未知物体完整3D”。库里每类背面已给定，即使标签识对也没有证明模型能从遮挡中推断从未在先验出现的凹槽、把手或拓扑。</p>
+<p>两个刚体在所有可达/已扫掠区域、触点和当前图像完全一致，只在桌下永不可达背部有不同把手；所有似然相同，后验偏好只能来自先验。更危险的是物体在触碰中轻移，正确当前候选侵入过去的“自由”地图，强约束反而自信误拒真形。</p>
+<h3>匹配预算的最小实验</h3>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>dataset：</strong> 30个有独立完整扫描的对象、每对象相同初始RGB-D与离线轨迹；分可触达分歧、不可触达等价、轻微运动/多接触失配三层。源已知YCB与库外改形分别报告。</p>
+<p><strong>matched budget：</strong> 同一K=8候选、同15已录动作/触点、同粒子/点数/网格、同参数和评分次数；固定轨迹先测融合，另开同次数安全模拟才测策略，不能混结论。</p>
+<p><strong>对照组：</strong> 直接源机制包装：把完整候选视为有限类别，使用原式接触/空域重权；不加目标域拒识/相关性处理。</p>
+<p>目标改造：源几何约束加时间/实例证据账本、误差容差与全拒/多解输出；候选模型与参数不变。</p>
+<p>删关键机制：去真实自由空间项，保持同观测/参数；另用随机等体积空域控制，检查增益是否只来自强正则。</p>
+<p><strong>评价指标：</strong> 真候选保留率、错候选剔除率、隐藏/完整IoU或Chamfer、观测冲突率、等价组强行单选率、库外全拒率、延迟；独立单位是对象。</p>
+<p><strong>阳性解释：</strong> 仅真实空域在可辨组降低冲突并保住真候选，随机空域无效，等价组不强行单选；说明负证据而非先验强度起作用。</p>
+<p><strong>阴性解释：</strong> 删空域不降、随机空域同样提高或真候选大量误拒，反对当前约束实现；改善接触残差但隐藏形状更错揭示目标错配。</p>
+<p><strong>无信号解释：</strong> 扫掠从未穿过候选分歧、真候选根本不在集合或噪声大于差异，归为可观测性/候选覆盖不足，不能报告算法证实有效或无效。</p>
+<h3>三个可执行idea，均未运行</h3>
+<p><strong>name：</strong> 闭集类别正确是否掩盖完整形状不正确</p>
+<p><strong>category：</strong> implicit_assumption_test</p>
+<p><strong>假设：</strong> 识别/位姿指标可在背面细节完全错误时保持优；源闭集支持不足以评价未知形状恢复。</p>
+<p><strong>具体步骤：</strong> 对同一已知对象制作仅隐藏部位不同的配对mesh，保持触达表面和初始观测一致。</p>
+<p>固定同粒子和测量预算，比较闭集MAP、扩充候选与库外拒识输出。</p>
+<p>同时评源类别/ADD-S和独立隐藏区IoU，标记所有测量等价的配对。</p>
+<p><strong>最小实验：</strong> 10组已知/改形配对×2种可达策略，CPU几何回放即可；无实体制作要求。</p>
+<p><strong>阳性解释：</strong> 源指标不变而隐藏IoU恶化，支持评价盲区；可辨测量加入后才恢复区分符合证据机制。</p>
+<p><strong>阴性解释：</strong> 源指标已稳定识别库外或候选变化能可靠反证，则需重新定位瓶颈，不能硬指责闭集。</p>
+<p><strong>无信号解释：</strong> 改形导致前侧/质心变化泄漏，或候选集合不含配对，实验不能隔离隐藏细节。</p>
+<p><strong>贡献：</strong> 区分模型识别、姿态对齐和未知完整几何的可辨识诊断。</p>
+<p><strong>风险：</strong> 合成背部改形分布不等于真实对象；仅先证明机制边界。</p>
+<p><strong>relation to paper：</strong> 测试目标迁移的隐含前提，不声称作者做错未知形状任务。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 重复自由空间与移动物体的反事实账本</p>
+<p><strong>category：</strong> counterfactual_failure_diagnosis</p>
+<p><strong>假设：</strong> 相同空域反复评分会增加数值确定性但不增加信息；运动后沿用旧地图可能误拒真形。</p>
+<p><strong>具体步骤：</strong> 固定同一接触/空域记录，仅重复插入相同记录0/1/5次，对照一次性完整重算与增量去重。</p>
+<p>另将物体按已知小位移移动，比较世界固定地图、对象跟踪地图与停用过期证据。</p>
+<p>检查真粒子质量、覆盖与冲突，而非仅看MAP类别是否偶然正确。</p>
+<p><strong>最小实验：</strong> 10对象离线日志，重复/位移干预与同量新独立扫掠控制；固定所有噪声/候选。</p>
+<p><strong>阳性解释：</strong> 只重复不应提高独立预测；若置信变尖且真形误拒，支持证据重复/过期诊断。</p>
+<p><strong>阴性解释：</strong> 实现已处理增量且重复无效，则排除该疑点；正文无法单独判定代码缺陷。</p>
+<p><strong>无信号解释：</strong> 候选本来几乎确定、位移小于网格容差，需保留有歧义配对。</p>
+<p><strong>贡献：</strong> 测量信息量与累计分数的反事实校验。</p>
+<p><strong>风险：</strong> 需要区分似然刻意作约束评分与校准概率两种用法，不能用概率标准误判启发式排序。</p>
+<p><strong>relation to paper：</strong> 针对递推迁移的审计假设，未核代码不声称原实现重复计权。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 用实际无碰撞扫掠反证完整补全候选</p>
+<p><strong>category：</strong> amodal_3d_bridge</p>
+<p><strong>假设：</strong> 对于局部接触拟合相近但占据不同的完整候选，独立空域比增加同侧触点更有区分力。</p>
+<p><strong>具体步骤：</strong> 冻结K=8完整候选，预先标记它们在可达空间的占据分歧区。</p>
+<p>用已有录制轨迹或安全离线模拟提供真实空域，不由候选自身写观测。</p>
+<p>比较真实空域、同侧新增触点、删空域与随机空域；保留背部等价组多解。</p>
+<p><strong>最小实验：</strong> 20对象×相同15步预算；先固定数据比较，再在仿真比较MAP最远点与候选分歧采证。</p>
+<p><strong>阳性解释：</strong> 分歧区扫掠在相同预算提高真候选保留/错候选排除，等价区不声称确定真背面。</p>
+<p><strong>阴性解释：</strong> 真候选误拒或只增加先验排序而观测冲突不降，否定此目标改造的价值。</p>
+<p><strong>无信号解释：</strong> 可达轨迹不覆盖分歧或生成器漏真候选，不能归因空域机制。</p>
+<p><strong>贡献：</strong> 把物理负证据作为amodal候选验收而非生成美观度评分。</p>
+<p><strong>风险：</strong> 硬件真实空域采集需安全规划与标定；本计划仅离线，不自动执行。</p>
+<p><strong>relation to paper：</strong> 把源类别—位姿筛选外接未知完整候选，新增任务与评价未在原文完成。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<h3>十二段阅读与术语</h3>
+<p><strong>part：</strong> 1</p>
+<p><strong>topic：</strong> 问题和实际重要性</p>
+<p><strong>analysis：</strong> 源问题是视觉不可用时用可执行接触辨认对象与姿态；amodal联系在于用可反证测量约束隐藏候选，而非识别已知模型就宣称重建真形。</p>
+<p><strong>part：</strong> 2</p>
+<p><strong>topic：</strong> 相关工作为何不够</p>
+<p><strong>analysis：</strong> 单点/二元触觉忽略局部几何，单patch又没全局上下文；已知对象pose方法不解类别混淆。本文把粗接触、细patch和无碰撞空域联合，但仍留在先验对象库。</p>
+<p><strong>part：</strong> 3</p>
+<p><strong>topic：</strong> 反向重建作者思路</p>
+<p><strong>analysis：</strong> 我们的解释是先承认精细触觉对齐常失败，再利用始终较易取得的F/T与运动空域，最后让柔顺控制产生下一轮证据；这不是作者心路原文。</p>
+<p><strong>part：</strong> 4</p>
+<p><strong>topic：</strong> 核心直觉</p>
+<p><strong>analysis：</strong> “碰到哪里”和“确实没碰到哪里”约束不同。一个错对象可以穿过所有触点，却不可能占据机械臂已经穿过的空域。保持多假设到真实证据把它们分开。</p>
+<p><strong>part：</strong> 5</p>
+<p><strong>topic：</strong> 具体输入完整pipeline</p>
+<p><strong>analysis：</strong> 杯子前壁RGB-D+右侧patch+已录扫掠→校验坐标/时间→接触残差与真实空域→同K完整候选筛选→兼容集合；后方未测时不从右侧无碰撞推出后方无把。</p>
+<p><strong>part：</strong> 6</p>
+<p><strong>topic：</strong> 公式来源与优化行为</p>
+<p><strong>analysis：</strong> Eq8来自Bayes条件独立近似，Eq12是距离/法线噪声假设，Eq15是强半硬约束；它们是推理评分，不是端到端shape loss。Eq26是MAP最远点，不叫最优信息增益。</p>
+<p><strong>part：</strong> 7</p>
+<p><strong>topic：</strong> 问题→实验→答案</p>
+<p><strong>analysis：</strong> 融合是否有用？实机固定轨迹删传感源显示FS主要帮助；主动选点是否更优？实机回放不能答。11对象×5trial不等于825独立对象，未知形状没有试验。</p>
+<p><strong>part：</strong> 8</p>
+<p><strong>topic：</strong> 真正留下的结论</p>
+<p><strong>analysis：</strong> 在已知刚体、静止单对象和所用硬件域内，正负接触证据互补可改善类别/姿态估计；不支持任意未见物体完整恢复。</p>
+<p><strong>part：</strong> 9</p>
+<p><strong>topic：</strong> 最脆弱隐含前提</p>
+<p><strong>analysis：</strong> 物体不动且扫掠与触点处在同一可靠坐标；一旦移动，真实当前形状可能与旧空域冲突，强似然可使错误更自信。</p>
+<p><strong>part：</strong> 10</p>
+<p><strong>topic：</strong> 一周最小复现实验</p>
+<p><strong>analysis：</strong> 先离线K候选+日志重放，对照删FS、随机FS和去重FS，固定预算；无公开代码/日志则仅做可控mesh机制原型，明确不叫源复现，不启动GPU/机器人。</p>
+<p><strong>part：</strong> 11</p>
+<p><strong>topic：</strong> 最强反例</p>
+<p><strong>analysis：</strong> 所有可达观测完全相同、仅永不可达背部不同；后验不能超越观测等价，只能表达先验。</p>
+<p><strong>part：</strong> 12</p>
+<p><strong>topic：</strong> 非增量后续方向</p>
+<p><strong>analysis：</strong> 研究带时效和来源的可反证几何信念：哪些负证据何时有效、何时过期、何时应全拒，避免只增加触点或模型库数量。</p>
+<p><strong>术语：</strong> negative evidence / certified free space</p>
+<p><strong>直觉：</strong> 确认某处已被机器人无碰撞经过，物体不能同时占据那里。</p>
+<p><strong>root addressed：</strong> 局部正触点不能排除远处不合理占据。</p>
+<p><strong>作用位置：</strong> 推理约束，不是训练标注的所有背景。</p>
+<p><strong>删除后的行为：</strong> 很多错形仍能解释同一小接触。</p>
+<p><strong>失效场景：</strong> 未走到、漏检碰撞、物体移动或坐标错；unknown绝不等于free。</p>
+<p><strong>术语：</strong> particle belief</p>
+<p><strong>直觉：</strong> 同时保留许多对象/姿态解释并给权重，不只一个答案。</p>
+<p><strong>root addressed：</strong> 局部观测多解。</p>
+<p><strong>作用位置：</strong> 近似推理表示；模型库与提议决定支持范围。</p>
+<p><strong>删除后的行为：</strong> 早期错误单选难以恢复。</p>
+<p><strong>失效场景：</strong> 真解未进粒子池，归一化仍给错解高置信。</p>
+<p><strong>术语：</strong> contact-type-conditioned likelihood</p>
+<p><strong>直觉：</strong> 平面法线可信，角点法线可能没唯一定义。</p>
+<p><strong>root addressed：</strong> 把表示不光滑当测量精确导致真解被惩罚。</p>
+<p><strong>作用位置：</strong> 标签控制法线项开关。</p>
+<p><strong>删除后的行为：</strong> 角点可系统性排斥正确SDF。</p>
+<p><strong>失效场景：</strong> 标签错、接触patch跨多个面、共同标定误差。</p>
+<p><strong>术语：</strong> ADD-S versus hidden-shape accuracy</p>
+<p><strong>直觉：</strong> 对齐已知模型点近，不代表生成的未知背部对。</p>
+<p><strong>root addressed：</strong> 评价指标与目标不一致。</p>
+<p><strong>作用位置：</strong> 源pose评价与目标hidden-IoU分开报告。</p>
+<p><strong>删除后的行为：</strong> 识别成功可能被写成完整形状恢复。</p>
+<p><strong>失效场景：</strong> 对称和最近点指标掩盖局部拓扑/语义错配；本文表III对ADD/ADD-S文字有不一致。</p>
+<h3>深层诊断卡</h3>
+<p><strong>表面症状：</strong> 局部接触拟合很好但整物体错，或越触摸越自信误排真候选。</p>
+<p><strong>root level 1：</strong> 全局歧义、旧空域错用、真模型/粒子不在支持集。</p>
+<p><strong>root level 2：</strong> 部分可观测性与闭集先验限制，结构相关缺测，跨模态/时序证据相关性和坐标误差。</p>
+<p><strong>method action point：</strong> 源在测量似然、粒子支持与真实采证；目标在完整候选的反证筛选。</p>
+<p><strong>隐含前提：</strong> 刚体静止单对象、标定可靠、可达测量能区分假设。</p>
+<p><strong>失败触发器：</strong> 推移、柔性/多接触、库外背部、未达区域、重复证据过计权。</p>
+<p><strong>transfer necessary condition：</strong> 证据来源/时间/坐标和容差可审计，允许全拒/多解，完整真值仅作独立评测。</p>
+<p><strong>falsification experiment：</strong> 同数据删/乱置自由空间与重复旧地图；若随机/过期证据同样“提高”或真形被排，否定测量解释。</p>
+<p><strong>证据边界：</strong> 原文已知11类类别/位姿；实机消融回放，仿真在线；未证未知形状，所有迁移/idea未运行。</p>
+<p><strong>出处：</strong> <a href="https://arxiv.org/abs/2603.21410">来源1</a> · <a href="https://arxiv.org/html/2603.21410v1">来源2</a></p>
+<h2>泛读：下一眼该看哪里：用任务效用而非全局覆盖选择视点</h2>
+<p><strong>原题：</strong> A Bayesian Approach for Task-Specific Next-Best-View Selection with Uncertain Geometry。首发 <strong>2026-05-06</strong>；阅读v1。首发月份2026-05，正式会议/期刊日期未独立核实。</p>
+<p><strong>源领域：</strong> 贝叶斯决策、主动三维扫描与任务条件实验设计。<strong>方法家族：</strong> expected utility improvement; stochastic implicit geometry; task-specific active sensing。</p>
+<p><strong>为什么选：</strong> 目标缺口：有限新视角该优先检查会改变完整轮廓/部件连通性的隐藏区域，而不是对所有未见表面平均降方差。本文将完整随机几何后验、模拟新扫描和任务效用连接起来，可借来设计amodal候选的反证采证。与Dec21动态对象SLAM的追踪/coverage不同，本篇主要改变采证目标函数。</p>
+<p><strong>证据状态：</strong></p>
+<p><strong>source facts：</strong> 来源为官方abs与完整HTML v1，作者实证与我们的解释分开；不声称独立复现。</p>
+<p><strong>interpretation：</strong> 两层根因、作者设计路径的反向解释和证据批评是基于正文的分析，不是作者心路史。</p>
+<p><strong>transfer：</strong> 所有amodal/三维目标改造、预算和ideas均未运行研究假设；没有成功概率。</p>
+<p><strong>novelty：</strong> 局部相关工作调研，不是全面新颖性认证；跨方法对照见当日总览，尚不能据此证明目标任务的创新性。</p>
+<p>下文目标改造与idea全部未运行，不代表原文已验证amodal效果。</p>
+<h3>真实问题、两层根因与相关工作</h3>
+<p><strong>真实问题：</strong> 三维扫描昂贵，最能补表面积的视点不一定最能解决分类、语义部件发现或热传导任务；怎样把下一次扫描对下游决策的作用直接写进选择标准？</p>
+<p><strong>root level 1：</strong> coverage或全局方差把小把手与大平面按面积/空间不确定性对待，导致浪费扫描；置信熵单独最大化又可能奖励已经高置信的错误分类。</p>
+<p><strong>root level 2：</strong> 目标错配：几何误差均匀下降不等于任务风险下降，且可见性/拓扑让信息局部而结构相关。部分扫描可由多曲面解释，必须把“测到什么”的分布与“测后任务怎样变化”的效用串起来；若后验先验缺真形，规划只是自我想象。</p>
+<p><strong>为什么需要该方法：</strong> 需要显式任务效用与潜在扫描预测，而非在方差图上套一个部件权重。新视点只能看到其遮挡关系允许的表面，不能把所有不确定体素都当可直接测量。</p>
+<p><strong>why it might work：</strong> 对多种后验曲面模拟同一视点，将每次新点云与当前数据拼接送入同一冻结任务模型，比较效用增量；会优先选择预期能改变关键任务输出的位置。效用选择仍是建模责任，不等同Bayes风险保证。</p>
+<p><strong>nearby work：</strong> <strong>name：</strong> geometric stochastic Poisson reconstruction (Holalkere et al.,2025)</p>
+<p><strong>source locator：</strong> §2.2,AppendixA</p>
+<p><strong>comparison：</strong> 提供可条件采样的GP隐式几何；本文主要贡献是决策/采证目标，不是从零发明概率曲面模型。</p>
+<p><strong>name：</strong> FPS / uncertainty reduction</p>
+<p><strong>source locator：</strong> §4 Baselines</p>
+<p><strong>comparison：</strong> 同120候选视点，UR与本文用同stochastic model，故可比较效用是否比纯全局几何更对题。</p>
+<p><strong>name：</strong> ActiveNeRF / FisherRF / recent indoor-aerial planning</p>
+<p><strong>source locator：</strong> §2.1与References</p>
+<p><strong>comparison：</strong> 源文讨论RGB神经表示与2025场景级探索；本次不独立认证各工作首发/全领域新颖性，不能照搬作者first-of-kind自称。</p>
+<p><strong>name：</strong> Active Perception SLAM 2605.17593 (本地Dec21)</p>
+<p><strong>source locator：</strong> research/selection-log/2026-12-21.json</p>
+<p><strong>comparison：</strong> 前文是动态对象下地图/状态与覆盖；本文是给定不确定几何后验如何按下游函数选扫描。</p>
+<p><strong>unresolved gap：</strong> 未证明GP后验覆盖真实遮挡拓扑、未处理真实机器人安全/耗时与动态对应误差；语义发现是已扫描点标签计数，不是隐藏mask或完整真形。单步expected positive improvement非长期最优策略，效用可被错误模型利用。</p>
+<h3>原方法、变量与公式</h3>
+<p><strong>module：</strong> 可采样的不确定隐式几何</p>
+<p><strong>input evidence：</strong> 带表面法线的累计点云D_t</p>
+<p><strong>representation：</strong> GP隐式面f的后验；几何stochastic Poisson，Matérn3/2 torus kernel</p>
+<p><strong>training signal or loss：</strong> 观测条件化，不是新训amodal网络；核幅度/长度和点云法线决定先验偏置</p>
+<p><strong>inference behavior：</strong> pathwise conditioning抽S=16随机曲面，在100³网格marching cubes供模拟扫描</p>
+<p><strong>target result：</strong> 表示局部扫描之外可能的曲面差异</p>
+<p><strong>失败触发器：</strong> 真实细拓扑不在后验支持、法线/尺度错误、GP先验过平滑、网格漏薄结构</p>
+<p><strong>locator：</strong> §2.2,3.1,AppendixA</p>
+<p><strong>module：</strong> 模拟新扫描与任务效用</p>
+<p><strong>input evidence：</strong> 当前D_t、候选视点theta、S个后验曲面、冻结PointNet++或热方程求解器</p>
+<p><strong>representation：</strong> 每个曲面的可见ray-mesh交点与任务模型输出分布/部件软计数/温度</p>
+<p><strong>training signal or loss：</strong> Eq5期望正效用增量；Eq7负熵，Eq8当前/未来预测交叉熵，Eq9饱和部件soft-count，Eq12冷点效用</p>
+<p><strong>inference behavior：</strong> 只给能改善所选任务的潜在测量高分，而非全部高几何方差区</p>
+<p><strong>target result：</strong> 少量视图获取对任务关键的局部信息</p>
+<p><strong>失败触发器：</strong> 任务模型错误置信、点数密度刷效用、模拟视野失真；交叉熵可奖励空视图</p>
+<p><strong>locator：</strong> §3.1–3.2;Eq5–13</p>
+<p><strong>module：</strong> 候选搜索与真实扫描闭环</p>
+<p><strong>input evidence：</strong> 120个Fibonacci球面候选；或6初值×20step可微视点优化</p>
+<p><strong>representation：</strong> 各theta的MonteCarlo acquisition，2DoF球面或6DoF位姿</p>
+<p><strong>training signal or loss：</strong> 搜索argmax Eq6；Adam学习率0.01优化的是视点，不是训练补全模型</p>
+<p><strong>inference behavior：</strong> 选最高分theta后仅把真实scan(theta;f_true)加入D，再下一轮重算</p>
+<p><strong>target result：</strong> 潜在模拟证据与实际观测分工明确</p>
+<p><strong>失败触发器：</strong> 无可达/碰撞约束；6DoF朝场景外转移会使交叉熵发散，源文因此排除该组合</p>
+<p><strong>locator：</strong> Algorithm1,§3.3,§4.1</p>
+<p><strong>formula：</strong> alpha_u(theta)=E_f|D max(0,u(D union scan(theta;f))-u(D)); theta_next=argmax alpha_u</p>
+<p><strong>locator：</strong> Eq5–6,Algorithm1</p>
+<p><strong>类型：</strong> 原文单步采证目标，不是训练loss</p>
+<p><strong>variables：</strong> f为后验随机完整隐式面，theta为相机位姿，D为当前实测有向点云，u由具体任务定义。</p>
+<p><strong>optimization behavior：</strong> S次模拟平均预测正效用增量；只在真正采集后把实际点云加入观测，模拟面不变成实测。</p>
+<p><strong>remove or degenerate：</strong> 去task-specific u变成coverage时可能只看大平面；max(0,·)会忽略负效用分支，因此不是一般的净期望效用/长期风险最优定理。</p>
+<p><strong>formula：</strong> u_S(D)=sum_c tanh((sum_i p_ic)/N_target)</p>
+<p><strong>locator：</strong> Eq9</p>
+<p><strong>类型：</strong> 原文分割部件发现效用</p>
+<p><strong>variables：</strong> p_ic为冻结网络给已扫描点i的类别c概率，N_target为想要每部件达到的点数阈值。</p>
+<p><strong>optimization behavior：</strong> 大部件计数饱和后把注意转向点少部件，不直接优化真实隐藏形状。</p>
+<p><strong>remove or degenerate：</strong> 删tanh就奖励冗余高密度点，错标签也可刷分；无密度归一化时相机分辨率/距离可能改变计数。</p>
+<p><strong>formula：</strong> alpha_CE(theta)=-E sum_c p_current(c)*log p_after(theta)(c)</p>
+<p><strong>locator：</strong> Eq8,§4.1</p>
+<p><strong>类型：</strong> 原文直接acquisition，非用Eq5套的任务utility</p>
+<p><strong>variables：</strong> 当前与模拟新扫描后的分类分布，鼓励预测发生变化。</p>
+<p><strong>optimization behavior：</strong> 可跳出低熵但错误类别；不是与真label的监督交叉熵。</p>
+<p><strong>remove or degenerate：</strong> 源文明确无约束6DoF可偏好看向空处，因而不在该设定评CE；预测变化不保证更接近真类别。</p>
+<p><strong>formula：</strong> U_amodal(D)=-sum_(v in fixed ROI) Var_(S|D)[Proj_fixed_camera(S)(v)]</p>
+<p><strong>locator：</strong> 我们的目标效用研究假设，不是源公式</p>
+<p><strong>类型：</strong> 拟议固定参考视角完整mask歧义效用</p>
+<p><strong>variables：</strong> S是同一完整候选后验，v为原始目标mask的固定像素，已观测像素与先验隐藏像素分层；新scan通过同一条件化流程更新S后再计算。</p>
+<p><strong>optimization behavior：</strong> 选择预期能区分当前完整轮廓候选的视点，不以扫描点数或新增画面美观度奖励。</p>
+<p><strong>remove or degenerate：</strong> 真形不在候选中时方差可自信归零；所有可达视点对候选预测一样时不应宣称能识别隐藏区。</p>
+<h3>实验在回答什么</h3>
+<p><strong>问题：</strong> 任务效用是否总比coverage好？</p>
+<p><strong>实验设计：</strong> §4.1分类各类10场景，所有方法同起始相机/离散候选池；比较first hit与从此保持正确的stable hit。</p>
+<p><strong>答案：</strong> 原文ModelNet10粗粒分类与基线相当；仅在金字塔底纹/卡车货箱等局部信息关键的合成任务表现明显优于几何覆盖。</p>
+<p><strong>证据边界：</strong> 作者摘要的广泛优越应收窄到任务局部性条件；不从曲线猜未列数值或置信区间。</p>
+<p><strong>问题：</strong> 部件发现需要几眼？</p>
+<p><strong>实验设计：</strong> ShapeNet80 scenes/16类；Table1按N_target20/40/60/80/100报告所有部件达阈值所需视图；同扫描分辨率64²。</p>
+<p><strong>答案：</strong> N_target100时离散法3.75、FPS4.11、UR4.13、random4.10；N_target20时离散法2.93、FPS2.91，故并非每阈值都胜。AppendixB同task3.75 vs coverage4.34。</p>
+<p><strong>证据边界：</strong> 这是已扫描语义部件发现效率，不是amodal IoU、完整mesh真值或泛化成功率；80是shape分母。</p>
+<p><strong>问题：</strong> 局部任务更好是否全面几何也更好？</p>
+<p><strong>实验设计：</strong> AppendixB32个ShapeNet对象、各5views后Poisson重建，Table2比较CD/HD。</p>
+<p><strong>答案：</strong> 作者coverage acquisition CD0.113 vs FPS0.109，HD0.536 vs0.573；各有好坏，原文仅支持competitive。</p>
+<p><strong>证据边界：</strong> Table2caption和邻近文字不完全一致，应按附录具体重建设计读；无公制单位不改写为毫米。热扩散主文主要为定性图例，不编造样本统计。</p>
+<h3>为什么认为能套用到非模态补全</h3>
+<p>amodal的未知区域并非都对目标一样重要：少见的把手/薄支撑会改变完整mask与连通性，大片平背可能只改表面积。源与目标同构于“对完整潜在状态有多个解释，选择能区分对任务重要解释的新观测”。但源效用优化已扫点云网络，迁移必须换成固定参考视角完整轮廓或目标3D功能的不确定性，且只把真实新视角写入证据；先验采样多样性不是校准真形后验。</p>
+<p><strong>源变量：</strong> implicit surface f and GP posterior</p>
+<p><strong>目标变量：</strong> 完整实例形状S的多假设与可见测量条件分布</p>
+<p><strong>isomorphism：</strong> 多种全局解解释相同部分观测</p>
+<p><strong>mismatch：</strong> GP随机曲面未必表达把手/拓扑多峰，生成器样本也不天然是校准后验</p>
+<p><strong>源变量：</strong> scan(theta;f)</p>
+<p><strong>目标变量：</strong> 在目标与遮挡物共同场景中可见的RGB-D/多视角观测</p>
+<p><strong>isomorphism：</strong> 动作决定下一批可测表面</p>
+<p><strong>mismatch：</strong> 只渲染单对象会穿过真实遮挡物看见不存在的测量；动态对应可能错</p>
+<p><strong>源变量：</strong> u_S=part soft counts or classification output</p>
+<p><strong>目标变量：</strong> 原参考相机完整mask候选分歧，或完整3D支撑/连通性不确定性</p>
+<p><strong>isomorphism：</strong> 同一潜在几何只在特定函数上影响任务</p>
+<p><strong>mismatch：</strong> 点数/分类置信不是隐藏轮廓真值，任务utility必须另做外部评价</p>
+<p><strong>源变量：</strong> camera acquisition argmax</p>
+<p><strong>目标变量：</strong> 可达/碰撞安全/采集成本限制下的建议新视角</p>
+<p><strong>isomorphism：</strong> 预算约束实验设计</p>
+<p><strong>mismatch：</strong> 源球面传感器无机器人运动安全证明，不能自动发动作</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>target input：</strong> 原始RGB-D里椅子左后方被箱子遮住；当前8个完整mesh候选都解释可见座面，分别有/无后横梁、不同后腿。可选相机位姿只能在实际通道内，箱子位置已由深度分层建模。</p>
+<p><strong>insertion point：</strong> 插在初次多候选完整补全之后、请求下一张图之前，复用同一冻结候选生成/条件更新器。</p>
+<p><strong>pipeline：</strong> 把原始可见面、遮挡箱与相机位姿固定进场景；维护观测表面、已证自由射线和先验补全三个层，不把生成后腿融合成测量。</p>
+<p>每轮对同K完整候选及同120候选相机渲染可见扫描，渲染器同时遮挡目标/箱子；已知碰撞/视野外相机先剔除，成本另记录。</p>
+<p>对模拟扫描逐一调用相同的条件更新器得到未来候选权重，计算原参考相机固定ROI的完整mask分歧变化U_amodal；3D任务可另定义支撑/连通性函数，不能混成一个胜负指标。</p>
+<p>按期望正效用增量选一建议视角；只有真实拍到新RGB-D后才更新测量。若椅子后横梁仍被箱子遮住，各候选预测观测相同，则报告此预算/可达域下不可辨，不把低分改写成“确定没有横梁”。</p>
+<p>最终同时输出原视角完整mask集合、已观察3D、未观察先验3D及剩余多解。未见颜色只可生成外观候选，不作为真恢复。</p>
+<p><strong>input output：</strong> 输入同实例初始RGB-D、场景遮挡/标定、K完整候选与可行相机；输出建议视角、预计区分的候选差异、真实更新后的候选集合/置信审计。</p>
+<p><strong>监督来源：</strong> 冻结源任务/补全模块；如需校准仅用对象分离的训练/校准集。测试完整mesh/未来真图不能进模拟评分，只作为后验评价。</p>
+<p><strong>loss or constraints：</strong> 不新训大模型；换用上列U_amodal和Eq5式采证。条件更新使用可见深度/射线一致性；分清新采证降低未知与凭先验压小方差，后者不算信息增益。</p>
+<p><strong>成本：</strong> 先20–30对象离线已录多视图/安全模拟，K=8与候选相机数固定；源S=16，若改小必须所有arm一致并标mechanism pilot。计总渲染、后验更新、模型调用、运动距离/等待时间，不只数图；嵌套更新可能远贵于源soft-count，需单列。未运行GPU或相机。</p>
+<p><strong>因果链：</strong> 带遮挡的当前实测→完整候选与模拟可见扫描→任务固定ROI歧义效用和测量一致性→请求能区分关键隐藏差异的真实新视角→在相同预算下争取更少不可辨完整结构→先验漏真形、遮挡物渲染错、跨视角身份错或所有可达视点等价时失败。</p>
+<h3>三任务边界、必要条件和最强反例</h3>
+<p><strong>two dimensional amodal mask and hidden appearance：</strong> 有多视角采集时用原相机完整mask分歧作效用，可优先见到决定完整轮廓的部分；它把部分隐藏变为实测，不等于单图推断变强。纹理需真实新观测或明确多外观先验，几何效用不能恢复真颜色。</p>
+<p><strong>visible 3d reconstruction：</strong> 直接相近：用新视角补观测点，但若目标是全表面质量应保留coverage基线，源实验粗分类与FPS相当。新测表面应统计为观测重建。</p>
+<p><strong>complete 3d amodal：</strong> 条件性：将utility换为完整形状关键拓扑/任务函数的不确定性，并用独立完整扫描评价；从未可见内腔/背部仍多解。GP后验或生成样本不自动覆盖真实拓扑，必须测覆盖/拒绝。</p>
+<p>允许新增视角，且相机位姿、实例身份和跨视角对应可靠；单张静态图无法执行源闭环。</p>
+<p>候选/后验对真实完整结构有支持；需要独立校准和库外/不确定性覆盖审计，不能把样本数多当可信。</p>
+<p>模拟scan包含真实遮挡物、视锥、可达性、噪声和点密度；不得渲染穿箱透视图。</p>
+<p>效用与目标功能一致但不含测试真值，点数/网络置信不可被空视图/重复采样刷高。</p>
+<p>比较匹配候选相机、初始图、视图次数、总模型/渲染调用和真实运动成本；对象独立划分。</p>
+<p>把“最能改变当前模型预测”当成“最能纠正到真实完整形状”。当真后腿不在GP/生成器支持，所有模拟扫描都不包含它，方差可变小而错误变稳；空视图也可能强烈改变分类而没有几何证据。</p>
+<p>椅子真实背部有一根所有后验样本都漏掉的细横梁；规划永远不预期它、效用认为不值得看。或所有可达相机都被不透明箱子挡住，两个不同完整结构产生完全相同的全部可测图像，任何acquisition都不能辨真。</p>
+<h3>匹配预算的最小实验</h3>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>dataset：</strong> 30有独立完整扫描的对象与标定多视图；分局部关键特征、全局粗形状、真形漏候选/全可达遮挡三组，遮挡由实体几何而非随机token删点。</p>
+<p><strong>matched budget：</strong> 同初始视图、同120相机候选、K/S、冻结补全器/PointNet参数与每对象5张真实图；记录总后验更新、渲染/模型调用、墙钟和运动距离。改造嵌套计算更贵，需给等计算削减候选的对照，不只等视图。</p>
+<p><strong>对照组：</strong> 直接源：以Eq9部件soft-count或Eq7/8分类acquisition驱动相同补全器。</p>
+<p>目标改造：同后验/扫描器，效用改原参考相机完整mask/3D关键结构分歧，含真实遮挡。</p>
+<p>删关键机制：同预算把task效用换coverage/方差；另用后验均值单面替代样本，分离任务选择与后验多解。</p>
+<p><strong>评价指标：</strong> 原视角完整/隐藏区IoU、已见3D误差、完整3D Chamfer及关键拓扑、真候选保留、预测覆盖、观测冲突、5视图稳定命中、耗时/运动；不将PointNet置信当终点真值。</p>
+<p><strong>阳性解释：</strong> 局部可辨组目标改造优于直接/coverage且同预算，mean-only下降；全局/不可辨组不虚构收益，真形覆盖不被置信收缩伤害。</p>
+<p><strong>阴性解释：</strong> 只提高部件计数/置信但隐藏真值更差，或等计算后优势消失；表明utility/成本错配，不能靠更多模块掩盖。</p>
+<p><strong>无信号解释：</strong> 全视点遮挡等价、真形缺候选或相机标定噪声主导，单列原因；需先检验可测性与支持，不能只报平均IoU不显著。</p>
+<h3>三个可执行idea，均未运行</h3>
+<p><strong>name：</strong> 后验支持不足时主动采证是否更自信地犯错</p>
+<p><strong>category：</strong> implicit_assumption_test</p>
+<p><strong>假设：</strong> task-specific acquisition的必要前提是其模拟后验能表达关键真结构；支持不足时低方差不等于恢复成功。</p>
+<p><strong>具体步骤：</strong> 构造同前视但不同后把手/横梁的配对对象，分别让后验包含/刻意删除真候选。</p>
+<p>固定相同视点与计算预算比较task、coverage、random，画真实新图预测覆盖而非只posterior entropy。</p>
+<p>在所有可达视点等价组设置不可辨对照，要求保留多解/拒绝。</p>
+<p><strong>最小实验：</strong> 10配对对象×支持完整/缺失两条件×5视图离线；只做候选与几何渲染，不训新大模型。</p>
+<p><strong>阳性解释：</strong> 支持完整时任务法更快、支持缺失时置信尖但真值错，说明后验支持是必要条件。</p>
+<p><strong>阴性解释：</strong> 任务法在缺支持时仍由真实新视图可靠全拒/补新候选，说明更新器有恢复通路，应审计该通路而非归因初始先验。</p>
+<p><strong>无信号解释：</strong> 起始图已区分对象或新图从不见差异，不能测支持影响。</p>
+<p><strong>贡献：</strong> 把主动重建性能与后验覆盖联系，提供失败可解释分层。</p>
+<p><strong>风险：</strong> 刻意删候选不等同GP自然失配；再用薄结构自然漏采样控制。</p>
+<p><strong>relation to paper：</strong> 测试源决策框架迁移的建模条件，不声称作者证明过覆盖。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 预测变化究竟来自新几何还是空视图/点数</p>
+<p><strong>category：</strong> counterfactual_failure_diagnosis</p>
+<p><strong>假设：</strong> 交叉熵或soft-count可能奖励模型输入退化而非真实新信息；固定几何改变点密度可暴露捷径。</p>
+<p><strong>具体步骤：</strong> 同一真实视点分别保持几何但重复/下采样点，另加入朝空处的无目标图。</p>
+<p>比较Eq8、Eq9与固定ROI完整mask效用的排序，强制相同视锥/最少有效点作独立控制。</p>
+<p>真实采证后以隐藏mesh真值与观测冲突检查收益，不把视点限制新增模块称源贡献。</p>
+<p><strong>最小实验：</strong> 10对象×点密度/空视图/真实新区域三干预，同模型和调用预算。</p>
+<p><strong>阳性解释：</strong> 原效用被空视图/密度刷分且真值不变或更差，支持目标错配；目标效用若也失败需否定该改造。</p>
+<p><strong>阴性解释：</strong> 在匹配约束下所有效用对退化不敏感，排除捷径，转查后验/对应误差。</p>
+<p><strong>无信号解释：</strong> 模型本身对密度严格不变且候选无空视图，当前干预不能解释实际失败。</p>
+<p><strong>贡献：</strong> 以因果干预区分模型惊讶与真正可用测量。</p>
+<p><strong>风险：</strong> 人工空图不等于真实传感掉帧，应保留合理噪声对照。</p>
+<p><strong>relation to paper：</strong> 由原文无约束6DoF CE发散和点数效用引出诊断，未运行新实验。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 为原参考视角完整mask挑选反证视点</p>
+<p><strong>category：</strong> amodal_3d_bridge</p>
+<p><strong>假设：</strong> 在预算固定且后验覆盖时，以完整mask候选分歧而非语义部件计数选视点，可减少对amodal目标无关的扫描。</p>
+<p><strong>具体步骤：</strong> 冻结同8个完整mesh，投影原相机得完整mask集合并标已见/未知。</p>
+<p>各候选相机对完整场景渲染潜在扫描，模拟同条件更新后原mask分歧下降。</p>
+<p>真实新图到来才更新；比较源soft-count、改造utility、coverage、mean-only，隐藏纹理保持未核。</p>
+<p><strong>最小实验：</strong> 20对象每对象同5视图、同总render/模型调用；先离线多视图回放，报告嵌套更新成本。</p>
+<p><strong>阳性解释：</strong> 原mask隐藏区IoU和真候选保留同时更好、且关键视点在真实遮挡下可达，支持任务效用迁移。</p>
+<p><strong>阴性解释：</strong> IoU只因先验收缩而变好或新观测冲突上升，不能接受；等计算无增益也否定实用主张。</p>
+<p><strong>无信号解释：</strong> 所有可行相机对分歧无可见差异或候选不含真解，报告不可辨/支持不足。</p>
+<p><strong>贡献：</strong> 将主动采证的目标定义为固定参考视角完整对象，而非把新增观测面积当amodal恢复。</p>
+<p><strong>风险：</strong> 形状后验更新可能占主要计算；先小K可追溯几何，不承诺实时。</p>
+<p><strong>relation to paper：</strong> 保留源Bayesian decision结构，仅改任务函数与完整场景可见性/评测；目标实验未被原文验证。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<h3>十二段阅读与术语</h3>
+<p><strong>part：</strong> 1</p>
+<p><strong>topic：</strong> 问题和实际重要性</p>
+<p><strong>analysis：</strong> 每次扫描有成本，椅子横梁虽小却可能决定完整轮廓或支撑；目标是看对地方，不只是多看表面。</p>
+<p><strong>part：</strong> 2</p>
+<p><strong>topic：</strong> 相关工作为何不够</p>
+<p><strong>analysis：</strong> coverage/UR任务无关，局部关键部件可能在面积上无足轻重；同时已有stochastic Poisson提供不确定几何，本文把它接到决策效用而非重造重建器。</p>
+<p><strong>part：</strong> 3</p>
+<p><strong>topic：</strong> 反向重建作者思路</p>
+<p><strong>analysis：</strong> 我们的解释：把黑箱优化“下一次评哪里”类比为扫描“下一眼看哪里”，用后验曲面模拟扫描，再把任务模型变化写成acquisition；并不代表作者真实思考顺序。</p>
+<p><strong>part：</strong> 4</p>
+<p><strong>topic：</strong> 核心直觉</p>
+<p><strong>analysis：</strong> 真正值得减少的不确定性由任务决定。先抽可能完整曲面，模拟下一眼，问它是否改变当前任务。可能变化不是正确保证，必须验证后验和效用。</p>
+<p><strong>part：</strong> 5</p>
+<p><strong>topic：</strong> 具体输入走pipeline</p>
+<p><strong>analysis：</strong> 箱遮椅子RGB-D→完整椅子多候选与箱遮挡层→同相机渲染预测→原参考mask歧义utility→建议视角→真实新图更新；相机看不到横梁时保留多解。</p>
+<p><strong>part：</strong> 6</p>
+<p><strong>topic：</strong> 公式来源和优化</p>
+<p><strong>analysis：</strong> Eq5是单步expected positive utility improvement，Eq9是部件饱和计数，Eq8预测交叉熵则直接定义acquisition；它们不是训练形状的三个loss，也不应写作长期最优证明。</p>
+<p><strong>part：</strong> 7</p>
+<p><strong>topic：</strong> 问题→实验→答案</p>
+<p><strong>analysis：</strong> 局部判别任务是否省图？金字塔底纹/货箱分类支持；全局粗形状则ModelNet10与基线相当。分割80形状的阈值点数发现支持部件采证，不回答完整amodal真形。</p>
+<p><strong>part：</strong> 8</p>
+<p><strong>topic：</strong> 真正留下的结论</p>
+<p><strong>analysis：</strong> 当关键语义/功能局部且后验能预测观测时，任务选择可比均匀覆盖更省视图；全面几何并非所有指标更好，模型误置信和效用设计仍决定可靠性。</p>
+<p><strong>part：</strong> 9</p>
+<p><strong>topic：</strong> 最脆弱隐含前提</p>
+<p><strong>analysis：</strong> 模拟后验必须包含会改变任务的真实隐藏结构；否则期待效用不会指向该区域，方法能在错世界里越来越确信。</p>
+<p><strong>part：</strong> 10</p>
+<p><strong>topic：</strong> 一周最小复现</p>
+<p><strong>analysis：</strong> 先同120候选/5视图/K小集合的离线回放，对照源soft-count、固定ROI改造和coverage；核S=16/100³近似成本，不自动启动GPU，未取得代码依赖只能叫机制原型。</p>
+<p><strong>part：</strong> 11</p>
+<p><strong>topic：</strong> 最强反例</p>
+<p><strong>analysis：</strong> 真实细横梁被全部样本漏掉，或全部可达视角被箱遮住；在两种不同原因下低预期增益都不等于真形已知。</p>
+<p><strong>part：</strong> 12</p>
+<p><strong>topic：</strong> 非增量后续方向</p>
+<p><strong>analysis：</strong> 研究能区分“没必要再看”“后验漏真形”“根本看不到”的可证伪主动补全停止准则，而不是再加更大的视点网络。</p>
+<p><strong>术语：</strong> expected utility improvement</p>
+<p><strong>直觉：</strong> 先想象同一视点可能测到什么，再平均它对任务有多少正增益。</p>
+<p><strong>root addressed：</strong> 采多少面积与解决任务不是同一目标。</p>
+<p><strong>作用位置：</strong> 推理时的采证决策目标，不是补全训练loss。</p>
+<p><strong>删除后的行为：</strong> 回到coverage/variance等任务无关扫描。</p>
+<p><strong>失效场景：</strong> 效用错、模拟后验漏真解；单步正增量不等于长期净风险最优。</p>
+<p><strong>术语：</strong> stochastic implicit surface posterior</p>
+<p><strong>直觉：</strong> 对同一局部点云保留多种可能完整曲面，而非一张确定mesh。</p>
+<p><strong>root addressed：</strong> 部分观测的全局多解。</p>
+<p><strong>作用位置：</strong> 为候选视点预测潜在扫描分布。</p>
+<p><strong>删除后的行为：</strong> 单均值面会抹去不同隐藏结构的预测差异。</p>
+<p><strong>失效场景：</strong> GP过平滑/网格漏薄结构；样本多样不代表真实覆盖校准。</p>
+<p><strong>术语：</strong> saturating semantic soft count</p>
+<p><strong>直觉：</strong> 一个部件点够多就不再无限加分，转向点少部件。</p>
+<p><strong>root addressed：</strong> 大平面/大部件独占观测预算。</p>
+<p><strong>作用位置：</strong> Eq9的分割部件发现utility，依赖预测概率和点数阈值。</p>
+<p><strong>删除后的行为：</strong> 重复采很多同类点可一直获益。</p>
+<p><strong>失效场景：</strong> 错标签、点密度和距离改变计数；不直接计真实隐藏形状。</p>
+<p><strong>术语：</strong> simulated scan versus observed evidence</p>
+<p><strong>直觉：</strong> 想象下一眼只是决定去哪看，真的拍到才算证据。</p>
+<p><strong>root addressed：</strong> 先验生成被误当新测量而自我强化。</p>
+<p><strong>作用位置：</strong> Algorithm1模拟评分/实际更新分开。</p>
+<p><strong>删除后的行为：</strong> 模型会把自己的猜测写入地图，置信无因收缩。</p>
+<p><strong>失效场景：</strong> 忽略遮挡物或跨视角身份混淆，模拟可见与真实可见不一致。</p>
+<h3>深层诊断卡</h3>
+<p><strong>表面症状：</strong> 视点评分很高、部件/分类置信提升，但原视角隐藏mask或完整背部仍错。</p>
+<p><strong>root level 1：</strong> 采证效用与真形目标错配、模拟可见错误或后验漏真实结构。</p>
+<p><strong>root level 2：</strong> 不可观测多解与先验支持限制，真实遮挡的结构相关缺失，网络置信/点数代理指标被优化。</p>
+<p><strong>method action point：</strong> 源在完整随机几何→潜在扫描→下游效用→视点选择；目标只改效用并保持真实证据更新。</p>
+<p><strong>隐含前提：</strong> 新视角可取得、后验有覆盖、任务函数能分对错、扫描器与实际遮挡一致。</p>
+<p><strong>失败触发器：</strong> 空视图/点密度刷分、GP漏薄结构、动态对应错、所有可达视角等价。</p>
+<p><strong>transfer necessary condition：</strong> 观测/先验分层、可达完整场景模拟、真值不进utility、匹配图数与计算预算、允许多解/拒绝。</p>
+<p><strong>falsification experiment：</strong> 删真候选、朝空处与点密度反事实；若置信变好而真实隐藏误差不降，否定采证有效解释。</p>
+<p><strong>证据边界：</strong> 原文对象级模拟点云、分类/部件发现和热扩散，未直接验证amodal；未来视点并不证明单图真实补全，全部改造idea未运行。</p>
+<p><strong>出处：</strong> <a href="https://arxiv.org/abs/2605.05095">来源1</a> · <a href="https://arxiv.org/html/2605.05095v1">来源2</a> · <a href="https://github.com/jingsenzhu/BayesianNBV">来源3</a></p>
+<h2>泛读：FMCP：把相关输出放进小组，校准的是整组而非单点信心</h2>
+<p><strong>原题：</strong> Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction。首发 <strong>2026-12-15</strong>；阅读v1。首发月份2026-12，正式会议/期刊日期未独立核实。</p>
+<p><strong>源领域：</strong> 多输出回归与可靠性校准。<strong>方法家族：</strong> factorized multivariate conformal prediction; learned output partition; joint calibration。</p>
+<p><strong>为什么选：</strong> 目标缺口是完整形状各部位的联合不确定性：每个像素看似可靠，组合成的整物体仍可能不可靠。源文把高维输出分成可解释小组并联合校准，适合检验“哪些隐藏部分必须一起不确定”，不以扩散采样数量冒充覆盖率。</p>
+<p><strong>证据状态：</strong></p>
+<p><strong>source facts：</strong> 作者方法/公式/实验均以官方 HTML v1 节号与表号定位；未独立复现。</p>
+<p><strong>interpretation：</strong> 两层根因及逆向设计分析是基于源文的解释，不是作者思考过程的历史事实。</p>
+<p><strong>transfer：</strong> 全部 amodal/3D 改造、预算、最小实验与 ideas 均为未运行研究假设；无成功率承诺。</p>
+<p><strong>novelty：</strong> same-family provisional；未进行独立外部评审或系统查新，不宣称首创。</p>
+<p>下文目标改造与idea全部未运行，不代表原文已验证amodal效果。</p>
+<h3>真实问题、两层根因与相关工作</h3>
+<p><strong>真实问题：</strong> 多输出预测区间逐维容易画，却忽略坐标间依赖、体积大；一个高维灵活集合可更紧，但难以检查具体哪组输出不确定。更根本的是各分量分别 90% 并不意味着整个向量 90%。</p>
+<p><strong>root level 1：</strong> 输出相关且失败事件会在维度间累积；逐维阈值没有控制联合漏覆盖，统一高维阈值又掩盖哪些分组承担风险。</p>
+<p><strong>root level 2：</strong> 预测表示把“如何分组”固定成独立坐标或一个整体，校准目标与检查需求错位；若在看过测试输入/最终校准误差后择最紧分组，还破坏分数交换性，常规 split-conformal 证明不再适用。</p>
+<p><strong>为什么需要该方法：</strong> 需要把输出分组、组内几何和联合阈值三个决策分离，并规定哪些数据能用来选择分组；否则漂亮小体积可能来自重复使用校准集而非真正有效的相关结构。</p>
+<p><strong>why it might work：</strong> 组内联合分数保留相关方向，组间用 Bonferroni、max 或 max-rank 控整体风险；Algorithm 2 用独立选择子集学习固定分组，再在未触碰的 final-calibration 集上定阈值。</p>
+<p><strong>nearby work：</strong> <strong>name：</strong> Timans et al. 2025 Max-Rank；Dheur et al. 2025 多输出 CP 比较</p>
+<p><strong>source locator：</strong> §2.2、§3、§7，源文参考文献</p>
+<p><strong>comparison：</strong> 前者提供联合校准思路，后者覆盖灵活分数；源文新增输出分组的结构选择，不是首次提出 conformal。参考文献未逐篇独立全文复核。</p>
+<p><strong>name：</strong> 高维椭球 / hyperrectangles / density regions</p>
+<p><strong>source locator：</strong> §2.1-2.2</p>
+<p><strong>comparison：</strong> 前两者分别难以局部解释或忽略组内相关；密度集合可更紧但未必有简单体积/可视化。本文不保证总是比所有灵活集合小。</p>
+<p><strong>unresolved gap：</strong> 高维真实形状非高斯且多模态，分组穷举不可扩展；边际覆盖不等于重遮挡子群覆盖，更不等于当前个体背面真相；编码成少量 SDF 值后会丢掉拓扑和细节。</p>
+<h3>原方法、变量与公式</h3>
+<p><strong>module：</strong> 拟合共同预测器与组内分数</p>
+<p><strong>input evidence：</strong> 训练集 (X,Y)，Y 为连续 d 维输出</p>
+<p><strong>representation：</strong> 固定分组 G_j 及每组 Mahalanobis / density 等分数</p>
+<p><strong>training signal or loss：</strong> 预测器仅用训练集；conformal 阶段不是再最小化测试误差</p>
+<p><strong>inference behavior：</strong> 给候选 y 的各组计算偏离程度</p>
+<p><strong>target result：</strong> 保留组内相关方向而非独立坐标边界</p>
+<p><strong>失败触发器：</strong> 协方差不稳、表示多模态但强用椭球</p>
+<p><strong>locator：</strong> §2-3、Eq.4-7</p>
+<p><strong>module：</strong> 输出分组选择</p>
+<p><strong>input evidence：</strong> Algorithm 2 的 cal-learn 子集和预先规定的组尺寸</p>
+<p><strong>representation：</strong> 每个候选分组的 LOO 平均体积；选定后固定</p>
+<p><strong>training signal or loss：</strong> 以 leave-one-out 体积为选择准则，不使用 final-calibration/test</p>
+<p><strong>inference behavior：</strong> 用同一分组处理后续输入</p>
+<p><strong>target result：</strong> 降低同组尺寸族内平均集合体积</p>
+<p><strong>失败触发器：</strong> 分组族太大、选择样本过少；把 test-adaptive 椭球理论误套到分布无关算法</p>
+<p><strong>locator：</strong> §5.2、Algorithm 2、Prop.21</p>
+<p><strong>module：</strong> 联合校准与可解释集合</p>
+<p><strong>input evidence：</strong> 未用于选择的 cal-final 分数向量</p>
+<p><strong>representation：</strong> 组阈值 q_j 与笛卡尔积 C(x)=product_j C_j(x)</p>
+<p><strong>training signal or loss：</strong> Bonferroni 风险分配或 max / max-rank 的分位数校准</p>
+<p><strong>inference behavior：</strong> 同时满足全部组约束才进入集合</p>
+<p><strong>target result：</strong> 在交换性等条件下控制整个向量漏覆盖；单独显示各组</p>
+<p><strong>失败触发器：</strong> 部署遮挡/类别分布变化；测试后重新选择分组；总体覆盖掩盖子群失败</p>
+<p><strong>locator：</strong> §3.2、§5.2</p>
+<p><strong>formula：</strong> C_alpha(x;G) = product_j { y^(G_j): s^j(x,y^(G_j)) &lt;= q_alpha^j }</p>
+<p><strong>locator：</strong> §3、Eq.4-7</p>
+<p><strong>类型：</strong> 原文预测集合定义，不是训练损失</p>
+<p><strong>variables：</strong> G_j 为互不重叠输出坐标组；s^j 为组内不符合分数；q_j 为联合校准阈值。</p>
+<p><strong>optimization behavior：</strong> 全部组同时满足才覆盖 Y；每组单独 1-alpha 不足以控制联合事件。</p>
+<p><strong>remove or degenerate：</strong> m=d 退化为单坐标积；m=1 退化为整体多维集合；两者仍可能有效但解释性/体积不同。</p>
+<p><strong>formula：</strong> s_Maha^j = (y^(G_j)-mu_j(x))^T Sigma_j(x)^(-1) (y^(G_j)-mu_j(x)); sum_j alpha_j &lt;= alpha</p>
+<p><strong>locator：</strong> §3、§4.2</p>
+<p><strong>类型：</strong> 原文不符合分数和 Bonferroni 风险约束</p>
+<p><strong>variables：</strong> mu/Sigma 是组均值/协方差；alpha_j 是组漏覆盖预算，非像素成功概率。</p>
+<p><strong>optimization behavior：</strong> 逆协方差让相关误差沿窄方向受更强惩罚；风险预算控制联合漏覆盖。</p>
+<p><strong>remove or degenerate：</strong> 去协方差非对角项则组内相关消失；删风险联合控制会失去原保证。奇异 Sigma 需正则。</p>
+<p><strong>formula：</strong> argmin_P Vol(C_alpha^(oracle B-FMCP)(x;P)) = argmax_P mean_j MI(Y^a_j;Y^b_j | X=x)</p>
+<p><strong>locator：</strong> §4.2、Theorem 12、Eq.11</p>
+<p><strong>类型：</strong> 原文条件理论，不是无条件最优宣言</p>
+<p><strong>variables：</strong> P 为二元分组；要求偶数维、椭圆条件分布、固定 generator、oracle 参数和 Bonferroni 设置。</p>
+<p><strong>optimization behavior：</strong> 同组捕捉更强相关能减少 oracle 产品椭圆体积；不能把该等价式直接用于任意多峰 mask 分布。</p>
+<p><strong>remove or degenerate：</strong> 去椭圆或 oracle 条件后等价性不保证；应改用独立选组的 Algorithm 2，不虚构理论延伸。</p>
+<h3>实验在回答什么</h3>
+<p><strong>问题：</strong> 分组而非预测器更换是否带来更紧且可解释的集合？</p>
+<p><strong>实验设计：</strong> 9 个多输出回归数据集，d 为2/3/4/6/8；20 次随机拆分，约50%训练、35%校准、15%测试，alpha=0.1；所有方法共用 distributional random forest 条件密度估计。</p>
+<p><strong>答案：</strong> 作者报告各法经验联合覆盖接近目标；FMCP 体积通常介于灵活密度集合与逐维矩形之间，并非全面最小。</p>
+<p><strong>证据边界：</strong> 20 seeds 是重复拆分，不是20个独立领域；样本非真实遮挡 mask。DRCP/PCP 的体积用每输入300个重要性采样估计，与解析体积的计时含义不同。</p>
+<p><strong>locator：</strong> §7、Fig.9-12、App.C.2、Table5-6</p>
+<p><strong>问题：</strong> 学习分组是否优于随机分组？</p>
+<p><strong>实验设计：</strong> 固定同一候选组尺寸族、Mahalanobis 分数和 Bonferroni；与随机但跨测试固定的分组对照。</p>
+<p><strong>答案：</strong> Fig.11 中学习分组平均体积更小；RF1 例约52%均值体积下降为作者报告的特定数据/设定结果。</p>
+<p><strong>证据边界：</strong> 不是所有数据/表示都52%，不是 amodal IoU 增益；更大维分组本身改变几何与解释性，不能只以体积归因。</p>
+<p><strong>locator：</strong> §7、Fig.11</p>
+<p><strong>问题：</strong> 联合覆盖是否自动意味着各组风险均衡？</p>
+<p><strong>实验设计：</strong> 比较 Bonferroni、Max-Rank、Max-Aggregation；同时报经验 balance 和 coverage。</p>
+<p><strong>答案：</strong> 作者观察前两种更均衡，max 聚合可让部分组承担更多漏覆盖。</p>
+<p><strong>证据边界：</strong> 渐近均衡还需连续边际等条件；全局均衡不能替代重遮挡/新类别条件覆盖，Theorem19 的估参损失也不可略去。</p>
+<p><strong>locator：</strong> §3.2、Prop.5-6、§7 Fig.9、§5.1 Theorem19</p>
+<h3>为什么认为能套用到非模态补全</h3>
+<p>同构结构不是“补全也是预测”这么宽泛，而是目标输出由相关部件组成、各局部置信度不能合成为全物体可靠性。FMCP 把这种依赖放进组内分数，独立校准联合事件；源结果支持统计集合构造，不支持由集合挑出的背面为当前实例真实形状。</p>
+<p><strong>源变量：</strong> X / Y in R^d</p>
+<p><strong>目标变量：</strong> X=(RGB-D、visible mask、occluder depth)；Y=完整mask在16个预定坐标上的归一化截断 signed-distance 值</p>
+<p><strong>shared structure：</strong> 同一物体边界变动造成多坐标残差相关</p>
+<p><strong>mismatch：</strong> 少数探针不足以唯一确定轮廓；不把向量覆盖写成整张mask覆盖</p>
+<p><strong>源变量：</strong> G_j、s^j、C_alpha</p>
+<p><strong>目标变量：</strong> 训练/选择集上确定的探针分组、组残差分数、可接受的形状摘要向量集合</p>
+<p><strong>shared structure：</strong> 同时控制多个几何量而非逐点概率</p>
+<p><strong>mismatch：</strong> 真实遮挡与形状结构相关；训练时随机删点不是可交换部署样本的证明</p>
+<p><strong>源变量：</strong> cal-learn / cal-final / test</p>
+<p><strong>目标变量：</strong> 对象互斥、真实遮挡机制匹配的选组/最终校准/测试物体</p>
+<p><strong>shared structure：</strong> 防止选最紧集合时重复使用最终校准误差</p>
+<p><strong>mismatch：</strong> 同一对象多帧跨集合会泄漏，按帧随机切分不够</p>
+<p><strong>证据状态：</strong> 研究假设，未运行；仅低维几何量集合可直接承接校准逻辑。</p>
+<p><strong>target input：</strong> 一只杯子约一半被桌沿挡住：当前 RGB-D、可见杯mask、遮挡物深度；训练/校准时有独立完整mask，隐藏颜色不作为输入真值。</p>
+<p><strong>insertion point：</strong> 在固定 amodal-mask 预测器输出之后增加可信集合审计，不替换图像编码器，也不让校准阈值改写观测像素。</p>
+<p><strong>pipeline：</strong> 把每个完整mask确定性变换为16个预先固定格点的截断 SDF；格点坐标在对象ROI中固定。训练集拟合 X 到摘要向量的条件均值/协方差；原始可见/遮挡深度单独保留。</p>
+<p>预先声明最多20种二元分组候选；cal-learn 依 Algorithm2 的 LOO 体积选择一个固定分组，避免穷举16维所有分割的成本；cal-final 独立定 Bonferroni 或 max-rank 阈值。</p>
+<p>推理时输出16维摘要的联合集合和每组区域。共同冻结补全器提出相同K=8个mask；逐个计算摘要并标记是否兼容，同时检查 visible subset 和深度不冲突。</p>
+<p>向量集合、候选集、实测区域分开存。若8个候选均不兼容，报告候选覆盖不足，不把最近候选自动纳入；若多候选兼容则保留多解，绝不把校准90%解释为某个杯背面90%正确。</p>
+<p><strong>input output：</strong> 输入当前观测和冻结预测器；输出粗几何集合、候选兼容标志、拒绝原因与实测像素账本，不输出有保证的隐藏RGB。</p>
+<p><strong>losses supervision：</strong> 源校准层无新增深网训练损失；均值/协方差拟合仅用训练对象，分数由完整mask的摘要真值监督。最终校准标签只能定阈值，不能回头选组或调生成器。目标观测一致性是额外过滤，需单独记录它是否删真候选。</p>
+<p><strong>proposed cost：</strong> 冻结主网、每物体一次已有推理；新增16维统计、最多20候选分组的CPU LOO及每图8个摘要评分。高维整图校准不在一周范围；量化实际CPU时间与内存，不借源9数据集计时保证本机速度。</p>
+<p><strong>observability：</strong> 未见把手可能形成两种完整mask，同一组SDF摘要也可对应不同拓扑；校准只能描述同分布错误范围，不能增加被遮住部分的测量信息。</p>
+<h3>三任务边界、必要条件和最强反例</h3>
+<p><strong>amodal 2d mask：</strong> 最直接但受表示限制：可给完整mask的低维SDF摘要联合集合，并审计候选，不等于全部像素同时正确。</p>
+<p><strong>hidden rgb：</strong> 不直接迁移：几何摘要不包含纹理；即使改成颜色向量的覆盖，也不能验证从未见过的图案。</p>
+<p><strong>visible 3d reconstruction：</strong> 可校准固定坐标可见深度/局部表面量的联合残差，前提相机坐标与噪声机制一致；不能由此校准不可见面。</p>
+<p><strong>complete 3d amodal：</strong> 可把 Y 改为32个固定世界/对象坐标的SDF探针，得到局部几何量集合；坐标框架和完整扫描标签可靠才成立。探针覆盖不推出整mesh、拓扑或真实背面覆盖，需另报候选完备性。</p>
+<p>cal-final 与测试物体的联合分布可交换；按对象而非帧切分，遮挡物、类别、相机不能悄悄域移。</p>
+<p>分组/分数/摘要坐标/主模型在最终校准前固定；若输入自适应分组，需另按文中Mondrian类条件分组校准而非直接套Prop.4。</p>
+<p>有可信完整mask或完整扫描标签；标注者猜的隐藏形状须标证据等级。</p>
+<p>摘要不能被宣称为充分形状表示；有限候选缺真解必须单列，不能从候选中选一个后仍宣称原联合覆盖。</p>
+<p>把常见轻遮挡校准迁到长尾重遮挡，以及把多峰完整形状强压为椭球。前者破坏交换性，后者虽可有保守边际校准却可能给跨不合理形状的巨大集合；体积小也可能只是摘要丢信息。</p>
+<p>两只杯子可见半边完全相同，一只背面有细把手、一只没有，16个探针恰好均避开把手。二者摘要都被集合覆盖，但完整mask拓扑不同。即使摘要覆盖100%，也不能声称找回了真实完整物体；应承认表示盲区。</p>
+<h3>匹配预算的最小实验</h3>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>dataset：</strong> 拟用现有独立完整mask物体，建议300训练、200选组、200最终校准、200测试对象；若数量不足，不声称稳定子群覆盖。对同一完整物体用桌沿/邻物深度制造结构相关遮挡，与随机块mask分开；同物多帧不得跨分割。</p>
+<p><strong>matched budget：</strong> 同一冻结主网、同一K=8候选、同16维摘要、同协方差估计器、同最大20候选分组和CPU预算；所有臂使用相同训练/选择/校准对象，不额外给改造臂标签。</p>
+<p><strong>对照组：</strong> 直接源机制包装：在摘要向量上照Algorithm2选组/校准，候选仅按摘要成员关系标记；不加入目标专用观测约束。</p>
+<p>目标改造：同一集合外增加可见/深度来源账本和拒绝原因；报告过滤前向量覆盖、过滤后候选真值保留，不把两者保证混为一谈。</p>
+<p>删除关键机制：同组尺寸但固定随机分组；另删联合校准改逐组同alpha，分别检验依赖利用和联合控制；其他估计/候选预算不变。</p>
+<p><strong>评价指标：</strong> 对象级16维联合覆盖、重/轻遮挡分桶覆盖及置信区间、log体积/空集率、候选真值覆盖、隐藏区域IoU、拓扑错误、观测冲突、延迟；置信区间以对象为单位。</p>
+<p><strong>阳性解释：</strong> 在相近联合覆盖下选组更紧且分桶不过度失衡；观测账本降低不合法候选而不损真候选。支持该摘要和同分布校准，不证明全mask真恢复。</p>
+<p><strong>阴性解释：</strong> 体积减小伴重遮挡漏覆盖或真候选被观测过滤删除，反对实用可靠性；删联合控制无影响需检查数据维度/依赖是否足够，不能反推保证不必要。</p>
+<p><strong>无信号解释：</strong> 所有探针对把手等差异不敏感、候选真值缺失或校准分桶太小，说明表示/统计分辨率不足；不能把无信号解释为方法成功。</p>
+<h3>三个可执行idea，均未运行</h3>
+<p><strong>name：</strong> 低维摘要覆盖是否掩盖完整形状失败</p>
+<p><strong>category：</strong> implicit_assumption_test</p>
+<p><strong>假设：</strong> 相同摘要可对应不同拓扑；高摘要覆盖可能与低隐藏mask正确性并存。</p>
+<p><strong>具体步骤：</strong> 构造共享16个SDF探针但在探针间有细把手/缺口的配对mask；观测区域保持一致。</p>
+<p>冻结预测器与校准集，同时评价摘要联合覆盖、整mask误差和拓扑类别。</p>
+<p>只增加探针密度而不增加训练数据，检查盲区是否减少以及集合是否变得无用地大。</p>
+<p><strong>最小实验：</strong> 20组配对反例先做CPU几何诊断，不需要训网。</p>
+<p><strong>阳性解释：</strong> 摘要被覆盖而拓扑错误系统存在，且密化探针能暴露，支持表示保证不能外推。</p>
+<p><strong>阴性解释：</strong> 探针已区分全部构造，则该反例失败，应换真正同摘要的几何而非强报问题。</p>
+<p><strong>无信号解释：</strong> 候选或完整标签不足，不能评价当前实例的真形恢复。</p>
+<p><strong>贡献：</strong> 建立保证对象与科学主张的对应审计。</p>
+<p><strong>风险：</strong> 人工反例的频率不代表自然数据发生率。</p>
+<p><strong>relation to paper：</strong> 检验把源连续向量集合用于整形状的额外充分性前提。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 交换性究竟被哪种遮挡改变</p>
+<p><strong>category：</strong> counterfactual_failure_diagnosis</p>
+<p><strong>假设：</strong> 结构相关遮挡改变残差依赖而非只增大噪声，轻遮挡校准会在重遮挡条件下失效。</p>
+<p><strong>具体步骤：</strong> 固定完整物体、相机与预测器，仅替换随机块、真实桌沿、同类邻物遮挡。</p>
+<p>比较固定轻遮挡校准和混合机制校准，测试前冻结分组与阈值。</p>
+<p>测各组残差相关图变化、分桶覆盖与集合体积；另加同难度随机块控制。</p>
+<p><strong>最小实验：</strong> 100对象×3遮挡方式，先固定已有预测离线评分；样本小只作诊断不宣称有限样本条件覆盖。</p>
+<p><strong>阳性解释：</strong> 机制变换导致组相关与覆盖一起变化、混合校准部分恢复，支持结构性域错配。</p>
+<p><strong>阴性解释：</strong> 控制难度后变化消失，说明可能只是误差尺度而非相关结构。</p>
+<p><strong>无信号解释：</strong> 误差接近零或校准分桶不足，无法区分解释。</p>
+<p><strong>贡献：</strong> 把“遮挡困难”细化成可测的校准分布变化。</p>
+<p><strong>风险：</strong> 混合校准不保证任意新遮挡域有效。</p>
+<p><strong>relation to paper：</strong> 源保证依赖交换性，本idea反证目标部署前提，不反驳源定理。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 证据锚定的2D/3D候选集合而非单个补全</p>
+<p><strong>category：</strong> amodal_3d_bridge</p>
+<p><strong>假设：</strong> 将校准限定在有语义清楚的几何量，并分离观测过滤和候选完备性，可减少把合理生成当真实恢复。</p>
+<p><strong>具体步骤：</strong> 对同一RGB-D输入取共同K候选；2D用mask摘要，3D用固定SDF探针，观测深度独立存账。</p>
+<p>分别输出摘要集合、各候选成员标记、观测冲突和无候选事件，不自动把最近候选补进集合。</p>
+<p>用独立完整扫描只做评价；比较单解、原集合、观测过滤集合的真值保留与大小。</p>
+<p><strong>最小实验：</strong> 20个已扫描物体离线回放，固定候选与相机；先CPU几何验证。</p>
+<p><strong>阳性解释：</strong> 过滤减少冲突且真解不丢，在不可辨组仍留多解，支持证据/先验分离。</p>
+<p><strong>阴性解释：</strong> 真解常不在候选或被过滤，可靠性链条中断，应明确拒绝而非报更小集合。</p>
+<p><strong>无信号解释：</strong> 探针不碰分歧区或完整扫描缺失，只能报告兼容性不能判真。</p>
+<p><strong>贡献：</strong> 形成可审计的多解输出接口。</p>
+<p><strong>风险：</strong> 不同坐标/尺度会让SDF分数无可比性，需先校准几何单位。</p>
+<p><strong>relation to paper：</strong> 新增目标候选审计层，不是FMCP原论文已证明的amodal能力。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<h3>十二段阅读与术语</h3>
+<p><strong>part：</strong> 1</p>
+<p><strong>topic：</strong> 问题和实际重要性</p>
+<p><strong>analysis：</strong> 源问题是多量同时可靠且可检查，实际目标不是生成更漂亮背面，而是不让各部位局部高置信伪装成全物体可靠。</p>
+<p><strong>part：</strong> 2</p>
+<p><strong>topic：</strong> 相关工作为何不够</p>
+<p><strong>analysis：</strong> 逐维矩形忽略相关；高维灵活集合难以解释和算体积。源文不是声称这些方法无覆盖，而是在效率和可解释性间选结构。</p>
+<p><strong>part：</strong> 3</p>
+<p><strong>topic：</strong> 反向重建作者思路</p>
+<p><strong>analysis：</strong> 逆向设计解释：先把集合拆成分组、组内分数、联合校准，再研究怎样选分组，并把用测试自适应分组造成的交换性问题单独处理；不是作者心理历史。</p>
+<p><strong>part：</strong> 4</p>
+<p><strong>topic：</strong> 核心直觉</p>
+<p><strong>analysis：</strong> 一起变化的量最好一起圈住。圈住每一组还不够，阈值要联合控制；先学怎么分组，再拿新一批样本校准，避免越挑越自信。</p>
+<p><strong>part：</strong> 5</p>
+<p><strong>topic：</strong> 具体输入走完整 pipeline</p>
+<p><strong>analysis：</strong> 半遮挡杯→16固定SDF探针→训练均值/协方差→cal-learn选20候选分组之一→cal-final定联合阈值→标注同8个mask候选是否兼容→另列可见深度冲突。看不到的把手不能凭摘要保证找回。</p>
+<p><strong>part：</strong> 6</p>
+<p><strong>topic：</strong> 公式来源、变量和优化行为</p>
+<p><strong>analysis：</strong> Eq.4-7定义集合而非训练loss；Mahalanobis惩罚组内偏离，Theorem12只在oracle椭圆设定给MI/体积等价；Algorithm2的独立选组才适合保守目标试验。</p>
+<p><strong>part：</strong> 7</p>
+<p><strong>topic：</strong> 问题-实验设计-答案</p>
+<p><strong>analysis：</strong> 问选组是否有用→共同预测器、固定组尺寸、随机分组对照→作者发现更小体积；问风险是否均衡→并报balance/coverage→max聚合可不均。并非amodal实验。</p>
+<p><strong>part：</strong> 8</p>
+<p><strong>topic：</strong> 真正留下的结论</p>
+<p><strong>analysis：</strong> 输出分组是可设计的可靠性表示；有限样本联合覆盖与组均衡、子群覆盖和真实形状恢复是不同主张。</p>
+<p><strong>part：</strong> 9</p>
+<p><strong>topic：</strong> 最脆弱隐含前提</p>
+<p><strong>analysis：</strong> final校准与测试交换、分组未偷看最终数据，以及目标摘要是否够表达关心的几何。</p>
+<p><strong>part：</strong> 10</p>
+<p><strong>topic：</strong> 一周最小复现实验</p>
+<p><strong>analysis：</strong> 一周先复现固定16维摘要的Algorithm2、随机分组和逐组校准对照；不重新训练大补全器。无完整mask或样本不足则只做机制演示，不报数据保证。</p>
+<p><strong>part：</strong> 11</p>
+<p><strong>topic：</strong> 最强反例</p>
+<p><strong>analysis：</strong> 杯背面细把手避开所有探针，摘要正确而完整拓扑错误；这是对目标保证外推的直接反例。</p>
+<p><strong>part：</strong> 12</p>
+<p><strong>topic：</strong> 非增量后续方向</p>
+<p><strong>analysis：</strong> 研究“哪种几何摘要的覆盖能约束哪种形状性质”，并在表示不充分或候选缺真解时显式拒绝，而不是再加一项loss声称真实恢复。</p>
+<p><strong>术语：</strong> joint coverage / marginal coverage</p>
+<p><strong>直觉：</strong> 整条输出向量同时被圈住，而不是每个分量各看各的。</p>
+<p><strong>root addressed：</strong> 分量事件累积以及总体可靠性被局部置信度替代。</p>
+<p><strong>作用位置：</strong> 决定最终校准的事件。</p>
+<p><strong>删除后的行为：</strong> 逐维90%不能推出整物90%。</p>
+<p><strong>失效场景：</strong> 总体90%仍可在重遮挡小群体严重不足。</p>
+<p><strong>术语：</strong> output partition / Cartesian product</p>
+<p><strong>直觉：</strong> 把有关联的几个量一起圈住，再把小圈组合。</p>
+<p><strong>root addressed：</strong> 独立坐标丢相关、高维整体难解释的两难。</p>
+<p><strong>作用位置：</strong> 规定集合表示与组内分数。</p>
+<p><strong>删除后的行为：</strong> 只剩单坐标矩形或一个难读的大集合。</p>
+<p><strong>失效场景：</strong> 跨组关键约束丢失，组合包含几何不可能的形状。</p>
+<p><strong>术语：</strong> LOO partition selection</p>
+<p><strong>直觉：</strong> 每次留一个选择样本，估计这个分组在新输入会多大。</p>
+<p><strong>root addressed：</strong> 选择最紧分组时重复拟合自己。</p>
+<p><strong>作用位置：</strong> Algorithm2选择准则；仍需另外的最终校准集。</p>
+<p><strong>删除后的行为：</strong> 可用固定分组但不利用学习；若改用同集反复择优会泄漏。</p>
+<p><strong>失效场景：</strong> 候选族过大和样本太少会过拟合体积，独立校准可保边际但集合仍可能效率差。</p>
+<p><strong>术语：</strong> oracle / elliptical assumption</p>
+<p><strong>直觉：</strong> 假定真正条件均值协方差已知，等密度面像椭球。</p>
+<p><strong>root addressed：</strong> 让分组体积与相关性可解析比较。</p>
+<p><strong>作用位置：</strong> 约束Theorem12，不是部署事实。</p>
+<p><strong>删除后的行为：</strong> 仍能用分布无关独立选组，但不再有该最优等价式。</p>
+<p><strong>失效场景：</strong> 多峰背面、拓扑离散变化和错估协方差。</p>
+<h3>深层诊断卡</h3>
+<p><strong>表面症状：</strong> 各部位信心高，整物体仍错；或集合体积很小但重遮挡漏覆盖。</p>
+<p><strong>root level 1：</strong> 联合事件没控制，相关结构没表达或遮挡校准域变了。</p>
+<p><strong>root level 2：</strong> 目标可靠性事件与表示/数据使用协议错位；不可观测多解与摘要非充分性被忽略。</p>
+<p><strong>method action point：</strong> 源方法作用在输出分组、集合几何和独立联合校准，不增加隐藏区测量。</p>
+<p><strong>隐含前提：</strong> 交换性、无校准泄漏、完整标签可信、声明保证的对象就是实际编码向量。</p>
+<p><strong>失败触发器：</strong> 结构遮挡域移、输入自适应选组、跨帧泄漏、稀疏探针漏细结构。</p>
+<p><strong>transfer necessary condition：</strong> 固定几何单位/摘要、对象级拆分、独立最终校准、候选完备性另报、证据先验分开。</p>
+<p><strong>falsification experiment：</strong> 同观测同探针但拓扑不同反例；真实遮挡替换随机块后分桶覆盖检验。</p>
+<p><strong>证据边界：</strong> 源文9个多输出回归集与条件理论；无源amodal/mesh证据；所有迁移与ideas未运行。</p>
+<p><strong>出处：</strong> <a href="https://arxiv.org/abs/2612.24683">来源1</a> · <a href="https://arxiv.org/html/2612.24683v1">来源2</a></p>
+<h2>泛读：Same Pose, Different Pieces：用语义部位加权，让不重叠局部指向同一朝向</h2>
+<p><strong>原题：</strong> Same Pose, Different Pieces: Aligning and Canonicalizing Partial Point Clouds Across Object Categories via Semantically Guided SO(3)-Equivariant Pooling。首发 <strong>2026-12-09</strong>；阅读v1。首发月份2026-12，正式会议/期刊日期未独立核实。</p>
+<p><strong>源领域：</strong> 跨实例点云定向与规范化。<strong>方法家族：</strong> semantic-guided pooling; SO(3)-equivariant geometric representation; partial-observation alignment。</p>
+<p><strong>为什么选：</strong> 目标缺口是多帧遮挡时看见不同部位，直接汇总的几何特征会随可见集合改变，错误位姿进一步把历史几何粘到错误位置。源文把“是什么部位”的语义权重与“朝哪里”的向量特征分离，是可检验的跨视角融合前置机制，不是完整形状生成器。</p>
+<p><strong>证据状态：</strong></p>
+<p><strong>source facts：</strong> 作者方法/公式/实验均以官方 HTML v1 节号与表号定位；未独立复现。</p>
+<p><strong>interpretation：</strong> 两层根因及逆向设计分析是基于源文的解释，不是作者思考过程的历史事实。</p>
+<p><strong>transfer：</strong> 全部 amodal/3D 改造、预算、最小实验与 ideas 均为未运行研究假设；无成功率承诺。</p>
+<p><strong>novelty：</strong> same-family provisional；未进行独立外部评审或系统查新，不宣称首创。</p>
+<p>下文目标改造与idea全部未运行，不代表原文已验证amodal效果。</p>
+<h3>真实问题、两层根因与相关工作</h3>
+<p><strong>真实问题：</strong> 不同实例或同实例不同遮挡看到的点集合不对应，即使姿态相同，均值几何特征仍可不同；需要从不相同的局部结构输出可比的全局朝向，而非强求不存在的点对应。</p>
+<p><strong>root level 1：</strong> 均值池化把可见点分布当作物体朝向的稳定摘要，实际会把“当前看到哪个部位”与“该物体朝向”混在一起。</p>
+<p><strong>root level 2：</strong> 旋转等变只约束同一输入点集整体旋转，不约束删掉不同部分后表示一致；部分观测不具备足够方向信息时，任何确定性全局向量都要借助类别/语义先验，遇对称或不可辨视图会失去可观测性。</p>
+<p><strong>为什么需要该方法：</strong> 点对应不可靠时，仍希望让类似语义部位贡献同一向量通道，再用解析旋转求解器对齐这些通道；需要把部位选择与几何方向分开。</p>
+<p><strong>why it might work：</strong> 几何分支保持向量的旋转变换，语义分支产生标量权重决定各通道偏向什么结构；旋转不变权重可保严格等变，实际学习的近似不变权重只保近似等变。跨可见集合一致性来自监督训练而非群作用定理。</p>
+<p><strong>nearby work：</strong> <strong>name：</strong> EquivReg / Vector Neurons</p>
+<p><strong>source locator：</strong> §2、§3.4、§4.7</p>
+<p><strong>comparison：</strong> 源文沿用VN等变几何编码并改变池化。等变本身不能保证不同可见子集一致，均值池化是关键对照；未独立复核这些背景论文全文。</p>
+<p><strong>name：</strong> Concerto、Utonia 等点语义特征</p>
+<p><strong>source locator：</strong> §4.7、Table5</p>
+<p><strong>comparison：</strong> 作者替换语义分支比较，DINO蒸馏的任务特定描述子效果不同；不同预训练与表示不能当完全同监督消融，不推论任意语义特征都能工作。</p>
+<p><strong>name：</strong> 跨实例旋转与 canonicalization</p>
+<p><strong>source locator：</strong> §2、§4.2-4.5</p>
+<p><strong>comparison：</strong> 相对旋转、绝对规范朝向与点云六自由度刚体配准是不同任务；本文主要解旋转，并使用规范标注/类别组织。</p>
+<p><strong>unresolved gap：</strong> 对称和不提供方向的局部观测仍多解，源文事先人工排除部分规范朝向模糊对象；未知类别与结构域移、全尺度平移、真实动态遮挡和不确定性输出未被同等解决。</p>
+<h3>原方法、变量与公式</h3>
+<p><strong>module：</strong> 几何预处理与语义蒸馏</p>
+<p><strong>input evidence：</strong> 训练物体的多视角渲染、DINOv2特征及其可见表面回投；推理仅点云</p>
+<p><strong>representation：</strong> 每观测2048点，按观测质心居中和95百分位半径归一；PTv3预测1024维逐点语义</p>
+<p><strong>training signal or loss：</strong> Eq.1 cosine 加 L2 蒸馏；随机SO(3)与完整/部分观测训练后冻结语义分支</p>
+<p><strong>inference behavior：</strong> 不依赖推理RGB，用几何预测部位语义</p>
+<p><strong>target result：</strong> 给不同局部结构分配可比较语义线索</p>
+<p><strong>失败触发器：</strong> 不熟悉部件、严重遮挡或规范语义不一致；归一化后平移/绝对尺度丢失</p>
+<p><strong>locator：</strong> §3.1-3.3、App.A9</p>
+<p><strong>module：</strong> 等变向量编码</p>
+<p><strong>input evidence：</strong> 归一化点坐标；PCA局部法向作为额外向量通道</p>
+<p><strong>representation：</strong> V(X) in R^(N×C×3)，每个通道是一组三维向量</p>
+<p><strong>training signal or loss：</strong> VN网络结构给定同点集旋转等变；最终姿态geodesic loss监督几何网络</p>
+<p><strong>inference behavior：</strong> 点集整体旋转时向量一起旋转</p>
+<p><strong>target result：</strong> 保留朝向，不把方向完全压成标量不变量</p>
+<p><strong>失败触发器：</strong> 法向符号/噪声不稳；换可见集合不受该等变式约束</p>
+<p><strong>locator：</strong> §3.4、Eq.2、App.A9</p>
+<p><strong>module：</strong> 语义引导池化</p>
+<p><strong>input evidence：</strong> 冻结语义描述D及向量V</p>
+<p><strong>representation：</strong> softplus MLP逐点逐通道权重，通道内归一，F_c=sum_i wbar_ic V_ic</p>
+<p><strong>training signal or loss：</strong> 旋转监督更新权重MLP；语义权重的旋转不变性仅学习近似满足</p>
+<p><strong>inference behavior：</strong> 不同部位对不同全局方向通道有不同贡献</p>
+<p><strong>target result：</strong> 学习跨实例/跨局部可比的C个朝向向量</p>
+<p><strong>失败触发器：</strong> 权重随旋转/遮挡漂移、目标部件不在视野；不能把近似式当精确定理</p>
+<p><strong>locator：</strong> §3.5、Eq.3-7、App.A7</p>
+<p><strong>module：</strong> 解析旋转求解与规范参考</p>
+<p><strong>input evidence：</strong> 两观测F_A/F_B，或单观测与可学习共享F*</p>
+<p><strong>representation：</strong> SO(3) Procrustes旋转，Kabsch-Umeyama闭式求解</p>
+<p><strong>training signal or loss：</strong> 真实相对/绝对旋转的geodesic监督；语义预测器冻结；完整/部分模型分别训练</p>
+<p><strong>inference behavior：</strong> pairwise输出相对旋转，canonical输出规范旋转</p>
+<p><strong>target result：</strong> 无需点对应即给朝向对齐</p>
+<p><strong>失败触发器：</strong> 低秩/对称F给多解；跨类别需要mixed-category配对训练；不输出平移、尺度或完整表面</p>
+<p><strong>locator：</strong> §3.6-3.8、Eq.8、§4.4</p>
+<p><strong>formula：</strong> V(X R^T)=V(X) R^T; F_c(X)=sum_i [w_ic(X)/sum_j w_jc(X)] V_ic(X)</p>
+<p><strong>locator：</strong> §3.4-3.5、Eq.2-5</p>
+<p><strong>类型：</strong> 原文表示与池化定义，不是独立重建loss</p>
+<p><strong>variables：</strong> X为N×3观测点；R为旋转；V是VN向量通道；w为由语义标量产生的非负权重。</p>
+<p><strong>optimization behavior：</strong> 标量选择哪些部位参与；向量保方向。若w对R不变，R可提出求和，得到Eq.6。</p>
+<p><strong>remove or degenerate：</strong> 改均值权重保持同点集等变却丢部位选择；把权重做成方向相关而不约束，会破坏严格等变。</p>
+<p><strong>formula：</strong> wbar_ic(X R^T) ≈ wbar_ic(X) =&gt; F(X R^T) ≈ F(X) R^T</p>
+<p><strong>locator：</strong> §3.5、Eq.6-7、App.A7</p>
+<p><strong>类型：</strong> 原文实际系统近似性质与条件说明</p>
+<p><strong>variables：</strong> PTv3语义仅用随机旋转训练，未从结构上保证不变；≈不是严格等号。</p>
+<p><strong>optimization behavior：</strong> 实际误差由语义权重漂移等引入；同一crop整体旋转的测试可隔离这点，但不验证重新渲染后的可见集合变化。</p>
+<p><strong>remove or degenerate：</strong> 固定原始描述子可恢复近数值精度等变，却不是实际推理流程；不能据此宣称全网络精确SO(3)等变。</p>
+<p><strong>formula：</strong> R_hat=argmin_(R in SO(3)) ||F_A R^T-F_B||_F^2; L_geo=acos((tr(R_hat R_gt^T)-1)/2)</p>
+<p><strong>locator：</strong> §3.6、Eq.8、App.A9</p>
+<p><strong>类型：</strong> 前式原文推理解算；后式训练姿态监督，勿混成同一个测试loss</p>
+<p><strong>variables：</strong> F_A/F_B为全局语义向量；R_gt是已知真实旋转；canonical以F*替F_B。</p>
+<p><strong>optimization behavior：</strong> Procrustes找全局通道最匹配旋转；训练loss惩罚角距离。多个同样匹配的R不能由求解器凭空区分。</p>
+<p><strong>remove or degenerate：</strong> 去语义一致性则不同部分的F不可比；训练附录5epoch后暂排&gt;60°样本（整batch皆大则保留）可能降低难例信号，测试不排样本。</p>
+<h3>实验在回答什么</h3>
+<p><strong>问题：</strong> 语义池化是否真改善不同可见部分的朝向？</p>
+<p><strong>实验设计：</strong> 11类人工筛去旋转模糊对象的ShapeNet；10449/1384/2076对象拆分；同类10380跨实例对、FOV45-70°部分深度，各2048点。相同几何主干做mean-pool/normal/语义替换。</p>
+<p><strong>答案：</strong> Table1部分云pairwise宏平均类别中位误差8.2°、Acc15 70.4%；mean-pool EquivReg重训为123.5°、0.7%。Table5逐步加入法向及不同语义分支说明任务特定语义重要。</p>
+<p><strong>证据边界：</strong> 宏平均中位数不是全部pair总中位数；对象事先筛歧义，不能外推圆柱/任意类别；不同预训练语义不是完全匹配监督的替换；源指标非融合或amodal精度。</p>
+<p><strong>locator：</strong> §4.1-4.3、Table1、§4.7 Table5</p>
+<p><strong>问题：</strong> 跨类别与真实扫描是无条件零样本能力吗？</p>
+<p><strong>实验设计：</strong> 55类组合共5500跨类对，对比同类/混类配对训练；Omni 170真实扫描7类850对，canonical方法均用每类20%扫描物体做朝向frame-only校准，10个对象互斥拆分。</p>
+<p><strong>答案：</strong> 混类训练部分云跨类中位误差9.9°，仅同类训练70.8°；Omni pairwise21.8°/49.2%，canonical绝对9.8°/64%。</p>
+<p><strong>证据边界：</strong> 没有真实域finetune不等于没有真实域frame calibration；绝对9.8°不能当相对配准误差，组合canonical的真实扫描相对误差34.8°，反而高于direct pairwise21.8°。</p>
+<p><strong>locator：</strong> §4.4-4.5、Table2-4</p>
+<p><strong>问题：</strong> 系统到底有多等变，是否检验了换遮挡？</p>
+<p><strong>实验设计：</strong> 330完整+330部分固定输入各5个SO(3)变换；点和法向旋转，不重新渲染；另固定原语义描述子以隔离权重近似不变误差。</p>
+<p><strong>答案：</strong> 部分云实际feature equivariance误差中位0.145，姿态一致性1.43°；固定描述子时特征约1e-7、姿态0.03°。</p>
+<p><strong>证据边界：</strong> 说明实际偏差与语义权重有关；该试验保持可见点集不变，不能证明摄像机移动导致另一侧部件可见时也一致。</p>
+<p><strong>locator：</strong> App.A7</p>
+<h3>为什么认为能套用到非模态补全</h3>
+<p>可迁移结构是“同一潜在朝向，在不同缺失子集下需要稳定证据摘要”，而不是把跨实例点云当完整形状。语义加权可能让不同可见部件产生一致朝向，从而在补全之前减少历史实测点错位；但它既不证明身份相同，也不恢复未测点，必须额外解决平移/尺度与不可辨姿态。</p>
+<p><strong>源变量：</strong> X_A/X_B，两局部观测，可为不同实例</p>
+<p><strong>目标变量：</strong> 同一把椅子在桌沿遮挡前后两个RGB-D时刻的实测点集</p>
+<p><strong>shared structure：</strong> 不同可见部件但同一物体坐标朝向应可对齐</p>
+<p><strong>mismatch：</strong> 源跨实例仅共享规范朝向，不代表共享真实形状；目标若融合不同实例会把类别先验污染成测量</p>
+<p><strong>源变量：</strong> D / V / w / F</p>
+<p><strong>目标变量：</strong> 局部部位语义、方向向量、部位贡献与候选姿态摘要</p>
+<p><strong>shared structure：</strong> 把“哪个部件”与“朝哪边”分离</p>
+<p><strong>mismatch：</strong> 细椅腿/反光深度噪声/新物件可能导致语义漂移；语义不是物理真值</p>
+<p><strong>源变量：</strong> R_AB / F*</p>
+<p><strong>目标变量：</strong> 融合前相对旋转候选；可选对象坐标参考</p>
+<p><strong>shared structure：</strong> 稳定坐标对齐是跨视角记忆必要步骤</p>
+<p><strong>mismatch：</strong> 源居中和尺度归一丢掉metric t/s；对称姿态应多候选，不要强行唯一canonical</p>
+<p><strong>证据状态：</strong> 研究假设，未运行；只把源方法作为旋转候选前端，不宣称源论文已做amodal。</p>
+<p><strong>target input：</strong> RGB-D视频中一把椅子先露出靠背，之后被桌子挡住大半但露出一条腿；已有独立实例track、相机内参/位姿和每帧可见mask。目标是当前完整2D轮廓与跨帧实测3D，而非猜出背后织物图案。</p>
+<p><strong>insertion point：</strong> 位于同实例几何记忆融合之前、完整形状解码器之前；先解决对齐和证据资格，再让补全器处理剩余未知区。</p>
+<p><strong>pipeline：</strong> 从两帧可见mask内深度提取各2048点和法向；原始metric坐标、相机外参、可见性和时间戳留独立账本，网络仅拿居中/归一副本。源normalization不被当作求得平移。</p>
+<p>冻结源语义/VN模块估计相对旋转；对对称物体保留预声明的K=4旋转候选或拒绝，不能仅把一次Kabsch输出当唯一可信姿态。新增候选逻辑须另审计，不属于源定理。</p>
+<p>平移仅由外部里程计或已验证的重叠深度对应估计；若没有重叠也没有外部metric位姿，就停止融合。用未参与估计的可见深度和free-space重投影检验各候选；低可观测视图保留歧义。</p>
+<p>只融合通过身份/姿态检验的同实例历史实测点，投影到当前视角形成已观测但此刻被挡的轮廓证据。未曾测到区域由共同冻结amodal decoder生成多个候选，并与实测账本分开。</p>
+<p>输出当前完整mask候选、实测支持区、纯先验未知区和姿态歧义。用独立完整扫描/完整mask评价，不能拿预测背面再校验自己。</p>
+<p><strong>input output：</strong> 输入当前/历史可见RGB-D、track和外部metric证据；输出R候选及验证状态，再输出融合的实测几何和先验补全部分。隐藏RGB无直接输出依据。</p>
+<p><strong>losses supervision：</strong> 第一周优先冻结模型离线测；若后续训练，已知合成旋转监督L_geo；平移/配准用真实重叠point-to-plane与留出深度残差，完整mask/完整扫描仅用于单独补全监督。不得给生成背面贴observed标签。</p>
+<p><strong>proposed cost：</strong> 原论文语义预训练8×L40S约4h，姿态4×L40S约9h canonical/16-19h pairwise，不能承诺本机重训。一周仅选20-50段已有RGB-D做冻结特征/几何验证；相同2048点、K=4和时间预算，报告CPU/GPU需求但不自动启动GPU。</p>
+<p><strong>observability：</strong> 只有小段平面/圆柱时旋转不可辨；只有独立归一化云且无重叠时t/s不可辨；类别朝向一致并不能证明同实例形状一致。</p>
+<h3>三任务边界、必要条件和最强反例</h3>
+<p><strong>amodal 2d mask：</strong> 间接适用：对齐同实例历史实测几何并投影，可补充当前被挡轮廓；源模型本身不预测完整mask，未知区仍需独立模型与标签。</p>
+<p><strong>hidden rgb：</strong> 不能直接迁移：输入是几何，语义蒸馏不提供未见纹理。历史RGB只有经几何/光照验证的同表面可重投影；从未见的纹理仍未知。</p>
+<p><strong>visible 3d reconstruction：</strong> 最直接：旋转前端可能减少不同部位导致的对齐错误；仍需metric t/s、相机、身份和可见深度验证，不能把cross-instance canonical alignment当同实例刚体融合。</p>
+<p><strong>complete 3d amodal：</strong> 条件适用：为完整形状模型提供稳定姿态和实测账本；从未测到的面仍是先验多解，对称多姿态会传到不同完整形状候选，需独立全扫描真值。</p>
+<p>同实例身份可靠；跨实例只可借共享朝向或形状先验，不可把别的物体点当当前物体测量。</p>
+<p>相对旋转可观测或能显式保留对称多解；类别规范朝向和源训练语义须与目标兼容。</p>
+<p>保留原metric单位/质心/尺度，额外提供可核验t和相机变换；无重叠无里程计时拒绝融合。</p>
+<p>用留出真实深度/free-space验证，不能用已生成隐藏面自我认证；动态/形变物体不套刚体假设。</p>
+<p>把“同一点集旋转的等变”偷换成“不同遮挡的可见子集一致”，再把规范朝向对齐偷换成六自由度同实例配准。前者依赖学习和可见性，后者还需身份、尺度、平移与实测验证，错一次会让虚假历史几何被当成真实隐藏面。</p>
+<p>两把正反结构不同的椅子仅露出同样一小块平坦侧板，或只见圆柱瓶身。若观测与所有旋转相关线索相同，真实front可差180°；源唯一R会至少错一例。重复用这个R融合历史云甚至可形成看似完整的错误三维物体。源文人工排歧义对象不解决部署不可观测性。</p>
+<h3>匹配预算的最小实验</h3>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>dataset：</strong> 拟取20-50个有完整扫描和metric相机的刚体物体，人工筛掉/不筛对称两组都保留。每物体固定crop整体旋转、相机重渲染换可见部分、真实桌沿遮挡三条件；对象互斥训练/验证/测试。</p>
+<p><strong>matched budget：</strong> 全部臂同N=2048点、语义预训练/数据、VN容量、K=4候选、同t估计器、同留出深度与冻结补全器。计入语义描述/候选验证成本；若权重不可得则仅做合成CPU算子演示，不称端到端复现。</p>
+<p><strong>对照组：</strong> 直接源方法：源pairwise旋转配外部同一t/scale wrapper，单独报其旋转与几何融合，不自动赋予可信度。</p>
+<p>目标改造：同旋转候选、同t/scale，加实测来源账本、留出深度验证和歧义拒绝；多姿态预算同K。</p>
+<p>删除关键机制：保留同一语义计算量但shuffle逐点语义权重/改mean-pool；另删证据门控以测错误几何积累。</p>
+<p><strong>评价指标：</strong> 相对旋转误差与对称等价误差、位姿拒绝的coverage-risk、同实例实测融合误差、free-space冲突、当前隐藏区mask IoU、实测/纯先验区域分层3D误差、延迟；按物体bootstrap。</p>
+<p><strong>阳性解释：</strong> 语义权重优于shuffle且在换可见集而非仅固定crop旋转时成立；门控降低错误实测融合并诚实拒绝对称场景，支持作为前端。</p>
+<p><strong>阴性解释：</strong> 改善仅限固定crop或源人工筛选子集；真实遮挡语义漂移/错误位姿反增融合误差，则反对直接迁移。</p>
+<p><strong>无信号解释：</strong> t/身份错误占主导、不同臂都无可见重叠或预训练不可得，不能归因旋转池化；先隔离上游变量，不凭mask均值无变化说方法无用。</p>
+<h3>三个可执行idea，均未运行</h3>
+<p><strong>name：</strong> 等变与换可见部分一致性分开测</p>
+<p><strong>category：</strong> implicit_assumption_test</p>
+<p><strong>假设：</strong> 固定crop的旋转等变误差小，不意味着随相机移动看到不同部件时姿态一致。</p>
+<p><strong>具体步骤：</strong> 同物体生成A固定crop旋转和B重新渲染等可见比例两组，保持真实R、点数、噪声一致。</p>
+<p>冻结网络，比较F一致性与pose误差，并单列语义权重漂移。</p>
+<p>再固定语义描述子做机制隔离，不把该oracle条件当可部署方法。</p>
+<p><strong>最小实验：</strong> 10物体×10视角CPU几何与预存特征分析；模型前向需用户另行安排，当前不执行。</p>
+<p><strong>阳性解释：</strong> A稳定B失败且语义变化解释差异，表明可见子集稳定性是独立缺口。</p>
+<p><strong>阴性解释：</strong> A/B在控制可见比例后同样稳定，则该反例未支持缺口，仍检查对称/新类别。</p>
+<p><strong>无信号解释：</strong> 预存特征或完整物体缺失，无法做可比的可见性干预。</p>
+<p><strong>贡献：</strong> 把抽象等变宣称拆成两条可检验前提。</p>
+<p><strong>风险：</strong> 合成渲染不代表真实深度噪声。</p>
+<p><strong>relation to paper：</strong> 直接检查源App.A7未覆盖的换遮挡条件，不否定Eq.6条件证明。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 语义部位交换和身份偷换的反事实</p>
+<p><strong>category：</strong> counterfactual_failure_diagnosis</p>
+<p><strong>假设：</strong> 语义权重会在语义错配或不同实例上产生稳定但物理错误的姿态/融合。</p>
+<p><strong>具体步骤：</strong> 固定几何和R，仅交换椅背/椅腿语义权重，观察姿态与置信/拒绝变化。</p>
+<p>在同一类中换入另一实例历史点云，保持规范朝向一致；检查是否被身份门控阻止。</p>
+<p>加入圆柱/局部平面不可辨组，要求保多解或拒绝而非奖励唯一R。</p>
+<p><strong>最小实验：</strong> 20配对实例，先用预存点云/特征离线重放。</p>
+<p><strong>阳性解释：</strong> 姿态随语义交换系统改变且身份门控可阻挡错误融合，定位语义选择/身份两条因果链。</p>
+<p><strong>阴性解释：</strong> 权重交换几乎无效说明网络可能依赖几何或构造未击中重要点，不支持语义核心解释。</p>
+<p><strong>无信号解释：</strong> 只比较最终mask均值、缺少逐帧姿态/账本则无法定位。</p>
+<p><strong>贡献：</strong> 诊断语义稳定不等于真实身份或方向证据。</p>
+<p><strong>风险：</strong> 人工语义扰动强度需对应真实预测错误。</p>
+<p><strong>relation to paper：</strong> 源对齐跨实例合法，但目标把其当融合证据是新增风险。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 多姿态、证据门控的amodal几何记忆</p>
+<p><strong>category：</strong> amodal_3d_bridge</p>
+<p><strong>假设：</strong> 保留姿态歧义并只合格融合实测点，比强制唯一姿态更能避免把先验污染成3D真恢复。</p>
+<p><strong>具体步骤：</strong> 旋转前端提供同K候选；外部metric位姿和留出深度给每个候选标测量一致/不可辨/冲突。</p>
+<p>仅融合合格同实例历史测点，其余完整形状保多候选；当前mask分别着色实测支持和先验部分。</p>
+<p>用独立扫描评价未见部分，比较唯一R、无账本融合、多姿态门控。</p>
+<p><strong>最小实验：</strong> 20个已扫描刚体视频离线回放，同补全器同K同预算。</p>
+<p><strong>阳性解释：</strong> 减少free-space冲突与错误历史面，且不可辨组保多解，支持更诚实可用的几何记忆。</p>
+<p><strong>阴性解释：</strong> 过滤大量正确历史点或把多候选变成无意义全拒绝，则应改验证器/传感条件，不称性能成功。</p>
+<p><strong>无信号解释：</strong> 从未观测背面又无完整扫描时只能检兼容性，不能检真实恢复。</p>
+<p><strong>贡献：</strong> 将姿态不确定性传播到2D完整轮廓/3D完整形状，而不是只报旋转点估计。</p>
+<p><strong>风险：</strong> 候选覆盖与身份误差仍可能支配，门控不提供统计保证。</p>
+<p><strong>relation to paper：</strong> 是源旋转模块的目标系统改造，不是源文已有amodal结果。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<h3>十二段阅读与术语</h3>
+<p><strong>part：</strong> 1</p>
+<p><strong>topic：</strong> 问题和实际重要性</p>
+<p><strong>analysis：</strong> 实际问题是不同局部观测没有可靠点对应却要同向；在amodal系统中错误对齐会把后续所有历史证据移错，不只是旋转指标难看。</p>
+<p><strong>part：</strong> 2</p>
+<p><strong>topic：</strong> 相关工作为何不够</p>
+<p><strong>analysis：</strong> 已有几何等变解决同一点集旋转规律，均值聚合仍依赖当前可见部位；对应配准则可能根本没有对应点。语义也不能创造不可观测朝向。</p>
+<p><strong>part：</strong> 3</p>
+<p><strong>topic：</strong> 反向重建作者思路</p>
+<p><strong>analysis：</strong> 逆向设计解释：先拆“是什么部位”和“朝哪里”，用标量语义决定向量汇总，再交闭式旋转求解。最后用跨实例/类别配对训练补上可见集合一致性；这是设计推断非作者心理事实。</p>
+<p><strong>part：</strong> 4</p>
+<p><strong>topic：</strong> 核心直觉</p>
+<p><strong>analysis：</strong> 不同局部不是同一批点，不能平均后硬比。先让相似语义部位驱动相同方向通道，再对齐这些方向；只见对称小块时，正确答案可能就是不确定。</p>
+<p><strong>part：</strong> 5</p>
+<p><strong>topic：</strong> 具体输入走完整 pipeline</p>
+<p><strong>analysis：</strong> 椅子靠背帧与椅腿帧→保metric账本→各2048点语义/VN→语义池化F→R候选→外部t和留出深度核验→同实例测点融合→投影支持当前mask→未见区由独立模型多解生成。</p>
+<p><strong>part：</strong> 6</p>
+<p><strong>topic：</strong> 公式来源、变量和优化行为</p>
+<p><strong>analysis：</strong> Eq.2约束同点集旋转；Eq.3-5权重聚合；Eq.6需不变权重，实际Eq.7仅近似；Eq.8是推理最小二乘，L_geo是训练监督，两者不可混淆。</p>
+<p><strong>part：</strong> 7</p>
+<p><strong>topic：</strong> 问题-实验设计-答案</p>
+<p><strong>analysis：</strong> 问池化是否有用→同几何主干mean/normal/语义对照→DINO蒸馏特征显著不同；问跨类别→同类vs混类训练→训练配对至关重要；问等变→固定crop旋转→不能回答换遮挡。</p>
+<p><strong>part：</strong> 8</p>
+<p><strong>topic：</strong> 真正留下的结论</p>
+<p><strong>analysis：</strong> 留下的是语义加权向量摘要可在筛选的刚体类别上改善旋转对齐，而不是证明任意遮挡、无训练新类、唯一规范朝向或完整重建。</p>
+<p><strong>part：</strong> 9</p>
+<p><strong>topic：</strong> 最脆弱隐含前提</p>
+<p><strong>analysis：</strong> 语义权重近似不变且跨可见集合可比，物体存在可辨朝向；源数据主动过滤歧义使该前提更容易成立。</p>
+<p><strong>part：</strong> 10</p>
+<p><strong>topic：</strong> 一周最小复现实验</p>
+<p><strong>analysis：</strong> 一周只做冻结权重/预存特征的固定crop-vs重渲染诊断与几何账本；完整原训需多L40S，不自动启动。若权重不可得先复现标量池化/解析求解条件，不假称端到端复现。</p>
+<p><strong>part：</strong> 11</p>
+<p><strong>topic：</strong> 最强反例</p>
+<p><strong>analysis：</strong> 同样局部平板来自正面不同的两把椅子，或圆柱仅见光滑侧面；观测不足时不存在唯一R，强制答案会把歧义传播成假完整形状。</p>
+<p><strong>part：</strong> 12</p>
+<p><strong>topic：</strong> 非增量后续方向</p>
+<p><strong>analysis：</strong> 从单一canonical旋转改研究“可观测姿态等价类如何约束可融合几何”，以独立传感证据决定何时新增测量，而非堆模块猜一个更自信的背面。</p>
+<p><strong>术语：</strong> SO(3) equivariance / 旋转等变</p>
+<p><strong>直觉：</strong> 输入整体转，方向特征跟着转，而非保持相同。</p>
+<p><strong>root addressed：</strong> 避免把任意世界朝向记成不同模式。</p>
+<p><strong>作用位置：</strong> 约束VN向量表示及条件池化公式。</p>
+<p><strong>删除后的行为：</strong> 需要靠数据学习所有方向，旋转外推可能变差。</p>
+<p><strong>失效场景：</strong> 不同点子集、语义权重漂移不受同点集等变直接保护。</p>
+<p><strong>术语：</strong> semantic-guided scalar pooling</p>
+<p><strong>直觉：</strong> 让“像靠背/腿”的点控制某方向通道贡献，标量不负责转方向。</p>
+<p><strong>root addressed：</strong> 均值池化混淆可见部位与物体朝向。</p>
+<p><strong>作用位置：</strong> 在表示聚合时连接D和V。</p>
+<p><strong>删除后的行为：</strong> 相同朝向不同局部云可能汇总成不相容F。</p>
+<p><strong>失效场景：</strong> 语义错误/看不到关键部件，或标量随旋转改变。</p>
+<p><strong>术语：</strong> Procrustes / Kabsch-Umeyama</p>
+<p><strong>直觉：</strong> 找一个旋转，让两组对应通道向量尽量叠合。</p>
+<p><strong>root addressed：</strong> 把方向摘要转换成合法旋转矩阵。</p>
+<p><strong>作用位置：</strong> 推理闭式求解器，不生成几何。</p>
+<p><strong>删除后的行为：</strong> 需要另学姿态回归头；无自动SO(3)投影。</p>
+<p><strong>失效场景：</strong> 通道不可比、低秩或对称时多解；求唯一数值不等于物理唯一。</p>
+<p><strong>术语：</strong> canonical frame / 规范坐标</p>
+<p><strong>直觉：</strong> 先约定物体哪里算前上右，再谈绝对姿态。</p>
+<p><strong>root addressed：</strong> 跨实例缺物理点对应时提供共享方向约定。</p>
+<p><strong>作用位置：</strong> F*与绝对旋转标签定义目标。</p>
+<p><strong>删除后的行为：</strong> 仅能讨论相对对齐，不能比较绝对朝向。</p>
+<p><strong>失效场景：</strong> 规范标签不一致/对称无唯一前面；真实域frame校准不是隐藏形状真值。</p>
+<h3>深层诊断卡</h3>
+<p><strong>表面症状：</strong> 局部云看起来各自合理，但跨帧对齐跳变、历史点融合成重影。</p>
+<p><strong>root level 1：</strong> 可见部位不同导致聚合特征变化，语义/几何对应不稳定。</p>
+<p><strong>root level 2：</strong> 同点集群等变不蕴含缺失子集一致；朝向可能不可观测，metric t/s与实例身份未由规范对齐解决。</p>
+<p><strong>method action point：</strong> 在全局聚合处用语义标量选择等变向量，再解析求旋转。</p>
+<p><strong>隐含前提：</strong> 部位语义近似旋转不变、跨视图可比、对象刚体且有可辨规范朝向。</p>
+<p><strong>失败触发器：</strong> 对称/小平面、未见类别部件、法向噪声、换可见集合、错实例、无metric平移。</p>
+<p><strong>transfer necessary condition：</strong> 同实例证据、原单位账本、外部t/s、深度/free-space验证、歧义保留与未知区先验隔离。</p>
+<p><strong>falsification experiment：</strong> 固定crop旋转对比重新渲染；语义交换/身份偷换；同局部不同真实front反例。</p>
+<p><strong>证据边界：</strong> 源主要旋转任务且筛选歧义对象，实际系统近似等变；无源amodal/完整隐藏表面恢复证据，目标方案未运行。</p>
+<p><strong>出处：</strong> <a href="https://arxiv.org/abs/2612.14494">来源1</a> · <a href="https://arxiv.org/html/2612.14494v1">来源2</a></p>
+<h2>泛读：ENPDA：用竞争价格做部分图匹配，证书只保证图目标不保证身份</h2>
+<p><strong>原题：</strong> Equivariant Neural Primal-Dual Assignment for Maximum Common Edge Subgraphs。首发 <strong>2026-09-26</strong>；阅读v1。首发月份2026-09，正式会议/期刊日期未独立核实。</p>
+<p><strong>源领域：</strong> 组合优化与通用带标签图匹配（源实验含分子图检索）。<strong>方法家族：</strong> equivariant learned primal-dual assignment; maximum common edge subgraph; feasible witness and upper bound。</p>
+<p><strong>为什么选：</strong> 目标缺口是遮挡视频中的多物体身份竞争：外观相近节点不能各自贪心连接同一历史对象，错配又会把不属于当前物体的历史几何混入补全。源方法显式处理一对一容量、unmatched和关系保留，适合在几何记忆前做可诊断关联；不把图目标最优当身份真值。</p>
+<p><strong>证据状态：</strong></p>
+<p><strong>source facts：</strong> 作者方法/公式/实验均以官方 HTML v1 节号与表号定位；未独立复现。</p>
+<p><strong>interpretation：</strong> 两层根因及逆向设计分析是基于源文的解释，不是作者思考过程的历史事实。</p>
+<p><strong>transfer：</strong> 全部 amodal/3D 改造、预算、最小实验与 ideas 均为未运行研究假设；无成功率承诺。</p>
+<p><strong>novelty：</strong> same-family provisional；未进行独立外部评审或系统查新，不宣称首创。</p>
+<p>下文目标改造与idea全部未运行，不代表原文已验证amodal效果。</p>
+<h3>真实问题、两层根因与相关工作</h3>
+<p><strong>真实问题：</strong> 最大共同边子图MCES要从两个带标签图找部分一对一对应，尽量保留兼容边；局部相似候选存在全局竞争，软分数高不等于可行匹配，精确搜索又昂贵。</p>
+<p><strong>root level 1：</strong> 单点/单边打分看不到其他候选也在争同一目标；结构目标是二次项，最后线性指派不能自动达到全局MCES最优。</p>
+<p><strong>root level 2：</strong> 连续松弛的行概率与离散一对一约束不一致，优化代理和可行目标之间有落差；即便求到MCES最优，图标签/边的设计也可能遗漏物理身份信息，这是目标错配而非求解不充分。</p>
+<p><strong>为什么需要该方法：</strong> 需要把结构边际收益、目标容量竞争、可行离散投影及目标上下界分开记录，否则无法区分软奖励虚高、求解没到位和目标本身错了。</p>
+<p><strong>why it might work：</strong> 每轮重算真实二次图目标的边际，学习有界更新残差与步长，用对偶价格反馈目标过载；最终Hungarian保证部分注入可行。另用图结构/修复价格给MCES上界，可审计优化差距。</p>
+<p><strong>nearby work：</strong> <strong>name：</strong> 解析primal-dual与quadratic matching</p>
+<p><strong>source locator：</strong> §2-3</p>
+<p><strong>comparison：</strong> 源文用同轮数/投影解析对应作为关键对照；学习改有限步动态，不把解析算法或Hungarian本身当新贡献。背景原文未逐篇独立复核。</p>
+<p><strong>name：</strong> 学习式MCES/图匹配teacher与离散局部搜索</p>
+<p><strong>source locator：</strong> §2、§3.3、§5.1</p>
+<p><strong>comparison：</strong> 教师来自冻结匹配器加真实边计数局部改进，并非已知全局最优标签；full Solver多轨迹/搜索必须与Core四轮分开。</p>
+<p><strong>name：</strong> 结构上界与最优证书</p>
+<p><strong>source locator：</strong> §4、§5.4</p>
+<p><strong>comparison：</strong> 价格修复提供廉价上界，但更强exact incident-assignment上界支配它；最优证书是对指定图目标，不是语义身份或三维真实性证书。</p>
+<p><strong>unresolved gap：</strong> 遮挡图的边会随可见性、实例检测/分组和传感噪声变化；严格标签兼容常不成立。多碎片对一物体不满足源一对一模型；对称相同物体即使MCES零gap也不可辨身份。</p>
+<h3>原方法、变量与公式</h3>
+<p><strong>module：</strong> 候选对应图ACG</p>
+<p><strong>input evidence：</strong> 带节点/边标签的两个简单无向图，n&lt;=m</p>
+<p><strong>representation：</strong> n×m候选网格；兼容候选对形成ACG稀疏边；6类局部结构特征及64维状态</p>
+<p><strong>training signal or loss：</strong> 训练教师为冻结matcher+边计数局部改进；不使用已知最优对应</p>
+<p><strong>inference behavior：</strong> 编码节点标签、度、邻居/路径结构和行列竞争上下文</p>
+<p><strong>target result：</strong> 提供与任意节点编号无关的候选结构</p>
+<p><strong>失败触发器：</strong> 标签或边不可靠；ACG构建成本大；源一对一与多碎片目标不兼容</p>
+<p><strong>locator：</strong> §3.1-3.2</p>
+<p><strong>module：</strong> 四轮primal-dual更新</p>
+<p><strong>input evidence：</strong> 行softmax S、当前图目标梯度G=2A vec(S)、列过载q、价格lambda</p>
+<p><strong>representation：</strong> 每目标非负价格及每候选logit；学习有界步长/残差</p>
+<p><strong>training signal or loss：</strong> 轨迹teacher NLL、相对解析NLL margin、soft-edge奖励、capacity与price正则</p>
+<p><strong>inference behavior：</strong> 结构收益提高bid，列拥挤提高price抑制重复争抢，unmatched允许不配</p>
+<p><strong>target result：</strong> 有限步得到有结构的候选偏好；软行合法但列仍可能过载</p>
+<p><strong>失败触发器：</strong> 教师错配自强化、过载未消、软奖励非真实边计数；移除价格未稳定损准确率</p>
+<p><strong>locator：</strong> §3.2-3.3、Eq.1-9</p>
+<p><strong>module：</strong> 可行投影与Solver</p>
+<p><strong>input evidence：</strong> 最终logit与每源dummy unmatched列</p>
+<p><strong>representation：</strong> Hungarian部分一对一注入P；可保边见证；可选4stream同预算离散搜索</p>
+<p><strong>training signal or loss：</strong> Hungarian/teacher缓存不在梯度路径；精确边计数评价hard P</p>
+<p><strong>inference behavior：</strong> 线性投影解决容量；Solver再对硬映射做搜索</p>
+<p><strong>target result：</strong> 得到可核验的可行保边下界L</p>
+<p><strong>失败触发器：</strong> 线性bid最优不等于二次MCES最优；有限不兼容惩罚不是硬标签保证，见证需限制到兼容保边端点</p>
+<p><strong>locator：</strong> §3.2、§3.4</p>
+<p><strong>module：</strong> 目标上界与证书</p>
+<p><strong>input evidence：</strong> 非负结构兼容权w、修复价格c及匹配下界L</p>
+<p><strong>representation：</strong> U=sum_i r_i+sum_j c_j及多种结构cap的最小值</p>
+<p><strong>training signal or loss：</strong> 训练后计算，非loss；使用严格图兼容假设</p>
+<p><strong>inference behavior：</strong> floor(U)=L时可证MCES目标最优</p>
+<p><strong>target result：</strong> 区分搜索未收敛和目标已最优</p>
+<p><strong>失败触发器：</strong> 浮点/标签定义需审计；即使证书成立也不证明真实对象身份；exact incident cap可能完全主导价格bound</p>
+<p><strong>locator：</strong> §4、Eq.10-11、§5.4</p>
+<p><strong>formula：</strong> J(S)=vec(S)^T A vec(S); G=2 A vec(S); q_j=sum_i S_ij-1</p>
+<p><strong>locator：</strong> §3.1-3.2、Eq.1</p>
+<p><strong>类型：</strong> 原文连续目标、边际及容量残差</p>
+<p><strong>variables：</strong> A为候选对应图邻接，S为含unmatched行softmax的real-target子矩阵。hard兼容P下J(P)=2×保留边数。</p>
+<p><strong>optimization behavior：</strong> 重算G让更新知道当前其他候选支持哪条边；q&gt;0暴露目标被多源争抢。soft S列超载时J不是可行边计数。</p>
+<p><strong>remove or degenerate：</strong> 去结构边际只剩局部偏好；去unmatched强迫无证据源配上；行softmax本身不保证列容量。</p>
+<p><strong>formula：</strong> lambda_(t+1,j)=clip(lambda_tj+0.5 b_tj q_tj,0,20); Z_(t+1,ij)=Z_tij+0.5 a_tij (Gtilde_tij+c_tij-lambda_(t+1,j))-0.1 incompat_ij</p>
+<p><strong>locator：</strong> §3.2、Eq.4-6</p>
+<p><strong>类型：</strong> 原文推理迭代，不是后验概率公式</p>
+<p><strong>variables：</strong> a/b在1/2到2之间，c/u在-1到1；lambda为目标竞争价格，Z为匹配logit；T=4。</p>
+<p><strong>optimization behavior：</strong> 过载提高价格，学习残差可加速有限轮数的更新；最终仍需Hungarian投影。有界更新帮助控制幅度，不给全局收敛保证。</p>
+<p><strong>remove or degenerate：</strong> 解析对应取a=b=1,c=u=0，保同轮/投影；删price是竞争机制消融但原文未稳定证明hard准确率下降。</p>
+<p><strong>formula：</strong> L=L_map+0.5 L_rel-0.05 R_edge+0.1 L_cap+1e-4 L_price; R_edge=J(S_T)/(2M)</p>
+<p><strong>locator：</strong> §3.3、Eq.7-9</p>
+<p><strong>类型：</strong> 原文训练loss</p>
+<p><strong>variables：</strong> L_map为teacher行轨迹NLL；L_rel为比解析teacher NLL好0.01的hinge；M归一边数；L_cap惩罚最过载列。</p>
+<p><strong>optimization behavior：</strong> 轨迹模仿提高短程可用性，边奖励/容量项缓和代理错位；L_rel保证的是teacher agreement压力不是MCES真增益。</p>
+<p><strong>remove or degenerate：</strong> 教师非最优且同构多解时硬模仿可能任意；上界不在该loss中，不能写成certificate-guided training。</p>
+<p><strong>formula：</strong> c_j=alpha lambda_j; r_i=max(0,max_(compatible j)(w_ij-c_j)); U=sum_i r_i+sum_j c_j</p>
+<p><strong>locator：</strong> §4、Eq.11</p>
+<p><strong>类型：</strong> 原文后验计算的组合上界，非统计置信区间</p>
+<p><strong>variables：</strong> w_ij来自兼容incident标签计数上界，alpha为价格尺度；r/c满足线性松弛对偶可行性。</p>
+<p><strong>optimization behavior：</strong> 修复确保U不低于指定MCES最优值；与可行L相等可证该图目标最优，非任意语义标签正确。</p>
+<p><strong>remove or degenerate：</strong> 把硬兼容边换任意连续相似度后原证明未自动保留，需重证或撤销证书；删price可仍用更强结构cap。</p>
+<h3>实验在回答什么</h3>
+<p><strong>问题：</strong> 学到的四轮动态是否优于同结构解析更新？</p>
+<p><strong>实验设计：</strong> 3个原生带标签图测试集100/91/100共291对，1343训练/172验证，图身份互斥；同四轮、同投影解析对照；3seed、按图身份cluster bootstrap，20k重采样点wise95%CI。</p>
+<p><strong>答案：</strong> 作者报告Core平均参考边数恢复率比解析提高7.4-8.6点，Core0.15-0.26s/pair；有学习动态带来的有限预算增益。</p>
+<p><strong>证据边界：</strong> 这里accuracy是相对released reference edge count的百分比，非节点身份准确率或分割IoU；H100推理与CPU经典搜索不是全球统一硬件公平比较；Core复杂度不含ACG/特征构建。</p>
+<p><strong>locator：</strong> §5.1-5.2、Table1-2</p>
+<p><strong>问题：</strong> price、更多搜索与最终Solver优势分别成立吗？</p>
+<p><strong>实验设计：</strong> 独立重训no-price；Core与4stream Solver分开；full Solver与解析用同离散refinement预算，并比较1/5/30秒新增搜索。</p>
+<p><strong>答案：</strong> no-price并未稳定损hard matching（例如一组68.26高于full68.00）；matched full Solver增益0.09-0.13点且CI跨0。更短约1s refinement下学习增益2.5-3点，长预算差异缩小。</p>
+<p><strong>证据边界：</strong> 不可写price已证必要或学习版在充分搜索仍显著全面胜出；5/30s只部分数据保正区间，速度优势依赖预算与摊销。</p>
+<p><strong>locator：</strong> §5.2-5.3、Table2-4</p>
+<p><strong>问题：</strong> 证书证明了什么，是否能跨域？</p>
+<p><strong>实验设计：</strong> 冻结模型在500个edge-deletion+permutation图对测已知植入最优；自然100IMDB中52最优未解；另25个大图做可行尺度测试。价格repair与结构/精确incident cap分别报告。</p>
+<p><strong>答案：</strong> 合成删边迁移相对解析改善9.1-17.6点；price repair给25个最优证书，组合更强caps共60/291。</p>
+<p><strong>证据边界：</strong> 随机删边不是结构相关真实遮挡；exact incident cap支配每个price repair，不能把60证书全归价格；未知最优自然图仅报界，不报确切accuracy；证书不证明语义对应。</p>
+<p><strong>locator：</strong> §5.3-5.5、Table5-7、App.B</p>
+<h3>为什么认为能套用到非模态补全</h3>
+<p>同构结构在于一组部分可见对象需要与历史对象做有容量竞争、可不匹配、依赖关系的关联。源MCES能测试结构收益和组合可行性；目标必须另检边是否稳定、关系是否携带身份信息，以及关联后只使用真实同实例测量。图目标更优不逻辑蕴含隐藏轮廓更真。</p>
+<p><strong>源变量：</strong> V_a / V_b节点与部分注入p</p>
+<p><strong>目标变量：</strong> 上一帧已建立的物体track / 当前帧已分组的实例proposal；允许unmatched</p>
+<p><strong>shared structure：</strong> 一对一身份竞争与物体进出遮挡</p>
+<p><strong>mismatch：</strong> 不能直接把多个mask碎片一对一匹配到同一物体；先由同一固定前端分组，漏检无法靠MCES生造</p>
+<p><strong>源变量：</strong> 节点标签、兼容边与ACG</p>
+<p><strong>目标变量：</strong> 物体类别/外观约束及稳定metric距离区间、支撑/接触关系候选</p>
+<p><strong>shared structure：</strong> 关系共同支持或反对一个节点对应</p>
+<p><strong>mismatch：</strong> 2D邻接/前后遮挡序随视角变，不能当稳定物理边；深度噪声会破坏严格标签等式</p>
+<p><strong>源变量：</strong> L&lt;=MCES*&lt;=U及floor(U)=L</p>
+<p><strong>目标变量：</strong> 给当前定义关系图的匹配优化差距与多解提示</p>
+<p><strong>shared structure：</strong> 区分未优化充分和指定图目标已达最优</p>
+<p><strong>mismatch：</strong> U不约束物理身份错误、amodal IoU或真实背面；改软关系后若未重证则不输出源证书</p>
+<p><strong>证据状态：</strong> 研究假设，未运行；目标是几何记忆前的物体关联，不把分子图模型直接当视觉分割器。</p>
+<p><strong>target input：</strong> RGB-D视频中两个外观近似的杯子位于桌后，前帧各露出把手，当前交叉遮挡只露上半部；已有每帧可见实例mask、深度、相机pose和固定前端物体分组。</p>
+<p><strong>insertion point：</strong> 在跨帧object identity association处、历史实测几何送入amodal decoder之前；禁止把生成的隐藏面反过来当身份证据。</p>
+<p><strong>pipeline：</strong> 前端把可见碎片先分组成物体proposal；历史节点是track，不是每个碎片。抽取节点类别/外观及深度支持的metric关系，边附可观测/不确定标记。固定前端对所有臂相同。</p>
+<p>直接包装源方法先用离散稳定关系标签建ACG，四轮动态与unmatched、Hungarian求部分一对一关联；输出真实保边计数、上界gap及歧义，而不以soft reward当可行得分。</p>
+<p>目标改造将易随视角变的2D邻接替换为经误差区间核验的metric关系；保持硬兼容定义才讨论源类证书。若改连续相似度，撤销原证书，另报仅经验质量直到证明重做。</p>
+<p>独立核验节点身份的实测深度/pose/外观一致性，遇对称交换保多关联或拒绝。只把通过的同实例历史测点投影到当前帧；已有观测可支持当前amodal轮廓，未见区留给共同冻结补全器。</p>
+<p>输出关联候选与拒绝原因、组合gap、当前mask的历史实测支持区和先验区。若两个杯关系图完全对称，即使gap=0也不能给唯一身份真值。</p>
+<p><strong>input output：</strong> 输入两个小物体图及测量账本；输出部分关联、图目标质量、身份核验与测点资格，再输出独立amodal候选。不是输入图直接输出完整mask。</p>
+<p><strong>losses supervision：</strong> 离线第一周先冻结源网络；后续目标训练应使用独立track ID/相机位姿标注监督关联，源heuristic teacher只能算伪标签，不能自称真实身份。完整mask/SDF补全loss归独立解码器，不能以MCES高分代替隐藏区真值。</p>
+<p><strong>proposed cost：</strong> 拟限每帧5-20物体、四轮、同nm候选与K=4关联/补全预算；记录ACG构建、Hungarian、核验和存储全部成本。源Core O(T(nm h^2+|E_ACG|h))+O(n^2m)排除了特征/图构建，不能拿来承诺端到端；不自动启动GPU或重训teacher。</p>
+<p><strong>observability：</strong> 同类相同杯在对称位置交换，图和当前观测可完全相同；只有新增时间/传感证据才能辨，最优匹配证书只证明指定目标无更好得分。</p>
+<h3>三任务边界、必要条件和最强反例</h3>
+<p><strong>amodal 2d mask：</strong> 间接适用：正确身份关联后，历史真正看过的同实例轮廓可投影到当前遮挡区；源方法不输出mask，当前从未见区域仍需多解补全。</p>
+<p><strong>hidden rgb：</strong> 不能直接迁移：图关联不恢复未知纹理；仅先前实测且经几何/光照检查的同表面RGB可重投影，不把同类对象颜色借作真值。</p>
+<p><strong>visible 3d reconstruction：</strong> 可作为对象级数据关联前端，防不同物体测点错误融合；不代替点级metric配准/相机校准，错误物体分组会破坏一对一前提。</p>
+<p><strong>complete 3d amodal：</strong> 条件适用：先固定可核验身份及实测几何，再由单独完整形状模型推断未知区；组合证书不约束背面、拓扑或当前实例真实性，须独立全扫描评价。</p>
+<p>节点表示物体而非可见碎片，track与proposal符合部分一对一；前端分组漏检/错合并单独统计。</p>
+<p>关系标签在视角/遮挡下有稳定物理含义；不确定关系允许缺省，不能用错误硬边强行锁定身份。</p>
+<p>身份有独立测量/标注核验，最优图目标与物理真相明确分开；对称多解保留或拒绝。</p>
+<p>若修改硬兼容/目标，重新证明上界或停用证书；历史测点与生成先验分账，实例/位姿合格才允许融合。</p>
+<p>将源随机删边和精确标签图，误当作真实遮挡形成的结构相关缺失关系图；再把最大保边的组合最优当真实track身份。源求解器可以把一个错误关系定义非常精确地优化，结果却把两杯的历史几何互换。</p>
+<p>两个外观/深度相同的杯子处在左右完全对称关系中，遮挡期间交换身份，当前图与不交换完全相同。所有保边最优映射得分一致，floor(U)=L也可成立；唯一输出仍无法知道哪个历史把手属于哪个杯。这反驳证书=&gt;身份真，不反驳MCES界。</p>
+<h3>匹配预算的最小实验</h3>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>dataset：</strong> 拟50段小场景RGB-D（5-20刚体）含相似物体、对称摆放、结构遮挡及独立track真值；用完整mask/扫描仅评价。另构造同图身份交换与view-dependent边干预，每种不低于20配对案例作诊断。</p>
+<p><strong>matched budget：</strong> 同可见分割/分组、节点特征、数据与teacher、nm候选、四轮、Hungarian、K=4和后续补全器；重训才严格匹配参数/训练步。计入图构建/核验时间，避免用更多搜索掩盖机制。</p>
+<p><strong>对照组：</strong> 直接源包装：使用离散图关系的源Core部分指派，同外部metric pose；图score/界照定义报告，不附会身份保证。</p>
+<p>目标改造：同动态网络，用稳定metric关系和独立身份测量核验/实测账本；若边定义改动则单列新目标，证书需重新验证。</p>
+<p>删除关键机制：独立移除动态结构边际；另no-price独立重训，不能预设一定降准；删身份核验测错配后的历史污染。</p>
+<p><strong>评价指标：</strong> 物体ID switches、unmatched precision/recall、硬保边数/L-U gap、零gap但身份错的比例、多解保留、实测融合错点率、隐藏mask IoU、独立全扫描表面误差、总延迟；源目标和身份指标分开。</p>
+<p><strong>阳性解释：</strong> 在同预算下目标改造减少身份交换与错误实测融合；结构边际有增益且零gap错身份能被明确检测，支持条件前端价值。no-price无差异也如实保留。</p>
+<p><strong>阴性解释：</strong> 图目标增益与身份/隐藏区质量脱钩，或metric标签噪声导致系统性错误强配，则反对以MCES代理目标；证书不救目标错配。</p>
+<p><strong>无信号解释：</strong> 前端漏检主导、所有图无有效关系、少数对称案例无外部辨识证据时不能比较真身份；只能报告不可观测性，不把任意选中一解当正确。</p>
+<h3>三个可执行idea，均未运行</h3>
+<p><strong>name：</strong> 零组合gap是否仍会错身份</p>
+<p><strong>category：</strong> implicit_assumption_test</p>
+<p><strong>假设：</strong> MCES最优仅证明指定关系目标，目标图不充分时零gap与身份错可同时出现。</p>
+<p><strong>具体步骤：</strong> 构造对称相同杯关系图与独立已知身份，生成交换/不交换两种相同观测。</p>
+<p>用小图穷举核实全部最优映射与源上下界，再比较身份准确而非只报保边数。</p>
+<p>只新增一条真实非对称测量边，测试歧义是否消失；不得用身份标签隐式改边。</p>
+<p><strong>最小实验：</strong> 5-8节点CPU穷举20对图，完全不需GPU或模型。</p>
+<p><strong>阳性解释：</strong> 同零gap含多个身份真伪映射，新增独立边才区分，支持目标充分性缺口。</p>
+<p><strong>阴性解释：</strong> 原图实际已有非对称证据则该构造不成立，需修正而非强报反例。</p>
+<p><strong>无信号解释：</strong> 身份真值并未独立记录，则不能判断图最优是否身份错。</p>
+<p><strong>贡献：</strong> 建立优化证书与任务真实性之间的审计基线。</p>
+<p><strong>风险：</strong> 合成歧义发生频率不代表实际频率。</p>
+<p><strong>relation to paper：</strong> 挑战目标迁移的隐含前提，不质疑源上界数学。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 视角边与物理边的反事实替换</p>
+<p><strong>category：</strong> counterfactual_failure_diagnosis</p>
+<p><strong>假设：</strong> 遮挡改变2D邻接/前后关系导致错配，源随机删边转移不足以预测这种结构性域错配。</p>
+<p><strong>具体步骤：</strong> 固定同一真实物体/相机序列与节点特征，仅将关系换2D邻接、稳定metric区间、打乱标签三臂。</p>
+<p>保持边密度/图大小近似一致，记录哪些兼容边因视角而翻转。</p>
+<p>另no-price和冻结边际对照分离竞争反馈与关系定义，独立报告真实身份和图目标。</p>
+<p><strong>最小实验：</strong> 20有已知track小场景离线图回放；穷举小子图核对界。</p>
+<p><strong>阳性解释：</strong> 稳定物理边在相近边密度下减少ID switch，而2D边仍高图分错身份，定位关系域错配。</p>
+<p><strong>阴性解释：</strong> 控制边噪声后差异消失或metric更差，反对稳定关系假设，需先改善传感/标注。</p>
+<p><strong>无信号解释：</strong> 图过稀或标签全相同，方法无可用结构；不能从无差异推导价格/关系均无用。</p>
+<p><strong>贡献：</strong> 把“遮挡关联难”分解成关系可观测性与优化动态。</p>
+<p><strong>风险：</strong> metric估计本身可被遮挡偏置，不能当无噪oracle。</p>
+<p><strong>relation to paper：</strong> 检验源删边迁移未覆盖的真实缺失机制，且承认source no-price消融不支持必要性。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<p><strong>name：</strong> 身份不确定性约束的amodal几何记忆</p>
+<p><strong>category：</strong> amodal_3d_bridge</p>
+<p><strong>假设：</strong> 拒绝身份不可辨的历史融合，可减少由错误对象测点造成的假完整物体，即使最终mask视觉更不完整。</p>
+<p><strong>具体步骤：</strong> 输出同K部分关联与图gap；独立真实深度/pose/外观只做证据核验，保留不可辨候选。</p>
+<p>每种关联仅允许同实例实测点进入对应几何记忆，补全先验另存；禁止生成背面反向核验身份。</p>
+<p>比较强制唯一关联、源Core、目标证据门控在2D隐藏轮廓/3D实测与未知面上的分层错误。</p>
+<p><strong>最小实验：</strong> 20段已扫描物体RGB-D回放，同K同补全器同预算。</p>
+<p><strong>阳性解释：</strong> 错误测点融合和free-space冲突下降，对称组诚实拒绝，支持上游身份质量影响amodal真实性的机制。</p>
+<p><strong>阴性解释：</strong> 拒绝过多正确历史或所有改善来自额外外观标签，则迁移贡献不成立，需控制信息预算。</p>
+<p><strong>无信号解释：</strong> 无完整扫描时只能检观测一致性；无正确候选时不能判补全机制。</p>
+<p><strong>贡献：</strong> 把关联不确定性而非图点分数传播进三任务证据账本。</p>
+<p><strong>风险：</strong> 身份和pose同时错可能互相伪装一致，需留出传感证据。</p>
+<p><strong>relation to paper：</strong> 新增视觉任务系统改造，非源图匹配论文已验证的完整形状能力。</p>
+<p><strong>证据状态：</strong> proposed_not_run</p>
+<h3>十二段阅读与术语</h3>
+<p><strong>part：</strong> 1</p>
+<p><strong>topic：</strong> 问题和实际重要性</p>
+<p><strong>analysis：</strong> 实际问题是关系图部分一对一匹配，目标对遮挡系统的意义是避免身份错连后把别人测点当自己的隐藏面。图精度与amodal质量需分别验证。</p>
+<p><strong>part：</strong> 2</p>
+<p><strong>topic：</strong> 相关工作为何不够</p>
+<p><strong>analysis：</strong> 局部相似缺容量竞争，纯连续奖励可不合法；经典求解昂贵，短程学习又常缺结构目标和证书。源方法不声称消除NP困难或身份不可观测性。</p>
+<p><strong>part：</strong> 3</p>
+<p><strong>topic：</strong> 反向重建作者思路</p>
+<p><strong>analysis：</strong> 逆向设计解释：把解析primal-dual骨架留下，让网络只学有界有限步更新；每轮重算结构边际，最终投影可行，再独立算界。这是从机制反推设计，不是作者历史陈述。</p>
+<p><strong>part：</strong> 4</p>
+<p><strong>topic：</strong> 核心直觉</p>
+<p><strong>analysis：</strong> 好匹配要同时看谁和谁相连、是否抢同一目标，以及能否不配。先用关系改bid，用竞争价格协调，再投影成合法对应；证明边数最优仍不证明是同一只杯。</p>
+<p><strong>part：</strong> 5</p>
+<p><strong>topic：</strong> 具体输入走完整 pipeline</p>
+<p><strong>analysis：</strong> 双杯遮挡→固定前端物体proposal→稳定metric关系图→四轮部分指派→Hungarian+unmatched→图gap与身份测量核验→只融合同实例实测点→独立补全未知面并标先验。</p>
+<p><strong>part：</strong> 6</p>
+<p><strong>topic：</strong> 公式来源、变量和优化行为</p>
+<p><strong>analysis：</strong> J为二次保边代理，hard时才等于两倍保边；price响应列过载；Eq.9是teacher/soft-edge/cap训练；Eq.11是推理后上界而非loss或概率。线性投影不解全局二次目标。</p>
+<p><strong>part：</strong> 7</p>
+<p><strong>topic：</strong> 问题-实验设计-答案</p>
+<p><strong>analysis：</strong> 问学习动态是否有用→同四轮解析对照→Core增益；问价格必要性→独立重训no-price→并无稳定下降；问更多搜索→matched Solver CI跨0→预算决定增益，不可夸大。</p>
+<p><strong>part：</strong> 8</p>
+<p><strong>topic：</strong> 真正留下的结论</p>
+<p><strong>analysis：</strong> 源结论是短预算下可学习的结构动态可提升指定图目标，且可行见证/结构上界可审计；充分搜索、跨域真实遮挡和语义身份还未同样证明。</p>
+<p><strong>part：</strong> 9</p>
+<p><strong>topic：</strong> 最脆弱隐含前提</p>
+<p><strong>analysis：</strong> 图标签/边能够表征需要的真实对应，且部分一对一是正确模型。更脆弱的是零组合gap能否与真实身份联系，这不由优化器保证。</p>
+<p><strong>part：</strong> 10</p>
+<p><strong>topic：</strong> 一周最小复现实验</p>
+<p><strong>analysis：</strong> 一周先CPU小图穷举、对称交换、边定义干预与日志；不重训teacher/学生、不运行GPU。冻结模型可用后再做小RGB-D图回放，计图构建与核验全成本。</p>
+<p><strong>part：</strong> 11</p>
+<p><strong>topic：</strong> 最强反例</p>
+<p><strong>analysis：</strong> 两个相同杯在对称遮挡期间换位，当前图完全同构，所有最优映射同分；零gap仍无法辨历史把手归属。应保多解/新增观测。</p>
+<p><strong>part：</strong> 12</p>
+<p><strong>topic：</strong> 非增量后续方向</p>
+<p><strong>analysis：</strong> 研究任务可辨识性与组合最优性联合证据：当图目标已最优但身份仍多解时，选择最小新增物理观测来破歧义，而非继续加深matcher或伪标注。</p>
+<p><strong>术语：</strong> partial injection / unmatched</p>
+<p><strong>直觉：</strong> 一个历史物体最多对应一个当前物体，证据不够可不配。</p>
+<p><strong>root addressed：</strong> 相似目标竞争和强制错配。</p>
+<p><strong>作用位置：</strong> 定义离散可行域；Hungarian加dummy实现。</p>
+<p><strong>删除后的行为：</strong> 多源可抢同一目标，或失踪物体被迫关联。</p>
+<p><strong>失效场景：</strong> 前端把同物体拆多碎片时一对一模型不对，应先分组或换问题。</p>
+<p><strong>术语：</strong> dual price / 对偶价格</p>
+<p><strong>直觉：</strong> 很多源争同目标就涨价，使其他候选重新考虑。</p>
+<p><strong>root addressed：</strong> 行归一不控制列容量。</p>
+<p><strong>作用位置：</strong> 四轮动态中反馈过载；亦可修复廉价上界。</p>
+<p><strong>删除后的行为：</strong> 仍可靠网络/投影处理竞争，原文no-price并未稳定降准。</p>
+<p><strong>失效场景：</strong> 过少轮数/错误目标边际，价格不等于身份概率或物理置信度。</p>
+<p><strong>术语：</strong> MCES witness and upper bound</p>
+<p><strong>直觉：</strong> 一个已找到的合法共同边数是下界，证明不可能超过的数是上界。</p>
+<p><strong>root addressed：</strong> 不知道搜索是否仍可改进。</p>
+<p><strong>作用位置：</strong> 后处理组合质量审计，不在训练loss。</p>
+<p><strong>删除后的行为：</strong> 仍能给可行解却不知离该图目标最优多远。</p>
+<p><strong>失效场景：</strong> 目标定义/标签错时零gap仍错身份；改成软目标不能沿用原证书。</p>
+<p><strong>术语：</strong> equivariance to node permutation</p>
+<p><strong>直觉：</strong> 节点重新编号不应改变结构结论。</p>
+<p><strong>root addressed：</strong> 任意索引顺序不应成为学习捷径。</p>
+<p><strong>作用位置：</strong> 连续状态在精确算术下等变；hard最优输出集合等变。</p>
+<p><strong>删除后的行为：</strong> 模型可能记编号而非关系。</p>
+<p><strong>失效场景：</strong> 多重Hungarian最优的索引tie-break可选不同代表，不能保证每次单个离散输出严格同样。</p>
+<h3>深层诊断卡</h3>
+<p><strong>表面症状：</strong> 图保边分高但物体身份交换，历史测点融合成错误完整形状。</p>
+<p><strong>root level 1：</strong> 局部竞争/关系不稳或一对一假设不符；优化分数与身份真值脱钩。</p>
+<p><strong>root level 2：</strong> 结构性遮挡改变图、软代理与离散目标错位、图表示缺身份信息；最优性不等可辨识性。</p>
+<p><strong>method action point：</strong> 动态结构边际+竞争反馈+部分指派投影，并在推理后给MCES界。</p>
+<p><strong>隐含前提：</strong> 标签/边可靠、节点为物体、同构关系携带真实对应、组合目标与目标任务一致。</p>
+<p><strong>失败触发器：</strong> 对称相同对象、view-dependent边、碎片多对一、检测漏失、噪声标签、改软目标却保旧证书。</p>
+<p><strong>transfer necessary condition：</strong> 稳定metric关系、独立身份/pose核验、同实例实测账本、多解/拒绝、新目标的证书重证。</p>
+<p><strong>falsification experiment：</strong> 零gap同图身份交换；2D边换物理边；独立no-price与动态边际消融；错身份记忆污染测试。</p>
+<p><strong>证据边界：</strong> 源指标为MCES参考边恢复，不是分割或身份准确；价格必要性未证、matched full Solver CI跨0，目标迁移与ideas均未运行。</p>
+<p><strong>出处：</strong> <a href="https://arxiv.org/abs/2609.32661">来源1</a> · <a href="https://arxiv.org/html/2609.32661v1">来源2</a></p></body></html>

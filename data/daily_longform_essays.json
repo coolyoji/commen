@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "essays": [
     {
-      "slug": "samvas",
-      "title": "Adapting SAM2 for Video Amodal Segmentation with Self-Guided Temporal Propagation",
-      "path": "docs/md/longform/2026-12/samvas.md",
-      "reader": "docs/md/longform/2026-12/samvas-reader/paper.md",
-      "html": "docs/html/longform/2026-12/samvas-reader.html"
+      "slug": "slalom",
+      "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+      "path": "docs/md/longform/2026-12/slalom.md",
+      "reader": "docs/md/longform/2026-12/slalom-reader/paper.md",
+      "html": "docs/html/longform/2026-12/slalom-reader.html"
     }
   ]
 }

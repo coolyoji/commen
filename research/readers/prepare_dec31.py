@@ -1,0 +1,60 @@
+"""Retain primary sources for the December 31 literature update."""
+import hashlib
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WORK = ROOT / '.work-2026-12-31'
+sys.path.insert(0, str(ROOT / '.work-2026-12-06/pydeps'))
+from bs4 import BeautifulSoup
+import fitz
+
+
+def fetch(url, name):
+    path = WORK / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        req = urllib.request.Request(url, headers={'User-Agent': 'CV-Literature/1.0'})
+        with urllib.request.urlopen(req, timeout=90) as response:
+            path.write_bytes(response.read())
+    return path
+
+
+def main():
+    records = []
+    for url, name in [
+        ('https://arxiv.org/abs/2612.42257', 'slalom-abs.html'),
+        ('https://arxiv.org/html/2612.42257v1', 'slalom.html'),
+        ('https://fischer-tom.github.io/projects/slalom', 'slalom-project.html'),
+        ('https://arxiv.org/pdf/2612.42257v1', 'download-cache/SLALOM-2612.42257v1.pdf')]:
+        try:
+            path = fetch(url, name)
+            records.append(dict(url=url, path=path.relative_to(ROOT).as_posix(), bytes=path.stat().st_size,
+                                sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+            if path.suffix == '.html':
+                soup = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
+                article = soup.find('article') or soup
+                for m in article.select('math'):
+                    m.replace_with(' $' + m.get('alttext', m.get_text()) + '$ ')
+                path.with_suffix('.txt').write_text(article.get_text(' ', strip=True), encoding='utf8')
+                objects = [dict(id=n.get('id'), type=n.name, text=n.get_text(' ', strip=True))
+                           for n in article.select('section,figure,table.ltx_equation,table.ltx_equationgroup')]
+                path.with_name(path.stem + '-objects.json').write_text(json.dumps(objects, ensure_ascii=False, indent=2), encoding='utf8')
+        except Exception as exc:
+            records.append(dict(url=url, error=str(exc)))
+    pdf = WORK / 'download-cache/SLALOM-2612.42257v1.pdf'
+    if pdf.exists():
+        doc = fitz.open(pdf)
+        pages = []
+        for i, page in enumerate(doc):
+            pages.append(dict(page=i + 1, text=page.get_text(sort=True)))
+            page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5)).save(WORK / f'slalom-page-{i+1:02d}.png')
+        (WORK / 'slalom-pages.json').write_text(json.dumps(pages, ensure_ascii=False, indent=2), encoding='utf8')
+    (WORK / 'retrieval.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf8')
+    print(json.dumps(records, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-31",
+  "status": "content and local acceptance passed; publication tracked separately",
+  "deep_count": 1,
+  "browse_count": 5,
+  "year_gate": "all earliest v1 2026; minimum 2025",
+  "zotero": {
+    "status": "verified",
+    "item_key": "NY8I3TSC",
+    "item_type": "preprint",
+    "top_level_item_count": 1,
+    "collection": "每日精读论文/2026/12",
+    "collection_key": "DRMRNNWT",
+    "date_collection_created": false,
+    "attachment_key": "LSNR3H2X",
+    "child_pdf_count": 1,
+    "storage_path": "C:\\Users\\华硕\\Zotero\\storage\\LSNR3H2X\\Fischer 等 - 2026 - SLALOM Streaming Localization And Long-term Object Mapping from Video.pdf",
+    "download_sha256": "051e6af47640ca9a85f8109ef680564662a2cce5de98bf97fb6cbd8ed2da9176",
+    "storage_sha256": "051e6af47640ca9a85f8109ef680564662a2cce5de98bf97fb6cbd8ed2da9176",
+    "backup_before_import": true,
+    "zotero_closed_before_backup": true,
+    "backup_path": ".work-2026-12-31/zotero-backup/zotero.sqlite",
+    "backup_sha256": "bb9c660ff08bd7d47b1cd12c671da7ed8d6f12f6ea1d8c7d2941cfb58ab5cecd",
+    "verification": ".work-2026-12-31/zotero-verified.json",
+    "import_method": "supported local Connector; read-only API and storage verification; no DB writes"
+  },
+  "reader": {
+    "path": "docs/md/longform/2026-12/slalom-reader/paper.md",
+    "html": "docs/html/longform/2026-12/slalom-reader.html",
+    "source_map": "docs/md/longform/2026-12/slalom-reader/source_map.json",
+    "statistics": {
+      "html": "docs/html/longform/2026-12/slalom-reader.html",
+      "bilingual_pairs": 25,
+      "images": 5,
+      "tables": 8,
+      "equations": 6,
+      "page_links": 16
+    }
+  },
+  "transfer_experiments_run": 0,
+  "gpu_started": false,
+  "browse_pdf_downloads": 0,
+  "dedup": [
+    {
+      "arxiv": "2612.42257",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [
+        "NY8I3TSC"
+      ],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2603.21410",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "research/selection-log/2026-12-26.json",
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2605.05095",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.24683",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2612.14494",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    },
+    {
+      "arxiv": "2609.32661",
+      "prior_selected_matches": [],
+      "background_mentions": [
+        "data/feed_history.json"
+      ],
+      "zotero_top_level_matches": [],
+      "method": "structured prior daily/monthly selections and exact title in local Zotero; background citations are not selected papers"
+    }
+  ],
+  "source_manifest": "research/source-manifest/2026-12-31.json",
+  "source_limits": [
+    "SLALOM实现/权重与正式出版月份未核到，代码优先条件不足已披露",
+    "web.run空返回，以官方HTTP缓存为实际证据",
+    "只读指定v1，后续版本/正式会刊分开",
+    "完整amodal盒不等完整表面；ScanNet实例点AABB非完整隐藏真值",
+    "接触策略是MAP启发式，NBV分割是80shape的视图发现成本；不冒称amodal结果",
+    "conformal粗输出覆盖不等全形覆盖；SO3朝向不等完整SE3配准；组合最优不等身份真实",
+    "全部迁移未运行，新颖性未穷尽"
+  ],
+  "revision_scope": "only new Dec31 SLALOM reader and independent full research essay; no historical rewrite claimed",
+  "remote": "https://github.com/coolyoji/commen.git",
+  "remote_push": "pending",
+  "static_acceptance": {
+    "status": "passed",
+    "papers": 6,
+    "deep": 1,
+    "browse": 5,
+    "earliest_release_year_gate": "2025+",
+    "bilingual_pairs": 25,
+    "mapped_blocks": 31,
+    "exact_pair_text": true,
+    "equations": 6,
+    "figures": 5,
+    "tables": 8,
+    "extracted_pages": 16,
+    "checked_local_links": 43,
+    "pdf_hash_match": true,
+    "backup_hash_match": true,
+    "note": "Static checks supplement source interpretation and real screenshot inspection.",
+    "report": {
+      "path": ".work-2026-12-31/static-checks.json",
+      "bytes": 452,
+      "sha256": "6158f5d3381c044bf43fd57e608c156ef65c7d7961c8d8db1b47e51a0023c9c8"
+    },
+    "math_strict": {
+      "path": ".work-2026-12-31/math-checks.json",
+      "bytes": 114,
+      "sha256": "8500070cdd45554fbf4b8acd64b45413f39435b7996f817e40d106c428fcae40"
+    },
+    "math_status": "zero failures and zero warnings",
+    "source_review": {
+      "path": ".work-2026-12-31/deep-review.json",
+      "bytes": 30486,
+      "sha256": "896aa3257ea924e4f7c24320f661af4c356706e53f9ccfdb3f638eaef3c9b7c3"
+    }
+  },
+  "visual_acceptance": {
+    "status": "passed",
+    "viewports": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "daily_viewports": [
+      390,
+      1440
+    ],
+    "report": {
+      "path": ".work-2026-12-31/browser-checks.json",
+      "bytes": 7857,
+      "sha256": "5073dc3492be3dcfdd2de7c651e17345eb6e8ab2ade09dc76a4f2e3e060e76ce"
+    },
+    "checks": [
+      "image loading",
+      "aligned Chinese/English layout",
+      "language switching",
+      "local table scrolling",
+      "TOC and toolbar clearance",
+      "zoom and native size",
+      "Escape and close",
+      "math and clipping",
+      "document overflow",
+      "anchors and errors"
+    ],
+    "screenshot_inspection": "Named screenshots visually inspected; remaining screenshots retained, not every pixel manually reviewed.",
+    "manually_inspected": [
+      "slalom-top-390.png",
+      "slalom-pipeline-1440.png",
+      "slalom-covariance-390.png",
+      "slalom-graph-390.png",
+      "slalom-main-1440.png",
+      "slalom-ablation-390.png",
+      "slalom-training-390.png",
+      "slalom-failure-detail-1440.png",
+      "slalom-failure-390.png",
+      "slalom-zoom-390.png",
+      "slalom-diagnostic-1440.png",
+      "daily-390.png",
+      "daily-1440.png"
+    ],
+    "screenshots": [
+      {
+        "path": ".work-2026-12-31/slalom-ablation-390.png",
+        "bytes": 30974,
+        "sha256": "57c8f2b0ad5c066b9f5ba3a31deecb217578eb690f150a69ceea491788fe8caa"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-covariance-390.png",
+        "bytes": 79463,
+        "sha256": "788e0ee1c3417c7eb98d2dffb4b14fe36524086bb8f368ced1d72a10a7d624f8"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-detections-390.png",
+        "bytes": 81086,
+        "sha256": "cd7234a0b01a63fcfe1c12e395773ebdd0b87766026b650011f085afa8089781"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-diagnostic-390.png",
+        "bytes": 63627,
+        "sha256": "91ef49115367f98718ae0d0acce29b4b03eecff228e60b0cea57eb548421b1de"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-failure-390.png",
+        "bytes": 139772,
+        "sha256": "511fae7f88af8d60722a2ad5c74d8d38b759b0da1e316840455069a8a3909f5a"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-failure-detail-390.png",
+        "bytes": 220679,
+        "sha256": "633902baa274540585b1a90e89493d4726c2b1ef5f9c81d1d20850dd29ddda98"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-gap-390.png",
+        "bytes": 78607,
+        "sha256": "cf46fa56b0284273a0f880c5bba0cd4a50ae5e10537ada76f079c957f6414be5"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-gate-390.png",
+        "bytes": 76838,
+        "sha256": "83e2585f07f7174dca4dc77b064492f581f3cf2faa7c9dd0789a8db251c1f6c7"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-graph-390.png",
+        "bytes": 81220,
+        "sha256": "8ad08c889619a42156c67f310c62a4865d394d834bfba5dc417bb09502922228"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-main-390.png",
+        "bytes": 49724,
+        "sha256": "74d177ecb073b535dc47dfd241da38ea916d7d5b26d308862fb01585d0f0cc3e"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-map-390.png",
+        "bytes": 78266,
+        "sha256": "6874a41213c09cc2a90586206dadcf9cb83336a6937e772f59f83c4f3b334da8"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-pipeline-390.png",
+        "bytes": 88510,
+        "sha256": "53c50239d4482d7319953afd8454942945d91a6fc2a2c151225f31340e94e42e"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-success-390.png",
+        "bytes": 191238,
+        "sha256": "f8c0991e021e5b7cd93ae2c9fc8280282a122ab8c258657564ae8333780438d8"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-top-390.png",
+        "bytes": 79907,
+        "sha256": "3ded8de738fcd83db90de1682db849b30f0b837ec9964d43a392be15c05cd18b"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-training-390.png",
+        "bytes": 74562,
+        "sha256": "abad8e5af3e774947d4924747315ca09584389430dcef34fb3ce24c7c7690745"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-training-ablation-390.png",
+        "bytes": 37190,
+        "sha256": "9465c9e13d6735bef16495825f43ba092c85b74acac75ecc768e187754b42d29"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-zoom-390.png",
+        "bytes": 98385,
+        "sha256": "dbfd5974a648cf6c0864a1caf487f4c2f0a7676d2f99d55c24a0c6b7adc09815"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-ablation-1440.png",
+        "bytes": 180870,
+        "sha256": "36b8acec21e968280982eb9deb253af594d9700dea3f4ede8e63158ff14d0e1a"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-covariance-1440.png",
+        "bytes": 201702,
+        "sha256": "795e3163071dc697a366ed8774efe4e6a35a9e3700b5ce6963d8aaec83534a62"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-detections-1440.png",
+        "bytes": 227616,
+        "sha256": "a07cddb12db55edd06fed15561fe31eea876e757b0e18ea7dbf0a3f35d13bf3d"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-diagnostic-1440.png",
+        "bytes": 145895,
+        "sha256": "f5d694122a3e8941ec17cfcb9abab79bd1052374e0c27d8c0af79bcb3ad71dfa"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-failure-1440.png",
+        "bytes": 802447,
+        "sha256": "ed749735bea912c0f7ffa4d9442657a4f49398607dc0fbeb645b1d92b575b659"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-failure-detail-1440.png",
+        "bytes": 684685,
+        "sha256": "a297e2808f00a51a6c4df0e48dbefa666c734f1be8c6aa86235c1d73cdea0070"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-gap-1440.png",
+        "bytes": 169922,
+        "sha256": "97c82a1a9f9381b5e9a4f1ec93cbe1131b41681f9d86e31271cefa481705551a"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-gate-1440.png",
+        "bytes": 204073,
+        "sha256": "0558d302dbc31ac2f066a44b659c2fbafec43f773248443b971b41d2037d29be"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-graph-1440.png",
+        "bytes": 206561,
+        "sha256": "4ef35cbd84bf536e213d051724a646da7cbaa8f10d3c7410e2c45f9266581c33"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-main-1440.png",
+        "bytes": 201618,
+        "sha256": "da91369077c1e1d22cf903e500918d14821e4ee5bf267eba32b816b003aada94"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-map-1440.png",
+        "bytes": 200534,
+        "sha256": "b8202addd515d4a0f521d431eef8aaaa0a780bd21ba832d844ec7c4b4ec8269e"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-pipeline-1440.png",
+        "bytes": 308013,
+        "sha256": "f1b8ce4112c65613e8307eea86d6bc13f0d8269444cad924a6be7ae12585e2f5"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-success-1440.png",
+        "bytes": 408743,
+        "sha256": "3b13159cb367746ab811e4db8e0655fd19c4dbfd56afb666611c64413d3fe347"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-top-1440.png",
+        "bytes": 243252,
+        "sha256": "0a0c6666e2475ec87bbd3125b518fa37019e488cd27238aacff1121c0af9b49c"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-training-1440.png",
+        "bytes": 202241,
+        "sha256": "8b6ec191527f7fe5906259df1a098482b14baea3cab7a9148cbf263c70a17e1a"
+      },
+      {
+        "path": ".work-2026-12-31/slalom-training-ablation-1440.png",
+        "bytes": 192480,
+        "sha256": "c27e34268dc610e0a3f150692bd8725a0de8a0f6c237cab2a8614ad0b4295d5e"
+      },
+      {
+        "path": ".work-2026-12-31/daily-1440.png",
+        "bytes": 138158,
+        "sha256": "f0e382f55ce46c958036ec791245a793b26aa5af2a897626bba1bfebb9c46276"
+      },
+      {
+        "path": ".work-2026-12-31/daily-390.png",
+        "bytes": 82816,
+        "sha256": "bc1573ba14010e3cddc5422e78edcb8b378166231f8e7ad9219837578372e966"
+      }
+    ],
+    "evidence_storage": "Raw sources/PDF/screenshots retained locally; published audit records hashes and acceptance."
+  },
+  "quality_corrections": [
+    "Only the new Dec31 SLALOM reader and independent full research essay; no historical rewrites claimed.",
+    "Twenty-five Chinese-first English-paraphrase pairs (twenty prose and five captions), six source equations and eight text tables.",
+    "A continuous partly visible chair / leaving view / rediscovery example connects representation, supervision, association, optimization and failures.",
+    "Five nearby figure excerpts include a detail crop of the same failure figure, not five independent experiments; CC BY 4.0 verified.",
+    "Missing blank lines initially suppressed three Markdown tables; all eight tables now render and have T001-T008 anchors.",
+    "Real 360px browser checks caught Eq2 and Eq6 clipping; equivalent aligned rows fixed it without shrinking text or weakening acceptance.",
+    "Fixed rho=1.7m is not per-window GT scale; category semantics are not instance identity; 24 box parameterizations are not 24 physical symmetries.",
+    "Training losses and inference factor-graph fitting are separated; Eq5 corner normalization and Eq6 covariance have explicitly hypothetical worked examples.",
+    "AP and AR are reported together, ScanNet high-IoU shortcomings retained, and GT-camera/window-Sim3 oracle results separated.",
+    "No-refinement uses fixed full-model tracks; all-tracks improves AP/AR, exposing compactness/recall tradeoffs; training ablations use a different budget.",
+    "Complete 2D masks, hidden appearance, visible geometry and complete 3D shapes remain separate target problems.",
+    "Full independent research essay retained; all ideas/transfers unrun, no GPU/model execution or invented success probabilities."
+  ],
+  "paper_evidence_boundaries": [
+    "RGB-only static indoor streaming output is cameras, persistent identity, semantics and amodal oriented cuboids; no mesh, hidden surface, texture or fine full mask.",
+    "Official SLALOM implementation/weights links and formal venue/publication month were not verified; code-priority shortfall disclosed.",
+    "Sixteen-page PDF and v1 HTML were inspected; p12 duplicated association prose is not independent evidence.",
+    "ScanNet instance-point AABBs are not independently measured full hidden-shape ground truth.",
+    "Figure3 background GT point clouds are visualization, not a predicted detailed surface.",
+    "Shared systematic errors, category confusion and one-to-one identity mismatches can reinforce incorrect graph constraints.",
+    "Support from three frames is a heuristic, not calibrated probability or three independent observations.",
+    "Gaussian factors have no robust kernels/size priors in the reported setup; representative viewpoints and full support history serve different roles.",
+    "Main map SE3 alignment preserves scale; GT-camera per-window Sim3 oracle is not deployable performance.",
+    "Fixed-track Table3 ablations do not establish end-to-end changed association behavior; all-tracks recall/precision gains remain explicit.",
+    "Table4 uses 50k steps, two H100s and batch24 rather than the full-model 100k/four-H100/batch48 setting.",
+    "Table7 oracles are coupled rather than additive error decomposition; Table8 window variants use different checkpoints.",
+    "Reported 16FPS is H100 network/map with parallel CPU graph processing, not a local benchmark.",
+    "Related VGGT-Det/VGGT-Omega/VGGT-SLAM2 metadata was reviewed at abstract level, not claimed as full-text review.",
+    "Contact-sensing policy is MAP-heuristic rather than explicit information gain; replayed real-robot ablations do not establish online policy causality.",
+    "BayesianNBV semantic result is view count for discovering parts on eighty shapes, not amodal-mask IoU or full hidden-shape recovery.",
+    "Grouped conformal summary coverage is not full-shape coverage; approximate SO3 alignment is not full SE3 registration; certified combinatorial objective is not true identity.",
+    "All transfers/ideas are unrun research hypotheses; novelty search is not exhaustive; no fabricated empirical success rates."
+  ]
+}

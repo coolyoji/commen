@@ -14,3 +14,4 @@
 - [Axolotl3D: a Unified Framework for Faithful 3D Shape Completion](axolotl3d.md)｜阅读2026-12-28，首发2026-07-22 · [中文先行图文双语精读](../../../html/longform/2026-12/axolotl3d-reader.html)；完整形状条件补全，明确错误几何、跨视角与隐藏真值边界。
 - [FIRE3D](fire3d.md)｜阅读2026-12-29，首发2026-09-08 · [中文先行图文双语精读](../../../html/longform/2026-12/fire3d-reader.html)；实例/坐标/压缩与完整隐藏几何分开诊断。
 - [SAMVAS](samvas.md)｜阅读2026-12-30，首发2026-12-03 · [中文先行图文双语精读](../../../html/longform/2026-12/samvas-reader.html)；首帧/记忆/提示闭环与不可观测三维分开。
+- [SLALOM](slalom.md)｜阅读2026-12-31，首发2026-12-25 · [中文先行图文双语精读](../../../html/longform/2026-12/slalom-reader.html)；持久身份与amodal盒非完整表面，错边/重复证据可反证。

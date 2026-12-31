@@ -453,6 +453,20 @@
       "path": "docs/md/longform/2026-12/samvas.md",
       "reader": "docs/md/longform/2026-12/samvas-reader/paper.md",
       "html": "docs/html/longform/2026-12/samvas-reader.html"
+    },
+    {
+      "date": "2026-12-31",
+      "id": "arxiv:2612.42257",
+      "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+      "slug": "slalom",
+      "original_source": "https://arxiv.org/abs/2612.42257",
+      "first_public_date": "2026-12-25",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "reading_month": "2026-12",
+      "path": "docs/md/longform/2026-12/slalom.md",
+      "reader": "docs/md/longform/2026-12/slalom-reader/paper.md",
+      "html": "docs/html/longform/2026-12/slalom-reader.html"
     }
   ]
 }

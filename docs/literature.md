@@ -1,3 +1,7 @@
+## 2026-12-31
+
+精读 **SLALOM**（首发2026-12-25）：[双语精读](html/longform/2026-12/slalom-reader.html) · [研究长文](md/longform/2026-12/slalom.md) · [每日页](md/2026-12-31.md)。RGB流的持久amodal盒与相机联合优化，不是完整mesh。五篇2026泛读覆盖接触/自由空间、任务NBV、联合校准、等变、图竞争；Zotero/PDF已核，代码未核到，目标实验未运行。
+
 ## 2026-12-30
 
 精读 **SAMVAS**（首发2026-12-03）：[双语精读](html/longform/2026-12/samvas-reader.html) · [研究长文](md/longform/2026-12/samvas.md) · [每日页](md/2026-12-30.md)。视频二维amodal直接相关；三维仅迁移身份/证据接口，不把完整mask当真表面。五篇2025–2026泛读覆盖后验、缺失、触觉、因子与过程监督；Zotero/PDF已核，代码未核实，实验未运行。
